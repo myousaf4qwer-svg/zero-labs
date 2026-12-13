@@ -70,15 +70,17 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const update = fetch(request).then(async response => {
-    if (response && response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
-    }
-    return response;
-  });
-  event.waitUntil(update.then(() => undefined).catch(() => undefined));
   event.respondWith(
-    caches.match(request).then(cached => cached || update)
+    fetch(request)
+      .then(async response => {
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      })
+      .catch(async () => {
+        return await caches.match(request);
+      })
   );
 });
