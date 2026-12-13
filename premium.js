@@ -283,7 +283,8 @@ function premiumCoursePage(c,status){
  '<section class="section premium-paywall-section"><div class="premium-paywall-card"><div class="eyebrow">ZERO LABS / PREMIUM ENROLMENT</div><div class="premium-paywall-header"><div><h2>'+escapeHTML(c.name)+'</h2><p>'+escapeHTML(c.desc)+'</p></div><strong>'+price+'</strong></div><div class="premium-feature-grid"><div><b>08</b><span>PROTECTED LESSONS</span></div><div><b>08</b><span>APPLIED LAB BRIEFS</span></div><div><b>10</b><span>GRADED QUESTIONS</span></div><div><b>70%</b><span>PASS MARK</span></div></div>'+premiumLearningPack(c)+'<div class="premium-access-status" id="academy-premium-status" role="status" aria-live="polite">'+statusText+'</div>'+note+'<div class="hero-ctas"><button type="button" class="button" id="academy-premium-request" '+(pending?'disabled':'')+'>'+(pending?'ENROLMENT REQUEST SENT':'REQUEST PURCHASE DETAILS ↗')+'</button><a class="button-outline" href="mailto:zerolabs.sec@gmail.com?subject='+encodeURIComponent('ZERO LABS Premium Enrolment — '+c.name)+'">CONTACT ENROLMENT TEAM</a></div><p class="premium-payment-disclaimer">This request does not charge you or unlock the course. Payment instructions are arranged separately. Access is enabled only after the founder team verifies payment. Never send card numbers, passwords or verification codes by email.</p></div><p style="margin-top:24px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
 }
 function initPremiumCoursePurchase(c,status){
- const price='
+ const price='$'+Number(c.priceUsd).toLocaleString('en-US',{maximumFractionDigits:0})+' USD';
+ const button=$('#academy-premium-request'),feedback=$('#academy-premium-status');
  if(!button)return;
  button.addEventListener('click',async()=>{
   if(button.disabled)return;
