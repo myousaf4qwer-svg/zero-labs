@@ -49,15 +49,18 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           routes = re.findall(r"url:'(course-[a-z0-9-]+\.html)'", js)
-          if len(routes) != 18:
-              raise SystemExit(f'Expected 18 Academy routes, found {len(routes)}.')
+          if len(routes) != 22:
+              raise SystemExit(f'Expected 22 Academy routes, found {len(routes)}.')
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw):
-              raise SystemExit('Service-worker cache version is missing.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v13'", sw):
+              raise SystemExit('Service-worker cache version must be v13 for the premium catalogue update.')
+          missing_cached = [route for route in routes if f"'./{route}'" not in sw]
+          if missing_cached:
+              raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
           academy = Path('academy.html').read_text(encoding='utf-8')
-          if 'Explore eighteen structured cybersecurity learning tracks' not in academy or 'Explore twelve self-paced' in academy:
+          if 'Explore twenty-two cybersecurity learning tracks, including four paid expert masterclasses' not in academy:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
@@ -163,6 +166,49 @@ jobs:
           if 'insert into public.academy_quiz_questions' in sql or 'insert into app_private.academy_quiz_keys' in sql:
               raise SystemExit('Question content or answer keys must not be committed to the public repository.')
           print('Private assessment key storage, member-only attempts and server-side grading verified.')
+          PY
+      - name: Validate paid Academy course and entitlement controls
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          js = Path('premium.js').read_text(encoding='utf-8')
+          migration = Path('supabase/premium_academy_access.sql')
+          if not migration.exists():
+              raise SystemExit('Premium Academy entitlement migration is missing.')
+          sql = migration.read_text(encoding='utf-8').lower()
+          required_sql = [
+              'add column if not exists is_premium boolean',
+              'create table if not exists app_private.academy_entitlements',
+              'create table if not exists app_private.academy_purchase_requests',
+              'alter table app_private.academy_entitlements enable row level security',
+              'revoke all on table app_private.academy_entitlements from public, anon, authenticated',
+              'create or replace function app_private.has_academy_course_access',
+              'create or replace function app_private.request_academy_purchase',
+              'create or replace function app_private.admin_approve_academy_purchase',
+              'create policy academy_lessons_course_access',
+              'create policy academy_quiz_questions_course_access',
+              'create or replace function public.request_academy_purchase',
+              'purchase or obtain administrator access',
+              'security invoker',
+          ]
+          missing = [item for item in required_sql if item not in sql]
+          if missing:
+              raise SystemExit('Premium entitlement migration is missing controls: ' + ', '.join(missing))
+          required_js = [
+              'isPremium:true',
+              'pricePkr:',
+              "rpc('get_academy_course_access'",
+              "rpc('request_academy_purchase'",
+              "rpc('admin_approve_academy_purchase'",
+              'function premiumCoursePage',
+              'academyUnlockedCourses',
+          ]
+          missing = [item for item in required_js if item not in js]
+          if missing:
+              raise SystemExit('Premium Academy front end is missing controls: ' + ', '.join(missing))
+          if 'service_role' in js or 'sk_live_' in js or 'pk_live_' in js:
+              raise SystemExit('A privileged payment or database key must never be embedded in the browser bundle.')
+          print('Premium metadata, purchase request, server-side entitlements, founder review and protected course gates verified.')
           PY
       - name: Validate existing authentication hardening
         run: |
