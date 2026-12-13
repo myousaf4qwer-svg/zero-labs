@@ -2119,3 +2119,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media print{
   .site-header:after,.hero-copy:before,.feature-band:before,.footer:before{display:none!important}
 }
+
+/* Keep the one-pixel highlight attached to the component it decorates. */
+.tool,.academy-course-card{position:relative}
