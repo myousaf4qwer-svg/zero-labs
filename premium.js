@@ -42,7 +42,7 @@ function homePage(){
  const preview=courses.slice(0,3).map(courseCard).join('');
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
  '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>Structured beginner-to-intermediate learning paths with plain-language lessons and knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
- '<div class="statrow"><div class="stat"><b>LOCAL</b><span>LEARNING PROGRESS / STORED ON THIS DEVICE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
+ '<div class="statrow"><div class="stat"><b>ACCOUNT</b><span>ACADEMY PROGRESS / SAVED TO YOUR MEMBER PROFILE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
  '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Six learning tracks. Clear topics. Practical exercises. Sign in to access lessons, knowledge checks and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL SIX LEARNING TRACKS ↗','button-outline')+'</p></section>'+
  '<section class="feature-band"><div class="eyebrow">ZERO SIGNAL / PRIVATE BY DESIGN</div><h2>YOUR NEXT STEP<br>SHOULD BE CLEAR.</h2><p>Run the ZERO LABS Security Baseline. Review everyday safeguards, mark what you already have in place and get a simple list of what to improve next. It is a learning checklist, not a certification or a formal security assessment.</p>'+link('checkup.html','START THE 3-MINUTE CHECKUP ↗','button')+'</section>'+
  '<section class="section">'+sectionHead('03 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
@@ -62,8 +62,12 @@ function courseLoadingPage(){
  '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / SECURE DELIVERY</div><h2>LOADING YOUR TRACK…</h2><div class="academy-loader" aria-hidden="true"><span></span></div><p>Course lessons are requested only after your account session is verified.</p></div></section>';
 }
 function courseSetupPage(){
- return pageHero('THE ACADEMY / SETUP REQUIRED','ONE LAST<br>SECURE STEP.','Your account is signed in, but the private Academy database has not been set up yet.','DATABASE SETUP REQUIRED<br>AUTHENTICATED MEMBER<br>NO PUBLIC LESSON BUNDLE')+
- '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / DATABASE STATUS</div><h2>PRIVATE CONTENT IS NOT PUBLISHED YET.</h2><p>Run the supplied Academy migration in your Supabase SQL Editor. It creates protected lesson, quiz and personal progress tables. Then reload this course.</p><p class="form-note">Until that migration is completed, the course remains closed. ZERO LABS will not fall back to public lesson files.</p><p><a class="button-outline" href="academy.html">BACK TO ACADEMY</a></p></div></section>';
+ return pageHero('THE ACADEMY / PRIVATE DATABASE','ONE LAST<br>SECURE STEP.','Your member session is active. The protected Academy schema or private course records still need to be provisioned.','AUTHENTICATED MEMBER<br>ROW-LEVEL SECURITY<br>PRIVATE COURSE DELIVERY')+
+ '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / DATABASE STATUS</div><h2>PRIVATE ACADEMY SETUP REQUIRED.</h2><p>Apply the schema migration, then seed the 24 lessons and six knowledge checks directly into your Supabase database. Lesson text and answer keys are intentionally excluded from this public GitHub repository.</p><p class="form-note">The Academy stays closed until the private records are available. It never falls back to public course files.</p><div class="hero-ctas"><a class="button-outline" href="https://github.com/myousaf4qwer-svg/zero-labs/blob/main/supabase/academy_private_schema.sql" target="_blank" rel="noopener noreferrer">VIEW DATABASE SCHEMA ↗</a><a class="button" href="https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/sql/new" target="_blank" rel="noopener noreferrer">OPEN SUPABASE SQL EDITOR ↗</a></div><p style="margin-top:22px"><a href="academy.html">← BACK TO ACADEMY</a></p></div></section>';
+}
+function courseLoadErrorPage(){
+ return pageHero('THE ACADEMY / SECURE DELIVERY','YOUR LEARNING<br>SPACE IS PAUSED.','Your account is still signed in, but the secure course request did not complete. No lesson content has been exposed.','MEMBER SESSION ACTIVE<br>DATABASE REQUEST FAILED<br>RETRY AVAILABLE')+
+ '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / CONNECTION STATUS</div><h2>COURSE DATA UNAVAILABLE.</h2><p>Check your connection and the Academy database permissions, then retry. Your saved progress is not intentionally cleared by a failed request.</p><div class="hero-ctas"><button class="button" type="button" id="zl-course-retry">RETRY SECURE CONNECTION ↻</button><a class="button-outline" href="academy.html">BACK TO ACADEMY</a></div></div></section>';
 }
 function coursePage(c,lessons,quiz,done){
  const completed=new Set(done);
@@ -136,12 +140,12 @@ function trustPage(){
   ['Authorization','We do not test systems without explicit written permission from the owner and a defined scope. Public accessibility is not permission.'],
   ['Privacy and minimization','Do not send passwords, one-time codes, government identifiers, private records or customer data through public forms or chat. Collect only what is necessary for a legitimate task.'],
   ['Responsible disclosure','For a suspected issue in a ZERO LABS-owned property, send a concise report to the published email. Include a safe summary and impact. Do not access, alter, download or retain other people’s data.'],
-  ['Website operation','This is a static GitHub Pages website. It has no user accounts, payment processing, server-side contact form or security scanner. Contact links open third-party email or WhatsApp services.'],
-  ['Local browser features','Course progress and the self-checklist may be saved in local browser storage on your device. Tool inputs are processed in the browser and are not submitted to ZERO LABS by these utilities.'],
+  ['Website operation','This is a static GitHub Pages front end connected to Supabase Auth and a PostgreSQL database for member access, private Academy content and member-owned course progress. Contact links open third-party email or WhatsApp services.'],
+  ['Local and account data','The personal security self-check and browser utilities run locally. Academy lessons and quizzes are fetched from protected Supabase tables only for authenticated members; course progress is stored against the signed-in member account.'],
   ['Limitations','Educational content and tools are not a formal audit, certification, legal opinion, monitoring service or guarantee of security. Findings and recommendations must be validated for the real environment.']
  ];
  return pageHero('TRUST & TRANSPARENCY / THE ZERO STANDARD','SECURITY STARTS<br>WITH TRUST.','Clear operating boundaries, privacy-aware features and honest capability statements are part of the product — not fine print.','PRIVACY FIRST<br>AUTHORIZED WORK ONLY<br>TRANSPARENT LIMITATIONS')+
- '<section class="section">'+sectionHead('OUR OPERATING STANDARD','NO SHORTCUTS<br>WITH TRUST.','Read how ZERO LABS approaches authorization, user privacy, browser-only features and responsible vulnerability disclosure.')+'<div class="grid two">'+items.map((x,i)=>'<article class="card reveal"><span class="tag">POLICY / 0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>').join('')+'</div></section><section class="section">'+sectionHead('QUESTIONS WE GET','STRAIGHT<br>ANSWERS.','A few important details about the current website and what it does not provide.')+'<div class="faq-list"><details><summary>Does ZERO LABS scan websites or networks through this site?</summary><p>No. The website contains educational simulations and local browser utilities only. It does not scan external targets.</p></details><details><summary>Is my checkup or course progress sent to ZERO LABS?</summary><p>No. Those features use local browser storage on your device. Clearing browser data may remove the saved progress.</p></details><details><summary>Can I receive a certificate or create a student account?</summary><p>Not currently. The academy is a static self-paced learning library without accounts, payments or certificates.</p></details><details><summary>How do I request a security assessment?</summary><p>Contact ZERO LABS with your organization, ownership context and objectives. Work can only proceed after suitability, written authorization and scope are agreed.</p></details></div></section>';
+ '<section class="section">'+sectionHead('OUR OPERATING STANDARD','NO SHORTCUTS<br>WITH TRUST.','Read how ZERO LABS approaches authorization, user privacy, browser-only features and responsible vulnerability disclosure.')+'<div class="grid two">'+items.map((x,i)=>'<article class="card reveal"><span class="tag">POLICY / 0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p></article>').join('')+'</div></section><section class="section">'+sectionHead('QUESTIONS WE GET','STRAIGHT<br>ANSWERS.','A few important details about the current website and what it does not provide.')+'<div class="faq-list"><details><summary>Does ZERO LABS scan websites or networks through this site?</summary><p>No. The website contains educational simulations and local browser utilities only. It does not scan external targets.</p></details><details><summary>What happens to my checkup and Academy progress?</summary><p>Your personal security checkup stays in this browser. Academy lesson completion is saved in Supabase under your signed-in account so it can follow you between devices. Authenticated page visits may also be recorded for the member activity console.</p></details><details><summary>Do I need an account for Academy lessons?</summary><p>Yes. You can browse the public course catalogue, but lessons and knowledge checks require a confirmed, signed-in member account. Certificates are not currently offered.</p></details><details><summary>How do I request a security assessment?</summary><p>Contact ZERO LABS with your organization, ownership context and objectives. Work can only proceed after suitability, written authorization and scope are agreed.</p></details></div></section>';
 }
 function contactPage(){
  return pageHero('CONTACT / START WITH A CLEAR QUESTION','LET’S TALK<br>ABOUT SECURITY.','For learning enquiries, research discussions or a possible authorized security review, send a short brief. Please do not include credentials or sensitive personal information.','GENERAL ENQUIRIES<br>zerolabs.sec@gmail.com<br><br>FOUNDER / DIRECT<br>myousaf4qwer@gmail.com<br><br>WHATSAPP<br>+92 342 655 8342')+
@@ -205,14 +209,19 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
   const lessonId=button.dataset.lesson;
   const next=new Set(done);
   if(next.has(lessonId))next.delete(lessonId);else next.add(lessonId);
+  const saveVersion=academyLoadVersion;
   button.disabled=true;
   const status=$('#course-progress-status');
   if(status)status.textContent='Saving your progress securely…';
-  const {error}=await academySupabaseClient.from('academy_progress').upsert({
-   user_id:userId,course_id:courseId,completed_lessons:Array.from(next),updated_at:new Date().toISOString()
-  },{onConflict:'user_id,course_id'});
+  let saveResult;
+  try{
+   saveResult=await academySupabaseClient.from('academy_progress').upsert({
+    user_id:userId,course_id:courseId,completed_lessons:Array.from(next)
+   },{onConflict:'user_id,course_id'});
+  }catch(error){saveResult={error};}
+  if(saveVersion!==academyLoadVersion)return;
   button.disabled=false;
-  if(error){if(status)status.textContent='Progress could not be saved. Check your connection and try again.';return;}
+  if(saveResult?.error){if(status)status.textContent='Progress could not be saved. Check your connection and try again.';return;}
   done=next;
   const isDone=done.has(lessonId);
   button.setAttribute('aria-pressed',String(isDone));
@@ -244,22 +253,36 @@ function applyAcademyProgressToCards(){
   if(percent)percent.textContent=pct+'%';
  });
 }
-async function refreshAcademyProgress(session){
+async function refreshAcademyProgress(session,requestVersion){
  academyProgressCache={};
+ applyAcademyProgressToCards();
  const {data,error}=await academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id);
- if(error)return;
- (data||[]).forEach(row=>{academyProgressCache[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
+ if(error||requestVersion!==academyLoadVersion)return;
+ const next={};
+ (data||[]).forEach(row=>{next[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
+ if(requestVersion!==academyLoadVersion)return;
+ academyProgressCache=next;
  applyAcademyProgressToCards();
 }
-function secureCourseLoadError(){
+function secureCourseLoadError(errors){
  const main=$('#main-content');
- if(main)main.innerHTML=courseSetupPage();
+ if(!main)return;
+ const codes=(errors||[]).map(error=>error?.code||'');
+ const schemaMissing=codes.some(code=>['42P01','PGRST205','PGRST204'].includes(code));
+ main.innerHTML=schemaMissing?courseSetupPage():courseLoadErrorPage();
+ $('#zl-course-retry')?.addEventListener('click',async()=>{
+  const retry=$('#zl-course-retry');
+  if(retry){retry.disabled=true;retry.textContent='RECONNECTING…';}
+  const {data:{session}}=await academySupabaseClient.auth.getSession();
+  if(session?.user)await loadSecureCourse(session);
+  else window.location.reload();
+ });
 }
-async function loadSecureCourse(session){
- const request=++academyLoadVersion;
+async function loadSecureCourse(session,requestVersion){
+ const request=requestVersion??++academyLoadVersion;
  const filename=location.pathname.split('/').pop();
  const course=courses.find(x=>x.url===filename);
- if(!course){secureCourseLoadError();return;}
+ if(!course){secureCourseLoadError([{code:'COURSE_ROUTE_MISSING'}]);return;}
  const main=$('#main-content');
  if(main)main.innerHTML=courseLoadingPage();
  const [lessonResult,quizResult,progressResult]=await Promise.all([
@@ -268,11 +291,15 @@ async function loadSecureCourse(session){
   academySupabaseClient.from('academy_progress').select('completed_lessons').eq('user_id',session.user.id).eq('course_id',course.id).maybeSingle()
  ]);
  if(request!==academyLoadVersion)return;
- if(lessonResult.error||quizResult.error||progressResult.error||!lessonResult.data?.length||!quizResult.data||lessonResult.data.length!==course.lessonCount){
-  secureCourseLoadError();return;
+ const errors=[lessonResult.error,quizResult.error,progressResult.error].filter(Boolean);
+ if(errors.length){secureCourseLoadError(errors);return;}
+ if(!lessonResult.data?.length||!quizResult.data||lessonResult.data.length!==course.lessonCount||
+    !Array.isArray(quizResult.data.options)||!Number.isInteger(quizResult.data.correct_index)||
+    quizResult.data.correct_index<0||quizResult.data.correct_index>=quizResult.data.options.length){
+  secureCourseLoadError([{code:'ACADEMY_CONTENT_NOT_SEEDED'}]);return;
  }
  const validIds=new Set(lessonResult.data.map(x=>x.lesson_id));
- const done=(Array.isArray(progressResult.data?.completed_lessons)?progressResult.data.completed_lessons:[]).filter(id=>validIds.has(id));
+ const done=[...new Set((Array.isArray(progressResult.data?.completed_lessons)?progressResult.data.completed_lessons:[]).filter(id=>validIds.has(id)))];
  academyProgressCache[course.id]=done;
  if(main){main.innerHTML=coursePage(course,lessonResult.data,quizResult.data,done);initSecureCourse(lessonResult.data,quizResult.data,session.user.id,done);}
 }
@@ -472,7 +499,7 @@ function initZeroLabsAccounts(){
   list.innerHTML=events?.length?events.map(ev=>'<div class="zl-event"><strong>'+escapeHTML(names[ev.user_id]||'Member')+' · '+escapeHTML(ev.event_name)+'</strong>'+escapeHTML(ev.page_path||'')+'<br>'+escapeHTML(new Date(ev.created_at).toLocaleString())+'</div>').join(''):'<div class="zl-event">No authenticated activity has been recorded yet.</div>';
  }
  async function refreshSession(session){
-  academyLoadVersion++;
+  const request=++academyLoadVersion;
   if(!session?.user){
    authButton.textContent='SIGN IN';
    $id('zl-auth-fields').hidden=false;
@@ -489,8 +516,9 @@ function initZeroLabsAccounts(){
    return;
   }
   authButton.textContent='ACCOUNT';
-  if(page==='course')await loadSecureCourse(session);
-  else if(page==='academy'||page==='home')await refreshAcademyProgress(session);
+  if(page==='course')await loadSecureCourse(session,request);
+  else if(page==='academy'||page==='home')await refreshAcademyProgress(session,request);
+  if(request!==academyLoadVersion)return;
   $id('zl-auth-fields').hidden=true;
   $id('zl-auth-tabs').hidden=true;
   $id('zl-auth-submit-wrap').hidden=true;
@@ -498,6 +526,7 @@ function initZeroLabsAccounts(){
   $id('zl-account-title').textContent='ACCESS ACTIVE.';
   $id('zl-auth-intro').textContent='Signed in as '+session.user.email+'.';
   const {data:profile}=await client.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();
+  if(request!==academyLoadVersion)return;
   if(profile?.role==='admin'){
    $id('zl-admin-area').hidden=false;
    await loadAdminEvents();
