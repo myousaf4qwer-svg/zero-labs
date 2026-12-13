@@ -75,10 +75,10 @@ function academyOverview(){
 function academyPage(){
  const levels=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT'];
  const labels={
-  BEGINNER:['01 / BEGINNER / FOUNDATION','BUILD YOUR FIRST SECURITY SKILLS.','Start with core concepts, Linux and networking. Establish a strong base before moving into specialist work.'],
-  INTERMEDIATE:['02 / INTERMEDIATE / PRACTICE','TURN KNOWLEDGE INTO METHOD.','Develop practical skills in web defence, investigations and privacy-aware research.'],
-  ADVANCED:['03 / ADVANCED / ENGINEERING','DESIGN, BUILD AND RESPOND.','Move into identity, application, mobile, cloud, container, detection and incident-response engineering.'],
-  EXPERT:['04 / EXPERT / ARCHITECTURE','LEAD SECURITY AT SCALE.','Work through AI security, enterprise architecture, identity strategy and risk governance.']
+  BEGINNER:['01 / BEGINNER / FOUNDATION / 03 TRACKS','BUILD YOUR FIRST SECURITY SKILLS.','Start with core concepts, Linux and networking. Establish a strong base before moving into specialist work.'],
+  INTERMEDIATE:['02 / INTERMEDIATE / PRACTICE / 03 TRACKS','TURN KNOWLEDGE INTO METHOD.','Develop practical skills in web defence, investigations and privacy-aware research.'],
+  ADVANCED:['03 / ADVANCED / ENGINEERING / 08 TRACKS','DESIGN, BUILD AND RESPOND.','Move into identity, application, mobile, cloud, container, detection and incident-response engineering.'],
+  EXPERT:['04 / EXPERT / ARCHITECTURE / 04 TRACKS','LEAD SECURITY AT SCALE.','Work through AI security, enterprise architecture, identity strategy and risk governance.']
  };
  const tiers=levels.map(level=>{
   const list=courses.filter(c=>c.level===level);
@@ -90,7 +90,7 @@ function academyPage(){
  '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / COURSE FINDER</div><h2>FIND YOUR<br>NEXT DISCIPLINE.</h2></div><p>Search by subject or filter by level. Track structure varies by level: foundation courses include four lessons and five-question assessments; specialist tracks include six lessons and eight-question assessments.</p></div><div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH THE CATALOGUE</span><input type="search" id="academy-course-search" placeholder="Try identity, mobile, AI, cloud…" autocomplete="off"></label><label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label><button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div><div class="academy-filter-status"><span id="academy-results-count" aria-live="polite">'+courses.length+' TRACKS AVAILABLE</span><span>MIXED TRACK LENGTHS · GRADED ASSESSMENTS · 70% PASS MARK</span></div></section>'+
  academyOverview()+tiers+
  '<section class="section academy-pathways"><div class="eyebrow">ZERO LABS / RECOMMENDED PROGRESSION</div><h2>LEARN IN THE<br>RIGHT SEQUENCE.</h2><div class="academy-pathway-grid"><article><span>01</span><h3>FOUNDATION</h3><p>Cybersecurity Foundations → Linux → Networking.</p></article><article><span>02</span><h3>APPLICATION</h3><p>Web Security → Secure Software Engineering → Mobile Security.</p></article><article><span>03</span><h3>OPERATIONS</h3><p>Forensics → Incident Response → Detection Engineering.</p></article><article><span>04</span><h3>ARCHITECTURE</h3><p>Identity → Cloud → Kubernetes → Zero Trust → AI Security → GRC.</p></article></div></section>'+
- '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Each track includes a graded eight-question assessment with explanations and a 70% pass mark. Results and lesson progress are saved to your member account. Completion is educational progress, not a professional certification or job guarantee.</div>';
+ '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Every track includes a graded assessment with explanations and a 70% pass mark. Foundation and intermediate tracks have five questions; advanced and expert tracks have eight. Results and lesson progress are saved to your member account. Completion is educational progress, not a professional certification or job guarantee.</div>';
 }
 function initAcademyCatalogue(){
  const search=$('#academy-course-search'),level=$('#academy-level-filter'),clear=$('#academy-clear-filter'),count=$('#academy-results-count');
