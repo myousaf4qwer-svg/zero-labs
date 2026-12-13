@@ -9,6 +9,7 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 - **Academy:** six self-paced introductory learning tracks with lesson content, knowledge checks and browser-local progress.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
 - **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
+- **Offline-ready experience:** a web app manifest and service worker cache the public learning pages and assets after the first successful visit; availability depends on browser support and cache state.
 - **Toolbench:** a URL anatomy explainer, a browser-side SHA-256 utility for harmless sample text, and defensive security-header references.
 - **Research Desk:** plain-language defensive field notes.
 - **Services:** scope-led security review and education enquiries.
@@ -17,7 +18,7 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 ## Privacy and technical boundaries
 
-This is a static website hosted with GitHub Pages. It does not provide user accounts, payments, a backend contact form, external-target scanning, device monitoring, or certificates.
+This is a static website hosted with GitHub Pages, with optional browser-based offline caching. It does not provide user accounts, payments, a backend contact form, external-target scanning, device monitoring, or certificates.
 
 Course progress and the personal checkup are stored locally in the visitor's browser. Clearing browser storage may remove this progress. Browser-based utilities do not send their input to ZERO LABS. Do not enter passwords, authentication codes, government identifiers or confidential information.
 
