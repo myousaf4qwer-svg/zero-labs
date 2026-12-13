@@ -3881,3 +3881,126 @@ pre{
 @media(prefers-reduced-motion:reduce){
   :where(a[href],button,summary,input,select,textarea){transition:none!important}
 }
+
+/* ZERO LABS / Academy reading correction v25
+   Scoped contrast and type-size fixes for the Academy catalogue. */
+body[data-page="academy"] .academy-tier .section-head p,
+body[data-page="academy"] .academy-catalogue-intro p,
+body[data-page="academy"] .academy-pathway-grid p,
+body[data-page="academy"] .academy-course-card:not(.academy-premium-card) p{
+  color:#35465b!important;
+  font-size:16px!important;
+  line-height:1.78!important;
+}
+body[data-page="academy"] .academy-course-card h3{
+  color:#172334!important;
+  font-size:21px!important;
+  font-weight:750!important;
+  line-height:1.28!important;
+}
+body[data-page="academy"] .academy-course-card .tag{
+  color:#304778!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.065em!important;
+}
+body[data-page="academy"] .academy-course-card .more{
+  color:#1f3f9e!important;
+  font-size:12px!important;
+  font-weight:750!important;
+  letter-spacing:.035em!important;
+}
+body[data-page="academy"] .academy-course-card .progress-meta{
+  color:#46566b!important;
+  font-size:11px!important;
+}
+body[data-page="academy"] .academy-catalogue-intro p{
+  max-width:520px;
+}
+body[data-page="academy"] .academy-filter-status{
+  color:#45556a!important;
+  font-size:11px!important;
+  line-height:1.6!important;
+  letter-spacing:.045em!important;
+}
+body[data-page="academy"] .academy-search-field span,
+body[data-page="academy"] .academy-level-field span{
+  color:#34465d!important;
+  font-size:12px!important;
+}
+body[data-page="academy"] .academy-pathway-grid h3{
+  color:#1b2a3d!important;
+  font-size:16px!important;
+  line-height:1.35!important;
+}
+body[data-page="academy"] .academy-overview-heading p{
+  color:#dce5f1!important;
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+body[data-page="academy"] .academy-overview-metrics span{
+  color:#d0dbea!important;
+  font-size:11px!important;
+  line-height:1.6!important;
+}
+body[data-page="academy"] .academy-overview-foot{
+  color:#dce5f1!important;
+  font-size:12px!important;
+}
+
+/* The premium catalogue is a dark surface: all supporting copy must stay light. */
+body[data-page="academy"] .academy-premium-tier .section-head p{
+  color:#e3ebf7!important;
+  font-size:16px!important;
+  line-height:1.8!important;
+}
+body[data-page="academy"] .academy-premium-tier .academy-premium-card h3{
+  color:#fff!important;
+  font-size:21px!important;
+  line-height:1.28!important;
+}
+body[data-page="academy"] .academy-premium-tier .academy-premium-card p{
+  color:#e0e9f5!important;
+  font-size:16px!important;
+  line-height:1.78!important;
+}
+body[data-page="academy"] .academy-premium-tier .academy-premium-card .tag{
+  color:#e0e9f7!important;
+  font-size:11px!important;
+}
+body[data-page="academy"] .academy-premium-tier .academy-premium-card .more{
+  color:#f2f6ff!important;
+  font-size:12px!important;
+  font-weight:750!important;
+}
+body[data-page="academy"] .academy-premium-tier .academy-premium-card .progress-meta{
+  color:#d9e3f1!important;
+  font-size:11px!important;
+}
+body[data-page="academy"] .academy-premium-tier .premium-price-row span{
+  color:#dce6f5!important;
+  font-size:12px!important;
+}
+body[data-page="academy"] .academy-premium-tier .premium-price-row strong{
+  color:#d7f16a!important;
+  font-size:16px!important;
+}
+body[data-page="academy"] .academy-premium-tier .premium-enrolment-note{
+  color:#e0e9f5!important;
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+body[data-page="academy"] .academy-premium-tier .premium-enrolment-note strong{
+  color:#fff!important;
+  font-size:12px!important;
+}
+@media(max-width:760px){
+  body[data-page="academy"] .academy-course-card p,
+  body[data-page="academy"] .academy-catalogue-intro p,
+  body[data-page="academy"] .academy-tier .section-head p,
+  body[data-page="academy"] .academy-premium-tier .section-head p,
+  body[data-page="academy"] .academy-premium-tier .academy-premium-card p{
+    font-size:15.5px!important;
+    line-height:1.75!important;
+  }
+}

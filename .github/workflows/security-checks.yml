@@ -378,6 +378,10 @@ jobs:
               'backdrop-filter:blur(22px) saturate(1.2)!important;',
               'ZERO LABS / Quiet Signal Field v23',
               'ZERO LABS / Readability + interaction system v24',
+              'ZERO LABS / Academy reading correction v25',
+              'color:#e3ebf7!important;',
+              'color:#e0e9f5!important;',
+              'font-size:21px!important;',
               '--zl-readable-ink:#172334',
               'text-decoration-skip-ink:auto',
               'min-height:48px',
@@ -409,8 +413,8 @@ jobs:
               raise SystemExit('Signature visual styling is missing: ' + ', '.join(missing))
           if "cache: 'reload'" not in sw or "Could not refresh the shared site stylesheet." not in sw:
               raise SystemExit('Service worker must force-refresh the shared stylesheet.')
-          if "const CACHE_NAME = 'zero-labs-shell-v24'" not in sw:
-              raise SystemExit('Service-worker cache version is not v22.')
+          if "const CACHE_NAME = 'zero-labs-shell-v25'" not in sw:
+              raise SystemExit('Service-worker cache version is not v25.')
           required_indexes = [
               'academy_certificates_course_id_idx',
               'academy_bookmarks_course_id_idx',
