@@ -4327,15 +4327,20 @@ body[data-page="home"] .hero{
 }
 body[data-page="home"] .hero:before{
   width:clamp(300px,39vw,540px);height:clamp(300px,39vw,540px);
-  right:7%;top:8%;border:1px solid rgba(38,73,216,.20);
-  box-shadow:0 0 70px rgba(38,73,216,.075),inset 0 0 55px rgba(38,73,216,.035);
+  right:7%;top:8%;border:0;border-radius:50%;
+  background:conic-gradient(from 20deg,transparent 0deg,rgba(38,73,216,.02) 38deg,rgba(38,73,216,.52) 72deg,transparent 118deg,transparent 188deg,rgba(215,241,106,.34) 222deg,transparent 258deg,transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  filter:drop-shadow(0 0 15px rgba(38,73,216,.18));
   animation:zl-home-orbit 46s linear infinite;
 }
 body[data-page="home"] .hero:after{
   width:clamp(210px,27vw,370px);height:clamp(210px,27vw,370px);
   right:calc(7% + clamp(45px,6vw,85px));top:calc(8% + clamp(45px,6vw,85px));
-  border:1px dashed rgba(38,73,216,.28);
-  box-shadow:0 0 35px rgba(215,241,106,.08);
+  border:0;border-radius:50%;
+  background:conic-gradient(from 190deg,transparent 0deg,rgba(215,241,106,.48) 42deg,transparent 90deg,transparent 205deg,rgba(38,73,216,.34) 245deg,transparent 292deg,transparent 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - .5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 calc(100% - .5px));
   animation:zl-home-orbit 34s linear infinite reverse;
 }
 body[data-page="home"] .hero-visual{
