@@ -355,6 +355,8 @@ jobs:
               'user.identities.length===0',
               'OPEN EMAIL AUTH SETTINGS',
               'OPEN REDIRECT URL SETTINGS',
+              'Analytics is best-effort and must never interrupt authentication or learning.',
+              'A profile lookup failure must not undo a valid Auth session.',
           ]
           missing = [item for item in required_js if item not in js]
           if missing:
