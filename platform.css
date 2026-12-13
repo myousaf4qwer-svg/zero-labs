@@ -1704,3 +1704,228 @@ body[data-page="academy"] .academy-course-card:hover{
  .premium-learning-card{transition:none!important}
  .premium-learning-card:hover{transform:none!important}
 }
+
+
+/* ZERO LABS / Signature signal field — distinctive depth without visual noise */
+.site-ambient{
+  opacity:1;
+}
+.site-ambient:before{
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(35,72,216,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(35,72,216,.075) 1px,transparent 1px),
+    radial-gradient(circle,rgba(35,72,216,.28) 1px,transparent 1.8px),
+    linear-gradient(118deg,transparent 0 48%,rgba(35,72,216,.035) 49%,transparent 50% 100%);
+  background-size:72px 72px,72px 72px,72px 72px,100% 100%;
+  background-position:0 0,0 0,36px 36px,0 0;
+  animation:zl-signal-field 68s ease-in-out infinite alternate;
+}
+.site-ambient:after{
+  opacity:.26;
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(43,82,220,.09),transparent 31%),
+    radial-gradient(ellipse at 84% 34%,rgba(216,239,120,.10),transparent 27%),
+    radial-gradient(ellipse at 52% 88%,rgba(25,109,143,.065),transparent 36%),
+    linear-gradient(180deg,transparent 60%,rgba(17,27,43,.035));
+}
+@keyframes zl-signal-field{
+  0%{background-position:0 0,0 0,36px 36px,0 0}
+  100%{background-position:36px 28px,-36px 28px,72px 64px,0 0}
+}
+/* A fine illuminated edge gives the catalogue's premium zone its own visual identity. */
+.academy-premium-tier{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(80,112,220,.25),transparent 38%),
+    radial-gradient(ellipse at 4% 100%,rgba(18,125,141,.14),transparent 38%),
+    linear-gradient(145deg,#101827 0%,#17243a 58%,#111b2b 100%);
+}
+.academy-premium-tier:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.15;
+  background-image:
+    linear-gradient(rgba(205,220,246,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(205,220,246,.22) 1px,transparent 1px),
+    radial-gradient(circle,rgba(216,239,120,.6) 1px,transparent 1.8px);
+  background-size:42px 42px,42px 42px,84px 84px;
+  background-position:0 0,0 0,21px 21px;
+  mask-image:linear-gradient(125deg,transparent 2%,#000 62%,transparent 100%);
+}
+.academy-premium-tier:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(44vw,520px);
+  aspect-ratio:1;
+  top:-34%;
+  right:-12%;
+  border:1px solid rgba(205,220,246,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(205,220,246,.018),0 0 0 62px rgba(205,220,246,.014),0 0 90px rgba(66,100,218,.1);
+  pointer-events:none;
+  animation:zl-premium-orbit 38s ease-in-out infinite alternate;
+}
+@keyframes zl-premium-orbit{
+  from{transform:translate3d(0,0,0) scale(.98)}
+  to{transform:translate3d(-24px,18px,0) scale(1.035)}
+}
+.academy-premium-tier > *{
+  position:relative;
+  z-index:1;
+}
+.academy-premium-tier .academy-premium-card{
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(8px);
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.academy-premium-tier .academy-premium-card:before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:2px;
+  height:100%;
+  background:linear-gradient(180deg,transparent,#d8ef78 42%,rgba(83,121,235,.7) 72%,transparent);
+  opacity:.55;
+  transform:scaleY(.35);
+  transform-origin:center;
+  transition:transform .28s ease,opacity .28s ease;
+}
+.academy-premium-tier .academy-premium-card:hover:before{
+  transform:scaleY(1);
+  opacity:1;
+}
+.academy-premium-tier .academy-premium-card:hover{
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.045));
+}
+/* Specialist learning cards have a quiet illuminated top rule and a glass-like hover state. */
+.premium-learning-card{
+  overflow:hidden;
+}
+.premium-learning-card:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:22px;
+  width:34px;
+  height:2px;
+  background:linear-gradient(90deg,#d8ef78,rgba(216,239,120,0));
+  opacity:.8;
+  transition:width .3s ease,opacity .3s ease;
+}
+.premium-learning-card:hover:before{
+  width:calc(100% - 44px);
+  opacity:1;
+}
+.premium-learning-card:hover{
+  box-shadow:0 12px 34px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.04);
+}
+.premium-tool-chip{
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.premium-tool-chip:hover{
+  transform:translateY(-2px);
+  border-color:rgba(216,239,120,.45);
+  background:rgba(216,239,120,.07);
+}
+/* Course learning interface: clearer hierarchy and a subtle progress halo. */
+.academy-progress-panel{
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+}
+.academy-progress-panel:after{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  top:-145px;
+  right:-75px;
+  border:1px solid rgba(216,239,120,.15);
+  border-radius:50%;
+  box-shadow:0 0 0 20px rgba(216,239,120,.025),0 0 0 44px rgba(216,239,120,.018);
+  pointer-events:none;
+}
+.academy-lesson{
+  border-radius:8px;
+  transition:background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.academy-lesson[open]{
+  background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(246,248,255,.95));
+}
+.lesson-code-block{
+  border-radius:8px;
+  box-shadow:0 14px 36px rgba(15,27,46,.13);
+}
+.lesson-code-block .eyebrow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.lesson-code-block .eyebrow:before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 0 3px rgba(215,241,106,.12);
+}
+.assessment-panel,.quiz{
+  border-radius:10px;
+}
+.assessment-question{
+  border-radius:7px;
+  transition:border-color .2s ease,background .2s ease;
+}
+.assessment-question:focus-within{
+  border-color:rgba(35,72,216,.46);
+  background:rgba(255,255,255,.62);
+}
+.academy-course-card .tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:22px;
+  letter-spacing:.085em;
+}
+.academy-course-card .premium-price-row strong{
+  font-size:16px;
+  letter-spacing:-.02em;
+}
+@media(max-width:720px){
+  .site-ambient:before{
+    opacity:.10;
+    background-size:60px 60px,60px 60px,60px 60px,100% 100%;
+  }
+  .academy-premium-tier:after{
+    width:78vw;
+    right:-35%;
+    top:-14%;
+  }
+  .academy-progress-panel:after{
+    width:170px;
+    height:170px;
+    top:-112px;
+    right:-72px;
+  }
+}
+@media(hover:none),(pointer:coarse){
+  .premium-tool-chip:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-ambient:before,.academy-premium-tier:after{animation:none!important}
+  .academy-premium-tier .academy-premium-card,
+  .academy-premium-tier .academy-premium-card:before,
+  .premium-learning-card:before,.premium-tool-chip,.academy-lesson,.assessment-question{
+    transition:none!important;
+  }
+  .academy-premium-tier .academy-premium-card:hover:before,
+  .premium-learning-card:hover:before{transform:none!important}
+  .premium-tool-chip:hover{transform:none!important}
+}
