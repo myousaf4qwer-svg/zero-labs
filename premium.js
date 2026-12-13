@@ -9,11 +9,25 @@ const store = {
   get(key, fallback) { try { const v=localStorage.getItem(key); return v===null?fallback:JSON.parse(v); } catch(e) { return this.memory[key]===undefined?fallback:this.memory[key]; } },
   set(key, value) { this.memory[key]=value; try { localStorage.setItem(key,JSON.stringify(value)); } catch(e) {} }
 };
-const courses = [{"id":"foundations","n":"01","name":"Cybersecurity Foundations","level":"BEGINNER","time":"3–4 HOURS","desc":"Understand risk, threats, identity, privacy and the everyday habits that make security practical.","url":"course-foundations.html","lessonCount":4},{"id":"linux","n":"02","name":"Linux for Security Beginners","level":"BEGINNER","time":"4–5 HOURS","desc":"Build command-line confidence with files, permissions, processes and basic system observation.","url":"course-linux.html","lessonCount":4},{"id":"networking","n":"03","name":"Networking Essentials","level":"BEGINNER","time":"4–5 HOURS","desc":"Learn how IP addresses, DNS, ports, protocols and encrypted web connections fit together.","url":"course-networking.html","lessonCount":4},{"id":"web","n":"04","name":"Web Security Fundamentals","level":"INTERMEDIATE","time":"5–6 HOURS","desc":"Study sessions, input handling, access control and secure design through defensive examples.","url":"course-web.html","lessonCount":4},{"id":"forensics","n":"05","name":"Digital Forensics Basics","level":"INTERMEDIATE","time":"4–5 HOURS","desc":"Learn evidence integrity, hashing, timelines, logs and clear reporting without disturbing evidence.","url":"course-forensics.html","lessonCount":4},{"id":"osint","n":"06","name":"OSINT & Digital Footprint","level":"INTERMEDIATE","time":"3–4 HOURS","desc":"Use lawful public information carefully, verify claims and protect people’s privacy.","url":"course-osint.html","lessonCount":4}];
+const courses = [
+ {id:'foundations',n:'01',name:'Cybersecurity Foundations',level:'BEGINNER',time:'3–4 HOURS',desc:'Understand risk, threats, identity, privacy and the everyday habits that make security practical.',url:'course-foundations.html',lessonCount:4},
+ {id:'linux',n:'02',name:'Linux for Security Beginners',level:'BEGINNER',time:'4–5 HOURS',desc:'Build command-line confidence with files, permissions, processes and basic system observation.',url:'course-linux.html',lessonCount:4},
+ {id:'networking',n:'03',name:'Networking Essentials',level:'BEGINNER',time:'4–5 HOURS',desc:'Learn how IP addresses, DNS, ports, protocols and encrypted web connections fit together.',url:'course-networking.html',lessonCount:4},
+ {id:'web',n:'04',name:'Web Security Fundamentals',level:'INTERMEDIATE',time:'5–6 HOURS',desc:'Study sessions, input handling, access control and secure design through defensive examples.',url:'course-web.html',lessonCount:4},
+ {id:'forensics',n:'05',name:'Digital Forensics Basics',level:'INTERMEDIATE',time:'4–5 HOURS',desc:'Learn evidence integrity, hashing, timelines, logs and clear reporting without disturbing evidence.',url:'course-forensics.html',lessonCount:4},
+ {id:'osint',n:'06',name:'OSINT & Digital Footprint',level:'INTERMEDIATE',time:'3–4 HOURS',desc:'Use lawful public information carefully, verify claims and protect people’s privacy.',url:'course-osint.html',lessonCount:4},
+ {id:'appsec-engineering',n:'07',name:'Secure Software Engineering & DevSecOps',level:'ADVANCED',time:'8–10 HOURS',desc:'Design threat models, build secure delivery pipelines and engineer resilient application controls.',url:'course-appsec-engineering.html',lessonCount:6},
+ {id:'cloud-security',n:'08',name:'Cloud Security Architecture',level:'ADVANCED',time:'8–10 HOURS',desc:'Engineer cloud identity, segmentation, secrets, monitoring and tested recovery strategies.',url:'course-cloud-security.html',lessonCount:6},
+ {id:'incident-response',n:'09',name:'Incident Response & Digital Forensics',level:'ADVANCED',time:'9–11 HOURS',desc:'Lead evidence-led triage, preserve integrity, build timelines and coordinate recovery.',url:'course-incident-response.html',lessonCount:6},
+ {id:'detection-engineering',n:'10',name:'Threat Hunting & Detection Engineering',level:'ADVANCED',time:'8–10 HOURS',desc:'Build telemetry coverage, investigate hypotheses and validate high-quality detections.',url:'course-detection-engineering.html',lessonCount:6},
+ {id:'zero-trust',n:'11',name:'Zero Trust & Identity Engineering',level:'EXPERT',time:'10–12 HOURS',desc:'Architect identity-aware access patterns and continuous policy enforcement.',url:'course-zero-trust.html',lessonCount:6},
+ {id:'security-architecture',n:'12',name:'Enterprise Security Architecture & Risk',level:'EXPERT',time:'10–12 HOURS',desc:'Connect business risk to trust boundaries, resilience, governance and architecture decisions.',url:'course-security-architecture.html',lessonCount:6}
+];
+;
 
 const allPages = [
  ['Home','index.html','Platform overview'],
- ['Academy','academy.html','Six cybersecurity learning paths'],
+ ['Academy','academy.html','Twelve cybersecurity learning paths'],
  ['Security Checkup','checkup.html','Private personal security baseline'],
  ['Practice Labs','labs.html','Safe simulated exercises'],
  ['Tools','tools.html','URL anatomy and SHA-256 utility'],
@@ -43,15 +57,21 @@ function homePage(){
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
  '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>Structured beginner-to-intermediate learning paths with plain-language lessons and knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
  '<div class="statrow"><div class="stat"><b>ACCOUNT</b><span>ACADEMY PROGRESS / SAVED TO YOUR MEMBER PROFILE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
- '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Six learning tracks. Clear topics. Practical exercises. Sign in to access lessons, knowledge checks and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL SIX LEARNING TRACKS ↗','button-outline')+'</p></section>'+
+ '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Twelve learning tracks. Clear topics. Practical exercises. Sign in to access lessons, knowledge checks and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL TWELVE LEARNING TRACKS ↗','button-outline')+'</p></section>'+
  '<section class="feature-band"><div class="eyebrow">ZERO SIGNAL / PRIVATE BY DESIGN</div><h2>YOUR NEXT STEP<br>SHOULD BE CLEAR.</h2><p>Run the ZERO LABS Security Baseline. Review everyday safeguards, mark what you already have in place and get a simple list of what to improve next. It is a learning checklist, not a certification or a formal security assessment.</p>'+link('checkup.html','START THE 3-MINUTE CHECKUP ↗','button')+'</section>'+
  '<section class="section">'+sectionHead('03 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
  '<div class="notice"><strong>ETHICS IS THE BASELINE.</strong> All security testing must be limited to systems you own or have explicit written permission to assess. ZERO LABS does not provide unauthorized access, covert tracking, subscriber lookups or private-data services.</div>';
 }
 function academyPage(){
- return pageHero('THE ACADEMY / LEARN WITH INTENTION','BUILD YOUR<br>SECURITY THINKING.','A structured learning library for people starting from zero and growing practical cybersecurity knowledge. Lessons are self-paced and designed to be approachable.','SIX LEARNING TRACKS<br>BEGINNER → INTERMEDIATE<br>MEMBER ACCESS REQUIRED')+
- '<section class="section">'+sectionHead('COURSE LIBRARY / 06 TRACKS','CHOOSE YOUR<br>STARTING POINT.','Explore all six learning tracks. Sign in or create an account to open lessons, complete knowledge checks and access your learning workspace.')+'<div class="grid">'+courses.map(courseCard).join('')+'</div></section>'+
- '<div class="notice">Learning estimates are approximate. Course pages provide introductory educational content, not professional certification or a guarantee of job readiness.</div>';
+ const foundation=courses.filter(c=>c.level==='BEGINNER'||c.level==='INTERMEDIATE');
+ const advanced=courses.filter(c=>c.level==='ADVANCED');
+ const expert=courses.filter(c=>c.level==='EXPERT');
+ const tier=(kicker,title,desc,items)=>'<section class="section academy-tier">'+sectionHead(kicker,title,desc)+'<div class="grid">'+items.map(courseCard).join('')+'</div></section>';
+ return pageHero('THE ACADEMY / LEARN WITH INTENTION','BUILD YOUR<br>SECURITY THINKING.','A twelve-track learning system, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','12 LEARNING TRACKS<br>BEGINNER → EXPERT<br>MEMBER ACCESS REQUIRED')+
+ tier('01 / FOUNDATION & INTERMEDIATE / 06 TRACKS','MASTER THE<br>CORE DISCIPLINES.','Build the fundamentals in security, Linux, networking, web defence, forensics and privacy-aware OSINT.',foundation)+
+ tier('02 / ADVANCED / 04 TRACKS','ENGINEER AND<br>RESPOND.','Move into secure delivery, cloud architecture, incident response and detection engineering.',advanced)+
+ tier('03 / EXPERT / 02 TRACKS','DESIGN AT<br>ENTERPRISE SCALE.','Develop identity-first access patterns and connect enterprise architecture to measurable business risk.',expert)+
+ '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Each track includes a graded multiple-choice assessment with explanations and a 70% pass mark. Assessment results are saved to your member account. Learning estimates are approximate; these courses are educational and are not professional certifications.</div>';
 }
 function courseAccessGate(){
  return pageHero('THE ACADEMY / MEMBER ACCESS','YOUR LEARNING<br>STARTS HERE.','ZERO LABS Academy lessons, quizzes and learning progress are available to signed-in members. Create an account or sign in to continue.','MEMBER ACCESS REQUIRED<br>EMAIL CONFIRMATION MAY APPLY<br>SECURE ACCOUNT SESSION')+
@@ -69,7 +89,7 @@ function courseLoadErrorPage(){
  return pageHero('THE ACADEMY / SECURE DELIVERY','YOUR LEARNING<br>SPACE IS PAUSED.','Your account is still signed in, but the secure course request did not complete. No lesson content has been exposed.','MEMBER SESSION ACTIVE<br>DATABASE REQUEST FAILED<br>RETRY AVAILABLE')+
  '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / CONNECTION STATUS</div><h2>COURSE DATA UNAVAILABLE.</h2><p>Check your connection and the Academy database permissions, then retry. Your saved progress is not intentionally cleared by a failed request.</p><div class="hero-ctas"><button class="button" type="button" id="zl-course-retry">RETRY SECURE CONNECTION ↻</button><a class="button-outline" href="academy.html">BACK TO ACADEMY</a></div></div></section>';
 }
-function coursePage(c,lessons,quiz,done){
+function coursePage(c,lessons,quiz,done,lastAttempt){
  const completed=new Set(done);
  const lessonHTML=lessons.map((t,i)=>{
   const isDone=completed.has(t.lesson_id);
@@ -77,8 +97,10 @@ function coursePage(c,lessons,quiz,done){
   return '<details class="lesson academy-lesson" '+(i===0?'open':'')+'><summary><div><div class="eyebrow">LESSON '+String(i+1).padStart(2,'0')+' / '+(isDone?'COMPLETED':'IN THIS TRACK')+'</div><h3>'+escapeHTML(t.title)+'</h3></div><span class="pill">'+(isDone?'DONE':'OPEN LESSON')+'</span></summary><div class="lesson-content">'+paragraphs+'<div class="notice"><strong>PRACTICE / </strong>'+escapeHTML(t.practice)+'</div><div class="lesson-actions"><button type="button" class="button '+(isDone?'button-outline':'')+'" data-lesson="'+escapeHTML(t.lesson_id)+'" data-course="'+c.id+'" aria-pressed="'+isDone+'">'+(isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE')+'</button></div></div></details>';
  }).join('');
  const total=lessons.length,pct=Math.round(completed.size/total*100);
- return pageHero('ACADEMY / TRACK '+c.n,c.name.toUpperCase(),'A practical learning path with short lessons, clear explanations and exercises you can complete in your own time.',c.level+' LEVEL<br>'+c.time+' ESTIMATED<br>'+total+' LESSONS')+
- '<section class="section"><div class="academy-progress-panel"><div class="eyebrow">YOUR MEMBER LEARNING RECORD</div><div class="academy-progress-heading"><h2>KEEP MOVING<br>FORWARD.</h2><strong id="course-progress-pct">'+pct+'%</strong></div><p id="course-progress-count">'+completed.size+' OF '+total+' LESSONS COMPLETE</p><div class="progress-track academy-progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill academy-progress-fill" id="course-progress-fill" style="width:'+pct+'%"></div></div><p class="academy-progress-note" id="course-progress-status" aria-live="polite">Your progress is saved to your signed-in account and follows you across devices.</p></div><div class="path-list" style="margin-top:28px">'+lessonHTML+'</div><div class="quiz" data-quiz><div class="eyebrow">KNOWLEDGE CHECK / TRACK '+c.n+'</div><h3>'+escapeHTML(quiz.question)+'</h3><div class="quiz-options">'+quiz.options.map((o,i)=>'<button type="button" data-quiz-choice="'+i+'" aria-pressed="false">'+escapeHTML(o)+'</button>').join('')+'</div><div class="feedback" aria-live="polite" data-quiz-feedback></div></div><p style="margin-top:25px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
+ const attemptSummary=lastAttempt?('LAST ASSESSMENT / '+lastAttempt.score+'/'+lastAttempt.total_questions+' · '+(lastAttempt.passed?'PASSED':'NOT YET PASSED')):'NO ASSESSMENT ATTEMPT RECORDED YET';
+ const quizHTML=quiz.map((q,i)=>'<article class="assessment-question" data-assessment-question="'+escapeHTML(q.question_id)+'"><div class="eyebrow">QUESTION '+String(i+1).padStart(2,'0')+' / '+String(quiz.length).padStart(2,'0')+'</div><h4>'+escapeHTML(q.question)+'</h4><div class="quiz-options">'+q.options.map((o,j)=>'<button type="button" data-question-id="'+escapeHTML(q.question_id)+'" data-quiz-choice="'+j+'" aria-pressed="false">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join('')+'</div><p class="assessment-explanation" data-explanation-for="'+escapeHTML(q.question_id)+'" hidden></p></article>').join('');
+ return pageHero('ACADEMY / TRACK '+c.n,c.name.toUpperCase(),'A structured '+c.level.toLowerCase()+' learning path with practical lessons and a graded assessment. Complete each module, apply the practice brief and test your understanding.',c.level+' LEVEL<br>'+c.time+' ESTIMATED<br>'+total+' LESSONS · '+quiz.length+' QUESTIONS')+
+ '<section class="section"><div class="academy-progress-panel"><div class="eyebrow">YOUR MEMBER LEARNING RECORD</div><div class="academy-progress-heading"><h2>KEEP MOVING<br>FORWARD.</h2><strong id="course-progress-pct">'+pct+'%</strong></div><p id="course-progress-count">'+completed.size+' OF '+total+' LESSONS COMPLETE</p><div class="progress-track academy-progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill academy-progress-fill" id="course-progress-fill" style="width:'+pct+'%"></div></div><p class="academy-progress-note" id="course-progress-status" aria-live="polite">Your progress is saved to your signed-in account and follows you across devices.</p></div><div class="path-list" style="margin-top:28px">'+lessonHTML+'</div><section class="quiz assessment-panel" data-quiz><div class="assessment-topline"><div><div class="eyebrow">FORMAL KNOWLEDGE ASSESSMENT / TRACK '+c.n+'</div><h3>ASSESS YOUR UNDERSTANDING.</h3></div><span class="assessment-standard">'+quiz.length+' QUESTIONS<br>70% PASS MARK</span></div><p class="assessment-intro">Select one answer for each question. Your submission is graded securely by the Academy database. You will receive a score and a short explanation for every answer.</p><p class="assessment-last" data-last-attempt>'+escapeHTML(attemptSummary)+'</p><div class="assessment-questions">'+quizHTML+'</div><div class="assessment-actions"><span id="assessment-progress" aria-live="polite">0 / '+quiz.length+' ANSWERED</span><button type="button" class="button" id="academy-quiz-submit" disabled>SUBMIT ASSESSMENT ↗</button><button type="button" class="button-outline" id="academy-quiz-retake" hidden>RETAKE ASSESSMENT ↻</button></div><div class="assessment-result" id="assessment-result" role="status" aria-live="polite"></div></section><p style="margin-top:25px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
 }
 function checkupPage(){
  const items=[
@@ -206,23 +228,19 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
  }
  $$('[data-lesson]').forEach(button=>button.addEventListener('click',async()=>{
   if(button.disabled||savingProgress)return;
-  const lessonId=button.dataset.lesson;
-  const next=new Set(done);
+  const lessonId=button.dataset.lesson,next=new Set(done);
   if(next.has(lessonId))next.delete(lessonId);else next.add(lessonId);
   const saveVersion=academyLoadVersion;
   savingProgress=true;
-  $('[data-lesson]').forEach(control=>control.disabled=true);
+  $$('[data-lesson]').forEach(control=>control.disabled=true);
   const status=$('#course-progress-status');
   if(status)status.textContent='Saving your progress securely…';
   let saveResult;
-  try{
-   saveResult=await academySupabaseClient.from('academy_progress').upsert({
-    user_id:userId,course_id:courseId,completed_lessons:Array.from(next)
-   },{onConflict:'user_id,course_id'});
-  }catch(error){saveResult={error};}
+  try{saveResult=await academySupabaseClient.from('academy_progress').upsert({user_id:userId,course_id:courseId,completed_lessons:Array.from(next)},{onConflict:'user_id,course_id'});}
+  catch(error){saveResult={error};}
   if(saveVersion!==academyLoadVersion)return;
   savingProgress=false;
-  $('[data-lesson]').forEach(control=>control.disabled=false);
+  $$('[data-lesson]').forEach(control=>control.disabled=false);
   if(saveResult?.error){if(status)status.textContent='Progress could not be saved. Check your connection and try again.';return;}
   done=next;
   const isDone=done.has(lessonId);
@@ -236,12 +254,69 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
  }));
  const quizBox=$('[data-quiz]');
  if(quizBox){
-  $$('[data-quiz-choice]',quizBox).forEach(btn=>btn.addEventListener('click',()=>{
-   const choice=Number(btn.dataset.quizChoice);
-   $$('[data-quiz-choice]',quizBox).forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
-   const feedback=$('[data-quiz-feedback]',quizBox);
-   feedback.textContent=choice===quiz.correct_index?'CORRECT — '+quiz.explanation:'NOT QUITE — '+quiz.explanation;
+  const answers=new Map(),submit=$('#academy-quiz-submit'),retake=$('#academy-quiz-retake'),progress=$('#assessment-progress'),resultBox=$('#assessment-result');
+  let submitting=false,graded=false;
+  function updateAssessment(){
+   if(progress)progress.textContent=answers.size+' / '+quiz.length+' ANSWERED';
+   if(submit)submit.disabled=submitting||graded||answers.size!==quiz.length;
+  }
+  $$('[data-quiz-choice]',quizBox).forEach(button=>button.addEventListener('click',()=>{
+   if(submitting||graded)return;
+   const questionId=button.dataset.questionId,choice=Number(button.dataset.quizChoice);
+   answers.set(questionId,choice);
+   const question=$('[data-assessment-question="'+questionId+'"]',quizBox);
+   $$('[data-quiz-choice]',question).forEach(option=>{
+    const selected=option===button;
+    option.setAttribute('aria-pressed',String(selected));
+    option.classList.toggle('is-selected',selected);
+   });
+   updateAssessment();
   }));
+  submit?.addEventListener('click',async()=>{
+   if(submitting||graded||answers.size!==quiz.length)return;
+   submitting=true;updateAssessment();
+   if(resultBox)resultBox.textContent='Submitting and grading your assessment securely…';
+   const payload=Array.from(answers.entries()).map(([question_id,choice])=>({question_id,choice}));
+   let response;
+   try{response=await academySupabaseClient.rpc('submit_academy_quiz',{p_course_id:courseId,p_answers:payload});}
+   catch(error){response={error};}
+   submitting=false;
+   if(response?.error){
+    if(resultBox)resultBox.textContent='Your assessment could not be submitted. Check your connection and try again.';
+    updateAssessment();return;
+   }
+   const gradedResult=Array.isArray(response.data)?response.data[0]:response.data;
+   if(!gradedResult||!Array.isArray(gradedResult.feedback)){
+    if(resultBox)resultBox.textContent='The assessment response was incomplete. Refresh the page to check the latest result.';
+    updateAssessment();return;
+   }
+   graded=true;
+   if(resultBox)resultBox.textContent=(gradedResult.passed?'PASSED — ':'NOT YET PASSED — ')+gradedResult.score+'/'+gradedResult.total+' correct ('+gradedResult.percentage+'%). Required score: '+gradedResult.pass_mark+'%.';
+   gradedResult.feedback.forEach(item=>{
+    const q=quiz.find(x=>x.question_id===item.question_id);
+    const node=$$('[data-explanation-for]',quizBox).find(x=>x.dataset.explanationFor===item.question_id);
+    if(node){
+     const answer=q?.options?.[item.correct_index]||'Review the explanation';
+     node.textContent=(item.correct?'CORRECT. ':'REVIEW. ')+'Best answer: '+answer+'. '+item.explanation;
+     node.hidden=false;
+     node.classList.toggle('is-correct',item.correct);
+    }
+   });
+   $$('[data-quiz-choice]',quizBox).forEach(button=>{button.disabled=true;});
+   if(submit)submit.disabled=true;
+   if(retake)retake.hidden=false;
+   const last=$('[data-last-attempt]',quizBox);
+   if(last)last.textContent='LATEST RESULT / '+gradedResult.score+'/'+gradedResult.total+' · '+(gradedResult.passed?'PASSED':'NOT YET PASSED');
+  });
+  retake?.addEventListener('click',()=>{
+   answers.clear();graded=false;submitting=false;
+   $$('[data-quiz-choice]',quizBox).forEach(button=>{button.disabled=false;button.setAttribute('aria-pressed','false');button.classList.remove('is-selected');});
+   $$('[data-explanation-for]',quizBox).forEach(node=>{node.hidden=true;node.textContent='';node.classList.remove('is-correct');});
+   if(resultBox)resultBox.textContent='';
+   if(retake)retake.hidden=true;
+   updateAssessment();
+  });
+  updateAssessment();
  }
  renderProgress();
 }
@@ -287,23 +362,23 @@ async function loadSecureCourse(session,requestVersion){
  if(!course){secureCourseLoadError([{code:'COURSE_ROUTE_MISSING'}]);return;}
  const main=$('#main-content');
  if(main)main.innerHTML=courseLoadingPage();
- const [lessonResult,quizResult,progressResult]=await Promise.all([
+ const [lessonResult,questionResult,progressResult,attemptResult]=await Promise.all([
   academySupabaseClient.from('academy_lessons').select('lesson_id,lesson_order,title,content,practice').eq('course_id',course.id).order('lesson_order',{ascending:true}),
-  academySupabaseClient.from('academy_quizzes').select('question,options,correct_index,explanation').eq('course_id',course.id).maybeSingle(),
-  academySupabaseClient.from('academy_progress').select('completed_lessons').eq('user_id',session.user.id).eq('course_id',course.id).maybeSingle()
+  academySupabaseClient.from('academy_quiz_questions').select('question_id,question_order,question,options').eq('course_id',course.id).order('question_order',{ascending:true}),
+  academySupabaseClient.from('academy_progress').select('completed_lessons').eq('user_id',session.user.id).eq('course_id',course.id).maybeSingle(),
+  academySupabaseClient.from('academy_quiz_attempts').select('score,total_questions,passed,submitted_at').eq('user_id',session.user.id).eq('course_id',course.id).order('submitted_at',{ascending:false}).limit(1).maybeSingle()
  ]);
  if(request!==academyLoadVersion)return;
- const errors=[lessonResult.error,quizResult.error,progressResult.error].filter(Boolean);
+ const errors=[lessonResult.error,questionResult.error,progressResult.error,attemptResult.error].filter(Boolean);
  if(errors.length){secureCourseLoadError(errors);return;}
- if(!lessonResult.data?.length||!quizResult.data||lessonResult.data.length!==course.lessonCount||
-    !Array.isArray(quizResult.data.options)||!Number.isInteger(quizResult.data.correct_index)||
-    quizResult.data.correct_index<0||quizResult.data.correct_index>=quizResult.data.options.length){
+ const validQuestions=Array.isArray(questionResult.data)&&questionResult.data.length>=5&&questionResult.data.every(q=>q.question_id&&typeof q.question==='string'&&Array.isArray(q.options)&&q.options.length>=2);
+ if(!lessonResult.data?.length||!validQuestions||lessonResult.data.length!==course.lessonCount){
   secureCourseLoadError([{code:'ACADEMY_CONTENT_NOT_SEEDED'}]);return;
  }
  const validIds=new Set(lessonResult.data.map(x=>x.lesson_id));
  const done=[...new Set((Array.isArray(progressResult.data?.completed_lessons)?progressResult.data.completed_lessons:[]).filter(id=>validIds.has(id)))];
  academyProgressCache[course.id]=done;
- if(main){main.innerHTML=coursePage(course,lessonResult.data,quizResult.data,done);initSecureCourse(lessonResult.data,quizResult.data,session.user.id,done);}
+ if(main){main.innerHTML=coursePage(course,lessonResult.data,questionResult.data,done,attemptResult.data);initSecureCourse(lessonResult.data,questionResult.data,session.user.id,done);}
 }
 function initLabs(){
  const data=[
