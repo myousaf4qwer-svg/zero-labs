@@ -60,7 +60,7 @@ jobs:
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
           academy = Path('academy.html').read_text(encoding='utf-8')
-          if 'Explore one hundred sixteen cybersecurity learning tracks, including ninety-eight paid expert masterclasses' not in academy:
+          if 'Explore 116 cybersecurity courses from beginner to expert, including 98 specialist masterclasses' not in academy:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
