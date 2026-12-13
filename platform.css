@@ -735,3 +735,222 @@ body{background-color:var(--paper)}
  .academy-overview-track span{transition:none!important}
  .academy-clear-filter{transition:none!important}
 }
+
+
+/* ZERO LABS / Premium Academy polish — subtle, accessible, and restrained */
+.academy-premium-tier{
+ width:min(var(--content),92vw);
+ margin:clamp(56px,7vw,92px) auto;
+ padding:clamp(24px,4vw,48px);
+ border:1px solid rgba(116,145,220,.28);
+ border-radius:14px;
+ color:#f4f6fb;
+ background:
+  radial-gradient(ellipse at 92% 4%,rgba(80,112,220,.22),transparent 38%),
+  linear-gradient(145deg,#101827 0%,#17243a 58%,#111b2b 100%);
+ box-shadow:0 24px 70px rgba(17,28,48,.12);
+}
+.academy-premium-tier .section-head h2{color:#f5f7fb}
+.academy-premium-tier .section-head p,
+.academy-premium-tier .eyebrow{color:#b7c3d8}
+.academy-premium-tier .card.academy-premium-card{
+ color:#f1f4f9;
+ background:rgba(255,255,255,.055);
+ border-color:rgba(202,216,244,.17);
+ box-shadow:0 10px 32px rgba(0,0,0,.12);
+}
+.academy-premium-tier .academy-premium-card h3{color:#fff}
+.academy-premium-tier .academy-premium-card p,
+.academy-premium-tier .progress-meta{color:#c0cbda}
+.academy-premium-tier .academy-premium-card .tag{color:#d7e0f4}
+.academy-premium-tier .premium-price-row{
+ color:#dce5ff;
+ border-top-color:rgba(220,229,255,.15);
+}
+.academy-premium-tier .premium-enrolment-note{
+ border-color:rgba(220,229,255,.2);
+ background:rgba(255,255,255,.045);
+ color:#d8e2f2;
+}
+.academy-premium-tier .premium-enrolment-note strong{color:#fff}
+.academy-premium-card{
+ position:relative;
+ overflow:hidden;
+ border-color:rgba(35,72,216,.28);
+ background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(242,245,255,.92));
+ transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.academy-premium-card:after{
+ content:"";
+ position:absolute;
+ inset:0 auto 0 -70%;
+ width:45%;
+ pointer-events:none;
+ background:linear-gradient(105deg,transparent,rgba(255,255,255,.22),transparent);
+ transform:skewX(-18deg);
+ transition:transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.academy-premium-card:hover:after{transform:translateX(380%) skewX(-18deg)}
+.academy-premium-card:hover{
+ transform:translateY(-4px);
+ border-color:rgba(35,72,216,.58);
+ box-shadow:0 18px 42px rgba(27,49,100,.12);
+}
+.academy-premium-card .tag{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ color:#263b78;
+}
+.academy-premium-card .tag:after{
+ content:"PREMIUM";
+ padding:3px 6px;
+ border:1px solid rgba(35,72,216,.22);
+ border-radius:2px;
+ color:#2348d8;
+ font-size:8px;
+ letter-spacing:.09em;
+}
+.premium-price-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-top:16px;
+ padding-top:14px;
+ border-top:1px solid rgba(35,72,216,.15);
+ color:var(--muted);
+ font:9px/1.5 var(--mono);
+ letter-spacing:.07em;
+}
+.premium-price-row strong{
+ color:var(--blue);
+ font-size:14px;
+ letter-spacing:0;
+ white-space:nowrap;
+}
+.course-progress-area[hidden],.premium-price-row[hidden],.academy-premium-tier[hidden]{display:none!important}
+.premium-enrolment-note{
+ display:grid;
+ grid-template-columns:minmax(150px,.75fr) 2fr;
+ gap:18px;
+ margin-top:26px;
+ padding:18px 20px;
+ border:1px solid var(--line);
+ background:rgba(255,255,255,.045);
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+.premium-enrolment-note strong{
+ color:var(--ink);
+ font:10px/1.6 var(--mono);
+ letter-spacing:.08em;
+}
+.premium-home-section .academy-premium-card{min-height:285px}
+.premium-paywall-section{padding-top:32px}
+.premium-paywall-card{
+ width:min(920px,92vw);
+ margin:0 auto;
+ padding:clamp(22px,4vw,42px);
+ border:1px solid rgba(119,145,213,.35);
+ border-radius:12px;
+ color:#f2f5fb;
+ background:
+  radial-gradient(ellipse at 95% 0%,rgba(75,107,207,.25),transparent 38%),
+  linear-gradient(145deg,#101827,#18263d);
+ box-shadow:0 24px 72px rgba(20,33,58,.14);
+}
+.premium-paywall-card .eyebrow{color:#c3cee3}
+.premium-paywall-header{
+ display:flex;
+ align-items:flex-start;
+ justify-content:space-between;
+ gap:28px;
+ margin-top:20px;
+}
+.premium-paywall-header h2{
+ max-width:650px;
+ margin:0;
+ color:#fff;
+ font-size:clamp(28px,4.5vw,46px);
+ line-height:1.04;
+ letter-spacing:-.055em;
+}
+.premium-paywall-header p{
+ max-width:650px;
+ margin:14px 0 0;
+ color:#c0ccdf;
+ font-size:13px;
+ line-height:1.8;
+}
+.premium-paywall-header>strong{
+ color:#e2ebff;
+ font-size:clamp(18px,2vw,24px);
+ white-space:nowrap;
+}
+.premium-feature-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:10px;
+ margin:28px 0;
+}
+.premium-feature-grid>div{
+ display:grid;
+ gap:7px;
+ padding:16px 13px;
+ border:1px solid rgba(213,225,248,.15);
+ background:rgba(255,255,255,.045);
+}
+.premium-feature-grid b{
+ color:#fff;
+ font-size:clamp(20px,3vw,28px);
+ letter-spacing:-.04em;
+}
+.premium-feature-grid span{
+ color:#b6c3d9;
+ font:9px/1.6 var(--mono);
+ letter-spacing:.07em;
+}
+.premium-access-status{
+ padding:15px 17px;
+ border-left:3px solid #a9c4ff;
+ background:rgba(255,255,255,.065);
+ color:#e2e9f6;
+ font:10px/1.8 var(--mono);
+ letter-spacing:.04em;
+}
+.premium-review-note{
+ margin-top:14px;
+ color:#ffdbad;
+ font-size:12px;
+ line-height:1.7;
+}
+.premium-payment-disclaimer{
+ margin:20px 0 0;
+ color:#aebbd0;
+ font-size:11px;
+ line-height:1.8;
+}
+.premium-paywall-card .button-outline{
+ color:#e4ebf8;
+ border-color:rgba(228,235,248,.42);
+}
+.premium-paywall-card .button-outline:hover{
+ color:#fff;
+ border-color:#fff;
+}
+@media(max-width:620px){
+ .premium-enrolment-note{grid-template-columns:1fr;gap:8px}
+ .premium-paywall-header{display:block}
+ .premium-paywall-header>strong{display:block;margin-top:18px}
+ .premium-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(hover:none),(pointer:coarse){
+ .academy-premium-card:hover{transform:none}
+ .academy-premium-card:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .academy-premium-card,.academy-premium-card:after{transition:none!important}
+ .academy-premium-card:hover{transform:none!important}
+}
