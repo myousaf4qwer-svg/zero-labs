@@ -268,7 +268,7 @@ function secureCourseLoadError(errors){
  const main=$('#main-content');
  if(!main)return;
  const codes=(errors||[]).map(error=>error?.code||'');
- const schemaMissing=codes.some(code=>['42P01','PGRST205','PGRST204'].includes(code));
+ const schemaMissing=codes.some(code=>['42P01','PGRST205','PGRST204','ACADEMY_CONTENT_NOT_SEEDED'].includes(code));
  main.innerHTML=schemaMissing?courseSetupPage():courseLoadErrorPage();
  $('#zl-course-retry')?.addEventListener('click',async()=>{
   const retry=$('#zl-course-retry');
@@ -524,6 +524,9 @@ function initZeroLabsAccounts(){
    $id('zl-signed-in-actions').hidden=true;
    $id('zl-admin-area').hidden=true;
    $id('zl-auth-name-wrap').hidden=mode!=='signup';
+   $id('zl-account-title').textContent=mode==='login'?'YOUR ACCOUNT.':'JOIN ZERO LABS.';
+   $id('zl-auth-intro').textContent=mode==='login'?'Sign in with your ZERO LABS member account.':'Create an account with an email address you control. Email confirmation may be required.';
+   $id('zl-auth-password').value='';
    academyProgressCache={};
    if(page==='course'){
     const main=$('#main-content');
