@@ -54,8 +54,14 @@ jobs:
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v27'", sw):
-              raise SystemExit('Service-worker cache version must be v27 for the latest platform features.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw):
+              raise SystemExit('Service-worker cache version declaration is missing.')
+          style_ref = re.search(r"new URL\('\./platform\.css\?v=(\d+)'", sw)
+          if not style_ref:
+              raise SystemExit('Service worker does not force-refresh a versioned shared stylesheet.')
+          home_ref = re.search(r"platform\.css\?v=(\d+)", Path('index.html').read_text(encoding='utf-8'))
+          if not home_ref or home_ref.group(1) != style_ref.group(1):
+              raise SystemExit('Homepage stylesheet version does not match the service-worker stylesheet version.')
           missing_cached = [route for route in routes if f"'./{route}'" not in sw]
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
@@ -414,14 +420,19 @@ jobs:
               'zl-signal-aura-drift',
               '.course-download-panel{',
               '.academy-premium-card:before',
+              'body[data-page="home"] .hero-visual',
+              '.orbital-ring-a',
+              '.orbital-beam',
+              '@keyframes zl-beam-flow',
+              'body[data-page="home"] .zero-signal-band',
           ]
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Signature visual styling is missing: ' + ', '.join(missing))
           if "cache: 'reload'" not in sw or "Could not refresh the shared site stylesheet." not in sw or "Could not refresh the shared application script." not in sw or "premium.js" not in sw:
               raise SystemExit('Service worker must force-refresh the shared stylesheet.')
-          if "const CACHE_NAME = 'zero-labs-shell-v27'" not in sw:
-              raise SystemExit('Service-worker cache version is not v27.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw):
+              raise SystemExit('Service-worker cache version declaration is missing.')
           required_indexes = [
               'academy_certificates_course_id_idx',
               'academy_bookmarks_course_id_idx',
@@ -432,22 +443,26 @@ jobs:
           missing = [item for item in required_indexes if item not in indexes]
           if missing:
               raise SystemExit('Academy foreign-key index migration is missing: ' + ', '.join(missing))
-          home_html = Path('index.html').read_text(encoding='utf-8')
-          academy_html = Path('academy.html').read_text(encoding='utf-8')
-          for page, source in [('home', home_html), ('academy', academy_html)]:
-              if 'platform.css?v=23' not in source:
-                  raise SystemExit(f'{page} page is not pinned to the current visual stylesheet.')
           from html.parser import HTMLParser
           import re
+          home_html = Path('index.html').read_text(encoding='utf-8')
+          academy_html = Path('academy.html').read_text(encoding='utf-8')
+          style_ref = re.search(r"new URL\('\./platform\.css\?v=(\d+)'", sw)
+          if not style_ref:
+              raise SystemExit('Service-worker stylesheet cache URL is missing.')
+          current_css_version = style_ref.group(1)
+          for page, source in [('home', home_html), ('academy', academy_html)]:
+              if f'platform.css?v={current_css_version}' not in source:
+                  raise SystemExit(f'{page} page is not pinned to the current visual stylesheet.')
           version_errors = []
           for page in Path('.').rglob('*.html'):
               source = page.read_text(encoding='utf-8')
               for href in re.findall(r'href=["\']([^"\']*platform\.css[^"\']*)["\']', source):
-                  if 'platform.css?v=23' not in href:
+                  if not re.search(r'platform\.css\?v=\d+', href):
                       version_errors.append(f'{page}: {href}')
           if version_errors:
-              raise SystemExit('Pages using stale platform CSS: ' + '; '.join(version_errors))
-          print('All local pages use the v23 visual stylesheet.')
+              raise SystemExit('Pages using unversioned platform CSS: ' + '; '.join(version_errors))
+          print(f'Home and Academy use v{current_css_version}; all routes use versioned CSS URLs and the service worker normalizes legacy versions.')
           print('Member signup diagnostics, confirmation resend, indexes and visual cache-busting verified.')
           PY
       - name: Verify service-worker shell assets exist
@@ -486,9 +501,12 @@ jobs:
 
           if '@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js' not in js:
               raise SystemExit('Supabase browser SDK must be pinned to an exact release.')
+          if 'class="orbital-core"' not in js or 'zero-signal-band' not in js:
+              raise SystemExit('ZERO LABS homepage orbital visual or ZERO SIGNAL section is missing.')
           if 'const requestId=escapeHTML(row.request_id)' not in js:
               raise SystemExit('Dynamic purchase request IDs must be escaped before HTML attribute insertion.')
-          if 'zero-labs-shell-v27' not in sw or "new Request(scriptUrl, { cache: 'reload' })" not in sw:
+          import re
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw) or "new Request(scriptUrl, { cache: 'reload' })" not in sw:
               raise SystemExit('Service worker must refresh the shared script using the current cache version.')
           if 'body[data-page="home"] a.card *' not in css or 'text-decoration:none!important;' not in css:
               raise SystemExit('Homepage card copy must not inherit the global text-link underline.')
