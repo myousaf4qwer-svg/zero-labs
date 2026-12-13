@@ -483,8 +483,8 @@ function initGlobal(){
     const y=(event.clientY-rect.top)/rect.height;
     card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
     card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
-    card.style.setProperty('--tilt-x',((x-.5)*1.25).toFixed(2)+'deg');
-    card.style.setProperty('--tilt-y',((.5-y)*1.25).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-x',((x-.5)*.7).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-y',((.5-y)*.7).toFixed(2)+'deg');
    },{passive:true});
    card.addEventListener('pointerleave',()=>{
     card.style.setProperty('--spot-x','50%');
