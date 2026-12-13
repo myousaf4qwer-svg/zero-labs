@@ -2826,38 +2826,262 @@ select:focus,textarea:focus{
 }
 
 
-/* ZERO LABS / restrained atmosphere + premium course download surface */
-body{
-  background-image:
-    radial-gradient(ellipse 42rem 28rem at 100% 0%,rgba(38,73,216,.045),transparent 72%),
-    radial-gradient(ellipse 34rem 24rem at 0% 42%,rgba(215,241,106,.045),transparent 74%);
-  background-attachment:fixed;
+/* ZERO LABS / Signature visual system v19
+   One cohesive, restrained visual language: precise detail, calm depth and useful motion. */
+:root{
+  --zl-shadow-rest:0 2px 10px rgba(16,27,43,.045);
+  --zl-shadow-hover:0 14px 34px rgba(16,27,43,.095);
+  --zl-focus:rgba(38,73,216,.2);
+  --zl-edge:rgba(27,43,66,.12);
 }
-.page-hero{
+html{scroll-padding-top:104px}
+body{
   position:relative;
   isolation:isolate;
+  min-height:100%;
+  background-color:#f5f4ee!important;
+  background-image:
+    radial-gradient(ellipse 54rem 35rem at 5% 0%,rgba(38,73,216,.085),transparent 70%),
+    radial-gradient(ellipse 42rem 30rem at 100% 15%,rgba(190,215,89,.09),transparent 72%),
+    linear-gradient(180deg,#f8f7f2 0%,#f2f1eb 58%,#f7f6f1 100%)!important;
+  background-attachment:fixed!important;
 }
-.page-hero:before{
+body:before{
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  pointer-events:none!important;
+  opacity:.2!important;
+  background-image:
+    linear-gradient(rgba(28,48,76,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(28,48,76,.04) 1px,transparent 1px),
+    radial-gradient(circle,rgba(38,73,216,.2) .8px,transparent 1.5px);
+  background-size:88px 88px,88px 88px,176px 176px;
+  background-position:0 0,0 0,44px 44px;
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.68) 65%,transparent 100%);
+  animation:zl-signal-grid-drift 72s ease-in-out infinite alternate;
+}
+body:after{
+  content:""!important;
+  position:fixed!important;
+  z-index:0!important;
+  top:-32rem!important;
+  right:-25rem!important;
+  width:min(82vw,900px)!important;
+  height:min(82vw,900px)!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  opacity:.48!important;
+  background:radial-gradient(circle,rgba(38,73,216,.11) 0%,rgba(38,73,216,.045) 38%,transparent 70%);
+  filter:blur(18px);
+  animation:zl-signal-aura-drift 38s ease-in-out infinite alternate;
+}
+#app{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+}
+#app:before{display:none!important}
+@keyframes zl-signal-grid-drift{
+  from{background-position:0 0,0 0,44px 44px}
+  to{background-position:18px 14px,-18px 14px,62px 58px}
+}
+@keyframes zl-signal-aura-drift{
+  from{transform:translate3d(0,0,0) scale(.96);opacity:.38}
+  to{transform:translate3d(-26px,22px,0) scale(1.04);opacity:.55}
+}
+
+/* Navigation: translucent surface and a precise active-state marker. */
+.site-header{
+  background:rgba(248,247,242,.9)!important;
+  border-bottom:1px solid rgba(27,43,66,.12)!important;
+  box-shadow:0 5px 22px rgba(16,27,43,.035)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+.brand-mark{
+  box-shadow:0 3px 9px rgba(38,73,216,.16);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.brand:hover .brand-mark{
+  transform:translateY(-1px);
+  box-shadow:0 6px 15px rgba(38,73,216,.22);
+}
+.nav a{
+  position:relative;
+  padding:8px 0!important;
+}
+.nav a:after{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  display:block!important;
+  height:2px!important;
+  margin:0!important;
+  background:var(--blue)!important;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .24s cubic-bezier(.2,.7,.25,1)!important;
+}
+.nav a:hover:after,.nav a.active:after{transform:scaleX(1)}
+.nav a:hover,.nav a.active{color:var(--blue)!important}
+
+/* Hero: clear hierarchy with a tactile field-notes panel. */
+.hero{
+  min-height:580px;
+  padding-top:clamp(76px,8vw,112px)!important;
+  padding-bottom:clamp(76px,8vw,108px)!important;
+}
+.hero-copy{max-width:850px}
+.hero h1,.page-hero h1{
+  letter-spacing:-.07em!important;
+  text-wrap:balance;
+}
+.hero h1 em{
+  display:inline-block;
+  padding-bottom:.045em;
+  color:var(--blue)!important;
+  background:linear-gradient(transparent 87%,rgba(215,241,106,.72) 87%,rgba(215,241,106,.72) 94%,transparent 94%);
+}
+.hero-lead,.page-hero p{
+  max-width:66ch;
+  text-wrap:pretty;
+}
+.hero-aside{
+  align-self:center;
+  min-height:178px;
+  padding:24px 22px!important;
+  border:1px solid var(--zl-edge)!important;
+  border-left:3px solid var(--blue)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.38))!important;
+  box-shadow:var(--zl-shadow-rest),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  line-height:1.95!important;
+}
+.hero-index{
+  margin-top:25px!important;
+  padding-top:13px;
+  border-top:1px solid rgba(27,43,66,.12);
+  letter-spacing:.1em;
+}
+.hero-bottom{
+  border-top:1px solid rgba(27,43,66,.15)!important;
+  padding-top:16px!important;
+}
+.page-hero{padding-top:clamp(62px,7vw,86px)!important}
+.page-hero-aside{
+  padding-top:15px;
+  padding-bottom:15px;
+  border-left:2px solid var(--blue)!important;
+}
+
+/* Cards: a fine edge-light travels across the top on hover. */
+.card,.tool,.academy-course-card,.zl-metric{
+  position:relative;
+  overflow:hidden;
+  border-color:rgba(27,43,66,.14)!important;
+  box-shadow:var(--zl-shadow-rest)!important;
+  transition:
+    transform .24s cubic-bezier(.2,.7,.25,1),
+    box-shadow .24s ease,
+    border-color .24s ease,
+    background-color .24s ease!important;
+}
+.card:before,.academy-course-card:before{
   content:"";
   position:absolute;
-  z-index:-1;
-  right:-3vw;
-  top:8px;
-  width:min(48vw,560px);
-  height:260px;
-  background:radial-gradient(ellipse at 70% 35%,rgba(38,73,216,.075),transparent 70%);
-  pointer-events:none;
-}
-.page-hero:after{
-  content:"";
-  position:absolute;
+  z-index:2;
+  top:0;
   left:0;
-  right:0;
-  bottom:22px;
-  height:1px;
-  background:linear-gradient(90deg,rgba(38,73,216,.22),rgba(38,73,216,.035) 62%,transparent);
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,var(--blue),rgba(38,73,216,.18) 66%,transparent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .34s cubic-bezier(.2,.7,.25,1);
   pointer-events:none;
 }
+.academy-premium-card:before{
+  background:linear-gradient(90deg,#a8c43f,var(--lime) 46%,transparent)!important;
+}
+.card:hover,.tool:hover,.academy-course-card:hover{
+  transform:translateY(-4px)!important;
+  border-color:rgba(38,73,216,.36)!important;
+  background-color:rgba(255,255,255,.94)!important;
+  box-shadow:var(--zl-shadow-hover)!important;
+}
+.card:hover:before,.academy-course-card:hover:before{transform:scaleX(1)}
+.card:focus-within,.tool:focus-within,.academy-course-card:focus-within{
+  border-color:#7188c0!important;
+  box-shadow:0 0 0 3px var(--zl-focus),var(--zl-shadow-rest)!important;
+}
+.card h3,.tool h3,.academy-course-card h3{text-wrap:balance}
+.card .more,.academy-course-card .more{
+  transition:color .18s ease,letter-spacing .18s ease;
+}
+.card:hover .more,.academy-course-card:hover .more{
+  color:var(--blue);
+  letter-spacing:.09em;
+}
+.premium-price-row{
+  border-top:1px solid rgba(27,43,66,.1);
+  padding-top:12px;
+}
+
+/* Learning surfaces: stronger structure without changing course content. */
+.section{border-top-color:rgba(27,43,66,.13)!important}
+.section-head{align-items:end}
+.section-head h2{letter-spacing:-.06em!important}
+.section-head .eyebrow:after{
+  content:"";
+  display:inline-block;
+  width:30px;
+  height:1px;
+  margin:0 0 3px 10px;
+  background:var(--blue);
+  opacity:.5;
+}
+.statrow{
+  border-top-color:rgba(27,43,66,.18)!important;
+  border-bottom-color:rgba(27,43,66,.18)!important;
+}
+.stat{transition:background-color .2s ease!important}
+.stat:hover{background:rgba(255,255,255,.38)}
+.progress-track{border-radius:2px}
+.progress-fill{transition:width .35s cubic-bezier(.2,.7,.25,1)!important}
+.feature-band{
+  border-left:3px solid var(--lime);
+  box-shadow:0 12px 32px rgba(16,27,43,.09),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+.lesson,.quiz,.form-panel,.course-public-preview,.certificate-lookup{
+  box-shadow:var(--zl-shadow-rest)!important;
+}
+.lesson[open],.assessment-question:focus-within{
+  border-color:rgba(38,73,216,.34)!important;
+}
+.lesson summary:hover,.faq-list summary:hover{color:var(--blue)}
+input,textarea,select,.form-control,.tool input,.tool textarea,.tool select{
+  transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+input:focus,textarea:focus,select:focus,.form-control:focus{
+  border-color:#8194c5!important;
+  box-shadow:0 0 0 3px var(--zl-focus)!important;
+  outline:none!important;
+}
+.button,.button-outline,.nav-cta,.zl-control,.menu-toggle{
+  transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.button:hover,.nav-cta:hover,.button-outline:hover,.zl-control:hover,.menu-toggle:hover{
+  transform:translateY(-2px)!important;
+}
+.button:active,.button-outline:active,.nav-cta:active,.zl-control:active,.menu-toggle:active{
+  transform:translateY(0)!important;
+}
+
+/* Premium offline course pack download panel. */
 .course-download-panel{
   position:relative;
   isolation:isolate;
@@ -2893,16 +3117,8 @@ body{
   box-shadow:0 0 0 26px rgba(215,241,106,.018),0 0 0 54px rgba(215,241,106,.012);
   pointer-events:none;
 }
-.course-download-copy{
-  position:relative;
-  z-index:1;
-  max-width:720px;
-}
-.course-download-label{
-  color:#d7f16a;
-  font:10px/1.7 var(--mono);
-  letter-spacing:.15em;
-}
+.course-download-copy{position:relative;z-index:1;max-width:720px}
+.course-download-label{color:#d7f16a;font:10px/1.7 var(--mono);letter-spacing:.15em}
 .course-download-panel h2{
   margin:10px 0 9px;
   color:#fff;
@@ -2918,12 +3134,7 @@ body{
   font-size:12px;
   line-height:1.8;
 }
-.course-download-action{
-  position:relative;
-  z-index:1;
-  flex:0 0 auto;
-  min-width:210px;
-}
+.course-download-action{position:relative;z-index:1;flex:0 0 auto;min-width:210px}
 .course-download-panel .button{
   width:100%;
   justify-content:center;
@@ -2942,193 +3153,60 @@ body{
   color:#b9c6d6;
   font:10px/1.6 var(--mono);
 }
-.course-download-panel button:disabled{
-  opacity:.65;
-  cursor:wait;
+.course-download-panel button:disabled{opacity:.65;cursor:wait}
+
+/* Footer and small details. */
+.footer{border-top:1px solid rgba(255,255,255,.13)!important}
+.footer-links a,.footer-contact a{transition:color .18s ease,transform .18s ease}
+.footer-links a:hover,.footer-contact a:hover{color:var(--lime)}
+#zl-top{box-shadow:0 7px 20px rgba(16,27,43,.16);transition:transform .18s ease,background-color .18s ease}
+#zl-top:hover{transform:translateY(-3px);background:var(--blue-dark)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--zl-focus)!important;
+  outline-offset:3px!important;
+}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) 260px;gap:32px}
+  .hero-aside{font-size:10px}
 }
 @media(max-width:760px){
-  body{background-attachment:scroll}
-  .page-hero:before{right:-12vw;width:78vw;height:210px}
-  .course-download-panel{
-    align-items:stretch;
-    flex-direction:column;
-    gap:18px;
-  }
-  .course-download-action{min-width:0;width:100%}
-  .course-download-action [data-premium-download-status]{max-width:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .course-download-panel:after{box-shadow:none}
-}
-
-
-/* ZERO LABS / Signature ambient field — a quiet technical backdrop */
-body[data-page="home"],
-body[data-page="academy"],
-body[data-page="course"]{
-  background-color:#f5f4ef!important;
-  background-image:
-    radial-gradient(ellipse 48rem 33rem at 8% 4%,rgba(38,73,216,.085),transparent 70%),
-    radial-gradient(ellipse 42rem 28rem at 96% 16%,rgba(215,241,106,.105),transparent 70%),
-    radial-gradient(ellipse 48rem 36rem at 54% 92%,rgba(36,96,140,.055),transparent 72%),
-    linear-gradient(180deg,#f8f7f2 0%,#f2f1eb 58%,#f7f6f1 100%)!important;
-  background-attachment:fixed!important;
-}
-#app:before{
-  content:""!important;
-  display:block!important;
-  position:fixed!important;
-  inset:0!important;
-  z-index:-1!important;
-  pointer-events:none!important;
-  opacity:.44!important;
-  background-image:
-    linear-gradient(rgba(35,72,216,.042) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(35,72,216,.042) 1px,transparent 1px),
-    radial-gradient(circle,rgba(38,73,216,.19) 1px,transparent 1.7px),
-    repeating-linear-gradient(132deg,transparent 0 108px,rgba(38,73,216,.018) 109px,transparent 111px),
-    radial-gradient(ellipse at 78% 24%,rgba(255,255,255,.42),transparent 46%);
-  background-size:56px 56px,56px 56px,112px 112px,100% 100%,100% 100%;
-  background-position:0 0,0 0,28px 28px,0 0,0 0;
-  animation:zl-ambient-field-drift 54s ease-in-out infinite alternate;
-  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.48) 100%);
-}
-@keyframes zl-ambient-field-drift{
-  0%{
-    background-position:0 0,0 0,28px 28px,0 0,0 0;
-    opacity:.34;
-  }
-  100%{
-    background-position:22px 18px,-22px 18px,56px 52px,0 0,0 0;
-    opacity:.52;
-  }
-}
-.page-hero:before{
-  animation:zl-page-aura-drift 22s ease-in-out infinite alternate!important;
-}
-@keyframes zl-page-aura-drift{
-  from{transform:translate3d(0,-7px,0) scale(.97);opacity:.66}
-  to{transform:translate3d(-16px,12px,0) scale(1.035);opacity:1}
-}
-@media(max-width:760px){
-  body[data-page="home"],
-  body[data-page="academy"],
-  body[data-page="course"]{
-    background-attachment:scroll!important;
-  }
-  #app:before{
-    opacity:.28!important;
-    background-size:44px 44px,44px 44px,88px 88px,100% 100%,100% 100%;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  #app:before,.page-hero:before{
-    animation:none!important;
-  }
-}
-@media print{
-  body[data-page="home"],
-  body[data-page="academy"],
-  body[data-page="course"]{
-    background:#fff!important;
-    background-image:none!important;
-  }
-  #app:before{display:none!important}
-}
-
-
-/* ZERO LABS / Visible signature background — calibrated above the page canvas */
-html,body{
-  min-height:100%;
-}
-body[data-page="home"],
-body[data-page="academy"],
-body[data-page="course"]{
-  background-color:#f4f3ed!important;
-  background-image:
-    radial-gradient(ellipse 58rem 38rem at 9% 3%,rgba(38,73,216,.15),transparent 68%),
-    radial-gradient(ellipse 48rem 33rem at 96% 15%,rgba(190,215,89,.16),transparent 70%),
-    radial-gradient(ellipse 52rem 40rem at 48% 96%,rgba(35,105,143,.09),transparent 72%),
-    linear-gradient(180deg,#f8f7f2 0%,#f0efe8 55%,#f7f6f1 100%)!important;
-  background-attachment:fixed!important;
-  isolation:isolate;
-}
-body:before{
-  content:""!important;
-  display:block!important;
-  position:fixed!important;
-  inset:0!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  opacity:.66!important;
-  background-image:
-    linear-gradient(rgba(35,72,216,.075) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(35,72,216,.075) 1px,transparent 1px),
-    radial-gradient(circle,rgba(38,73,216,.32) 1.15px,transparent 1.9px),
-    repeating-linear-gradient(132deg,transparent 0 122px,rgba(38,73,216,.028) 123px,transparent 125px);
-  background-size:64px 64px,64px 64px,128px 128px,100% 100%;
-  background-position:0 0,0 0,32px 32px,0 0;
-  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.86) 78%,rgba(0,0,0,.52) 100%);
-  animation:zl-visible-grid-drift 48s linear infinite alternate;
-}
-body:after{
-  content:""!important;
-  display:block!important;
-  position:fixed!important;
-  z-index:0!important;
-  pointer-events:none!important;
-  width:min(72vw,900px)!important;
-  height:min(72vw,900px)!important;
-  top:-24vw!important;
-  right:-18vw!important;
-  border-radius:50%!important;
-  opacity:.72!important;
-  background:
-    radial-gradient(circle,rgba(44,82,219,.105) 0%,rgba(44,82,219,.05) 33%,transparent 69%);
-  filter:blur(8px);
-  animation:zl-visible-ambient-drift 32s ease-in-out infinite alternate;
-}
-#app{
-  position:relative!important;
-  z-index:1!important;
-  background:transparent!important;
-}
-#app:before{
-  display:none!important;
-}
-@keyframes zl-visible-grid-drift{
-  from{background-position:0 0,0 0,32px 32px,0 0}
-  to{background-position:48px 32px,-48px 32px,80px 72px,0 0}
-}
-@keyframes zl-visible-ambient-drift{
-  from{transform:translate3d(0,0,0) scale(.94);opacity:.48}
-  to{transform:translate3d(-48px,42px,0) scale(1.08);opacity:.82}
-}
-@media(max-width:760px){
-  body[data-page="home"],
-  body[data-page="academy"],
-  body[data-page="course"]{
-    background-attachment:scroll!important;
-  }
+  body{background-attachment:scroll!important}
   body:before{
-    opacity:.40!important;
-    background-size:48px 48px,48px 48px,96px 96px,100% 100%;
+    opacity:.14!important;
+    background-size:58px 58px,58px 58px,116px 116px;
   }
   body:after{
     width:100vw!important;
     height:100vw!important;
-    top:-32vw!important;
-    right:-38vw!important;
-    opacity:.52!important;
+    top:-38vw!important;
+    right:-42vw!important;
   }
+  .hero{grid-template-columns:1fr;gap:25px;min-height:auto;padding-top:66px!important;padding-bottom:66px!important}
+  .hero-aside{min-height:0;max-width:460px;padding:18px!important}
+  .hero h1{font-size:clamp(58px,14vw,88px)}
+  .hero-bottom{gap:10px;font-size:8px}
+  .course-download-panel{align-items:stretch;flex-direction:column;gap:18px}
+  .course-download-action{min-width:0;width:100%}
+  .course-download-action [data-premium-download-status]{max-width:none}
+  .card:hover,.tool:hover,.academy-course-card:hover{transform:translateY(-2px)!important}
+}
+@media(max-width:430px){
+  .hero h1{font-size:clamp(54px,14vw,72px)}
+  .hero-bottom{flex-direction:column}
+  .hero-ctas .button,.hero-ctas .button-outline{width:100%}
+  .section-head h2{font-size:clamp(36px,10vw,54px)}
 }
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   body:before,body:after{animation:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .card:hover,.tool:hover,.academy-course-card:hover,.button:hover,.nav-cta:hover{
+    transform:none!important;
+  }
 }
 @media print{
-  body[data-page="home"],
-  body[data-page="academy"],
-  body[data-page="course"]{
+  body,body[data-page="home"],body[data-page="academy"],body[data-page="course"]{
     background:#fff!important;
     background-image:none!important;
   }
