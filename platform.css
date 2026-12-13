@@ -4582,3 +4582,42 @@ body[data-page="home"] .zero-signal-band .button:hover{
  body[data-page="home"] .zero-signal-band:before,
  body[data-page="home"] .zero-signal-band:after{animation:none!important}
 }
+
+/* ZERO LABS — restrained professional interaction polish */
+:root{scroll-behavior:smooth}
+::selection{background:rgba(38,73,216,.18);color:var(--ink)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid rgba(38,73,216,.58);
+  outline-offset:3px;
+}
+.site-header{
+  backdrop-filter:saturate(1.12) blur(12px);
+  -webkit-backdrop-filter:saturate(1.12) blur(12px);
+}
+.nav a{
+  transition:color .2s ease,background-color .2s ease,transform .2s ease;
+}
+.nav a:hover{transform:translateY(-1px)}
+.card{
+  transition:transform .24s cubic-bezier(.2,.7,.2,1),box-shadow .24s ease,border-color .24s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(16,27,43,.085);
+  border-color:rgba(38,73,216,.28);
+}
+.button,.button-outline,.nav-cta,.zl-control,.menu-toggle{
+  position:relative;overflow:hidden;
+  transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease;
+}
+.button:hover,.nav-cta:hover,.button-outline:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 22px rgba(16,27,43,.12);
+}
+.button:active,.button-outline:active,.nav-cta:active{transform:translateY(0) scale(.985)}
+img{transition:filter .25s ease}
+img[loading="lazy"]{background:rgba(38,73,216,.035)}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
