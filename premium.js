@@ -152,7 +152,7 @@ function readCourseProgress(){return academyProgressCache;}
 function countCourseProgress(id){const state=readCourseProgress();return Array.isArray(state[id])?state[id].length:0;}
 function brand(){return '<a class="brand" href="index.html" aria-label="ZERO LABS home"><span class="brand-mark">Z</span><span class="brand-word">ZERO LABS<small>INDEPENDENT SECURITY OFFICE</small></span></a>';}
 function link(href,label,cls){return '<a class="'+(cls||'')+'" href="'+href+'">'+label+'</a>';}
-function hero(label,title,lead,aside,actions){return '<section class="hero"><div class="hero-copy"><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p class="hero-lead">'+lead+'</p><div class="hero-ctas">'+actions+'</div></div><aside class="hero-aside">'+aside+'<span class="hero-index">ZERO LABS / FIELD OFFICE — PAKISTAN<br>INDEPENDENT · EDUCATION · RESEARCH</span></aside><div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 420 420" fill="none"><circle cx="210" cy="210" r="166" stroke="#2649d8" stroke-opacity=".28"/><circle cx="210" cy="210" r="126" stroke="#2649d8" stroke-opacity=".35" stroke-dasharray="3 8"/><circle cx="210" cy="210" r="82" stroke="#2649d8" stroke-opacity=".18"/><path d="M210 18V402M18 210H402" stroke="#2649d8" stroke-opacity=".18"/><path d="M75 90L345 330M345 90L75 330" stroke="#2649d8" stroke-opacity=".12"/><circle cx="210" cy="210" r="42" fill="#2649d8"/><path d="M188 210L203 225L235 191" stroke="#d7f16a" stroke-width="8" stroke-linecap="square"/><circle class="signal-dot" cx="210" cy="44" r="7"/><circle class="signal-dot" cx="350" cy="210" r="7"/><circle class="signal-dot" cx="110" cy="327" r="7"/></svg></div><div class="hero-bottom"><span>THINK IN SYSTEMS. DEFEND WITH INTENTION.</span><span>SCROLL TO EXPLORE ↓</span></div></section>';}
+function hero(label,title,lead,aside,actions){return '<section class="hero"><div class="hero-copy"><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p class="hero-lead">'+lead+'</p><div class="hero-ctas">'+actions+'</div></div><aside class="hero-aside">'+aside+'<span class="hero-index">ZERO LABS / FIELD OFFICE — PAKISTAN<br>INDEPENDENT · EDUCATION · RESEARCH</span></aside><div class="hero-bottom"><span>THINK IN SYSTEMS. DEFEND WITH INTENTION.</span><span>SCROLL TO EXPLORE ↓</span></div></section>';}
 function pageHero(label,title,lead,aside){return '<section class="page-hero"><div><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p>'+lead+'</p></div><aside class="page-hero-aside">'+aside+'</aside></section>';}
 function sectionHead(kicker,title,desc){return '<div class="section-head"><div><div class="eyebrow">'+kicker+'</div><h2>'+title.replace(/\n/g,'<br>')+'</h2></div><p>'+desc+'</p></div>';}
 function courseCard(c){
@@ -475,7 +475,7 @@ function footer(){
 }
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<div class="site-ambient" aria-hidden="true"><span class="ambient-orb blue"></span><span class="ambient-orb lime"></span><span class="ambient-orb cyan"></span></div><a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)">SEARCH ⌕</button></div><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)">SEARCH ⌕</button></div><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
@@ -876,32 +876,8 @@ function initGlobal(){
   top.classList.toggle('visible',window.scrollY>480);
  }
  window.addEventListener('scroll',scroll,{passive:true});scroll();
- if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in-view');io.unobserve(x.target);}}),{threshold:.08});
-  $$('.reveal').forEach(x=>io.observe(x));
- }else{$$('.reveal').forEach(x=>x.classList.add('in-view'));}
- const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
- const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(finePointer&&!reducedMotion){
-  $$('.card').forEach(card=>{
-   card.addEventListener('pointermove',event=>{
-    const rect=card.getBoundingClientRect();
-    if(!rect.width||!rect.height)return;
-    const x=(event.clientX-rect.left)/rect.width;
-    const y=(event.clientY-rect.top)/rect.height;
-    card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
-    card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
-    card.style.setProperty('--tilt-x',((x-.5)*.7).toFixed(2)+'deg');
-    card.style.setProperty('--tilt-y',((.5-y)*.7).toFixed(2)+'deg');
-   },{passive:true});
-   card.addEventListener('pointerleave',()=>{
-    card.style.setProperty('--spot-x','50%');
-    card.style.setProperty('--spot-y','50%');
-    card.style.setProperty('--tilt-x','0deg');
-    card.style.setProperty('--tilt-y','0deg');
-   },{passive:true});
-  });
- }
+ $$('.reveal').forEach(x=>x.classList.add('in-view'));
+
 }
 shell();initGlobal();initSearch();
 if(page==='academy')initAcademyCatalogue();
