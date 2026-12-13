@@ -25,6 +25,7 @@ const allPages = [
 ];
 const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['CHECKUP','checkup.html','checkup'],['LABS','labs.html','labs'],['TOOLS','tools.html','tools'],['RESEARCH','research.html','research'],['SERVICES','services.html','services'],['ABOUT','about.html','about']];
 let academyProgressCache={};
+let academySupabaseClient=null;
 let academyLoadVersion=0;
 function readCourseProgress(){return academyProgressCache;}
 function countCourseProgress(id){const state=readCourseProgress();return Array.isArray(state[id])?state[id].length:0;}
@@ -207,7 +208,7 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
   button.disabled=true;
   const status=$('#course-progress-status');
   if(status)status.textContent='Saving your progress securely…';
-  const {error}=await client.from('academy_progress').upsert({
+  const {error}=await academySupabaseClient.from('academy_progress').upsert({
    user_id:userId,course_id:courseId,completed_lessons:Array.from(next),updated_at:new Date().toISOString()
   },{onConflict:'user_id,course_id'});
   button.disabled=false;
@@ -245,7 +246,7 @@ function applyAcademyProgressToCards(){
 }
 async function refreshAcademyProgress(session){
  academyProgressCache={};
- const {data,error}=await client.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id);
+ const {data,error}=await academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id);
  if(error)return;
  (data||[]).forEach(row=>{academyProgressCache[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
  applyAcademyProgressToCards();
@@ -262,9 +263,9 @@ async function loadSecureCourse(session){
  const main=$('#main-content');
  if(main)main.innerHTML=courseLoadingPage();
  const [lessonResult,quizResult,progressResult]=await Promise.all([
-  client.from('academy_lessons').select('lesson_id,lesson_order,title,content,practice').eq('course_id',course.id).order('lesson_order',{ascending:true}),
-  client.from('academy_quizzes').select('question,options,correct_index,explanation').eq('course_id',course.id).maybeSingle(),
-  client.from('academy_progress').select('completed_lessons').eq('user_id',session.user.id).eq('course_id',course.id).maybeSingle()
+  academySupabaseClient.from('academy_lessons').select('lesson_id,lesson_order,title,content,practice').eq('course_id',course.id).order('lesson_order',{ascending:true}),
+  academySupabaseClient.from('academy_quizzes').select('question,options,correct_index,explanation').eq('course_id',course.id).maybeSingle(),
+  academySupabaseClient.from('academy_progress').select('completed_lessons').eq('user_id',session.user.id).eq('course_id',course.id).maybeSingle()
  ]);
  if(request!==academyLoadVersion)return;
  if(lessonResult.error||quizResult.error||progressResult.error||!lessonResult.data?.length||!quizResult.data||lessonResult.data.length!==course.lessonCount){
@@ -510,6 +511,7 @@ function initZeroLabsAccounts(){
   try{
    const sdk=await zlLoadSupabase();
    client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+   academySupabaseClient=client;
    const {data:{session}}=await client.auth.getSession();
    await refreshSession(session);
    client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>refreshSession(nextSession),0);});
