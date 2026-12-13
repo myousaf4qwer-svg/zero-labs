@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myousaf4qwer-svg.github.io/zero-labs/sitemap.xml
