@@ -1654,4 +1654,41 @@ function initZeroLabsAccounts(){
 }
 initZeroLabsAccounts();
 
+
+/* ZERO LABS / Cursor-responsive Signal Lightfield.
+   Uses one delegated listener; disabled for touch and reduced-motion preferences. */
+function initSignalSpotlight(){
+  const finePointer=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!finePointer||reducedMotion)return;
+  const selector='.card,.tool,.assessment-question';
+  const findTarget=target=>{
+    if(typeof Element==='undefined'||!(target instanceof Element))return null;
+    return target.closest(selector);
+  };
+  document.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch')return;
+    const target=findTarget(event.target);
+    if(!target)return;
+    const rect=target.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+    const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+    target.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
+    target.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
+    if(target.classList.contains('card')){
+      target.style.setProperty('--tilt-x',((x-.5)*1.1).toFixed(2)+'deg');
+      target.style.setProperty('--tilt-y',((.5-y)*1.1).toFixed(2)+'deg');
+    }
+  },{passive:true});
+  document.addEventListener('pointerout',event=>{
+    const target=findTarget(event.target);
+    if(!target)return;
+    if(typeof Node!=='undefined'&&event.relatedTarget instanceof Node&&target.contains(event.relatedTarget))return;
+    target.style.setProperty('--tilt-x','0deg');
+    target.style.setProperty('--tilt-y','0deg');
+  },{passive:true});
+}
+initSignalSpotlight();
+
 })();
