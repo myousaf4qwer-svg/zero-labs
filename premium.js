@@ -201,8 +201,8 @@ function updateCheckup(){
  $('#check-progress').style.width=pct+'%';
  $('#check-progress-label').textContent=pct+'% REVIEWED';
  $('#check-summary').textContent=selected.length===total?'You marked every safeguard as in place. Keep reviewing them periodically; this is still a self-check, not a verified security rating.':selected.length===0?'Start by reviewing the safeguards. Mark each item that is already in place.':selected.length+' safeguards marked as present. Your unmarked items are a practical starting point.';
- $('[data-check-row]').forEach(row=>row.classList.toggle('done',selected.includes(row.dataset.checkRow)));
- const next=$('[data-check-row]').find(row=>!selected.includes(row.dataset.checkRow));
+ $$('[data-check-row]').forEach(row=>row.classList.toggle('done',selected.includes(row.dataset.checkRow)));
+ const next=$$('[data-check-row]').find(row=>!selected.includes(row.dataset.checkRow));
  const labels={mfa:'Enable multi-factor authentication on your primary email account.',unique:'Replace reused passwords with unique ones using a password manager.',updates:'Turn on automatic operating-system and browser updates.',backup:'Create a separate backup and test restoring one file.',recovery:'Review recovery details and store recovery codes securely.',device:'Set a strong screen lock and review device encryption.',phishing:'Pause before urgent requests and check the real sender and domain.',privacy:'Review app permissions and remove unnecessary extensions.'};
  $('#check-next').textContent=next?('NEXT SUGGESTED ACTION / '+labels[next.dataset.checkRow]):'NEXT STEP / Revisit these safeguards after major account, device or work changes.';
  store.set('zl-checkup-v2',selected);
@@ -471,11 +471,11 @@ function initGlobal(){
  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in-view');io.unobserve(x.target);}}),{threshold:.08});
   $$('.reveal').forEach(x=>io.observe(x));
- }else{$('.reveal').forEach(x=>x.classList.add('in-view'));}
+ }else{$$('.reveal').forEach(x=>x.classList.add('in-view'));}
  const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(finePointer&&!reducedMotion){
-  $('.card').forEach(card=>{
+  $$('.card').forEach(card=>{
    card.addEventListener('pointermove',event=>{
     const rect=card.getBoundingClientRect();
     if(!rect.width||!rect.height)return;
