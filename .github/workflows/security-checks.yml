@@ -87,10 +87,9 @@ jobs:
               'create policy academy_progress_insert_own',
               'create policy academy_progress_update_own',
               '(select auth.uid()) = user_id',
-              'security definer',
+              'security invoker',
               "set search_path = ''",
               'revoke all on function public.validate_academy_progress() from public, anon, authenticated',
-              'grant execute on function public.validate_academy_progress() to authenticated',
           ]
           missing = [item for item in required if item not in sql]
           if missing:
