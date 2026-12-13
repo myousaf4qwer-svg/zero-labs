@@ -27,7 +27,11 @@ const courses = [
  {id:'container-kubernetes-security',n:'15',name:'Container & Kubernetes Security',level:'ADVANCED',time:'9–11 HOURS',desc:'Secure image provenance, workload identity, cluster policy, runtime visibility and recovery.',url:'course-container-kubernetes-security.html',lessonCount:6},
  {id:'malware-analysis-defensive',n:'16',name:'Malware Analysis & Defensive Triage',level:'ADVANCED',time:'8–10 HOURS',desc:'Learn safe sample handling, static and controlled dynamic analysis, defensive indicators and reporting.',url:'course-malware-analysis-defensive.html',lessonCount:6},
  {id:'ai-ml-security',n:'17',name:'AI & Machine Learning Security',level:'EXPERT',time:'10–12 HOURS',desc:'Threat-model AI systems, prompt injection, retrieval access, model supply chains and governance.',url:'course-ai-ml-security.html',lessonCount:6},
- {id:'grc-risk-compliance',n:'18',name:'Cybersecurity Governance, Risk & Compliance',level:'EXPERT',time:'9–11 HOURS',desc:'Build risk registers, control assurance, third-party oversight and executive security metrics.',url:'course-grc-risk-compliance.html',lessonCount:6}
+ {id:'grc-risk-compliance',n:'18',name:'Cybersecurity Governance, Risk & Compliance',level:'EXPERT',time:'9–11 HOURS',desc:'Build risk registers, control assurance, third-party oversight and executive security metrics.',url:'course-grc-risk-compliance.html',lessonCount:6},
+ {id:'adversary-emulation',n:'19',name:'Adversary Emulation & Purple Team Command',level:'EXPERT',time:'14–16 HOURS',desc:'Translate threat intelligence into safe, measurable adversary simulations and collaborative defensive validation.',url:'course-adversary-emulation.html',lessonCount:8,isPremium:true,pricePkr:7500},
+ {id:'cloud-resilience-incident-command',n:'20',name:'Cloud Resilience & Incident Command',level:'EXPERT',time:'14–16 HOURS',desc:'Lead cloud incident command, evidence readiness, containment decisions and tested recovery programmes.',url:'course-cloud-resilience-incident-command.html',lessonCount:8,isPremium:true,pricePkr:8500},
+ {id:'secure-ai-product-assurance',n:'21',name:'Secure AI Product Assurance',level:'EXPERT',time:'16–18 HOURS',desc:'Engineer trust boundaries, safe AI tool use, retrieval isolation, privacy and repeatable AI release assurance.',url:'course-secure-ai-product-assurance.html',lessonCount:8,isPremium:true,pricePkr:9500},
+ {id:'executive-security-leadership',n:'22',name:'Executive Security Leadership & Board Strategy',level:'EXPERT',time:'12–14 HOURS',desc:'Turn cyber risk into business strategy, board reporting, investment decisions and accountable governance.',url:'course-executive-security-leadership.html',lessonCount:8,isPremium:true,pricePkr:8500}
 ];
 ;
 
@@ -45,6 +49,7 @@ const allPages = [
 ];
 const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['CHECKUP','checkup.html','checkup'],['LABS','labs.html','labs'],['TOOLS','tools.html','tools'],['RESEARCH','research.html','research'],['SERVICES','services.html','services'],['ABOUT','about.html','about']];
 let academyProgressCache={};
+let academyUnlockedCourses=[];
 let academySupabaseClient=null;
 let academyLoadVersion=0;
 function readCourseProgress(){return academyProgressCache;}
@@ -55,21 +60,25 @@ function hero(label,title,lead,aside,actions){return '<section class="hero"><div
 function pageHero(label,title,lead,aside){return '<section class="page-hero"><div><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p>'+lead+'</p></div><aside class="page-hero-aside">'+aside+'</aside></section>';}
 function sectionHead(kicker,title,desc){return '<div class="section-head"><div><div class="eyebrow">'+kicker+'</div><h2>'+title.replace(/\n/g,'<br>')+'</h2></div><p>'+desc+'</p></div>';}
 function courseCard(c){
+ const unlocked=!c.isPremium||academyUnlockedCourses.includes(c.id);
  const n=Math.min(countCourseProgress(c.id),c.lessonCount),pct=Math.round(n/c.lessonCount*100);
- return '<a class="card reveal academy-course-card" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'"><span class="tag">TRACK '+c.n+' / '+c.level+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div><span class="more">'+(pct===100?'REVISIT TRACK':'OPEN LEARNING PATH')+' ↗</span></a>';
+ const progressHTML='<div class="course-progress-area" data-course-progress-area="'+c.id+'"'+(c.isPremium&&!unlocked?' hidden':'')+'><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div></div>';
+ const priceHTML=c.isPremium?'<div class="premium-price-row" data-premium-meta="'+c.id+'"'+(unlocked?' hidden':'')+'><span>PREMIUM MASTERCLASS</span><strong>PKR '+Number(c.pricePkr).toLocaleString('en-PK')+'</strong></div>':'';
+ return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-premium="'+(c.isPremium?'true':'false')+'"><span class="tag">TRACK '+c.n+' / '+c.level+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
 }
 function homePage(){
  const preview=courses.filter(c=>['foundations','container-kubernetes-security','ai-ml-security'].includes(c.id)).map(courseCard).join('');
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
- '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>Eighteen structured learning paths from foundations to expert practice, with protected lessons and graded knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
+ '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>Twenty-two structured learning paths from foundations to expert practice, with protected lessons and graded knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
  '<div class="statrow"><div class="stat"><b>ACCOUNT</b><span>ACADEMY PROGRESS / SAVED TO YOUR MEMBER PROFILE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
- '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Eighteen learning tracks. Clear topics. Practical exercises. Sign in to access protected lessons, graded assessments and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL EIGHTEEN LEARNING TRACKS ↗','button-outline')+'</p></section>'+
+ '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Twenty-two learning tracks. Clear topics. Practical exercises. Sign in to access protected lessons, graded assessments and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL TWENTY-TWO LEARNING TRACKS ↗','button-outline')+'</p></section>'+
+ '<section class="section premium-home-section">'+sectionHead('03 / PREMIUM MASTERCLASSES','GO BEYOND THE<br>STANDARD CURRICULUM.','Expert programmes for advanced security engineering, controlled defensive validation, AI product assurance and executive leadership. Premium access is purchased separately and verified before lessons unlock.')+'<div class="grid academy-course-grid">'+courses.filter(c=>c.isPremium).map(courseCard).join('')+'</div><p style="margin-top:22px">'+link('academy.html','EXPLORE ALL PREMIUM MASTERCLASSES ↗','button-outline')+'</p></section>'+
  '<section class="feature-band"><div class="eyebrow">ZERO SIGNAL / PRIVATE BY DESIGN</div><h2>YOUR NEXT STEP<br>SHOULD BE CLEAR.</h2><p>Run the ZERO LABS Security Baseline. Review everyday safeguards, mark what you already have in place and get a simple list of what to improve next. It is a learning checklist, not a certification or a formal security assessment.</p>'+link('checkup.html','START THE 3-MINUTE CHECKUP ↗','button')+'</section>'+
- '<section class="section">'+sectionHead('03 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
+ '<section class="section">'+sectionHead('04 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
  '<div class="notice"><strong>ETHICS IS THE BASELINE.</strong> All security testing must be limited to systems you own or have explicit written permission to assess. ZERO LABS does not provide unauthorized access, covert tracking, subscriber lookups or private-data services.</div>';
 }
 function academyOverview(){
- const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
+ const totalLessons=courses.filter(c=>!c.isPremium||academyUnlockedCourses.includes(c.id)).reduce((sum,c)=>sum+c.lessonCount,0);
  return '<section class="academy-overview" aria-label="Your Academy progress"><div class="academy-overview-heading"><div><div class="eyebrow">MEMBER WORKSPACE / YOUR LEARNING</div><h2>YOUR PROGRESS.<br>YOUR NEXT MOVE.</h2></div><p id="academy-overview-message" aria-live="polite">Sign in to see your saved learning activity and progress across all tracks.</p></div><div class="academy-overview-metrics"><div><strong id="academy-overview-completed">0</strong><span>LESSONS COMPLETED</span></div><div><strong id="academy-overview-active">0</strong><span>TRACKS IN PROGRESS</span></div><div><strong id="academy-overview-finished">0</strong><span>TRACKS COMPLETED</span></div><div><strong>'+totalLessons+'</strong><span>LESSONS AVAILABLE</span></div></div><div class="academy-overview-track" role="progressbar" aria-label="Overall Academy lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="academy-overview-fill"></span></div><div class="academy-overview-foot"><span>OVERALL LEARNING COMPLETION</span><strong id="academy-overview-percent">0%</strong></div></section>';
 }
 function academyPage(){
@@ -78,17 +87,18 @@ function academyPage(){
   BEGINNER:['01 / BEGINNER / FOUNDATION / 03 TRACKS','BUILD YOUR FIRST SECURITY SKILLS.','Start with core concepts, Linux and networking. Establish a strong base before moving into specialist work.'],
   INTERMEDIATE:['02 / INTERMEDIATE / PRACTICE / 03 TRACKS','TURN KNOWLEDGE INTO METHOD.','Develop practical skills in web defence, investigations and privacy-aware research.'],
   ADVANCED:['03 / ADVANCED / ENGINEERING / 08 TRACKS','DESIGN, BUILD AND RESPOND.','Move into identity, application, mobile, cloud, container, detection and incident-response engineering.'],
-  EXPERT:['04 / EXPERT / ARCHITECTURE / 04 TRACKS','LEAD SECURITY AT SCALE.','Work through AI security, enterprise architecture, identity strategy and risk governance.']
+  EXPERT:['04 / EXPERT / ARCHITECTURE / 04 STANDARD TRACKS','LEAD SECURITY AT SCALE.','Work through AI security, enterprise architecture, identity strategy and risk governance.']
  };
  const tiers=levels.map(level=>{
-  const list=courses.filter(c=>c.level===level);
+  const list=courses.filter(c=>!c.isPremium&&c.level===level);
   const meta=labels[level];
   return '<section class="section academy-tier" data-academy-tier="'+level+'">'+sectionHead(meta[0],meta[1],meta[2])+'<div class="grid academy-course-grid">'+list.map(courseCard).join('')+'</div></section>';
  }).join('');
  const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
- return pageHero('THE ACADEMY / MEMBER LEARNING','BUILD YOUR<br>SECURITY THINKING.','An 18-track cybersecurity curriculum, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','18 LEARNING TRACKS<br>4 COMPETENCY LEVELS<br>'+totalLessons+' STRUCTURED LESSONS<br>MEMBER ACCESS REQUIRED')+
+ const premiumTier='<section class="section academy-premium-tier" data-premium-tier>'+sectionHead('05 / PREMIUM / PAID EXPERT MASTERCLASSES','SPECIALIST KNOWLEDGE.<br>MEMBER-VERIFIED ACCESS.','Four additional expert programmes with eight in-depth lessons and ten graded questions each. Protected course resources remain locked until purchase is verified by the ZERO LABS founder team.')+'<div class="grid academy-course-grid">'+courses.filter(c=>c.isPremium).map(courseCard).join('')+'</div><div class="premium-enrolment-note"><strong>HOW PREMIUM ACCESS WORKS</strong><span>Choose a masterclass, request enrolment details, complete the separately arranged payment and wait for verified access. A request alone never unlocks course material.</span></div></section>';
+ return pageHero('THE ACADEMY / MEMBER LEARNING','BUILD YOUR<br>SECURITY THINKING.','An 22-track cybersecurity curriculum, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','22 LEARNING TRACKS<br>4 COMPETENCY LEVELS<br>'+totalLessons+' STRUCTURED LESSONS<br>MEMBER ACCESS REQUIRED')+
  '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / COURSE FINDER</div><h2>FIND YOUR<br>NEXT DISCIPLINE.</h2></div><p>Search by subject or filter by level. Track structure varies by level: foundation courses include four lessons and five-question assessments; specialist tracks include six lessons and eight-question assessments.</p></div><div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH THE CATALOGUE</span><input type="search" id="academy-course-search" placeholder="Try identity, mobile, AI, cloud…" autocomplete="off"></label><label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label><button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div><div class="academy-filter-status"><span id="academy-results-count" aria-live="polite">'+courses.length+' TRACKS AVAILABLE</span><span>MIXED TRACK LENGTHS · GRADED ASSESSMENTS · 70% PASS MARK</span></div></section>'+
- academyOverview()+tiers+
+ academyOverview()+tiers+premiumTier+
  '<section class="section academy-pathways"><div class="eyebrow">ZERO LABS / RECOMMENDED PROGRESSION</div><h2>LEARN IN THE<br>RIGHT SEQUENCE.</h2><div class="academy-pathway-grid"><article><span>01</span><h3>FOUNDATION</h3><p>Cybersecurity Foundations → Linux → Networking.</p></article><article><span>02</span><h3>APPLICATION</h3><p>Web Security → Secure Software Engineering → Mobile Security.</p></article><article><span>03</span><h3>OPERATIONS</h3><p>Forensics → Incident Response → Detection Engineering.</p></article><article><span>04</span><h3>ARCHITECTURE</h3><p>Identity → Cloud → Kubernetes → Zero Trust → AI Security → GRC.</p></article></div></section>'+
  '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Every track includes a graded assessment with explanations and a 70% pass mark. Foundation and intermediate tracks have five questions; advanced and expert tracks have eight. Results and lesson progress are saved to your member account. Completion is educational progress, not a professional certification or job guarantee.</div>';
 }
@@ -97,6 +107,7 @@ function initAcademyCatalogue(){
  if(!search||!level||!count)return;
  const cards=$$('[data-course-card]');
  const tiers=$$('[data-academy-tier]');
+ const premiumTier=$('[data-premium-tier]');
  function filter(){
   const query=search.value.trim().toLowerCase(),selected=level.value;
   let visible=0;
@@ -108,6 +119,7 @@ function initAcademyCatalogue(){
    if(show)visible++;
   });
   tiers.forEach(tier=>{tier.hidden=!Array.from(tier.querySelectorAll('[data-course-card]')).some(card=>!card.hidden);});
+  if(premiumTier)premiumTier.hidden=!Array.from(premiumTier.querySelectorAll('[data-course-card]')).some(card=>!card.hidden);
   count.textContent=visible+' OF '+cards.length+' TRACKS SHOWN';
  }
  search.addEventListener('input',filter);
@@ -116,9 +128,10 @@ function initAcademyCatalogue(){
  filter();
 }
 function updateAcademyOverview(){
- const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
+ const visibleCourses=courses.filter(c=>!c.isPremium||academyUnlockedCourses.includes(c.id));
+ const totalLessons=visibleCourses.reduce((sum,c)=>sum+c.lessonCount,0);
  let completed=0,active=0,finished=0;
- courses.forEach(course=>{
+ visibleCourses.forEach(course=>{
   const count=Math.min(Array.isArray(academyProgressCache[course.id])?new Set(academyProgressCache[course.id]).size:0,course.lessonCount);
   completed+=count;
   if(count>0&&count<course.lessonCount)active++;
@@ -131,7 +144,8 @@ function updateAcademyOverview(){
  nodes[0].textContent=String(completed);
  nodes[1].textContent=String(active);
  nodes[2].textContent=String(finished);
- nodes[3].textContent=percent+'%';
+ if(nodes[3])nodes[3].textContent=percent+'%';
+ const totalNode=$('#academy-overview-total');if(totalNode)totalNode.textContent=String(totalLessons);
  nodes[4].style.width=percent+'%';
  const track=nodes[4].parentElement;
  if(track)track.setAttribute('aria-valuenow',String(percent));
@@ -140,6 +154,42 @@ function updateAcademyOverview(){
 function courseAccessGate(){
  return pageHero('THE ACADEMY / MEMBER ACCESS','YOUR LEARNING<br>STARTS HERE.','ZERO LABS Academy lessons, quizzes and learning progress are available to signed-in members. Create an account or sign in to continue.','MEMBER ACCESS REQUIRED<br>EMAIL CONFIRMATION MAY APPLY<br>SECURE ACCOUNT SESSION')+
  '<section class="section"><div class="contact-layout academy-member-layout"><div><div class="eyebrow">ZERO LABS / ACADEMY ACCESS</div><h2 class="page-title" style="font-size:clamp(34px,4.5vw,54px);margin:12px 0 18px">SIGN IN TO<br>CONTINUE LEARNING.</h2><p class="hero-lead">Your account lets you access course lessons, knowledge checks and your learning workspace.</p><div class="hero-ctas"><button type="button" class="button" id="zl-course-signin">SIGN IN ↗</button><button type="button" class="button-outline" id="zl-course-signup">CREATE ACCOUNT ↗</button></div><p class="form-note" style="margin-top:20px">Already registered? Sign in with your confirmed email address. Never share your password or verification codes.</p></div><aside class="check-dashboard"><div class="eyebrow">MEMBER GATE / ACTIVE</div><h3>LEARN WITH AN ACCOUNT.</h3><p>Access is checked when this page loads and when your authentication session changes. Sign out to close access.</p><div class="notice">For your protection, use a unique password and keep your email account secured with multi-factor authentication.</div></aside></div></section>';
+}
+function premiumCoursePage(c,status){
+ const pending=status?.status==='pending',rejected=status?.status==='rejected';
+ const price='PKR '+Number(c.pricePkr).toLocaleString('en-PK');
+ const statusText=pending?'YOUR ENROLMENT REQUEST IS PENDING. ACCESS WILL REMAIN LOCKED UNTIL PAYMENT IS VERIFIED.':rejected?'YOUR PREVIOUS REQUEST WAS NOT APPROVED. REVIEW THE NOTE BELOW OR CONTACT THE TEAM.':'THIS MASTERCLASS IS LOCKED. PURCHASE VERIFICATION IS REQUIRED BEFORE LESSONS OR ASSESSMENTS CAN BE ACCESSED.';
+ const note=rejected&&status?.review_note?'<p class="premium-review-note"><strong>REVIEW NOTE / </strong>'+escapeHTML(status.review_note)+'</p>':'';
+ return pageHero('ACADEMY / PREMIUM MASTERCLASS','ADVANCED<br>ACCESS. VERIFIED.','This expert programme includes eight protected lessons, applied briefs and a ten-question graded assessment. Access is checked against your member account on the database.',c.level+' MASTERCLASS<br>'+c.time+' ESTIMATED<br>'+price+' / COURSE FEE')+
+ '<section class="section premium-paywall-section"><div class="premium-paywall-card"><div class="eyebrow">ZERO LABS / PREMIUM ENROLMENT</div><div class="premium-paywall-header"><div><h2>'+escapeHTML(c.name)+'</h2><p>'+escapeHTML(c.desc)+'</p></div><strong>'+price+'</strong></div><div class="premium-feature-grid"><div><b>08</b><span>PROTECTED LESSONS</span></div><div><b>10</b><span>GRADED QUESTIONS</span></div><div><b>70%</b><span>PASS MARK</span></div><div><b>01</b><span>ACCOUNT-BOUND ENROLMENT</span></div></div><div class="premium-access-status" id="academy-premium-status" role="status" aria-live="polite">'+statusText+'</div>'+note+'<div class="hero-ctas"><button type="button" class="button" id="academy-premium-request" '+(pending?'disabled':'')+'>'+(pending?'ENROLMENT REQUEST SENT':'REQUEST PURCHASE DETAILS ↗')+'</button><a class="button-outline" href="mailto:zerolabs.sec@gmail.com?subject='+encodeURIComponent('ZERO LABS Premium Enrolment — '+c.name)+'">CONTACT ENROLMENT TEAM</a></div><p class="premium-payment-disclaimer">This request does not charge you or unlock the course. Payment instructions are arranged separately. Access is enabled only after the founder team verifies payment. Never send card numbers, passwords or verification codes by email.</p></div><p style="margin-top:24px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
+}
+function initPremiumCoursePurchase(c,status){
+ const button=$('#academy-premium-request'),feedback=$('#academy-premium-status');
+ if(!button)return;
+ button.addEventListener('click',async()=>{
+  if(button.disabled)return;
+  button.disabled=true;button.textContent='SENDING REQUEST…';
+  if(feedback)feedback.textContent='Creating your enrolment request securely…';
+  let result;
+  try{result=await academySupabaseClient.rpc('request_academy_purchase',{p_course_id:c.id});}
+  catch(error){result={error};}
+  if(result?.error){
+   button.disabled=false;button.textContent='REQUEST PURCHASE DETAILS ↗';
+   if(feedback)feedback.textContent='Your request could not be saved. Please retry or contact zerolabs.sec@gmail.com.';
+   return;
+  }
+  const data=Array.isArray(result.data)?result.data[0]:result.data;
+  if(data?.status==='pending'){
+   button.textContent='ENROLMENT REQUEST SENT';
+   if(feedback)feedback.textContent='Request received for '+('PKR '+Number(data.amount_pkr||c.pricePkr).toLocaleString('en-PK'))+'. This is not a payment. Contact zerolabs.sec@gmail.com for payment instructions; access remains locked until payment is verified.';
+  }else if(data?.status==='unlocked'){
+   if(feedback)feedback.textContent='This course is already unlocked. Refresh the page to enter the masterclass.';
+   button.textContent='ALREADY UNLOCKED';
+  }else{
+   button.disabled=false;button.textContent='REQUEST PURCHASE DETAILS ↗';
+   if(feedback)feedback.textContent='The request response could not be confirmed. Please contact enrolment support.';
+  }
+ });
 }
 function courseLoadingPage(){
  return pageHero('THE ACADEMY / SECURE SESSION','PREPARING YOUR<br>LEARNING SPACE.','Checking your member session and retrieving protected course material.','AUTHENTICATED ACCESS<br>PRIVATE COURSE DATA<br>ACCOUNT-BASED PROGRESS')+
@@ -386,8 +436,17 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
 }
 function applyAcademyProgressToCards(){
  courses.forEach(c=>{
-  const done=Array.isArray(academyProgressCache[c.id])?academyProgressCache[c.id]:[];
+  const unlocked=!c.isPremium||academyUnlockedCourses.includes(c.id);
+  const done=unlocked&&Array.isArray(academyProgressCache[c.id])?academyProgressCache[c.id]:[];
   const count=done.length,pct=Math.round(count/c.lessonCount*100);
+  const card=$('[data-course-card="'+c.id+'"]');
+  const premiumMeta=$('[data-premium-meta="'+c.id+'"]');
+  const progressArea=$('[data-course-progress-area="'+c.id+'"]');
+  const cta=$('[data-course-cta="'+c.id+'"]');
+  if(card&&c.isPremium)card.classList.toggle('is-unlocked',unlocked);
+  if(premiumMeta)premiumMeta.hidden=unlocked;
+  if(progressArea)progressArea.hidden=!unlocked;
+  if(cta)cta.textContent=c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗';
   const fill=$('[data-course-progress-fill="'+c.id+'"]'),label=$('[data-course-progress-count="'+c.id+'"]'),percent=$('[data-course-progress-pct="'+c.id+'"]');
   if(fill){fill.style.width=pct+'%';const track=fill.parentElement;if(track)track.setAttribute('aria-valuenow',String(pct));}
   if(label)label.textContent=count+'/'+c.lessonCount+' LESSONS COMPLETE';
@@ -396,14 +455,18 @@ function applyAcademyProgressToCards(){
  updateAcademyOverview();
 }
 async function refreshAcademyProgress(session,requestVersion){
- academyProgressCache={};
+ academyProgressCache={};academyUnlockedCourses=[];
  applyAcademyProgressToCards();
- const {data,error}=await academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id);
- if(error||requestVersion!==academyLoadVersion)return;
+ const [progressResult,entitlementResult]=await Promise.all([
+  academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id),
+  academySupabaseClient.rpc('list_my_academy_entitlements')
+ ]);
+ if(progressResult.error||requestVersion!==academyLoadVersion)return;
  const next={};
- (data||[]).forEach(row=>{next[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
+ (progressResult.data||[]).forEach(row=>{next[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
  if(requestVersion!==academyLoadVersion)return;
  academyProgressCache=next;
+ academyUnlockedCourses=Array.isArray(entitlementResult.data)?entitlementResult.data:[];
  applyAcademyProgressToCards();
 }
 function secureCourseLoadError(errors){
@@ -427,6 +490,16 @@ async function loadSecureCourse(session,requestVersion){
  if(!course){secureCourseLoadError([{code:'COURSE_ROUTE_MISSING'}]);return;}
  const main=$('#main-content');
  if(main)main.innerHTML=courseLoadingPage();
+ const accessResult=await academySupabaseClient.rpc('get_academy_course_access',{p_course_id:course.id});
+ if(request!==academyLoadVersion)return;
+ if(accessResult.error){secureCourseLoadError([accessResult.error]);return;}
+ if(accessResult.data!==true){
+  const statusResult=await academySupabaseClient.rpc('get_my_academy_purchase_status',{p_course_id:course.id});
+  if(request!==academyLoadVersion)return;
+  if(statusResult.error){secureCourseLoadError([statusResult.error]);return;}
+  if(main){main.innerHTML=premiumCoursePage(course,statusResult.data);initPremiumCoursePurchase(course,statusResult.data);}
+  return;
+ }
  const [lessonResult,questionResult,progressResult,attemptResult]=await Promise.all([
   academySupabaseClient.from('academy_lessons').select('lesson_id,lesson_order,title,content,practice').eq('course_id',course.id).order('lesson_order',{ascending:true}),
   academySupabaseClient.from('academy_quiz_questions').select('question_id,question_order,question,options').eq('course_id',course.id).order('question_order',{ascending:true}),
@@ -608,6 +681,13 @@ function initZeroLabsAccounts(){
  #zl-auth-close{float:right;background:transparent!important;color:#171a20!important;border-color:#c9cece!important}
  #zl-admin-area{margin-top:22px;border-top:1px solid #d5d8d5;padding-top:18px}
  #zl-admin-events{display:grid;gap:8px;margin-top:12px}
+ #zl-admin-purchases{margin-top:24px;padding-top:18px;border-top:1px solid #d5d8d5}
+ #zl-admin-purchase-list{display:grid;gap:10px;margin-top:12px}
+ .zl-purchase-row{padding:13px;border:1px solid #d8d9d5;background:#fff;font:11px/1.7 monospace;overflow-wrap:anywhere}
+ .zl-purchase-row strong{display:block;color:#2348d8}
+ .zl-purchase-row input{margin-top:8px}
+ .zl-purchase-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+ .zl-purchase-row .zl-reject{background:transparent;color:#a13636;border-color:#c77b7b}
  .zl-event{padding:12px;border:1px solid #d8d9d5;background:#fff;font:11px/1.7 monospace;overflow-wrap:anywhere}
  .zl-event strong{display:block;color:#2348d8}
  @media(max-width:720px){#zl-account-open{font-size:9px;padding:8px}}
@@ -615,7 +695,7 @@ function initZeroLabsAccounts(){
  document.head.appendChild(style);
  const panel=document.createElement('div');
  panel.id='zl-account-panel';
- panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / ACTIVITY</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=(msg,state='info')=>{$id('zl-auth-feedback').textContent=msg;$id('zl-auth-feedback').dataset.state=state;};
@@ -679,6 +759,19 @@ function initZeroLabsAccounts(){
   }
   list.innerHTML=events?.length?events.map(ev=>'<div class="zl-event"><strong>'+escapeHTML(names[ev.user_id]||'Member')+' · '+escapeHTML(ev.event_name)+'</strong>'+escapeHTML(ev.page_path||'')+'<br>'+escapeHTML(new Date(ev.created_at).toLocaleString())+'</div>').join(''):'<div class="zl-event">No authenticated activity has been recorded yet.</div>';
  }
+ async function loadAdminPurchases(){
+  const list=$id('zl-admin-purchase-list');
+  if(!list)return;
+  list.innerHTML='<div class="zl-event">Loading premium enrolment requests…</div>';
+  const {data:requests,error}=await client.rpc('admin_list_academy_purchase_requests');
+  if(error){list.textContent='Could not load purchase requests. Check founder permissions.';return;}
+  if(!requests?.length){list.innerHTML='<div class="zl-event">No premium enrolment requests yet.</div>';return;}
+  list.innerHTML=requests.map(row=>{
+   const date=row.requested_at?new Date(row.requested_at).toLocaleString():'';
+   const action=row.status==='pending'?'<label for="zl-ref-'+row.request_id+'">VERIFIED PAYMENT REFERENCE</label><input id="zl-ref-'+row.request_id+'" maxlength="120" autocomplete="off" placeholder="Enter transfer reference after verification"><div class="zl-purchase-actions"><button type="button" data-approve-purchase="'+row.request_id+'">VERIFY & UNLOCK</button><input id="zl-reason-'+row.request_id+'" maxlength="500" placeholder="Rejection reason"><button type="button" class="zl-reject" data-reject-purchase="'+row.request_id+'">REJECT</button></div>':'<div class="form-note">REVIEW / '+escapeHTML(row.status.toUpperCase())+(row.payment_reference?' · REF '+escapeHTML(row.payment_reference):'')+(row.review_note?' · '+escapeHTML(row.review_note):'')+'</div>';
+   return '<article class="zl-purchase-row"><strong>'+escapeHTML(row.display_name||'Member')+' · '+escapeHTML(row.email||'')+'</strong>'+escapeHTML(row.course_title||row.course_id)+' · PKR '+Number(row.amount_pkr||0).toLocaleString('en-PK')+'<br>REQUESTED / '+escapeHTML(date)+'<br>STATUS / '+escapeHTML(row.status.toUpperCase())+action+'</article>';
+  }).join('');
+ }
  async function refreshSession(session){
   const request=++academyLoadVersion;
   if(!session?.user){
@@ -693,6 +786,7 @@ function initZeroLabsAccounts(){
    $id('zl-auth-intro').textContent=mode==='login'?'Sign in with your ZERO LABS member account.':'Create an account with an email address you control. Email confirmation may be required.';
    $id('zl-auth-password').value='';
    academyProgressCache={};
+   academyUnlockedCourses=[];
    if(page==='course'){
     const main=$('#main-content');
     if(main){main.innerHTML=courseAccessGate();bindCourseGate();}
@@ -713,7 +807,7 @@ function initZeroLabsAccounts(){
   if(request!==academyLoadVersion)return;
   if(profile?.role==='admin'){
    $id('zl-admin-area').hidden=false;
-   await loadAdminEvents();
+   await Promise.all([loadAdminEvents(),loadAdminPurchases()]);
   }else{$id('zl-admin-area').hidden=true;}
   if(!sessionStorage.getItem('zl_page_event_'+location.pathname)){
    sessionStorage.setItem('zl_page_event_'+location.pathname,'1');
@@ -765,6 +859,28 @@ function initZeroLabsAccounts(){
   await refreshSession(null);
  });
  $id('zl-refresh-events').addEventListener('click',loadAdminEvents);
+ $id('zl-refresh-purchases').addEventListener('click',loadAdminPurchases);
+ $id('zl-admin-purchase-list').addEventListener('click',async event=>{
+  const approve=event.target.closest('[data-approve-purchase]');
+  const reject=event.target.closest('[data-reject-purchase]');
+  if(approve){
+   const id=approve.dataset.approvePurchase,reference=$id('zl-ref-'+id)?.value.trim()||'';
+   if(reference.length<3){feedback('Enter the verified payment reference before unlocking.','error');return;}
+   approve.disabled=true;
+   const {error}=await client.rpc('admin_approve_academy_purchase',{p_request_id:id,p_payment_reference:reference});
+   if(error){feedback('Payment approval failed: '+error.message,'error');approve.disabled=false;return;}
+   feedback('Payment verified and premium course access granted.','success');
+   await loadAdminPurchases();
+  }else if(reject){
+   const id=reject.dataset.rejectPurchase,note=$id('zl-reason-'+id)?.value.trim()||'';
+   if(note.length<3){feedback('Add a short reason before rejecting this request.','error');return;}
+   reject.disabled=true;
+   const {error}=await client.rpc('admin_reject_academy_purchase',{p_request_id:id,p_review_note:note});
+   if(error){feedback('Request rejection failed: '+error.message,'error');reject.disabled=false;return;}
+   feedback('Enrolment request rejected.','success');
+   await loadAdminPurchases();
+  }
+ });
  setMode('login');
  start();
 }
