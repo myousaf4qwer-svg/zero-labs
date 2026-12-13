@@ -55,7 +55,7 @@ jobs:
           if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw):
               raise SystemExit('Service-worker cache version is missing.')
           academy = Path('academy.html').read_text(encoding='utf-8')
-          if 'Explore six self-paced' in academy or 'Explore twelve self-paced' not in academy:
+          if 'Explore eighteen structured cybersecurity learning tracks' not in academy or 'Explore twelve self-paced' in academy:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
