@@ -73,15 +73,19 @@ function homePage(){
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
  '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>Structured beginner-to-intermediate learning paths with plain-language lessons and knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
  '<div class="statrow"><div class="stat"><b>LOCAL</b><span>LEARNING PROGRESS / STORED ON THIS DEVICE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
- '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Six learning tracks. Clear topics. Practical exercises. Your lesson progress is saved locally in your browser, with no account required.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL SIX LEARNING TRACKS ↗','button-outline')+'</p></section>'+
+ '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Six learning tracks. Clear topics. Practical exercises. Sign in to access lessons, knowledge checks and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL SIX LEARNING TRACKS ↗','button-outline')+'</p></section>'+
  '<section class="feature-band"><div class="eyebrow">ZERO SIGNAL / PRIVATE BY DESIGN</div><h2>YOUR NEXT STEP<br>SHOULD BE CLEAR.</h2><p>Run the ZERO LABS Security Baseline. Review everyday safeguards, mark what you already have in place and get a simple list of what to improve next. It is a learning checklist, not a certification or a formal security assessment.</p>'+link('checkup.html','START THE 3-MINUTE CHECKUP ↗','button')+'</section>'+
  '<section class="section">'+sectionHead('03 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
  '<div class="notice"><strong>ETHICS IS THE BASELINE.</strong> All security testing must be limited to systems you own or have explicit written permission to assess. ZERO LABS does not provide unauthorized access, covert tracking, subscriber lookups or private-data services.</div>';
 }
 function academyPage(){
- return pageHero('THE ACADEMY / LEARN WITH INTENTION','BUILD YOUR<br>SECURITY THINKING.','A structured learning library for people starting from zero and growing practical cybersecurity knowledge. Lessons are self-paced and designed to be approachable.','SIX LEARNING TRACKS<br>BEGINNER → INTERMEDIATE<br>LOCAL PROGRESS · NO ACCOUNT')+
- '<section class="section">'+sectionHead('COURSE LIBRARY / 06 TRACKS','CHOOSE YOUR<br>STARTING POINT.','Open any course to explore the lesson sequence, practical work and knowledge check. Completed lessons are remembered on this device only.')+'<div class="grid">'+courses.map(courseCard).join('')+'</div></section>'+
+ return pageHero('THE ACADEMY / LEARN WITH INTENTION','BUILD YOUR<br>SECURITY THINKING.','A structured learning library for people starting from zero and growing practical cybersecurity knowledge. Lessons are self-paced and designed to be approachable.','SIX LEARNING TRACKS<br>BEGINNER → INTERMEDIATE<br>MEMBER ACCESS REQUIRED')+
+ '<section class="section">'+sectionHead('COURSE LIBRARY / 06 TRACKS','CHOOSE YOUR<br>STARTING POINT.','Explore all six learning tracks. Sign in or create an account to open lessons, complete knowledge checks and access your learning workspace.')+'<div class="grid">'+courses.map(courseCard).join('')+'</div></section>'+
  '<div class="notice">Learning estimates are approximate. Course pages provide introductory educational content, not professional certification or a guarantee of job readiness.</div>';
+}
+function courseAccessGate(){
+ return pageHero('THE ACADEMY / MEMBER ACCESS','YOUR LEARNING<br>STARTS HERE.','ZERO LABS Academy lessons, quizzes and learning progress are available to signed-in members. Create an account or sign in to continue.','MEMBER ACCESS REQUIRED<br>EMAIL CONFIRMATION MAY APPLY<br>SECURE ACCOUNT SESSION')+
+ '<section class="section"><div class="contact-layout"><div><div class="eyebrow">ZERO LABS / ACADEMY ACCESS</div><h2 class="page-title" style="font-size:clamp(34px,4.5vw,54px);margin:12px 0 18px">SIGN IN TO<br>CONTINUE LEARNING.</h2><p class="hero-lead">Your account lets you access course lessons, knowledge checks and your learning workspace.</p><div class="hero-ctas"><button type="button" class="button" id="zl-course-signin">SIGN IN ↗</button><button type="button" class="button-outline" id="zl-course-signup">CREATE ACCOUNT ↗</button></div><p class="form-note" style="margin-top:20px">Already registered? Sign in with your confirmed email address. Never share your password or verification codes.</p></div><aside class="check-dashboard"><div class="eyebrow">MEMBER GATE / ACTIVE</div><h3>LEARN WITH AN ACCOUNT.</h3><p>Access is checked when this page loads and when your authentication session changes. Sign out to close access.</p><div class="notice">For your protection, use a unique password and keep your email account secured with multi-factor authentication.</div></aside></div></section>';
 }
 function coursePage(){
  const filename=location.pathname.split('/').pop();
@@ -170,7 +174,7 @@ function contactPage(){
 function contentForPage(){
  if(page==='home')return homePage();
  if(page==='academy'||page==='courses')return academyPage();
- if(page==='course')return coursePage();
+ if(page==='course')return courseAccessGate();
  if(page==='checkup')return checkupPage();
  if(page==='labs')return labsPage();
  if(page==='tools')return toolsPage();
@@ -328,7 +332,7 @@ function initGlobal(){
 }
 shell();initGlobal();initSearch();
 if(page==='checkup')initCheckup();
-if(page==='course')initCourse();
+/* Course initialization runs only after an authenticated session is confirmed. */
 if(page==='labs')initLabs();
 if(page==='tools')initTools();
 if(page==='contact')initContact();
@@ -402,6 +406,11 @@ function initZeroLabsAccounts(){
   $id('zl-auth-submit').textContent=next==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
   feedback('');
  }
+ function bindCourseGate(){
+  const signIn=$('#zl-course-signin'),signUp=$('#zl-course-signup');
+  if(signIn)signIn.addEventListener('click',()=>{setMode('login');open();});
+  if(signUp)signUp.addEventListener('click',()=>{setMode('signup');open();});
+ }
  $id('zl-auth-login').addEventListener('click',()=>setMode('login'));
  $id('zl-auth-signup').addEventListener('click',()=>setMode('signup'));
  async function recordEvent(eventName){
@@ -432,9 +441,17 @@ function initZeroLabsAccounts(){
    $id('zl-signed-in-actions').hidden=true;
    $id('zl-admin-area').hidden=true;
    $id('zl-auth-name-wrap').hidden=mode!=='signup';
+   if(page==='course'){
+    const main=$('#main-content');
+    if(main){main.innerHTML=courseAccessGate();bindCourseGate();}
+   }
    return;
   }
   authButton.textContent='ACCOUNT';
+  if(page==='course'){
+   const main=$('#main-content');
+   if(main){main.innerHTML=coursePage();initCourse();}
+  }
   $id('zl-auth-fields').hidden=true;
   $id('zl-auth-tabs').hidden=true;
   $id('zl-auth-submit-wrap').hidden=true;
