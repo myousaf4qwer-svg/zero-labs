@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v32';
+const CACHE_NAME = 'zero-labs-shell-v33';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -131,7 +131,7 @@ const CORE_ASSETS = [
   './course-identity-governance-pam-engineering.html',
   './courses.html',
   './offline.html',
-  './platform.css?v=28',
+  './platform.css?v=29',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -143,7 +143,7 @@ self.addEventListener('install', event => {
       .then(async cache => {
         await cache.addAll(CORE_ASSETS);
         /* Force-refresh the shared stylesheet so every route receives the current design. */
-        const styleUrl = new URL('./platform.css?v=28', self.registration.scope);
+        const styleUrl = new URL('./platform.css?v=29', self.registration.scope);
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
@@ -174,6 +174,26 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const scopePath = new URL('./', self.registration.scope).pathname;
   if (url.origin !== self.location.origin || !url.pathname.startsWith(scopePath)) return;
+
+  /* Normalize every page's legacy stylesheet URL to the current shared stylesheet. */
+  if (url.pathname.endsWith('/platform.css')) {
+    const canonicalStyleUrl = new URL('./platform.css?v=29', self.registration.scope);
+    event.respondWith(
+      fetch(new Request(canonicalStyleUrl, { cache: 'reload' }))
+        .then(async response => {
+          if (response && response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(canonicalStyleUrl.toString(), response.clone());
+          }
+          return response;
+        })
+        .catch(async () => {
+          return (await caches.match(canonicalStyleUrl.toString())) ||
+            (await caches.match(request));
+        })
+    );
+    return;
+  }
 
   if (request.mode === 'navigate') {
     const network = fetch(request).then(async response => {
