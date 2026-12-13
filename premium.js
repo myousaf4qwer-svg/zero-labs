@@ -68,7 +68,7 @@ function coursePage(c,lessons,quiz,done){
  const completed=new Set(done);
  const lessonHTML=lessons.map((t,i)=>{
   const isDone=completed.has(t.lesson_id);
-  const paragraphs=Array.isArray(t.content)?t.content.map(x=>'<p>'+escapeHTML(x)+'</p>').join():'';
+  const paragraphs=Array.isArray(t.content)?t.content.map(x=>'<p>'+escapeHTML(x)+'</p>').join(''):'';
   return '<details class="lesson academy-lesson" '+(i===0?'open':'')+'><summary><div><div class="eyebrow">LESSON '+String(i+1).padStart(2,'0')+' / '+(isDone?'COMPLETED':'IN THIS TRACK')+'</div><h3>'+escapeHTML(t.title)+'</h3></div><span class="pill">'+(isDone?'DONE':'OPEN LESSON')+'</span></summary><div class="lesson-content">'+paragraphs+'<div class="notice"><strong>PRACTICE / </strong>'+escapeHTML(t.practice)+'</div><div class="lesson-actions"><button type="button" class="button '+(isDone?'button-outline':'')+'" data-lesson="'+escapeHTML(t.lesson_id)+'" data-course="'+c.id+'" aria-pressed="'+isDone+'">'+(isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE')+'</button></div></div></details>';
  }).join('');
  const total=lessons.length,pct=Math.round(completed.size/total*100);
