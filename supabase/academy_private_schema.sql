@@ -19,7 +19,7 @@ create table if not exists public.academy_lessons (
   course_id text not null references public.academy_courses(course_id) on delete cascade,
   lesson_order integer not null check (lesson_order > 0),
   title text not null check (char_length(title) between 3 and 160),
-  content jsonb not null check (jsonb_typeof(content) = 'array'),
+  content jsonb not null check (pg_catalog.jsonb_typeof(content) = 'array'),
   practice text not null check (char_length(practice) between 3 and 2000),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -30,11 +30,11 @@ create table if not exists public.academy_quizzes (
   course_id text primary key references public.academy_courses(course_id) on delete cascade,
   question text not null check (char_length(question) between 5 and 500),
   options jsonb not null check (
-    jsonb_typeof(options) = 'array'
-    and jsonb_array_length(options) between 2 and 6
+    pg_catalog.jsonb_typeof(options) = 'array'
+    and pg_catalog.jsonb_array_length(options) between 2 and 6
   ),
   correct_index integer not null check (
-    correct_index >= 0 and correct_index < jsonb_array_length(options)
+    correct_index >= 0 and correct_index < pg_catalog.jsonb_array_length(options)
   ),
   explanation text not null check (char_length(explanation) between 3 and 1200),
   updated_at timestamptz not null default now()
@@ -44,7 +44,7 @@ create table if not exists public.academy_progress (
   user_id uuid not null references auth.users(id) on delete cascade,
   course_id text not null references public.academy_courses(course_id) on delete cascade,
   completed_lessons jsonb not null default '[]'::jsonb
-    check (jsonb_typeof(completed_lessons) = 'array'),
+    check (pg_catalog.jsonb_typeof(completed_lessons) = 'array'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   primary key (user_id, course_id)
@@ -56,32 +56,32 @@ create index if not exists academy_progress_user_updated_idx
   on public.academy_progress(user_id, updated_at desc);
 
 -- Every completion must refer to a real lesson in this course, without duplicates.
--- SECURITY DEFINER is narrowly scoped to this trigger and uses an empty search_path.
+-- SECURITY INVOKER keeps validation within the caller's table grants and RLS policies.
 create or replace function public.validate_academy_progress()
 returns trigger
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 declare
   distinct_count integer;
   invalid_count integer;
 begin
-  if jsonb_typeof(new.completed_lessons) is distinct from 'array' then
+  if pg_catalog.jsonb_typeof(new.completed_lessons) is distinct from 'array' then
     raise exception 'completed_lessons must be a JSON array';
   end if;
 
   select count(distinct submitted.lesson_id)
     into distinct_count
-    from jsonb_array_elements_text(new.completed_lessons) as submitted(lesson_id);
+    from pg_catalog.jsonb_array_elements_text(new.completed_lessons) as submitted(lesson_id);
 
-  if distinct_count <> jsonb_array_length(new.completed_lessons) then
+  if distinct_count <> pg_catalog.jsonb_array_length(new.completed_lessons) then
     raise exception 'completed_lessons cannot contain duplicate lesson IDs';
   end if;
 
   select count(*)
     into invalid_count
-    from jsonb_array_elements_text(new.completed_lessons) as submitted(lesson_id)
+    from pg_catalog.jsonb_array_elements_text(new.completed_lessons) as submitted(lesson_id)
     left join public.academy_lessons as lesson
       on lesson.lesson_id = submitted.lesson_id
      and lesson.course_id = new.course_id
@@ -97,7 +97,6 @@ end;
 $$;
 
 revoke all on function public.validate_academy_progress() from public, anon, authenticated;
-grant execute on function public.validate_academy_progress() to authenticated;
 
 drop trigger if exists academy_progress_validate on public.academy_progress;
 create trigger academy_progress_validate
