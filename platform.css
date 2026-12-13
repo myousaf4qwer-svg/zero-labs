@@ -433,3 +433,36 @@ body{background-color:var(--paper)}
 @keyframes academy-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:560px){.academy-progress-heading{align-items:flex-start;flex-direction:column;gap:3px}.academy-progress-heading strong{font-size:56px}}
 @media(prefers-reduced-motion:reduce){.academy-loader span,.academy-progress-fill:after,.academy-lesson{animation:none!important}.academy-progress-fill{transition:none}}
+
+
+/* ZERO LABS / polished member authentication and Academy access */
+#zl-account-panel{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility .24s ease}
+#zl-account-panel.open{opacity:1;visibility:visible;pointer-events:auto}
+#zl-account-card{transform:translateY(18px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+#zl-account-panel.open #zl-account-card{transform:translateY(0) scale(1)}
+#zl-account-card:before{content:"";position:absolute;z-index:-1;right:-85px;top:-130px;width:330px;height:330px;border:1px solid rgba(35,72,216,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(35,72,216,.035),0 0 0 70px rgba(35,72,216,.025);pointer-events:none}
+.zl-auth-brand{display:flex;align-items:center;gap:12px;margin:14px 0 25px}
+.zl-auth-brand .brand-mark{width:40px;height:40px;box-shadow:0 8px 20px rgba(38,73,216,.2)}
+.zl-auth-label{margin-top:5px;font:9px var(--mono);letter-spacing:.16em;color:#526074}
+.zl-password-field{display:flex;align-items:stretch;gap:8px}
+.zl-password-field input{min-width:0;flex:1}
+#zl-account-card input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(35,72,216,.12)}
+#zl-account-card button{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+#zl-account-card button:hover{transform:translateY(-1px)}
+#zl-account-card button:disabled{transform:none}
+#zl-account-card button[aria-pressed=true]{box-shadow:0 0 0 3px rgba(35,72,216,.12)}
+#zl-auth-feedback[data-state=error]{color:#a32e32}
+#zl-auth-feedback[data-state=success]{color:#176a45}
+.academy-member-layout>div:first-child{position:relative;padding:clamp(22px,4vw,38px);border:1px solid rgba(38,73,216,.13);background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.32));box-shadow:0 18px 48px rgba(20,39,82,.055)}
+.academy-member-layout>div:first-child:after{content:"";position:absolute;right:-28px;top:-28px;width:130px;height:130px;border:1px solid rgba(38,73,216,.13);border-radius:50%;pointer-events:none}
+.academy-member-layout .check-dashboard{background:radial-gradient(circle at 90% 0%,rgba(67,98,222,.3),transparent 45%),linear-gradient(145deg,#172337,#101722);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(16,27,43,.16)}
+.academy-member-layout .hero-ctas{position:relative;z-index:1;margin-top:22px}
+.academy-member-layout .button,.academy-member-layout .button-outline{min-height:50px}
+@media(max-width:720px){
+ #zl-account-card{max-height:92vh}
+ .zl-auth-tabs button,.zl-auth-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ #zl-account-panel,#zl-account-card,#zl-account-card button{transition:none!important}
+ .academy-member-layout>div:first-child:after{display:none}
+}
