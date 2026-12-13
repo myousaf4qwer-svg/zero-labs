@@ -37,7 +37,7 @@ const courses = [
 
 const allPages = [
  ['Home','index.html','Platform overview'],
- ['Academy','academy.html','Eighteen cybersecurity learning paths'],
+ ['Academy','academy.html','Twenty-two cybersecurity learning paths, including paid expert masterclasses'],
  ['Security Checkup','checkup.html','Private personal security baseline'],
  ['Practice Labs','labs.html','Safe simulated exercises'],
  ['Tools','tools.html','URL anatomy and SHA-256 utility'],
@@ -78,8 +78,8 @@ function homePage(){
  '<div class="notice"><strong>ETHICS IS THE BASELINE.</strong> All security testing must be limited to systems you own or have explicit written permission to assess. ZERO LABS does not provide unauthorized access, covert tracking, subscriber lookups or private-data services.</div>';
 }
 function academyOverview(){
- const totalLessons=courses.filter(c=>!c.isPremium||academyUnlockedCourses.includes(c.id)).reduce((sum,c)=>sum+c.lessonCount,0);
- return '<section class="academy-overview" aria-label="Your Academy progress"><div class="academy-overview-heading"><div><div class="eyebrow">MEMBER WORKSPACE / YOUR LEARNING</div><h2>YOUR PROGRESS.<br>YOUR NEXT MOVE.</h2></div><p id="academy-overview-message" aria-live="polite">Sign in to see your saved learning activity and progress across all tracks.</p></div><div class="academy-overview-metrics"><div><strong id="academy-overview-completed">0</strong><span>LESSONS COMPLETED</span></div><div><strong id="academy-overview-active">0</strong><span>TRACKS IN PROGRESS</span></div><div><strong id="academy-overview-finished">0</strong><span>TRACKS COMPLETED</span></div><div><strong>'+totalLessons+'</strong><span>LESSONS AVAILABLE</span></div></div><div class="academy-overview-track" role="progressbar" aria-label="Overall Academy lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="academy-overview-fill"></span></div><div class="academy-overview-foot"><span>OVERALL LEARNING COMPLETION</span><strong id="academy-overview-percent">0%</strong></div></section>';
+ const totalLessons=courses.filter(c=>!c.isPremium).reduce((sum,c)=>sum+c.lessonCount,0);
+ return '<section class="academy-overview" aria-label="Your Academy progress"><div class="academy-overview-heading"><div><div class="eyebrow">MEMBER WORKSPACE / YOUR LEARNING</div><h2>YOUR PROGRESS.<br>YOUR NEXT MOVE.</h2></div><p id="academy-overview-message" aria-live="polite">Sign in to see your saved learning activity and progress across all tracks.</p></div><div class="academy-overview-metrics"><div><strong id="academy-overview-completed">0</strong><span>LESSONS COMPLETED</span></div><div><strong id="academy-overview-active">0</strong><span>TRACKS IN PROGRESS</span></div><div><strong id="academy-overview-finished">0</strong><span>TRACKS COMPLETED</span></div><div><strong id="academy-overview-total">'+totalLessons+'</strong><span>LESSONS AVAILABLE</span></div></div><div class="academy-overview-track" role="progressbar" aria-label="Overall Academy lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="academy-overview-fill"></span></div><div class="academy-overview-foot"><span>OVERALL LEARNING COMPLETION</span><strong id="academy-overview-percent">0%</strong></div></section>';
 }
 function academyPage(){
  const levels=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT'];
@@ -461,7 +461,11 @@ async function refreshAcademyProgress(session,requestVersion){
   academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id),
   academySupabaseClient.rpc('list_my_academy_entitlements')
  ]);
- if(progressResult.error||requestVersion!==academyLoadVersion)return;
+ if(progressResult.error||entitlementResult.error||requestVersion!==academyLoadVersion){
+  const message=$('#academy-overview-message');
+  if(message)message.textContent='Your account learning data could not be refreshed. Please reload the Academy or contact support.';
+  return;
+ }
  const next={};
  (progressResult.data||[]).forEach(row=>{next[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
  if(requestVersion!==academyLoadVersion)return;
