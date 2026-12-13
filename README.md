@@ -27,7 +27,8 @@ All real security testing requires explicit written authorization, clear targets
 ## Contact
 
 - Founder: **M. Yousaf Zia**
-- Email: [myousaf4qwer@gmail.com](mailto:myousaf4qwer@gmail.com)
+- General enquiries: [zerolabs.sec@gmail.com](mailto:zerolabs.sec@gmail.com)
+- Founder / direct contact: [myousaf4qwer@gmail.com](mailto:myousaf4qwer@gmail.com)
 - WhatsApp: [+92 342 655 8342](https://wa.me/923426558342)
 
 ## Publish
