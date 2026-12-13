@@ -9,44 +9,8 @@ const store = {
   get(key, fallback) { try { const v=localStorage.getItem(key); return v===null?fallback:JSON.parse(v); } catch(e) { return this.memory[key]===undefined?fallback:this.memory[key]; } },
   set(key, value) { this.memory[key]=value; try { localStorage.setItem(key,JSON.stringify(value)); } catch(e) {} }
 };
-const courses = [
- {id:'foundations',n:'01',name:'Cybersecurity Foundations',level:'BEGINNER',time:'3–4 HOURS',desc:'Understand risk, threats, identity, privacy and the everyday habits that make security practical.',url:'course-foundations.html',topics:[
-  {id:'mindset',title:'Think in risk, not tools',text:['Cybersecurity is the practice of reducing the chance and impact of harm to systems, information and people. Tools are only useful after the problem is understood.','A threat is something that could cause harm. A vulnerability is a weakness that could be used. Risk combines likelihood and impact in a particular context.','Start with three questions: what matters, what could go wrong, and which control would reduce the risk most? Keep the answer proportional to the value of the asset.'],practice:'Choose one account you use regularly. Identify what would happen if it were taken over, then write down two controls that would reduce that risk.'},
-  {id:'identity',title:'Protect identity and access',text:['Use a unique password for every important account. A reputable password manager can create and store long, random passwords so you do not have to reuse memorable ones.','Turn on multi-factor authentication, especially for email, financial accounts and cloud storage. Prefer passkeys or authenticator-based methods where available. Keep recovery codes somewhere separate and secure.','Never share one-time codes. A person asking for a login code is not automatically trustworthy, even when the request looks urgent.'],practice:'Review the recovery email and multi-factor settings on one important account. Do not share any codes or credentials during the exercise.'},
-  {id:'devices',title:'Harden everyday devices',text:['Install operating-system and browser updates from their built-in update mechanisms. Updates often repair known security weaknesses.','Use a screen lock, device encryption where available, and a standard user account for routine work. Remove apps and browser extensions you no longer need.','Back up important files to a separate location and test that you can restore at least one file. A backup that has never been tested is an assumption, not a recovery plan.'],practice:'Check the update status and backup status of one device you own. Record the date of your last successful backup.'},
-  {id:'response',title:'Respond calmly to incidents',text:['If you suspect an account compromise, use a trusted device to change the password, revoke unfamiliar sessions, review recovery details and enable multi-factor authentication.','Preserve useful evidence such as alert emails and timestamps. Avoid deleting logs or messages before you understand what happened.','For a work system, follow the organization’s incident process and notify the designated security contact. Do not investigate beyond your authority.'],practice:'Write a three-step response plan for a compromised personal email account. Keep it somewhere you can find without logging in.'}
- ],quiz:{q:'Which action most directly reduces the damage from password reuse?',opts:['Use one complicated password everywhere','Use a unique password for every account','Change every password on the same day'],correct:1,why:'Unique passwords prevent one breached service from automatically exposing other accounts.'}},
- {id:'linux',n:'02',name:'Linux for Security Beginners',level:'BEGINNER',time:'4–5 HOURS',desc:'Build command-line confidence with files, permissions, processes and basic system observation.',url:'course-linux.html',topics:[
-  {id:'shell',title:'Understand the shell',text:['A shell reads commands and runs programs. A terminal is the interface window where you interact with a shell. Linux distributions may use Bash, Zsh or another shell.','Commands usually follow a pattern: a program name, options, and arguments. Read help output before running unfamiliar commands.','Start with harmless orientation commands: pwd shows your current directory, whoami shows the current account, and date displays the system date.'],practice:'Open a terminal on your own Linux machine and run pwd, whoami and date. Explain each result in your own words.'},
-  {id:'files',title:'Navigate files and directories',text:['Linux represents files and directories in a hierarchical filesystem. An absolute path begins at /; a relative path is interpreted from your current directory.','Use ls to list files and cd to change directories. Use mkdir to create a practice folder and touch to create an empty file inside it.','Be careful with deletion and recursive options. Before changing or removing files, verify the current directory and the exact target.'],practice:'Create a folder named security-notes in your home directory and place an empty file named observations.txt inside it.'},
-  {id:'permissions',title:'Read permissions',text:['Linux permissions describe what the owner, group and other users may read, write or execute. The familiar symbols are r, w and x.','The command ls -l displays permission information. chmod changes permissions; understand the target and effect before applying it.','Use the principle of least privilege: grant only the access needed. Avoid making sensitive files world-readable or using broad permission changes as a shortcut.'],practice:'Create a sample text file and inspect it with ls -l. Identify the owner, group and permission bits without changing system files.'},
-  {id:'processes',title:'Observe processes and services',text:['A process is a running program with an identifier called a PID. Tools such as ps and top help you observe resource use and process activity.','Logs record events from applications and services. On systems using systemd, journalctl can display system journal entries; access may depend on permissions.','Do not terminate unfamiliar processes simply because the name looks unusual. Check ownership, parent process, package source and system context first.'],practice:'Use ps to list processes for your own account. Identify one process and look up which application started it.'}
- ],quiz:{q:'Which command prints the current working directory?',opts:['pwd','whoami','mkdir'],correct:0,why:'pwd means “print working directory” and shows the location of your current shell session.'}},
- {id:'networking',n:'03',name:'Networking Essentials',level:'BEGINNER',time:'4–5 HOURS',desc:'Learn how IP addresses, DNS, ports, protocols and encrypted web connections fit together.',url:'course-networking.html',topics:[
-  {id:'addressing',title:'IP addresses and local networks',text:['An IP address identifies a network interface for communication using the Internet Protocol. IPv4 uses 32 bits; IPv6 uses 128 bits.','A private address is used within local networks and is not directly routable across the public internet. A router commonly connects a local network to an internet provider.','A subnet describes a range of addresses and is commonly written with CIDR notation, such as /24. The prefix length determines how many bits identify the network.'],practice:'Look at the network settings on a device you own. Identify whether its address is IPv4 or IPv6; do not publish your address.'},
-  {id:'dns',title:'Understand DNS',text:['The Domain Name System translates human-readable names into records used by networked services. A DNS lookup can return address records, mail records and other information.','A resolver performs lookups on behalf of a client. Results may be cached, so a change can take time to appear everywhere.','A familiar brand name in a URL is not enough to prove a site is genuine. Read the hostname carefully and use known bookmarks for important services.'],practice:'Use a trusted DNS lookup tool or your operating system’s resolver for example.com. Record the record type and explain what an address record does.'},
-  {id:'transport',title:'Ports and transport protocols',text:['TCP provides a reliable, ordered byte stream. UDP sends datagrams without the same built-in delivery guarantees. Applications choose a transport protocol to fit their needs.','A port helps a host direct incoming traffic to the correct application or service. Common examples include HTTPS on TCP port 443 and DNS on port 53, though configurations can vary.','A port number alone does not prove that a service is safe or unsafe. Context, configuration, exposure and patch status all matter.'],practice:'Draw a simple diagram showing a browser connecting to a web server through a router. Label the client, server, protocol and destination port.'},
-  {id:'web',title:'HTTP, TLS and secure connections',text:['HTTP describes how clients and servers exchange requests and responses. HTTPS is HTTP carried inside a TLS-protected connection.','TLS helps protect confidentiality and integrity in transit and authenticates a server through its certificate chain. It does not guarantee that the website itself is honest or free of vulnerabilities.','Check the exact domain and browser security indicators. A lock icon means the connection is encrypted to that site; it is not a reputation rating.'],practice:'Open a trusted website and inspect its certificate information through your browser. Note the issued-to name and expiry date.'}
- ],quiz:{q:'What does HTTPS primarily add to HTTP?',opts:['A guarantee that the website is trustworthy','TLS protection for the connection','A guarantee that the server has no vulnerabilities'],correct:1,why:'HTTPS uses TLS to protect data in transit and authenticate the server identity represented by its certificate.'}},
- {id:'web',n:'04',name:'Web Security Fundamentals',level:'INTERMEDIATE',time:'5–6 HOURS',desc:'Study sessions, input handling, access control and secure design through defensive examples.',url:'course-web.html',topics:[
-  {id:'architecture',title:'Map the web application',text:['A typical web application includes a browser, an application server, supporting services and a data store. Each boundary creates trust assumptions that should be documented.','Requests carry methods, paths, headers and sometimes a body. Servers should validate data on the server side, even when the browser already checks it.','Threat modeling makes assumptions visible. Identify assets, trust boundaries, entry points and plausible misuse before choosing controls.'],practice:'Sketch a fictional login flow. Mark the browser, application server, identity store and the trust boundaries between them.'},
-  {id:'sessions',title:'Authentication and sessions',text:['Authentication establishes who a user is. Authorization decides what that authenticated user may do. These are related but different questions.','Session identifiers should be unpredictable and protected. Secure cookie attributes such as HttpOnly, Secure and an appropriate SameSite setting can reduce certain risks.','Use multi-factor authentication for sensitive access and design safe account recovery. Recovery paths are part of the security model, not an afterthought.'],practice:'Review the security settings of a demo application you own or a purpose-built training app. Identify where authentication ends and authorization begins.'},
-  {id:'input',title:'Handle untrusted input',text:['Treat data from browsers, files, APIs and integrations as untrusted. Validate it against expected formats and encode it correctly for the context where it will be used.','Parameterized database queries separate data from SQL instructions. Context-aware output encoding helps prevent data from being interpreted as executable markup or script.','Do not rely on blacklists alone. Define what valid input looks like, reject unexpected states, and test both normal and boundary cases.'],practice:'In a local training app, compare a parameterized query example with unsafe string concatenation. Explain why separating query structure from data matters.'},
-  {id:'access',title:'Authorization and secure defaults',text:['Access control should be enforced on the server for every protected action and object. Hiding a button in the browser is not an authorization control.','Use least privilege, deny by default, and re-check access when a user requests a resource. Test whether one user can access another user’s data in a dedicated lab only.','Keep dependencies current, remove debug endpoints from production and log security-relevant events without recording passwords or secrets.'],practice:'Create a small role matrix for a fictional application with visitor, member and administrator roles. Give each role only the permissions it needs.'}
- ],quiz:{q:'Where should access to a protected record be enforced?',opts:['Only by hiding the link in the browser','On the server for each protected request','Only when the user first signs in'],correct:1,why:'Authorization must be checked at the server for every protected action or object request.'}},
- {id:'forensics',n:'05',name:'Digital Forensics Basics',level:'INTERMEDIATE',time:'4–5 HOURS',desc:'Learn evidence integrity, hashing, timelines, logs and clear reporting without disturbing evidence.',url:'course-forensics.html',topics:[
-  {id:'principles',title:'Preserve before analysis',text:['Digital evidence can be fragile. Opening files, changing settings or running tools against a live system may alter timestamps or other artifacts.','Follow a defined process: obtain authority, document the scene, preserve the original, work from a verified copy where possible, and record every action.','Chain of custody records who handled evidence, when, why and how it was transferred. Clear notes make later review possible.'],practice:'Design a one-page evidence intake form for a fictional USB drive. Include source, date, handler, condition and authorization.'},
-  {id:'hashing',title:'Verify with hashes',text:['A cryptographic hash maps data to a fixed-length digest. SHA-256 is commonly used to check whether two byte sequences match.','A matching digest provides strong evidence that the compared data is unchanged, assuming the hash was computed correctly and the algorithm remains appropriate. A hash does not prove where a file came from.','Record the algorithm, tool version, date, source and output. Never treat a hash as a substitute for a signed chain of custody.'],practice:'Use the browser-based SHA-256 tool on a harmless sample phrase, then change one character and compare the outputs.'},
-  {id:'timeline',title:'Build an event timeline',text:['A timeline places events in order so an investigator can understand what happened. Sources can include system logs, application records, file metadata and user-provided information.','Normalize timestamps to a common time zone and record the original time zone. Device clocks may drift and event sources may be incomplete.','Separate observed facts from interpretation. A timestamp can show when a system recorded an event; it does not automatically identify the person behind it.'],practice:'Create a fictional timeline with three events and include the source and confidence for each entry.'},
-  {id:'reporting',title:'Write a defensible report',text:['A useful forensic report states the question, authority, scope, methods, evidence sources, limitations, observations and conclusions.','Use neutral language. Distinguish facts, assumptions and hypotheses. Explain uncertainty and avoid claiming more than the evidence supports.','Protect privacy by including only relevant information and handling reports through an approved secure channel.'],practice:'Write a short report summary for a fictional incident using only three verified observations and one clearly labeled limitation.'}
- ],quiz:{q:'What does a matching SHA-256 digest help establish?',opts:['Who created the file','That compared data is likely byte-for-byte unchanged','That the file is safe to open'],correct:1,why:'A matching cryptographic digest helps verify data integrity; it does not establish authorship or safety.'}},
- {id:'osint',n:'06',name:'OSINT & Digital Footprint',level:'INTERMEDIATE',time:'3–4 HOURS',desc:'Use lawful public information carefully, verify claims and protect people’s privacy.',url:'course-osint.html',topics:[
-  {id:'scope',title:'Define an ethical boundary',text:['Open-source intelligence uses information that is publicly available or lawfully accessible. “Public” does not remove privacy expectations or make every use ethical.','Work only with a legitimate purpose and an appropriate scope. Avoid targeting private individuals, bypassing access controls, collecting sensitive identifiers or attempting to locate someone without consent.','Minimize collection. If a detail is not needed for the stated purpose, do not collect or retain it.'],practice:'Write a scope statement for reviewing the public-facing digital footprint of a fictional organization, not a private person.'},
-  {id:'sources',title:'Evaluate sources',text:['Record where information came from, when it was observed and whether the source is primary or secondary. Search snippets and reposts can be misleading.','Prefer primary sources where possible, such as an organization’s own published documents or official records. Respect site terms, access restrictions and applicable law.','A public result can be stale, misattributed or taken out of context. Do not turn a single clue into a confident identity claim.'],practice:'Compare two public pages that describe the same fictional event. Record what each confirms and what remains unverified.'},
-  {id:'verification',title:'Verify and corroborate',text:['Corroboration means checking a claim against independent evidence. Two websites copying the same original post are not independent sources.','Check dates, context, authorship and possible manipulation. Keep a record of alternative explanations and confidence levels.','Do not publish sensitive personal details merely because they can be found. Responsible reporting focuses on the relevant finding and its impact.'],practice:'Create a small evidence table with claim, source, date, corroboration and confidence for a fictional organization.'},
-  {id:'report',title:'Reduce exposure responsibly',text:['A digital-footprint review should help an organization reduce unnecessary exposure. Focus on its own public assets, published contact routes and information it controls.','Recommend practical changes such as removing obsolete public documents, limiting excess metadata and publishing a clear security contact.','Provide findings privately to the owner. Avoid exposing personal data or turning a review into tracking or doxxing.'],practice:'Draft three privacy-preserving recommendations for a fictional small business website.'}
- ],quiz:{q:'Two sites repeat the same unverified claim. Is that independent corroboration?',opts:['Yes, because there are two URLs','No, they may share the same original source','Yes, if both use similar wording'],correct:1,why:'Independent corroboration requires evidence sources that do not simply repeat the same underlying claim.'}}
-];
+const courses = [{"id":"foundations","n":"01","name":"Cybersecurity Foundations","level":"BEGINNER","time":"3–4 HOURS","desc":"Understand risk, threats, identity, privacy and the everyday habits that make security practical.","url":"course-foundations.html","lessonCount":4},{"id":"linux","n":"02","name":"Linux for Security Beginners","level":"BEGINNER","time":"4–5 HOURS","desc":"Build command-line confidence with files, permissions, processes and basic system observation.","url":"course-linux.html","lessonCount":4},{"id":"networking","n":"03","name":"Networking Essentials","level":"BEGINNER","time":"4–5 HOURS","desc":"Learn how IP addresses, DNS, ports, protocols and encrypted web connections fit together.","url":"course-networking.html","lessonCount":4},{"id":"web","n":"04","name":"Web Security Fundamentals","level":"INTERMEDIATE","time":"5–6 HOURS","desc":"Study sessions, input handling, access control and secure design through defensive examples.","url":"course-web.html","lessonCount":4},{"id":"forensics","n":"05","name":"Digital Forensics Basics","level":"INTERMEDIATE","time":"4–5 HOURS","desc":"Learn evidence integrity, hashing, timelines, logs and clear reporting without disturbing evidence.","url":"course-forensics.html","lessonCount":4},{"id":"osint","n":"06","name":"OSINT & Digital Footprint","level":"INTERMEDIATE","time":"3–4 HOURS","desc":"Use lawful public information carefully, verify claims and protect people’s privacy.","url":"course-osint.html","lessonCount":4}];
+
 const allPages = [
  ['Home','index.html','Platform overview'],
  ['Academy','academy.html','Six cybersecurity learning paths'],
@@ -60,14 +24,19 @@ const allPages = [
  ['Contact','contact.html','Contact and project enquiries']
 ];
 const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['CHECKUP','checkup.html','checkup'],['LABS','labs.html','labs'],['TOOLS','tools.html','tools'],['RESEARCH','research.html','research'],['SERVICES','services.html','services'],['ABOUT','about.html','about']];
-function readCourseProgress(){return store.get('zl-learning-v2',{});}
+let academyProgressCache={};
+let academyLoadVersion=0;
+function readCourseProgress(){return academyProgressCache;}
 function countCourseProgress(id){const state=readCourseProgress();return Array.isArray(state[id])?state[id].length:0;}
 function brand(){return '<a class="brand" href="index.html" aria-label="ZERO LABS home"><span class="brand-mark">Z</span><span class="brand-word">ZERO LABS<small>INDEPENDENT SECURITY OFFICE</small></span></a>';}
 function link(href,label,cls){return '<a class="'+(cls||'')+'" href="'+href+'">'+label+'</a>';}
 function hero(label,title,lead,aside,actions){return '<section class="hero"><div class="hero-copy"><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p class="hero-lead">'+lead+'</p><div class="hero-ctas">'+actions+'</div></div><aside class="hero-aside">'+aside+'<span class="hero-index">ZERO LABS / FIELD OFFICE — PAKISTAN<br>INDEPENDENT · EDUCATION · RESEARCH</span></aside><div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 420 420" fill="none"><circle cx="210" cy="210" r="166" stroke="#2649d8" stroke-opacity=".28"/><circle cx="210" cy="210" r="126" stroke="#2649d8" stroke-opacity=".35" stroke-dasharray="3 8"/><circle cx="210" cy="210" r="82" stroke="#2649d8" stroke-opacity=".18"/><path d="M210 18V402M18 210H402" stroke="#2649d8" stroke-opacity=".18"/><path d="M75 90L345 330M345 90L75 330" stroke="#2649d8" stroke-opacity=".12"/><circle cx="210" cy="210" r="42" fill="#2649d8"/><path d="M188 210L203 225L235 191" stroke="#d7f16a" stroke-width="8" stroke-linecap="square"/><circle class="signal-dot" cx="210" cy="44" r="7"/><circle class="signal-dot" cx="350" cy="210" r="7"/><circle class="signal-dot" cx="110" cy="327" r="7"/></svg></div><div class="hero-bottom"><span>THINK IN SYSTEMS. DEFEND WITH INTENTION.</span><span>SCROLL TO EXPLORE ↓</span></div></section>';}
 function pageHero(label,title,lead,aside){return '<section class="page-hero"><div><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p>'+lead+'</p></div><aside class="page-hero-aside">'+aside+'</aside></section>';}
 function sectionHead(kicker,title,desc){return '<div class="section-head"><div><div class="eyebrow">'+kicker+'</div><h2>'+title.replace(/\n/g,'<br>')+'</h2></div><p>'+desc+'</p></div>';}
-function courseCard(c){const n=countCourseProgress(c.id),pct=Math.round(n/c.topics.length*100);return '<a class="card reveal" href="'+c.url+'"><span class="tag">TRACK '+c.n+' / '+c.level+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="progress-track"><div class="progress-fill" style="width:'+pct+'%"></div></div><div class="progress-meta"><span>'+n+'/'+c.topics.length+' LESSONS COMPLETE</span><span>'+c.time+'</span></div><span class="more">'+(pct===100?'REVISIT TRACK':'OPEN LEARNING PATH')+' ↗</span></a>';}
+function courseCard(c){
+ const n=countCourseProgress(c.id),pct=Math.round(n/c.lessonCount*100);
+ return '<a class="card reveal" href="'+c.url+'" data-course-card="'+c.id+'"><span class="tag">TRACK '+c.n+' / '+c.level+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div><span class="more">'+(pct===100?'REVISIT TRACK':'OPEN LEARNING PATH')+' ↗</span></a>';
+}
 function homePage(){
  const preview=courses.slice(0,3).map(courseCard).join('');
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
@@ -87,18 +56,24 @@ function courseAccessGate(){
  return pageHero('THE ACADEMY / MEMBER ACCESS','YOUR LEARNING<br>STARTS HERE.','ZERO LABS Academy lessons, quizzes and learning progress are available to signed-in members. Create an account or sign in to continue.','MEMBER ACCESS REQUIRED<br>EMAIL CONFIRMATION MAY APPLY<br>SECURE ACCOUNT SESSION')+
  '<section class="section"><div class="contact-layout"><div><div class="eyebrow">ZERO LABS / ACADEMY ACCESS</div><h2 class="page-title" style="font-size:clamp(34px,4.5vw,54px);margin:12px 0 18px">SIGN IN TO<br>CONTINUE LEARNING.</h2><p class="hero-lead">Your account lets you access course lessons, knowledge checks and your learning workspace.</p><div class="hero-ctas"><button type="button" class="button" id="zl-course-signin">SIGN IN ↗</button><button type="button" class="button-outline" id="zl-course-signup">CREATE ACCOUNT ↗</button></div><p class="form-note" style="margin-top:20px">Already registered? Sign in with your confirmed email address. Never share your password or verification codes.</p></div><aside class="check-dashboard"><div class="eyebrow">MEMBER GATE / ACTIVE</div><h3>LEARN WITH AN ACCOUNT.</h3><p>Access is checked when this page loads and when your authentication session changes. Sign out to close access.</p><div class="notice">For your protection, use a unique password and keep your email account secured with multi-factor authentication.</div></aside></div></section>';
 }
-function coursePage(){
- const filename=location.pathname.split('/').pop();
- const c=courses.find(x=>x.url===filename)||courses[0];
- const complete=readCourseProgress();
- const done=Array.isArray(complete[c.id])?complete[c.id]:[];
- const lessons=c.topics.map((t,i)=>{
-  const isDone=done.includes(t.id);
-  return '<details class="lesson" '+(i===0?'open':'')+'><summary><div><div class="eyebrow">LESSON '+String(i+1).padStart(2,'0')+' / '+(isDone?'COMPLETED':'IN THIS TRACK')+'</div><h3>'+t.title+'</h3></div><span class="pill">'+(isDone?'DONE':'OPEN LESSON')+'</span></summary><div class="lesson-content">'+t.text.map(x=>'<p>'+x+'</p>').join('')+'<div class="notice"><strong>PRACTICE / </strong>'+t.practice+'</div><div class="lesson-actions"><button class="button '+(isDone?'button-outline':'')+'" data-lesson="'+t.id+'" data-course="'+c.id+'" aria-pressed="'+isDone+'">'+(isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE')+'</button></div></div></details>';
+function courseLoadingPage(){
+ return pageHero('THE ACADEMY / SECURE SESSION','PREPARING YOUR<br>LEARNING SPACE.','Checking your member session and retrieving protected course material.','AUTHENTICATED ACCESS<br>PRIVATE COURSE DATA<br>ACCOUNT-BASED PROGRESS')+
+ '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / SECURE DELIVERY</div><h2>LOADING YOUR TRACK…</h2><div class="academy-loader" aria-hidden="true"><span></span></div><p>Course lessons are requested only after your account session is verified.</p></div></section>';
+}
+function courseSetupPage(){
+ return pageHero('THE ACADEMY / SETUP REQUIRED','ONE LAST<br>SECURE STEP.','Your account is signed in, but the private Academy database has not been set up yet.','DATABASE SETUP REQUIRED<br>AUTHENTICATED MEMBER<br>NO PUBLIC LESSON BUNDLE')+
+ '<section class="section"><div class="academy-secure-panel"><div class="eyebrow">ZERO LABS / DATABASE STATUS</div><h2>PRIVATE CONTENT IS NOT PUBLISHED YET.</h2><p>Run the supplied Academy migration in your Supabase SQL Editor. It creates protected lesson, quiz and personal progress tables. Then reload this course.</p><p class="form-note">Until that migration is completed, the course remains closed. ZERO LABS will not fall back to public lesson files.</p><p><a class="button-outline" href="academy.html">BACK TO ACADEMY</a></p></div></section>';
+}
+function coursePage(c,lessons,quiz,done){
+ const completed=new Set(done);
+ const lessonHTML=lessons.map((t,i)=>{
+  const isDone=completed.has(t.lesson_id);
+  const paragraphs=Array.isArray(t.content)?t.content.map(x=>'<p>'+escapeHTML(x)+'</p>').join():'';
+  return '<details class="lesson academy-lesson" '+(i===0?'open':'')+'><summary><div><div class="eyebrow">LESSON '+String(i+1).padStart(2,'0')+' / '+(isDone?'COMPLETED':'IN THIS TRACK')+'</div><h3>'+escapeHTML(t.title)+'</h3></div><span class="pill">'+(isDone?'DONE':'OPEN LESSON')+'</span></summary><div class="lesson-content">'+paragraphs+'<div class="notice"><strong>PRACTICE / </strong>'+escapeHTML(t.practice)+'</div><div class="lesson-actions"><button type="button" class="button '+(isDone?'button-outline':'')+'" data-lesson="'+escapeHTML(t.lesson_id)+'" data-course="'+c.id+'" aria-pressed="'+isDone+'">'+(isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE')+'</button></div></div></details>';
  }).join('');
- const pct=Math.round(done.length/c.topics.length*100);
- return pageHero('ACADEMY / TRACK '+c.n,c.name.toUpperCase(),'A practical learning path with short lessons, clear explanations and exercises you can complete in your own time.',c.level+' LEVEL<br>'+c.time+' ESTIMATED<br>'+c.topics.length+' LESSONS')+
- '<section class="section">'+sectionHead('YOUR LEARNING PROGRESS','KEEP MOVING<br>FORWARD.','Mark each lesson complete as you work through it. Your progress is stored locally in this browser.')+'<div class="progress-track"><div class="progress-fill" id="course-progress-fill" style="width:'+pct+'%"></div></div><div class="progress-meta"><span id="course-progress-count">'+done.length+' OF '+c.topics.length+' LESSONS COMPLETE</span><span id="course-progress-pct">'+pct+'%</span></div><div class="path-list" style="margin-top:28px">'+lessons+'</div><div class="quiz" data-quiz><div class="eyebrow">KNOWLEDGE CHECK / TRACK '+c.n+'</div><h3>'+c.quiz.q+'</h3><div class="quiz-options">'+c.quiz.opts.map((o,i)=>'<button type="button" data-quiz-choice="'+i+'" aria-pressed="false">'+o+'</button>').join('')+'</div><div class="feedback" aria-live="polite" data-quiz-feedback></div></div><p style="margin-top:25px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
+ const total=lessons.length,pct=Math.round(completed.size/total*100);
+ return pageHero('ACADEMY / TRACK '+c.n,c.name.toUpperCase(),'A practical learning path with short lessons, clear explanations and exercises you can complete in your own time.',c.level+' LEVEL<br>'+c.time+' ESTIMATED<br>'+total+' LESSONS')+
+ '<section class="section"><div class="academy-progress-panel"><div class="eyebrow">YOUR MEMBER LEARNING RECORD</div><div class="academy-progress-heading"><h2>KEEP MOVING<br>FORWARD.</h2><strong id="course-progress-pct">'+pct+'%</strong></div><p id="course-progress-count">'+completed.size+' OF '+total+' LESSONS COMPLETE</p><div class="progress-track academy-progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill academy-progress-fill" id="course-progress-fill" style="width:'+pct+'%"></div></div><p class="academy-progress-note" id="course-progress-status" aria-live="polite">Your progress is saved to your signed-in account and follows you across devices.</p></div><div class="path-list" style="margin-top:28px">'+lessonHTML+'</div><div class="quiz" data-quiz><div class="eyebrow">KNOWLEDGE CHECK / TRACK '+c.n+'</div><h3>'+escapeHTML(quiz.question)+'</h3><div class="quiz-options">'+quiz.options.map((o,i)=>'<button type="button" data-quiz-choice="'+i+'" aria-pressed="false">'+escapeHTML(o)+'</button>').join('')+'</div><div class="feedback" aria-live="polite" data-quiz-feedback></div></div><p style="margin-top:25px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
 }
 function checkupPage(){
  const items=[
@@ -211,31 +186,94 @@ function initCheckup(){
  updateCheckup();
  $('#reset-checkup').addEventListener('click',()=>{$$('[data-check]').forEach(x=>x.checked=false);updateCheckup();});
 }
-function initCourse(){
- $$('[data-lesson]').forEach(button=>button.addEventListener('click',()=>{
-  const state=readCourseProgress(),id=button.dataset.course,lesson=button.dataset.lesson;
-  state[id]=Array.isArray(state[id])?state[id]:[];
-  const i=state[id].indexOf(lesson);
-  if(i>=0)state[id].splice(i,1);else state[id].push(lesson);
-  store.set('zl-learning-v2',state);
-  const done=state[id].length,total=courses.find(x=>x.id===id).topics.length,pct=Math.round(done/total*100);
-  button.setAttribute('aria-pressed',String(i<0));button.textContent=i>=0?'MARK LESSON COMPLETE':'MARK AS NOT DONE';
-  button.classList.toggle('button-outline',i<0);
+function initSecureCourse(lessons,quiz,userId,initialDone){
+ let done=new Set(initialDone);
+ const courseId=courses.find(x=>x.url===location.pathname.split('/').pop())?.id;
+ const total=lessons.length;
+ function renderProgress(){
+  const pct=Math.round(done.size/total*100);
+  const label=$('#course-progress-count'),fill=$('#course-progress-fill'),pc=$('#course-progress-pct'),track=fill?.parentElement,status=$('#course-progress-status');
+  if(label)label.textContent=done.size+' OF '+total+' LESSONS COMPLETE';
+  if(fill)fill.style.width=pct+'%';
+  if(pc)pc.textContent=pct+'%';
+  if(track)track.setAttribute('aria-valuenow',String(pct));
+  if(status)status.textContent=pct===100?'TRACK COMPLETE — your progress is saved to your member account.':'Your progress is saved to your signed-in account and follows you across devices.';
+ }
+ $$('[data-lesson]').forEach(button=>button.addEventListener('click',async()=>{
+  if(button.disabled)return;
+  const lessonId=button.dataset.lesson;
+  const next=new Set(done);
+  if(next.has(lessonId))next.delete(lessonId);else next.add(lessonId);
+  button.disabled=true;
+  const status=$('#course-progress-status');
+  if(status)status.textContent='Saving your progress securely…';
+  const {error}=await client.from('academy_progress').upsert({
+   user_id:userId,course_id:courseId,completed_lessons:Array.from(next),updated_at:new Date().toISOString()
+  },{onConflict:'user_id,course_id'});
+  button.disabled=false;
+  if(error){if(status)status.textContent='Progress could not be saved. Check your connection and try again.';return;}
+  done=next;
+  const isDone=done.has(lessonId);
+  button.setAttribute('aria-pressed',String(isDone));
+  button.textContent=isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE';
+  button.classList.toggle('button-outline',isDone);
   const details=button.closest('details');
-  if(details){const tag=$('.pill',details);if(tag)tag.textContent=i<0?'DONE':'OPEN LESSON';}
-  const label=$('#course-progress-count');if(label)label.textContent=done+' OF '+total+' LESSONS COMPLETE';
-  const fill=$('#course-progress-fill');if(fill)fill.style.width=pct+'%';
-  const pc=$('#course-progress-pct');if(pc)pc.textContent=pct+'%';
+  if(details){const tag=$('.pill',details);if(tag)tag.textContent=isDone?'DONE':'OPEN LESSON';const eyebrow=$('.eyebrow',details.querySelector('summary'));if(eyebrow)eyebrow.textContent=eyebrow.textContent.replace(/\/ (COMPLETED|IN THIS TRACK)$/,'/ '+(isDone?'COMPLETED':'IN THIS TRACK'));}
+  academyProgressCache[courseId]=Array.from(done);
+  renderProgress();
  }));
- const quiz=$('[data-quiz]');
- if(quiz){
-  const data=courses.find(x=>x.url===location.pathname.split('/').pop());
-  $$('[data-quiz-choice]',quiz).forEach(btn=>btn.addEventListener('click',()=>{
+ const quizBox=$('[data-quiz]');
+ if(quizBox){
+  $$('[data-quiz-choice]',quizBox).forEach(btn=>btn.addEventListener('click',()=>{
    const choice=Number(btn.dataset.quizChoice);
-   $$('[data-quiz-choice]',quiz).forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
-   $('[data-quiz-feedback]',quiz).textContent=choice===data.quiz.correct?'CORRECT — '+data.quiz.why:'NOT QUITE — '+data.quiz.why;
+   $$('[data-quiz-choice]',quizBox).forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+   const feedback=$('[data-quiz-feedback]',quizBox);
+   feedback.textContent=choice===quiz.correct_index?'CORRECT — '+quiz.explanation:'NOT QUITE — '+quiz.explanation;
   }));
  }
+ renderProgress();
+}
+function applyAcademyProgressToCards(){
+ courses.forEach(c=>{
+  const done=Array.isArray(academyProgressCache[c.id])?academyProgressCache[c.id]:[];
+  const count=done.length,pct=Math.round(count/c.lessonCount*100);
+  const fill=$('[data-course-progress-fill="'+c.id+'"]'),label=$('[data-course-progress-count="'+c.id+'"]'),percent=$('[data-course-progress-pct="'+c.id+'"]');
+  if(fill){fill.style.width=pct+'%';const track=fill.parentElement;if(track)track.setAttribute('aria-valuenow',String(pct));}
+  if(label)label.textContent=count+'/'+c.lessonCount+' LESSONS COMPLETE';
+  if(percent)percent.textContent=pct+'%';
+ });
+}
+async function refreshAcademyProgress(session){
+ academyProgressCache={};
+ const {data,error}=await client.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id);
+ if(error)return;
+ (data||[]).forEach(row=>{academyProgressCache[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
+ applyAcademyProgressToCards();
+}
+function secureCourseLoadError(){
+ const main=$('#main-content');
+ if(main)main.innerHTML=courseSetupPage();
+}
+async function loadSecureCourse(session){
+ const request=++academyLoadVersion;
+ const filename=location.pathname.split('/').pop();
+ const course=courses.find(x=>x.url===filename);
+ if(!course){secureCourseLoadError();return;}
+ const main=$('#main-content');
+ if(main)main.innerHTML=courseLoadingPage();
+ const [lessonResult,quizResult,progressResult]=await Promise.all([
+  client.from('academy_lessons').select('lesson_id,lesson_order,title,content,practice').eq('course_id',course.id).order('lesson_order',{ascending:true}),
+  client.from('academy_quizzes').select('question,options,correct_index,explanation').eq('course_id',course.id).maybeSingle(),
+  client.from('academy_progress').select('completed_lessons').eq('user_id',session.user.id).eq('course_id',course.id).maybeSingle()
+ ]);
+ if(request!==academyLoadVersion)return;
+ if(lessonResult.error||quizResult.error||progressResult.error||!lessonResult.data?.length||!quizResult.data||lessonResult.data.length!==course.lessonCount){
+  secureCourseLoadError();return;
+ }
+ const validIds=new Set(lessonResult.data.map(x=>x.lesson_id));
+ const done=(Array.isArray(progressResult.data?.completed_lessons)?progressResult.data.completed_lessons:[]).filter(id=>validIds.has(id));
+ academyProgressCache[course.id]=done;
+ if(main){main.innerHTML=coursePage(course,lessonResult.data,quizResult.data,done);initSecureCourse(lessonResult.data,quizResult.data,session.user.id,done);}
 }
 function initLabs(){
  const data=[
@@ -433,6 +471,7 @@ function initZeroLabsAccounts(){
   list.innerHTML=events?.length?events.map(ev=>'<div class="zl-event"><strong>'+escapeHTML(names[ev.user_id]||'Member')+' · '+escapeHTML(ev.event_name)+'</strong>'+escapeHTML(ev.page_path||'')+'<br>'+escapeHTML(new Date(ev.created_at).toLocaleString())+'</div>').join(''):'<div class="zl-event">No authenticated activity has been recorded yet.</div>';
  }
  async function refreshSession(session){
+  academyLoadVersion++;
   if(!session?.user){
    authButton.textContent='SIGN IN';
    $id('zl-auth-fields').hidden=false;
@@ -441,17 +480,16 @@ function initZeroLabsAccounts(){
    $id('zl-signed-in-actions').hidden=true;
    $id('zl-admin-area').hidden=true;
    $id('zl-auth-name-wrap').hidden=mode!=='signup';
+   academyProgressCache={};
    if(page==='course'){
     const main=$('#main-content');
     if(main){main.innerHTML=courseAccessGate();bindCourseGate();}
-   }
+   }else if(page==='academy'||page==='home'){applyAcademyProgressToCards();}
    return;
   }
   authButton.textContent='ACCOUNT';
-  if(page==='course'){
-   const main=$('#main-content');
-   if(main){main.innerHTML=coursePage();initCourse();}
-  }
+  if(page==='course')await loadSecureCourse(session);
+  else if(page==='academy'||page==='home')await refreshAcademyProgress(session);
   $id('zl-auth-fields').hidden=true;
   $id('zl-auth-tabs').hidden=true;
   $id('zl-auth-submit-wrap').hidden=true;
@@ -471,7 +509,7 @@ function initZeroLabsAccounts(){
  async function start(){
   try{
    const sdk=await zlLoadSupabase();
-   client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
    const {data:{session}}=await client.auth.getSession();
    await refreshSession(session);
    client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>refreshSession(nextSession),0);});
