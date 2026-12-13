@@ -32,11 +32,11 @@ jobs:
           from pathlib import Path
           import re
           source = Path('premium.js').read_text(encoding='utf-8')
-          pattern = r"(?<!\\$)\\$\\([^)]*\\)\\.(?:forEach|map|filter|find|some|every|reduce)\\s*\\("
+          pattern = r"(?<!\$)\$\([^)]*\)\.(?:forEach|map|filter|find|some|every|reduce)\s*\("
           matches = list(re.finditer(pattern, source))
           if matches:
               for match in matches:
-                  line = source.count('\\n', 0, match.start()) + 1
+                  line = source.count('\n', 0, match.start()) + 1
                   print(f'Possible single-element selector used as a collection at premium.js:{line}')
               raise SystemExit(1)
           print('Collection operations use multi-element selectors.')
@@ -48,11 +48,11 @@ jobs:
           import re
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
-          routes = re.findall(r"url:'(course-[a-z0-9-]+\\.html)'", js)
+          routes = re.findall(r"url:'(course-[a-z0-9-]+\.html)'", js)
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\\d+'", sw):
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw):
               raise SystemExit('Service-worker cache version is missing.')
           academy = Path('academy.html').read_text(encoding='utf-8')
           if 'Explore six self-paced' in academy or 'Explore twelve self-paced' not in academy:
