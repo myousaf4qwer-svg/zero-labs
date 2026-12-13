@@ -380,7 +380,7 @@ function initZeroLabsAccounts(){
  document.head.appendChild(style);
  const panel=document.createElement('div');
  panel.id='zl-account-panel';
- panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div><div class="zl-auth-tabs"><button type="button" id="zl-auth-login">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup">CREATE ACCOUNT</button></div><div id="zl-auth-feedback" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / ACTIVITY</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup">CREATE ACCOUNT</button></div><div class="zl-auth-actions"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / ACTIVITY</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=msg=>$id('zl-auth-feedback').textContent=msg;
@@ -395,10 +395,11 @@ function initZeroLabsAccounts(){
   mode=next;
   $id('zl-account-title').textContent=next==='login'?'YOUR ACCOUNT.':'JOIN ZERO LABS.';
   $id('zl-auth-intro').textContent=next==='login'?'Sign in with your ZERO LABS member account.':'Create an account with an email address you control. Email confirmation may be required.';
-  $id('zl-auth-name').parentElement.style.display=next==='signup'?'block':'none';
+  $id('zl-auth-name-wrap').hidden=next!=='signup';
   $id('zl-auth-login').style.opacity=next==='login'?'1':'.55';
   $id('zl-auth-signup').style.opacity=next==='signup'?'1':'.55';
   $id('zl-auth-password').autocomplete=next==='login'?'current-password':'new-password';
+  $id('zl-auth-submit').textContent=next==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
   feedback('');
  }
  $id('zl-auth-login').addEventListener('click',()=>setMode('login'));
@@ -429,7 +430,7 @@ function initZeroLabsAccounts(){
    $id('zl-auth-tabs').hidden=false;
    $id('zl-signed-in-actions').hidden=true;
    $id('zl-admin-area').hidden=true;
-   $id('zl-auth-name').parentElement.style.display=mode==='signup'?'block':'none';
+   $id('zl-auth-name-wrap').hidden=mode!=='signup';
    return;
   }
   authButton.textContent='ACCOUNT';
@@ -464,7 +465,7 @@ function initZeroLabsAccounts(){
   const displayName=$id('zl-auth-name').value.trim();
   if(!email||!password){feedback('Enter your email and password.');return;}
   if(password.length<8){feedback('Use a password with at least 8 characters.');return;}
-  busy=true;$id('zl-auth-login').disabled=true;$id('zl-auth-signup').disabled=true;
+  busy=true;$id('zl-auth-submit').disabled=true;
   feedback('SECURELY CONNECTING…');
   try{
    let result;
@@ -479,10 +480,9 @@ function initZeroLabsAccounts(){
     if(result.data.session){await recordEvent(action==='signup'?'sign_up':'sign_in');await refreshSession(result.data.session);}
    }
   }catch(error){feedback(error.message||'Authentication failed.');}
-  finally{busy=false;$id('zl-auth-login').disabled=false;$id('zl-auth-signup').disabled=false;}
+  finally{busy=false;$id('zl-auth-submit').disabled=false;}
  }
- $id('zl-auth-login').addEventListener('click',()=>submitAuth('login'));
- $id('zl-auth-signup').addEventListener('click',()=>submitAuth('signup'));
+ $id('zl-auth-submit').addEventListener('click',()=>submitAuth(mode));
  $id('zl-auth-signout').addEventListener('click',async()=>{
   const {error}=await client.auth.signOut();
   if(error){feedback(error.message);return;}
