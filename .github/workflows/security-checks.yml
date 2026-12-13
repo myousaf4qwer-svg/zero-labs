@@ -54,7 +54,7 @@ jobs:
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v22'", sw):
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v23'", sw):
               raise SystemExit('Service-worker cache version must be v21 for the latest platform features.')
           missing_cached = [route for route in routes if f"'./{route}'" not in sw]
           if missing_cached:
@@ -376,7 +376,13 @@ jobs:
               'display:block!important;',
               'background:rgba(255,255,255,.62)!important;',
               'backdrop-filter:blur(22px) saturate(1.2)!important;',
-              'ZERO LABS / RedSec-inspired circuit atmosphere v22',
+              'ZERO LABS / Quiet Signal Field v23',
+              'zl-quiet-signal-glide',
+              'zl-quiet-contour-drift',
+              'opacity:.17!important;',
+              'background:rgba(255,255,255,.82)!important;',
+              'blur(12px) saturate(1.06)',
+              'ZERO LABS / Cascade repair v21',
               'zl-redsec-glow',
               'zl-redsec-circuit-flow',
               'mix-blend-mode:multiply',
@@ -394,7 +400,7 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Signature visual styling is missing: ' + ', '.join(missing))
-          if "const CACHE_NAME = 'zero-labs-shell-v22'" not in sw:
+          if "const CACHE_NAME = 'zero-labs-shell-v23'" not in sw:
               raise SystemExit('Service-worker cache version is not v22.')
           required_indexes = [
               'academy_certificates_course_id_idx',
@@ -409,8 +415,19 @@ jobs:
           home_html = Path('index.html').read_text(encoding='utf-8')
           academy_html = Path('academy.html').read_text(encoding='utf-8')
           for page, source in [('home', home_html), ('academy', academy_html)]:
-              if 'platform.css?v=22' not in source:
+              if 'platform.css?v=23' not in source:
                   raise SystemExit(f'{page} page is not pinned to the current visual stylesheet.')
+          from html.parser import HTMLParser
+          import re
+          version_errors = []
+          for page in Path('.').rglob('*.html'):
+              source = page.read_text(encoding='utf-8')
+              for href in re.findall(r'href=["\']([^"\']*platform\.css[^"\']*)["\']', source):
+                  if 'platform.css?v=23' not in href:
+                      version_errors.append(f'{page}: {href}')
+          if version_errors:
+              raise SystemExit('Pages using stale platform CSS: ' + '; '.join(version_errors))
+          print('All local pages use the v23 visual stylesheet.')
           print('Member signup diagnostics, confirmation resend, indexes and visual cache-busting verified.')
           PY
       - name: Verify service-worker shell assets exist

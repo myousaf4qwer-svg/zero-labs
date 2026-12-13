@@ -3565,3 +3565,141 @@ body:after{
   body:before,body:after,.feature-band:before{animation:none!important;will-change:auto}
 }
 @media print{body:before,body:after{display:none!important}}
+
+
+/* ZERO LABS / Quiet Signal Field v23
+   A distinct, restrained ambient identity: drifting signal contours and a single
+   soft horizon glow. The background stays behind every page, never over content. */
+:root{
+  --paper:#f5f6f4;
+  --paper-2:#ecefeb;
+  --ink:#111d2b;
+  --blue:#294bd0;
+  --blue-dark:#1c369f;
+  --lime:#d7ed78;
+  --muted:#596674;
+  --line:#d9dfdd;
+}
+html,body{background-color:#f5f6f4!important}
+body{
+  position:relative!important;
+  isolation:isolate!important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(41,75,208,.035),transparent 54%),
+    linear-gradient(180deg,#f7f8f5 0%,#f2f5f3 58%,#f6f7f4 100%)!important;
+  background-attachment:scroll!important;
+}
+/* One calm moving light source, like a distant signal under a clean glass surface. */
+body:before{
+  content:""!important;
+  display:block!important;
+  position:fixed!important;
+  inset:-22%!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  opacity:.48!important;
+  background:
+    radial-gradient(ellipse 34% 38% at 18% 18%,rgba(47,83,214,.16),transparent 72%),
+    radial-gradient(ellipse 30% 34% at 82% 26%,rgba(194,221,103,.16),transparent 72%),
+    radial-gradient(ellipse 42% 32% at 52% 92%,rgba(59,137,158,.075),transparent 76%)!important;
+  filter:blur(48px)!important;
+  transform:translate3d(0,0,0)!important;
+  animation:zl-quiet-signal-glide 52s ease-in-out infinite alternate!important;
+  will-change:transform;
+}
+/* Fine topographic contours replace the previous busy circuit pattern. */
+body:after{
+  content:""!important;
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  opacity:.17!important;
+  background-image:
+    repeating-radial-gradient(ellipse at 83% 21%,transparent 0 48px,rgba(36,65,111,.075) 49px 50px,transparent 51px 88px),
+    linear-gradient(90deg,rgba(28,50,82,.022) 1px,transparent 1px),
+    linear-gradient(rgba(28,50,82,.022) 1px,transparent 1px)!important;
+  background-size:100% 100%,72px 72px,72px 72px!important;
+  background-position:0 0,0 0,0 0!important;
+  mask-image:linear-gradient(115deg,transparent 0%,rgba(0,0,0,.72) 44%,rgba(0,0,0,.48) 76%,transparent 100%)!important;
+  animation:zl-quiet-contour-drift 92s linear infinite!important;
+  mix-blend-mode:multiply;
+}
+#app{
+  position:relative!important;
+  z-index:1!important;
+  isolation:isolate!important;
+  background:transparent!important;
+}
+/* Give the header and content panels a soft glass finish, not an opaque haze. */
+.site-header{
+  background:rgba(248,249,246,.84)!important;
+  border-bottom:1px solid rgba(255,255,255,.9)!important;
+  box-shadow:0 8px 28px rgba(20,36,66,.045),inset 0 1px rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.12)!important;
+  backdrop-filter:blur(18px) saturate(1.12)!important;
+}
+.nav.open{background:rgba(248,249,246,.94)!important}
+.card,.tool,.form-panel,.lesson,.quiz,.check-item,.academy-course-card{
+  background:rgba(255,255,255,.82)!important;
+  border-color:rgba(214,222,225,.9)!important;
+  box-shadow:0 8px 26px rgba(20,36,66,.045),inset 0 1px rgba(255,255,255,.94)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.06)!important;
+  backdrop-filter:blur(12px) saturate(1.06)!important;
+}
+.card:hover,.tool:hover,.academy-course-card:hover{
+  background:rgba(255,255,255,.94)!important;
+  border-color:rgba(83,111,192,.34)!important;
+  box-shadow:0 13px 34px rgba(25,46,88,.075),inset 0 1px rgba(255,255,255,.98)!important;
+}
+.academy-premium-tier .academy-premium-card{
+  background:rgba(24,37,55,.94)!important;
+  border-color:rgba(174,197,221,.20)!important;
+  box-shadow:0 12px 32px rgba(3,11,24,.16),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.feature-band{
+  background:linear-gradient(122deg,#142237 0%,#1a2d43 68%,#142237 100%)!important;
+  border-color:rgba(44,68,101,.28)!important;
+}
+.feature-band:before{
+  opacity:.07!important;
+  background-image:linear-gradient(110deg,transparent 28%,rgba(215,237,120,.35) 50%,transparent 72%)!important;
+  background-size:220% 100%!important;
+  animation:zl-feature-signal-sweep 16s ease-in-out infinite!important;
+}
+.site-header:after{
+  background:linear-gradient(90deg,transparent,rgba(41,75,208,.15) 32%,rgba(215,237,120,.32) 54%,transparent)!important;
+}
+#zl-search-box{
+  background:rgba(248,249,246,.96)!important;
+  border-color:rgba(255,255,255,.92)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.08)!important;
+  backdrop-filter:blur(22px) saturate(1.08)!important;
+}
+@keyframes zl-quiet-signal-glide{
+  0%{transform:translate3d(-1.2%,-.7%,0) scale(.98)}
+  50%{transform:translate3d(.8%,.6%,0) scale(1.015)}
+  100%{transform:translate3d(1.5%,1%,0) scale(1.03)}
+}
+@keyframes zl-quiet-contour-drift{
+  from{background-position:0 0,0 0,0 0}
+  to{background-position:54px 34px,18px 18px,-18px 18px}
+}
+@keyframes zl-feature-signal-sweep{
+  0%,62%{background-position:100% 0}
+  100%{background-position:-100% 0}
+}
+@media(max-width:760px){
+  body:before{inset:-28%!important;opacity:.40!important;filter:blur(42px)!important}
+  body:after{opacity:.10!important;background-size:100% 100%,56px 56px,56px 56px!important}
+  .site-header{-webkit-backdrop-filter:blur(15px) saturate(1.08)!important;backdrop-filter:blur(15px) saturate(1.08)!important}
+  .card,.tool,.form-panel,.lesson,.quiz,.check-item,.academy-course-card{
+    -webkit-backdrop-filter:blur(9px) saturate(1.03)!important;
+    backdrop-filter:blur(9px) saturate(1.03)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,body:after,.feature-band:before{animation:none!important;will-change:auto}
+}
+@media print{body:before,body:after{display:none!important}}
