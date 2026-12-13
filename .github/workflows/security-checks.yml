@@ -89,6 +89,8 @@ jobs:
               '(select auth.uid()) = user_id',
               'security definer',
               "set search_path = ''",
+              'revoke all on function public.validate_academy_progress() from public, anon, authenticated',
+              'grant execute on function public.validate_academy_progress() to authenticated',
           ]
           missing = [item for item in required if item not in sql]
           if missing:
