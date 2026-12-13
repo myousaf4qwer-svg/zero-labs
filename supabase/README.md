@@ -5,10 +5,10 @@ The Academy front end is hosted on GitHub Pages. Supabase Auth provides member s
 ## Live project status
 
 The production Supabase project currently contains:
-- 22 Academy tracks: 3 beginner, 3 intermediate, 8 advanced, 4 standard expert and 4 paid expert masterclasses
-- 128 private lessons
-- 166 assessment questions and 166 private answer keys
-- 4 premium masterclasses with PKR catalogue prices and database-enforced account entitlements
+- 30 Academy tracks: 3 beginner, 3 intermediate, 8 advanced, 4 standard expert and 12 paid expert masterclasses
+- 192 private lessons
+- 246 assessment questions and 246 private answer keys
+- 12 premium masterclasses with PKR catalogue prices and database-enforced account entitlements
 - Account-owned lesson progress and quiz-attempt tables
 - Row Level Security on every exposed Academy table
 - Server-side grading with a 70% pass threshold
@@ -17,13 +17,13 @@ The new advanced/expert track material and assessment data were inserted directl
 
 ## Premium masterclasses
 
-Four additional expert programmes are available as paid masterclasses:
+Twelve expert programmes are available as paid masterclasses:
 - Adversary Emulation & Purple Team Command — PKR 7,500
 - Cloud Resilience & Incident Command — PKR 8,500
 - Secure AI Product Assurance — PKR 9,500
 - Executive Security Leadership & Board Strategy — PKR 8,500
 
-Each includes eight lessons and ten assessment questions. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
+Each includes eight lessons and ten assessment questions. The eight added ethical hacking masterclasses cover web applications, network segmentation, Active Directory, cloud assessment, red-team operations, wireless security, API security and reverse engineering. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
 
 ## Expanded specialist curriculum
 
