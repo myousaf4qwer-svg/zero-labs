@@ -606,3 +606,45 @@ body{background-color:var(--paper)}
  .card:hover,.button:hover,.nav-cta:hover,.button-outline:hover{transform:none!important}
  .card:before{display:none}
 }
+
+
+/* ZERO LABS / finish pass — restrained enterprise-grade interaction */
+:root{--zl-ease:cubic-bezier(.2,.75,.25,1)}
+.topline{animation-duration:26s}
+.site-header{transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease}
+.site-header:after{opacity:.48;animation-duration:24s}
+.site-ambient:before{opacity:.16;animation-duration:68s}
+.ambient-orb{opacity:.115;filter:blur(88px)}
+.ambient-orb.blue{animation-duration:46s}
+.ambient-orb.lime{animation-duration:52s}
+.ambient-orb.cyan{animation-duration:58s}
+.hero:before{animation-duration:24s}
+.hero:after{animation-duration:76s}
+.card{transition:transform .32s var(--zl-ease),border-color .28s ease,background-color .28s ease,box-shadow .32s ease}
+.card:hover{transform:perspective(1200px) translateY(-3px) rotateX(calc(var(--tilt-y)*.45)) rotateY(calc(var(--tilt-x)*.45));box-shadow:0 14px 34px rgba(24,45,99,.085),0 2px 8px rgba(16,27,43,.035)}
+.card:before{background:radial-gradient(320px circle at var(--spot-x) var(--spot-y),rgba(77,111,245,.105),transparent 70%),linear-gradient(125deg,rgba(255,255,255,.38),transparent 44%);transition:opacity .3s ease}
+.button,.button-outline,.nav-cta,.zl-control,.menu-toggle{transition:transform .24s var(--zl-ease),box-shadow .24s ease,background-color .24s ease,border-color .24s ease,color .24s ease}
+.button:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(35,72,216,.16)}
+.button-outline:hover,.zl-control:hover,.menu-toggle:hover{transform:translateY(-1px)}
+.nav a{transition:color .2s ease,transform .2s ease}
+.footer-links a,.footer-contact a{position:relative;width:fit-content;max-width:100%}
+.footer-links a:after,.footer-contact a:after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .24s ease}
+.footer-links a:hover:after,.footer-contact a:hover:after{transform:scaleX(1)}
+#zl-search-panel.open #zl-search-box{animation:zl-panel-enter .24s var(--zl-ease) both}
+#zl-progress{height:2px;transition:width .12s linear}
+.progress-fill{transition:width .38s var(--zl-ease)}
+@keyframes zl-panel-enter{from{opacity:0;transform:translateY(-10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:720px){
+ .ambient-orb{opacity:.075;filter:blur(54px)}
+ .site-ambient:before{opacity:.1}
+ .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(24,45,99,.07)}
+ .footer-links a:after,.footer-contact a:after{display:none}
+}
+@media(hover:none),(pointer:coarse){
+ .card:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .topline,.site-header:after,.site-ambient:before,.ambient-orb,.hero:before,.hero:after,#zl-search-panel.open #zl-search-box{animation:none!important}
+ .footer-links a:after,.footer-contact a:after{transition:none!important}
+ .card:hover,.button:hover,.nav-cta:hover,.button-outline:hover,.zl-control:hover,.menu-toggle:hover{transform:none!important}
+}
