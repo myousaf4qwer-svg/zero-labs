@@ -6,7 +6,7 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 ## Experience
 
-- **Academy:** twelve structured learning tracks from beginner to expert. Signed-in members can open protected lesson content, complete graded multi-question assessments and track lesson progress across devices.
+- **Academy:** eighteen structured learning tracks from beginner to expert. Signed-in members can open protected lesson content, complete graded multi-question assessments and track lesson progress across devices.
 - **Assessment integrity:** question prompts and options are available only to authenticated members. Correct answers and grading logic are stored in a private database schema; the database calculates scores and saves each member's attempts. The pass mark is 70%.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
 - **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
