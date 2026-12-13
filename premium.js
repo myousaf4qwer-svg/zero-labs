@@ -471,7 +471,29 @@ function initGlobal(){
  if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in-view');io.unobserve(x.target);}}),{threshold:.08});
   $$('.reveal').forEach(x=>io.observe(x));
- }else{$$('.reveal').forEach(x=>x.classList.add('in-view'));}
+ }else{$('.reveal').forEach(x=>x.classList.add('in-view'));}
+ const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(finePointer&&!reducedMotion){
+  $('.card').forEach(card=>{
+   card.addEventListener('pointermove',event=>{
+    const rect=card.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const x=(event.clientX-rect.left)/rect.width;
+    const y=(event.clientY-rect.top)/rect.height;
+    card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
+    card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
+    card.style.setProperty('--tilt-x',((x-.5)*1.25).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-y',((.5-y)*1.25).toFixed(2)+'deg');
+   },{passive:true});
+   card.addEventListener('pointerleave',()=>{
+    card.style.setProperty('--spot-x','50%');
+    card.style.setProperty('--spot-y','50%');
+    card.style.setProperty('--tilt-x','0deg');
+    card.style.setProperty('--tilt-y','0deg');
+   },{passive:true});
+  });
+ }
 }
 shell();initGlobal();initSearch();
 if(page==='checkup')initCheckup();
