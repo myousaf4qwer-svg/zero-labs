@@ -109,10 +109,11 @@ alter table public.academy_lessons enable row level security;
 alter table public.academy_quizzes enable row level security;
 alter table public.academy_progress enable row level security;
 
-revoke all on table public.academy_courses from anon, authenticated;
-revoke all on table public.academy_lessons from anon, authenticated;
-revoke all on table public.academy_quizzes from anon, authenticated;
-revoke all on table public.academy_progress from anon, authenticated;
+grant usage on schema public to authenticated;
+revoke all on table public.academy_courses from public, anon, authenticated;
+revoke all on table public.academy_lessons from public, anon, authenticated;
+revoke all on table public.academy_quizzes from public, anon, authenticated;
+revoke all on table public.academy_progress from public, anon, authenticated;
 
 grant select on table public.academy_lessons, public.academy_quizzes to authenticated;
 grant select, insert, update on table public.academy_progress to authenticated;
@@ -121,25 +122,39 @@ drop policy if exists academy_lessons_member_read on public.academy_lessons;
 create policy academy_lessons_member_read
   on public.academy_lessons
   for select to authenticated
-  using (true);
+  using (
+    (select auth.uid()) is not null
+    and ((select auth.jwt())->>'is_anonymous') is distinct from 'true'
+  );
 
 drop policy if exists academy_quizzes_member_read on public.academy_quizzes;
 create policy academy_quizzes_member_read
   on public.academy_quizzes
   for select to authenticated
-  using (true);
+  using (
+    (select auth.uid()) is not null
+    and ((select auth.jwt())->>'is_anonymous') is distinct from 'true'
+  );
 
 drop policy if exists academy_progress_read_own on public.academy_progress;
 create policy academy_progress_read_own
   on public.academy_progress
   for select to authenticated
-  using ((select auth.uid()) = user_id);
+  using (
+    (select auth.uid()) is not null
+    and ((select auth.jwt())->>'is_anonymous') is distinct from 'true'
+    and (select auth.uid()) = user_id
+  );
 
 drop policy if exists academy_progress_insert_own on public.academy_progress;
 create policy academy_progress_insert_own
   on public.academy_progress
   for insert to authenticated
-  with check ((select auth.uid()) = user_id);
+  with check (
+    (select auth.uid()) is not null
+    and ((select auth.jwt())->>'is_anonymous') is distinct from 'true'
+    and (select auth.uid()) = user_id
+  );
 
 drop policy if exists academy_progress_update_own on public.academy_progress;
 create policy academy_progress_update_own
