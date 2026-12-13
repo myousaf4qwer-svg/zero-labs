@@ -351,6 +351,7 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
+          import re
           js = Path('premium.js').read_text(encoding='utf-8')
           css = Path('platform.css').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
