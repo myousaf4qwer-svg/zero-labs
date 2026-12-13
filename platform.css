@@ -466,3 +466,32 @@ body{background-color:var(--paper)}
  #zl-account-panel,#zl-account-card,#zl-account-card button{transition:none!important}
  .academy-member-layout>div:first-child:after{display:none}
 }
+
+
+/* ZERO LABS / advanced Academy assessment system */
+.academy-tier{position:relative}
+.academy-tier+.academy-tier{border-top:1px solid rgba(20,34,58,.13);padding-top:58px}
+.academy-tier .section-head{margin-bottom:28px}
+.assessment-panel{margin-top:42px;padding:clamp(20px,4vw,42px);background:#101a2b;color:#f7f5ef;border-radius:4px;box-shadow:0 22px 60px rgba(12,23,45,.13)}
+.assessment-topline{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.assessment-topline h3{font-size:clamp(24px,3vw,36px);margin:8px 0 0;color:#fff}
+.assessment-standard{border:1px solid rgba(215,241,106,.42);padding:10px 13px;color:#d7f16a;font-size:10px;line-height:1.7;letter-spacing:.12em;text-align:right}
+.assessment-intro{max-width:760px;color:#c4cedd;font-size:14px;line-height:1.8;margin:18px 0}
+.assessment-last{padding:12px 15px;border:1px solid rgba(255,255,255,.13);color:#d7f16a;font-size:10px;letter-spacing:.12em}
+.assessment-questions{display:grid;gap:14px;margin:22px 0}
+.assessment-question{padding:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:3px}
+.assessment-question h4{font-size:17px;line-height:1.5;color:#fff;margin:10px 0 16px}
+.assessment-question .eyebrow{color:#aab7cc}
+.assessment-question .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.assessment-question .quiz-options button{min-height:48px;text-align:left;line-height:1.5;color:#e5eaf2;background:#1a2940;border:1px solid #35445d;padding:12px 14px;font-size:12px;transition:background .2s,border-color .2s,transform .2s}
+.assessment-question .quiz-options button:hover:not(:disabled){border-color:#d7f16a;transform:translateY(-1px)}
+.assessment-question .quiz-options button.is-selected{border-color:#d7f16a;background:#263b50;color:#fff;box-shadow:inset 3px 0 #d7f16a}
+.assessment-question .quiz-options button:disabled{opacity:.82;cursor:default}
+.assessment-explanation{margin:14px 0 0;padding:12px 14px;border-left:2px solid #e7b85c;background:rgba(231,184,92,.09);color:#f1dfbd;font-size:12px;line-height:1.75}
+.assessment-explanation.is-correct{border-color:#d7f16a;background:rgba(215,241,106,.08);color:#eaf3c7}
+.assessment-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.assessment-actions>span{margin-right:auto;color:#c5d0df;font-size:10px;letter-spacing:.13em}
+.assessment-actions button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.assessment-result{min-height:24px;margin-top:16px;color:#d7f16a;font-size:13px;line-height:1.7}
+@media(max-width:700px){.assessment-question .quiz-options{grid-template-columns:1fr}.assessment-topline{display:block}.assessment-standard{display:inline-block;margin-top:16px;text-align:left}}
+@media(prefers-reduced-motion:reduce){.assessment-question .quiz-options button{transition:none}}
