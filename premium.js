@@ -335,4 +335,164 @@ if(page==='contact')initContact();
 if('serviceWorker' in navigator && location.protocol==='https:'){
  navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
 }
+
+/* ZERO LABS / Supabase authentication and privacy-conscious activity */
+const ZL_SUPABASE_URL = 'https://zzteqqeidiznjvjvpimy.supabase.co';
+const ZL_SUPABASE_KEY = 'sb_publishable_s5Z--XxipIBvHpK38bWH1w_LBkQlGAw';
+function zlLoadSupabase(){
+ return new Promise((resolve,reject)=>{
+  if(window.supabase?.createClient){resolve(window.supabase);return;}
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  script.async=true;
+  script.onload=()=>window.supabase?.createClient?resolve(window.supabase):reject(new Error('Supabase SDK did not load.'));
+  script.onerror=()=>reject(new Error('Could not load the authentication library. Check your internet connection.'));
+  document.head.appendChild(script);
+ });
+}
+function initZeroLabsAccounts(){
+ const header=$('.header-actions');
+ if(!header)return;
+ const authButton=document.createElement('button');
+ authButton.type='button';authButton.className='zl-control';authButton.id='zl-account-open';authButton.textContent='SIGN IN';
+ header.insertBefore(authButton,header.querySelector('.nav-cta'));
+ const style=document.createElement('style');
+ style.textContent=`
+ #zl-account-panel{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,17,29,.76);backdrop-filter:blur(8px)}
+ #zl-account-panel.open{display:flex}
+ #zl-account-card{width:min(620px,100%);max-height:86vh;overflow:auto;background:#f5f4ef;border:1px solid #d8d9d5;padding:clamp(22px,5vw,38px);box-shadow:0 25px 90px #0005;color:#171a20}
+ #zl-account-card h2{font-size:clamp(30px,6vw,48px);letter-spacing:-.07em;line-height:1;margin:14px 0}
+ #zl-account-card p{font-size:13px;line-height:1.8;color:#586372}
+ #zl-account-card label{display:block;font:10px monospace;letter-spacing:.08em;margin:15px 0 6px;color:#4b5868}
+ #zl-account-card input{width:100%;padding:13px;border:1px solid #d2d5d5;background:#fff;font:14px system-ui;color:#171a20}
+ #zl-account-card button{min-height:43px;padding:11px 15px;border:1px solid #2348d8;background:#2348d8;color:white;font:10px monospace;letter-spacing:.05em;cursor:pointer}
+ #zl-account-card button.secondary{background:transparent;color:#2348d8}
+ #zl-account-card button:disabled{opacity:.55;cursor:wait}
+ .zl-auth-tabs,.zl-auth-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+ #zl-auth-feedback{min-height:24px;margin-top:13px;font:11px/1.7 monospace;color:#2348d8;overflow-wrap:anywhere}
+ #zl-auth-close{float:right;background:transparent!important;color:#171a20!important;border-color:#c9cece!important}
+ #zl-admin-area{margin-top:22px;border-top:1px solid #d5d8d5;padding-top:18px}
+ #zl-admin-events{display:grid;gap:8px;margin-top:12px}
+ .zl-event{padding:12px;border:1px solid #d8d9d5;background:#fff;font:11px/1.7 monospace;overflow-wrap:anywhere}
+ .zl-event strong{display:block;color:#2348d8}
+ @media(max-width:720px){#zl-account-open{font-size:9px;padding:8px}}
+ `;
+ document.head.appendChild(style);
+ const panel=document.createElement('div');
+ panel.id='zl-account-panel';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div><div class="zl-auth-tabs"><button type="button" id="zl-auth-login">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup">CREATE ACCOUNT</button></div><div id="zl-auth-feedback" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / ACTIVITY</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ document.body.appendChild(panel);
+ const $id=id=>document.getElementById(id);
+ const feedback=msg=>$id('zl-auth-feedback').textContent=msg;
+ let client=null,mode='login',busy=false;
+ const open=()=>{panel.classList.add('open');$id('zl-auth-email').focus();};
+ const close=()=>panel.classList.remove('open');
+ authButton.addEventListener('click',open);
+ $id('zl-auth-close').addEventListener('click',close);
+ panel.addEventListener('click',e=>{if(e.target===panel)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ function setMode(next){
+  mode=next;
+  $id('zl-account-title').textContent=next==='login'?'YOUR ACCOUNT.':'JOIN ZERO LABS.';
+  $id('zl-auth-intro').textContent=next==='login'?'Sign in with your ZERO LABS member account.':'Create an account with an email address you control. Email confirmation may be required.';
+  $id('zl-auth-name').parentElement.style.display=next==='signup'?'block':'none';
+  $id('zl-auth-login').style.opacity=next==='login'?'1':'.55';
+  $id('zl-auth-signup').style.opacity=next==='signup'?'1':'.55';
+  $id('zl-auth-password').autocomplete=next==='login'?'current-password':'new-password';
+  feedback('');
+ }
+ $id('zl-auth-login').addEventListener('click',()=>setMode('login'));
+ $id('zl-auth-signup').addEventListener('click',()=>setMode('signup'));
+ async function recordEvent(eventName){
+  if(!client)return;
+  const {data:{session}}=await client.auth.getSession();
+  if(!session?.user)return;
+  await client.from('activity_events').insert({user_id:session.user.id,event_name:eventName,page_path:location.pathname.slice(0,240)});
+ }
+ async function loadAdminEvents(){
+  const list=$id('zl-admin-events');
+  list.innerHTML='<div class="zl-event">Loading activity…</div>';
+  const {data:events,error}=await client.from('activity_events').select('id,user_id,event_name,page_path,created_at').order('created_at',{ascending:false}).limit(100);
+  if(error){list.textContent='Could not load activity: '+error.message;return;}
+  const ids=[...new Set((events||[]).map(x=>x.user_id))];
+  let names={};
+  if(ids.length){
+   const {data:profiles}=await client.from('profiles').select('id,display_name').in('id',ids);
+   (profiles||[]).forEach(p=>names[p.id]=p.display_name||p.id);
+  }
+  list.innerHTML=events?.length?events.map(ev=>'<div class="zl-event"><strong>'+escapeHTML(names[ev.user_id]||'Member')+' · '+escapeHTML(ev.event_name)+'</strong>'+escapeHTML(ev.page_path||'')+'<br>'+escapeHTML(new Date(ev.created_at).toLocaleString())+'</div>').join(''):'<div class="zl-event">No authenticated activity has been recorded yet.</div>';
+ }
+ async function refreshSession(session){
+  if(!session?.user){
+   authButton.textContent='SIGN IN';
+   $id('zl-auth-fields').hidden=false;
+   $id('zl-auth-tabs').hidden=false;
+   $id('zl-signed-in-actions').hidden=true;
+   $id('zl-admin-area').hidden=true;
+   $id('zl-auth-name').parentElement.style.display=mode==='signup'?'block':'none';
+   return;
+  }
+  authButton.textContent='ACCOUNT';
+  $id('zl-auth-fields').hidden=true;
+  $id('zl-auth-tabs').hidden=true;
+  $id('zl-signed-in-actions').hidden=false;
+  $id('zl-account-title').textContent='ACCESS ACTIVE.';
+  $id('zl-auth-intro').textContent='Signed in as '+session.user.email+'.';
+  const {data:profile}=await client.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();
+  if(profile?.role==='admin'){
+   $id('zl-admin-area').hidden=false;
+   await loadAdminEvents();
+  }else{$id('zl-admin-area').hidden=true;}
+  if(!sessionStorage.getItem('zl_page_event_'+location.pathname)){
+   sessionStorage.setItem('zl_page_event_'+location.pathname,'1');
+   await recordEvent('page_view');
+  }
+ }
+ async function start(){
+  try{
+   const sdk=await zlLoadSupabase();
+   client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const {data:{session}}=await client.auth.getSession();
+   await refreshSession(session);
+   client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>refreshSession(nextSession),0);});
+  }catch(error){authButton.textContent='ACCOUNT UNAVAILABLE';authButton.title=error.message;}
+ }
+ async function submitAuth(action){
+  if(busy||!client)return;
+  const email=$id('zl-auth-email').value.trim();
+  const password=$id('zl-auth-password').value;
+  const displayName=$id('zl-auth-name').value.trim();
+  if(!email||!password){feedback('Enter your email and password.');return;}
+  if(password.length<8){feedback('Use a password with at least 8 characters.');return;}
+  busy=true;$id('zl-auth-login').disabled=true;$id('zl-auth-signup').disabled=true;
+  feedback('SECURELY CONNECTING…');
+  try{
+   let result;
+   if(action==='signup'){
+    result=await client.auth.signUp({email,password,options:{data:{display_name:displayName}}});
+   }else{result=await client.auth.signInWithPassword({email,password});}
+   if(result.error)throw result.error;
+   if(action==='signup'&&!result.data.session){
+    feedback('Account created. Check your inbox for the confirmation email before signing in.');
+   }else{
+    feedback(action==='signup'?'Account created. You are signed in.':'Signed in successfully.');
+    if(result.data.session){await recordEvent(action==='signup'?'sign_up':'sign_in');await refreshSession(result.data.session);}
+   }
+  }catch(error){feedback(error.message||'Authentication failed.');}
+  finally{busy=false;$id('zl-auth-login').disabled=false;$id('zl-auth-signup').disabled=false;}
+ }
+ $id('zl-auth-login').addEventListener('click',()=>submitAuth('login'));
+ $id('zl-auth-signup').addEventListener('click',()=>submitAuth('signup'));
+ $id('zl-auth-signout').addEventListener('click',async()=>{
+  const {error}=await client.auth.signOut();
+  if(error){feedback(error.message);return;}
+  feedback('You have signed out.');
+  await refreshSession(null);
+ });
+ $id('zl-refresh-events').addEventListener('click',loadAdminEvents);
+ setMode('login');
+ start();
+}
+initZeroLabsAccounts();
+
 })();
