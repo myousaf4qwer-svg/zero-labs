@@ -106,7 +106,7 @@ jobs:
           import re
 
           source = Path('service-worker.js').read_text(encoding='utf-8')
-          match = re.search(r'const CORE_ASSETS = \\[(.*?)\\];', source, re.S)
+          match = re.search(r'const CORE_ASSETS = \[(.*?)\];', source, re.S)
           if not match:
               raise SystemExit('Could not locate service-worker core asset list.')
           assets = re.findall(r"'([^']+)'", match.group(1))
