@@ -4794,3 +4794,89 @@ body[data-page="academy"] .academy-course-card .progress-meta{font-size:10.5px}
   .card:hover,.button:hover,.button-outline:hover,.nav-cta:hover{transform:none!important}
 }
 
+/* ZERO LABS / Signal Lightfield — site-wide interactive brand effect */
+:root{
+  --zl-signal-blue:rgba(55,91,220,.15);
+  --zl-signal-lime:rgba(215,241,106,.12);
+}
+.card,.tool,.assessment-question{
+  --spot-x:50%;
+  --spot-y:50%;
+}
+.card:before{
+  background:
+    radial-gradient(340px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(76,112,235,.15),transparent 70%),
+    linear-gradient(125deg,rgba(255,255,255,.42),transparent 46%);
+}
+.tool,.assessment-question{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.tool:before,.assessment-question:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:0;
+  background:
+    radial-gradient(320px circle at var(--spot-x,50%) var(--spot-y,50%),var(--zl-signal-blue),transparent 72%),
+    linear-gradient(118deg,rgba(255,255,255,.16),transparent 52%);
+  transition:opacity .28s ease;
+}
+.tool>* ,.assessment-question>*{
+  position:relative;
+  z-index:1;
+}
+.tool:hover:before,.tool:focus-within:before,
+.assessment-question:hover:before,.assessment-question:focus-within:before{
+  opacity:1;
+}
+.card:hover{
+  box-shadow:0 16px 38px rgba(21,43,94,.095),0 0 0 1px rgba(55,91,220,.06);
+}
+.tool:hover,.assessment-question:hover{
+  border-color:rgba(50,82,170,.38);
+  box-shadow:0 12px 30px rgba(18,38,83,.075);
+}
+:where(.section,.page-hero) .section-head .eyebrow{
+  position:relative;
+}
+:where(.section,.page-hero) .section-head .eyebrow:after{
+  background:linear-gradient(90deg,var(--blue),rgba(215,241,106,.7),transparent);
+  background-size:180% 100%;
+  animation:zl-signal-rule 8s ease-in-out infinite;
+}
+.section{
+  border-top-color:rgba(48,67,104,.14);
+}
+.site-header{
+  box-shadow:0 7px 28px rgba(15,28,52,.045),inset 0 -1px rgba(255,255,255,.7);
+}
+.topline{
+  background-size:240% 100%;
+  animation:zl-accent-flow 22s linear infinite;
+}
+#zl-progress{
+  box-shadow:0 0 12px rgba(38,73,216,.28);
+}
+@keyframes zl-signal-rule{
+  0%,100%{background-position:0 0;opacity:.5}
+  50%{background-position:100% 0;opacity:.95}
+}
+@media(max-width:760px){
+  .tool:hover,.assessment-question:hover{box-shadow:none}
+  .tool:before,.assessment-question:before{display:none}
+}
+@media(hover:none),(pointer:coarse){
+  .tool:before,.assessment-question:before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .topline,.section-head .eyebrow:after{animation:none!important}
+  .card:before,.tool:before,.assessment-question:before{transition:none!important}
+}
+@media print{
+  .tool:before,.assessment-question:before{display:none!important}
+}
+
