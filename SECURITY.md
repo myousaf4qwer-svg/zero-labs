@@ -29,3 +29,12 @@ Academy lesson content and assessment prompts are available only to authenticate
 Internal admin checks run through a non-exposed database schema. Internal trigger functions are not granted as public client RPC endpoints. Public GitHub Pages files must not contain private lesson content, quiz answer keys, service-role keys, database passwords, or other privileged secrets. The browser may contain the Supabase publishable key, which is intended for public clients and must always be combined with restrictive RLS.
 
 Do not submit secrets or sensitive personal information through public contact channels. This policy does not grant permission to test any system.
+
+
+## Additional database and hosting hardening
+
+On 2026-12-13, excessive table-level privileges were removed from `public.profiles` and `public.activity_events`. Browser roles no longer have `TRUNCATE`, `REFERENCES`, `TRIGGER` or `MAINTAIN` privileges on those tables. Authenticated members retain only the required profile/activity reads and activity-event inserts, with row access still controlled by RLS. PostgreSQL default table privileges for future objects created by `postgres` in the `public` schema were tightened so `anon` and `authenticated` do not receive broad table privileges automatically. See `supabase/revoke_profile_activity_excess_privileges.sql`.
+
+The frontend also pins the Supabase JavaScript browser SDK to a specific release instead of following the moving major-version CDN alias. Dynamic administrative values inserted into HTML attributes are escaped before insertion.
+
+**Hosting limitation:** this site is deployed on GitHub Pages. The repository can set supported HTML meta policies, but GitHub Pages does not provide a repository setting for arbitrary HTTP response security headers. In particular, meta CSP cannot supply `frame-ancestors`, HSTS or `X-Content-Type-Options`. Those response headers require a host or proxy that supports them. Do not treat a meta tag as a substitute for those response headers.

@@ -4106,3 +4106,18 @@ html[dir="rtl"] .premium-price-row strong{direction:ltr}
 html[dir="rtl"] .hero-ctas{justify-content:flex-start}
 html[dir="rtl"] .footer-bottom{direction:rtl}
 @media(max-width:760px){html[dir="rtl"] .site-header{direction:rtl}html[dir="rtl"] .hero-aside{padding-right:16px}}
+
+
+/* Homepage cards are full-link surfaces. Keep the copy clean and reserve emphasis for the CTA. */
+body[data-page="home"] a.card,
+body[data-page="home"] a.card *{
+  text-decoration:none!important;
+}
+body[data-page="home"] a.card .more{
+  text-decoration:none!important;
+  border-bottom:1px solid transparent;
+  padding-bottom:3px;
+}
+body[data-page="home"] a.card:hover .more{
+  border-bottom-color:rgba(36,71,189,.38);
+}

@@ -1280,8 +1280,9 @@ function zlLoadSupabase(){
  return new Promise((resolve,reject)=>{
   if(window.supabase?.createClient){resolve(window.supabase);return;}
   const script=document.createElement('script');
-  script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+  script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js';
   script.async=true;
+  script.referrerPolicy='no-referrer';
   script.onload=()=>window.supabase?.createClient?resolve(window.supabase):reject(new Error('Supabase SDK did not load.'));
   script.onerror=()=>reject(new Error('Could not load the authentication library. Check your internet connection.'));
   document.head.appendChild(script);
@@ -1438,8 +1439,9 @@ function initZeroLabsAccounts(){
   if(error){list.textContent='Could not load purchase requests. Check founder permissions.';return;}
   if(!requests?.length){list.innerHTML='<div class="zl-event">No premium enrolment requests yet.</div>';return;}
   list.innerHTML=requests.map(row=>{
+   const requestId=escapeHTML(row.request_id);
    const date=row.requested_at?new Date(row.requested_at).toLocaleString():'';
-   const action=row.status==='pending'?'<label for="zl-ref-'+row.request_id+'">VERIFIED PAYMENT REFERENCE</label><input id="zl-ref-'+row.request_id+'" maxlength="120" autocomplete="off" placeholder="Enter transfer reference after verification"><div class="zl-purchase-actions"><button type="button" data-approve-purchase="'+row.request_id+'">VERIFY & UNLOCK</button><input id="zl-reason-'+row.request_id+'" maxlength="500" placeholder="Rejection reason"><button type="button" class="zl-reject" data-reject-purchase="'+row.request_id+'">REJECT</button></div>':'<div class="form-note">REVIEW / '+escapeHTML(row.status.toUpperCase())+(row.payment_reference?' · REF '+escapeHTML(row.payment_reference):'')+(row.review_note?' · '+escapeHTML(row.review_note):'')+'</div>';
+   const action=row.status==='pending'?'<label for="zl-ref-'+requestId+'">VERIFIED PAYMENT REFERENCE</label><input id="zl-ref-'+requestId+'" maxlength="120" autocomplete="off" placeholder="Enter transfer reference after verification"><div class="zl-purchase-actions"><button type="button" data-approve-purchase="'+requestId+'">VERIFY & UNLOCK</button><input id="zl-reason-'+requestId+'" maxlength="500" placeholder="Rejection reason"><button type="button" class="zl-reject" data-reject-purchase="'+requestId+'">REJECT</button></div>':'<div class="form-note">REVIEW / '+escapeHTML(row.status.toUpperCase())+(row.payment_reference?' · REF '+escapeHTML(row.payment_reference):'')+(row.review_note?' · '+escapeHTML(row.review_note):'')+'</div>';
    return '<article class="zl-purchase-row"><strong>'+escapeHTML(row.display_name||'Member')+' · '+escapeHTML(row.email||'')+'</strong>'+escapeHTML(row.course_title||row.course_id)+' · PKR '+Number(row.amount_pkr||0).toLocaleString('en-PK')+'<br>REQUESTED / '+escapeHTML(date)+'<br>STATUS / '+escapeHTML(row.status.toUpperCase())+action+'</article>';
   }).join('');
  }

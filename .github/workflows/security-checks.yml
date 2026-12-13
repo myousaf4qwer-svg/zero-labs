@@ -54,8 +54,8 @@ jobs:
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v26'", sw):
-              raise SystemExit('Service-worker cache version must be v26 for the latest platform features.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v27'", sw):
+              raise SystemExit('Service-worker cache version must be v27 for the latest platform features.')
           missing_cached = [route for route in routes if f"'./{route}'" not in sw]
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
@@ -420,8 +420,8 @@ jobs:
               raise SystemExit('Signature visual styling is missing: ' + ', '.join(missing))
           if "cache: 'reload'" not in sw or "Could not refresh the shared site stylesheet." not in sw or "Could not refresh the shared application script." not in sw or "premium.js" not in sw:
               raise SystemExit('Service worker must force-refresh the shared stylesheet.')
-          if "const CACHE_NAME = 'zero-labs-shell-v26'" not in sw:
-              raise SystemExit('Service-worker cache version is not v26.')
+          if "const CACHE_NAME = 'zero-labs-shell-v27'" not in sw:
+              raise SystemExit('Service-worker cache version is not v27.')
           required_indexes = [
               'academy_certificates_course_id_idx',
               'academy_bookmarks_course_id_idx',
@@ -472,3 +472,75 @@ jobs:
             echo "Potential private key or privileged Supabase secret detected."
             exit 1
           fi
+
+      - name: Audit database grants, browser dependencies and homepage links
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          js = Path('premium.js').read_text(encoding='utf-8')
+          css = Path('platform.css').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          grants = Path('supabase/revoke_profile_activity_excess_privileges.sql').read_text(encoding='utf-8').lower()
+
+          if '@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js' not in js:
+              raise SystemExit('Supabase browser SDK must be pinned to an exact release.')
+          if 'const requestId=escapeHTML(row.request_id)' not in js:
+              raise SystemExit('Dynamic purchase request IDs must be escaped before HTML attribute insertion.')
+          if 'zero-labs-shell-v27' not in sw or "new Request(scriptUrl, { cache: 'reload' })" not in sw:
+              raise SystemExit('Service worker must refresh the shared script using the current cache version.')
+          if 'body[data-page="home"] a.card *' not in css or 'text-decoration:none!important;' not in css:
+              raise SystemExit('Homepage card copy must not inherit the global text-link underline.')
+          for required in [
+              'revoke all privileges on table public.profiles, public.activity_events',
+              'from public, anon, authenticated',
+              'grant select on table public.profiles to authenticated',
+              'grant select, insert on table public.activity_events to authenticated',
+              'alter default privileges for role postgres in schema public',
+              'revoke all privileges on tables from anon, authenticated',
+          ]:
+              if required not in grants:
+                  raise SystemExit('Database privilege hardening SQL is missing: ' + required)
+
+          class PagePolicyAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.csp = ''
+                  self.referrer = ''
+                  self.permissions = ''
+                  self.bad_external_links = []
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if tag == 'meta':
+                      if values.get('http-equiv', '').lower() == 'content-security-policy':
+                          self.csp = values.get('content', '')
+                      if values.get('name', '').lower() == 'referrer':
+                          self.referrer = values.get('content', '')
+                      if values.get('http-equiv', '').lower() == 'permissions-policy':
+                          self.permissions = values.get('content', '')
+                  if tag == 'a' and values.get('target', '').lower() == '_blank':
+                      rel = set(values.get('rel', '').lower().split())
+                      if not {'noopener', 'noreferrer'}.issubset(rel):
+                          self.bad_external_links.append(values.get('href', '<unknown>'))
+
+          pages = list(Path('.').glob('*.html'))
+          errors = []
+          for page in pages:
+              audit = PagePolicyAudit()
+              audit.feed(page.read_text(encoding='utf-8'))
+              for directive in ["default-src 'self'", "object-src 'none'", "base-uri 'self'", "frame-src 'none'", "upgrade-insecure-requests"]:
+                  if directive not in audit.csp:
+                      errors.append(f'{page}: CSP missing {directive}')
+              if audit.referrer != 'strict-origin-when-cross-origin':
+                  errors.append(f'{page}: Referrer-Policy meta missing or weakened')
+              for feature in ['camera=()', 'microphone=()', 'geolocation=()', 'payment=()', 'usb=()']:
+                  if feature not in audit.permissions:
+                      errors.append(f'{page}: Permissions-Policy missing {feature}')
+              for link in audit.bad_external_links:
+                  errors.append(f'{page}: target=_blank without noopener+noreferrer: {link}')
+          if errors:
+              raise SystemExit('Security policy audit failed:\\n' + '\\n'.join(errors))
+          print(f'Validated security policies and external-link isolation on {len(pages)} HTML pages.')
+          print('Verified least-privilege database SQL, pinned Supabase SDK, escaped request IDs and homepage card styling.')
+          PY

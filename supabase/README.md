@@ -135,6 +135,8 @@ Each new specialist track contains six lessons and eight assessment questions. M
 
 ## Database files
 
+- [revoke_profile_activity_excess_privileges.sql](./revoke_profile_activity_excess_privileges.sql) — removes table-level TRUNCATE/REFERENCES/TRIGGER/MAINTAIN rights from browser roles on profiles/activity events, keeps required member reads/activity inserts, and tightens future public-table defaults. This script has been applied to production and is safe to re-run.
+
 - [academy_private_schema.sql](./academy_private_schema.sql) — original Academy tables, indexes, grants and RLS policies.
 - [advanced_academy_assessments.sql](./advanced_academy_assessments.sql) — incremental schema for question banks, private answer keys, member-owned attempts and server-side grading. It contains no question content or answer keys.
 - [harden_existing_auth_functions.sql](./harden_existing_auth_functions.sql) — restricts internal trigger functions, moves the admin-check helper out of the exposed public schema, and consolidates member/admin read policies.
@@ -156,6 +158,7 @@ The live project has already had these changes applied. Do not rerun migrations 
 - Progress writes are checked against actual lesson IDs for the selected course.
 - The older answer-bearing `academy_quizzes` table has had browser-role SELECT privileges and its member-read policy revoked.
 - The internal admin helper is in the unexposed `app_private` schema; trigger functions are not callable as public client RPC endpoints.
+- Browser roles do not have table-level `TRUNCATE`, `REFERENCES`, `TRIGGER` or `MAINTAIN` privileges on `profiles` or `activity_events`; only required authenticated `SELECT` and activity `INSERT` permissions are retained. Future `public` tables created by `postgres` no longer receive broad anon/authenticated table defaults.
 
 Course metadata is mirrored in the public JavaScript because it is displayed on the public Academy catalogue. PKR remains the database price source; the public catalogue also shows a fixed, rounded USD reference for international visitors. It is not a live currency conversion, and settlement amount and currency are confirmed manually. Protected lesson content and answer keys are not embedded there. Never put a service-role key in browser JavaScript.
 
