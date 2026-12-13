@@ -49,6 +49,8 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           routes = re.findall(r"url:'(course-[a-z0-9-]+\.html)'", js)
+          if len(routes) != 18:
+              raise SystemExit(f'Expected 18 Academy routes, found {len(routes)}.')
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
