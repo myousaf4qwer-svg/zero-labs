@@ -65,6 +65,56 @@ jobs:
               raise SystemExit('Course lesson content appears to be embedded in the public JavaScript bundle.')
           print('Academy data is fetched from Supabase; no bundled lesson topics detected.')
           PY
+      - name: Validate private Academy schema controls
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          migration = Path('supabase/academy_private_schema.sql')
+          if not migration.exists():
+              raise SystemExit('Private Academy schema migration is missing.')
+          sql = migration.read_text(encoding='utf-8').lower()
+          required = [
+              'create table if not exists public.academy_lessons',
+              'create table if not exists public.academy_quizzes',
+              'create table if not exists public.academy_progress',
+              'alter table public.academy_lessons enable row level security',
+              'alter table public.academy_quizzes enable row level security',
+              'alter table public.academy_progress enable row level security',
+              'create policy academy_lessons_member_read',
+              'create policy academy_quizzes_member_read',
+              'create policy academy_progress_read_own',
+              'create policy academy_progress_insert_own',
+              'create policy academy_progress_update_own',
+              '(select auth.uid()) = user_id',
+              'security definer',
+              "set search_path = ''",
+          ]
+          missing = [item for item in required if item not in sql]
+          if missing:
+              raise SystemExit('Academy migration missing required controls: ' + ', '.join(missing))
+          if 'insert into public.academy_lessons' in sql or 'insert into public.academy_quizzes' in sql:
+              raise SystemExit('Private lesson or quiz content must not be committed to the public repository.')
+          if 'grant select on table public.academy_lessons, public.academy_quizzes to authenticated' not in sql:
+              raise SystemExit('Authenticated lesson and quiz read grant is missing.')
+          print('Private Academy schema, RLS policies, and public-content separation verified.')
+          PY
+      - name: Verify service-worker shell assets exist
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path('service-worker.js').read_text(encoding='utf-8')
+          match = re.search(r'const CORE_ASSETS = \\[(.*?)\\];', source, re.S)
+          if not match:
+              raise SystemExit('Could not locate service-worker core asset list.')
+          assets = re.findall(r"'([^']+)'", match.group(1))
+          missing = [asset for asset in assets if not Path(asset.removeprefix('./')).exists()]
+          if missing:
+              raise SystemExit('Missing service-worker assets: ' + ', '.join(missing))
+          print(f'Validated {len(assets)} offline shell assets.')
+          PY
       - name: Check for accidentally committed private key material
         run: |
           if grep -RInE --exclude-dir=.git --exclude='SECURITY.md' --exclude='security-checks.yml' 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_|SUPABASE_SERVICE_ROLE_KEY[[:space:]]*=[[:space:]]*[^[:space:]]+' .; then
