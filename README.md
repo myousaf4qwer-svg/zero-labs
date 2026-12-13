@@ -2,27 +2,35 @@
 
 **Think in systems. Defend with intention.**
 
-ZERO LABS is an independent cybersecurity education and research initiative founded by **M. Yousaf Zia**. This repository contains its responsive, static website, built with HTML, CSS and vanilla JavaScript.
+ZERO LABS is an independent cybersecurity education and research initiative founded by **M. Yousaf Zia**. This repository contains its responsive static website, built with HTML, CSS and vanilla JavaScript, with Supabase providing member authentication and protected Academy data.
 
 ## Experience
 
-- **Academy:** six self-paced introductory learning tracks with lesson content, knowledge checks and browser-local progress.
+- **Academy:** twelve structured learning tracks from beginner to expert. Signed-in members can open protected lesson content, complete graded multi-question assessments and track lesson progress across devices.
+- **Assessment integrity:** question prompts and options are available only to authenticated members. Correct answers and grading logic are stored in a private database schema; the database calculates scores and saves each member's attempts. The pass mark is 70%.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
 - **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
-- **Offline-ready experience:** a web app manifest and service worker cache the public learning pages and assets after the first successful visit; availability depends on browser support and cache state.
+- **Offline-ready public experience:** a web app manifest and service worker cache public learning pages and assets after the first successful visit. Protected Academy content still requires an active online member session.
 - **Toolbench:** a URL anatomy explainer, a browser-side SHA-256 utility for harmless sample text, and defensive security-header references.
 - **Research Desk:** plain-language defensive field notes.
 - **Services:** scope-led security review and education enquiries.
 - **Trust Center:** authorization, privacy, responsible disclosure and website limitations.
-- **Contact:** a project-brief form that opens a draft in the visitor's email application. There is no server-side submission endpoint.
+- **Contact:** a project-brief form that opens a draft in the visitor's email application. There is no server-side contact submission endpoint.
 
-## Privacy and technical boundaries
+## Privacy and security boundaries
 
-This is a static website hosted with GitHub Pages, with optional browser-based offline caching. It does not provide user accounts, payments, a backend contact form, external-target scanning, device monitoring, or certificates.
+The public website is hosted with GitHub Pages. Supabase Auth provides member sessions. The browser uses only the Supabase publishable key; privileged database keys must never be committed to this repository or delivered to the browser.
 
-Course progress and the personal checkup are stored locally in the visitor's browser. Clearing browser storage may remove this progress. Browser-based utilities do not send their input to ZERO LABS. Do not enter passwords, authentication codes, government identifiers or confidential information.
+Academy lesson progress and assessment attempts are stored against the authenticated account and protected by Row Level Security. Quiz answer keys remain in the non-exposed `app_private` schema and scores are calculated by a database function. The public JavaScript bundle contains course metadata and interface code, not protected lesson content or answer keys.
 
-All real security testing requires explicit written authorization, clear targets and exclusions, an agreed schedule, data-handling rules and a reporting process. Public accessibility is not permission.
+The personal checkup remains local to the visitor's browser. Browser-based utilities do not send their input to ZERO LABS. Do not enter passwords, authentication codes, government identifiers or confidential information.
+
+All real security testing requires explicit written authorization, clear targets and exclusions, an agreed schedule, data-handling rules and a reporting process. Public accessibility is not permission. Course material is educational and does not constitute professional certification, legal advice or a guarantee of job readiness.
+
+## Database migrations
+
+- `supabase/academy_private_schema.sql` documents the original private lesson and progress model.
+- `supabase/advanced_academy_assessments.sql` adds multi-question assessments, account-owned attempt records and server-side grading. Question content and correct answers are seeded privately in the connected Supabase project and are intentionally not stored in this public repository.
 
 ## Contact
 
@@ -37,4 +45,4 @@ The site is designed for GitHub Pages. In the repository, open **Settings → Pa
 
 ## Local development
 
-Open `index.html` in a browser for basic content review. For browser APIs that require a secure context (such as Web Crypto), test via GitHub Pages or a local HTTPS-capable development server.
+Open `index.html` in a browser for basic public-page review. For browser APIs that require a secure context (such as Web Crypto), test via GitHub Pages or a local HTTPS-capable development server.
