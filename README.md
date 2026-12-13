@@ -6,9 +6,9 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 ## Experience
 
-- **Academy:** one hundred sixteen structured learning tracks: eighteen standard member tracks and seventy premium expert masterclasses. Every track contains protected, expanded lessons with practical examples, a hands-on brief and graded assessments. Signed-in members can track progress across devices.
+- **Academy:** one hundred sixteen structured learning tracks: eighteen standard member tracks and ninety-eight premium expert masterclasses. Every track contains protected, expanded lessons with practical examples, a hands-on brief and graded assessments. Signed-in members can track progress across devices.
 - **Assessment integrity:** question prompts and options are available only to authenticated members. Correct answers and grading logic are stored in a private database schema; the database calculates scores and saves each member's attempts. The pass mark is 70%.
-- **Premium masterclasses:** seventy expert programmes spanning adversary emulation, cloud incident command, AI assurance, executive leadership, ethical web and API testing, network segmentation, enterprise directory security, cloud assessment, red-team operations, wireless defense and reverse engineering. Each has eight lessons and ten assessment questions, with practical examples and authorized lab exercises. Standard-member purchases are manually verified; administrator accounts receive complimentary access.
+- **Premium masterclasses:** ninety-eight expert programmes spanning adversary emulation, cloud incident command, AI assurance, executive leadership, ethical web and API testing, network segmentation, enterprise directory security, cloud assessment, red-team operations, wireless defense and reverse engineering. Each has eight lessons and ten assessment questions, with practical examples and authorized lab exercises. Standard-member purchases are manually verified; administrator accounts receive complimentary access.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
 - **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
 - **Offline-ready public experience:** a web app manifest and service worker cache public learning pages and assets after the first successful visit. Protected Academy content still requires an active online member session.
@@ -22,11 +22,16 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 The public website is hosted with GitHub Pages. Supabase Auth provides member sessions. The browser uses only the Supabase publishable key; privileged database keys must never be committed to this repository or delivered to the browser.
 
-Academy lesson progress and assessment attempts are stored against the authenticated account and protected by Row Level Security. Quiz answer keys remain in the non-exposed `app_private` schema and scores are calculated by a database function. The public JavaScript bundle contains course metadata, proposed PKR prices and interface code, not protected lesson content or answer keys. Premium payment requests are currently handled through a manual verification workflow; the website does not process card payments or store card details.
+Academy lesson progress and assessment attempts are stored against the authenticated account and protected by Row Level Security. Quiz answer keys remain in the non-exposed `app_private` schema and scores are calculated by a database function. The public JavaScript bundle contains course metadata, PKR catalogue references, fixed USD display equivalents and interface code, not protected lesson content or answer keys. PKR remains the database price source; the USD display is a rounded reference, not a live exchange-rate quote. Premium payment requests are currently handled through a manual verification workflow; the website does not process card payments or store card details.
 
 The personal checkup remains local to the visitor's browser. Browser-based utilities do not send their input to ZERO LABS. Do not enter passwords, authentication codes, government identifiers or confidential information.
 
 All real security testing requires explicit written authorization, clear targets and exclusions, an agreed schedule, data-handling rules and a reporting process. Public accessibility is not permission. Course material is educational and does not constitute professional certification, legal advice or a guarantee of job readiness.
+
+
+### Premium course value and enrolment
+
+Each paid track includes eight protected lessons, eight applied lab briefs, ten database-graded questions, a 70% pass threshold, account-based progress tracking and a defined final project deliverable. Course pages explain the relevant learning outcomes, specialist tool categories and expected project evidence before enrolment. Study-time figures are estimates for self-paced learning, not guaranteed completion times. The programme does not claim formal accreditation, a professional certification, instructor mentoring or job placement. Payment requests are manually reviewed; the site does not automatically charge cards or unlock access before verification.
 
 ## Database migrations
 
