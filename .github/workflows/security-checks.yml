@@ -418,7 +418,7 @@ jobs:
           if not match:
               raise SystemExit('Could not locate service-worker core asset list.')
           assets = re.findall(r"'([^']+)'", match.group(1))
-          missing = [asset for asset in assets if not Path(asset.removeprefix('./')).exists()]
+          missing = [asset for asset in assets if not Path(asset.removeprefix('./').split('?', 1)[0].split('#', 1)[0]).exists()]
           if missing:
               raise SystemExit('Missing service-worker assets: ' + ', '.join(missing))
           print(f'Validated {len(assets)} offline shell assets.')
