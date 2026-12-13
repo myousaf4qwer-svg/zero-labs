@@ -502,6 +502,140 @@ function initCertificateVerify(){
  if(codeFromLink)button.click();
 }
 
+
+/* ZERO LABS / Site language support. Urdu interface text is RTL; code and commands stay LTR. */
+const ZL_URDU_TRANSLATIONS=Object.freeze({
+ 'HOME':'ہوم','ACADEMY':'اکیڈمی','CHECKUP':'سیکیورٹی جائزہ','LABS':'عملی لیبز',
+ 'TOOLS':'ٹولز','RESEARCH':'تحقیق','SERVICES':'خدمات','ABOUT':'تعارف',
+ 'SEARCH ⌕':'تلاش ⌕','SEARCH':'تلاش','LET’S TALK ↗':'رابطہ کریں ↗','MENU +':'مینو +',
+ 'CLOSE −':'بند کریں −','SKIP TO CONTENT':'اصل مواد پر جائیں','LANGUAGE':'زبان',
+ 'Choose language':'زبان منتخب کریں','Back to top':'اوپر جائیں','↑ TOP':'↑ اوپر',
+ 'THINK IN SYSTEMS. DEFEND WITH INTENTION.':'منظم انداز میں سوچیں، سمجھ داری سے دفاع کریں۔',
+ 'SCROLL TO EXPLORE ↓':'مزید دیکھنے کے لیے نیچے جائیں ↓',
+ 'EXPLORE THE ACADEMY ↗':'اکیڈمی دیکھیں ↗','RUN A SECURITY CHECKUP':'سیکیورٹی جائزہ شروع کریں',
+ 'LESS NOISE.':'کم شور۔','MORE SIGNAL.':'زیادہ واضح سمت۔',
+ 'Build real understanding.':'حقیقی سمجھ پیدا کریں۔',
+ 'Learn by doing — safely.':'محفوظ ماحول میں عملی طور پر سیکھیں۔',
+ 'See what to strengthen.':'جانیں کہ کیا مضبوط بنانا ہے۔',
+ 'EXPLORE ACADEMY ↗':'اکیڈمی دیکھیں ↗','ENTER THE LABS ↗':'عملی لیبز میں جائیں ↗',
+ 'START YOUR CHECKUP ↗':'اپنا جائزہ شروع کریں ↗',
+ 'THE ACADEMY / MEMBER LEARNING':'اکیڈمی / اراکین کی تعلیم',
+ 'BUILD YOUR':'اپنی صلاحیت','SECURITY THINKING.':'سیکیورٹی کی سمجھ مضبوط بنائیں۔',
+ 'A 116-track cybersecurity curriculum, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.':'سائبر سیکیورٹی کے 116 تعلیمی کورسز، بنیادی تصورات سے جدید انجینئرنگ اور ماہر سطح کے ڈیزائن تک۔ رکن اکاؤنٹ سے محفوظ اسباق، جانچ اور مختلف آلات پر پیش رفت دستیاب ہوتی ہے۔',
+ '116 LEARNING TRACKS':'116 تعلیمی کورسز','4 COMPETENCY LEVELS':'مہارت کے 4 درجے',
+ 'MEMBER ACCESS REQUIRED':'رکن اکاؤنٹ ضروری ہے','ACADEMY / COURSE FINDER':'اکیڈمی / کورس تلاش کریں',
+ 'FIND YOUR':'اپنا اگلا','NEXT DISCIPLINE.':'سیکھنے کا موضوع منتخب کریں۔',
+ 'Search by subject or filter by level. Track structure varies by level: foundation courses include four lessons and five-question assessments; specialist tracks include six lessons and eight-question assessments.':'موضوع تلاش کریں یا مہارت کے درجے کے مطابق فلٹر کریں۔ ہر درجے کے کورسز میں اسباق اور جانچ کے سوالات کی تعداد مختلف ہو سکتی ہے۔',
+ 'SEARCH THE CATALOGUE':'کورسز تلاش کریں','Try identity, mobile, AI, cloud…':'مثلاً شناخت، موبائل، AI، کلاؤڈ…',
+ 'COMPETENCY LEVEL':'مہارت کا درجہ','ALL LEVELS':'تمام درجے','BEGINNER':'ابتدائی',
+ 'INTERMEDIATE':'درمیانی','ADVANCED':'اعلیٰ','EXPERT':'ماہر','CLEAR FILTERS':'فلٹر صاف کریں',
+ 'YOUR PROGRESS.':'آپ کی پیش رفت۔','YOUR NEXT MOVE.':'آپ کا اگلا قدم۔',
+ 'Sign in to see your saved learning activity and progress across all tracks.':'اپنی محفوظ تعلیمی سرگرمی اور تمام کورسز کی پیش رفت دیکھنے کے لیے سائن اِن کریں۔',
+ 'LESSONS COMPLETED':'مکمل اسباق','TRACKS IN PROGRESS':'جاری کورسز',
+ 'TRACKS COMPLETED':'مکمل کورسز','LESSONS AVAILABLE':'دستیاب اسباق',
+ 'OVERALL LEARNING COMPLETION':'مجموعی تعلیمی پیش رفت',
+ 'START WITH':'یہاں سے شروع کریں','THE FUNDAMENTALS.':'بنیادی تصورات۔',
+ 'TURN KNOWLEDGE INTO METHOD.':'علم کو عملی طریقہ بنائیں۔',
+ 'DEVELOP PRACTICAL SKILLS IN WEB DEFENCE, INVESTIGATIONS AND PRIVACY-AWARE RESEARCH.':'ویب دفاع، تحقیقات اور رازداری کے خیال کے ساتھ تحقیق کی عملی مہارتیں سیکھیں۔',
+ 'DESIGN, BUILD AND RESPOND.':'ڈیزائن، تعمیر اور ردِعمل۔','LEAD SECURITY AT SCALE.':'بڑے پیمانے پر سیکیورٹی کی قیادت کریں۔',
+ 'SPECIALIST KNOWLEDGE.':'خصوصی مہارت۔','MEMBER-VERIFIED ACCESS.':'تصدیق شدہ رکن کی رسائی۔',
+ 'HOW PREMIUM ACCESS WORKS':'پریمیم رسائی کا طریقہ',
+ 'Standard members request enrolment, arrange payment separately and wait for verification. Administrator accounts can open every masterclass at no charge.':'عام اراکین داخلے کی درخواست دیتے ہیں، ادائیگی الگ سے طے کرتے ہیں اور تصدیق کا انتظار کرتے ہیں۔ منتظم کا اکاؤنٹ تمام ماسٹرکلاسز تک بلا معاوضہ رسائی رکھتا ہے۔',
+ 'ASSESSMENT STANDARD:':'جانچ کا معیار:',
+ 'Every track includes a graded assessment with explanations and a 70% pass mark. Foundation and intermediate tracks have five questions; advanced and expert tracks have eight. Results and lesson progress are saved to your member account. Completion is educational progress, not a professional certification or job guarantee.':'ہر کورس میں وضاحت کے ساتھ جانچ شامل ہے اور کامیابی کے لیے 70٪ نمبر درکار ہیں۔ بنیادی اور درمیانی کورسز میں پانچ، جبکہ اعلیٰ اور ماہر کورسز میں آٹھ سوالات ہیں۔ نتائج اور پیش رفت آپ کے رکن اکاؤنٹ میں محفوظ ہوتی ہے۔ یہ تعلیمی پیش رفت ہے، پیشہ ورانہ سرٹیفکیٹ یا ملازمت کی ضمانت نہیں۔',
+ 'LEARN IN THE':'سیکھنے کے لیے','RIGHT SEQUENCE.':'درست ترتیب اپنائیں۔',
+ 'FOUNDATION':'بنیاد','APPLICATION':'ایپلی کیشن سیکیورٹی','OPERATIONS':'سیکیورٹی آپریشنز','ARCHITECTURE':'سیکیورٹی آرکیٹیکچر',
+ 'ACCOUNT':'اکاؤنٹ','CONNECTING…':'رابطہ قائم ہو رہا ہے…',
+ 'YOUR ACCOUNT.':'آپ کا اکاؤنٹ۔','JOIN ZERO LABS.':'ZERO LABS میں شامل ہوں۔',
+ 'Create an account to access your member identity. Use an email address you control.':'اپنی رکن شناخت تک رسائی کے لیے اکاؤنٹ بنائیں۔ اپنا ذاتی ای میل پتہ استعمال کریں۔',
+ 'DISPLAY NAME (SIGN UP)':'نام (نیا اکاؤنٹ)','Your display name':'آپ کا نام','EMAIL':'ای میل','PASSWORD':'پاس ورڈ',
+ 'At least 8 characters':'کم از کم 8 حروف','SHOW':'دکھائیں','HIDE':'چھپائیں',
+ 'SIGN IN':'سائن اِن','CREATE ACCOUNT':'اکاؤنٹ بنائیں','SIGN IN SECURELY':'محفوظ طریقے سے سائن اِن کریں',
+ 'SIGN OUT':'سائن آؤٹ','CLOSE ×':'بند کریں ×',
+ 'RESEND CONFIRMATION EMAIL':'تصدیقی ای میل دوبارہ بھیجیں',
+ 'OPEN SUPABASE AUTH SETTINGS ↗':'اکاؤنٹ سیٹنگز کھولیں ↗',
+ 'Search ZERO LABS pages and learning tracks':'ZERO LABS کے صفحات اور کورسز تلاش کریں',
+ 'Search learning, checkup, tools, services…':'کورس، جائزہ، ٹولز یا خدمات تلاش کریں…',
+ 'Press ESC to close · Ctrl / ⌘ + K to open':'بند کرنے کے لیے ESC · کھولنے کے لیے Ctrl / ⌘ + K',
+ 'No match found. Try “Linux”, “privacy”, “checkup” or “web security”.':'کچھ نہیں ملا۔ “Linux”، “privacy” یا “web security” تلاش کریں۔',
+ 'MARK LESSON COMPLETE':'سبق مکمل کریں','MARK AS NOT DONE':'نامکمل نشان زد کریں',
+ 'Saving your progress securely…':'آپ کی پیش رفت محفوظ کی جا رہی ہے…',
+ 'Progress could not be saved. Check your connection and try again.':'پیش رفت محفوظ نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔',
+ 'SIGN IN TO CONTINUE LEARNING.':'سیکھنا جاری رکھنے کے لیے سائن اِن کریں۔',
+ 'LEARN WITH AN ACCOUNT.':'اکاؤنٹ کے ساتھ سیکھیں۔',
+ 'ACCESS IS CHECKED AGAINST YOUR MEMBER SESSION.':'رسائی آپ کے رکن سیشن کی بنیاد پر چیک کی جاتی ہے۔',
+ 'EXPLORE':'دریافت کریں','DIRECT CONTACT':'براہِ راست رابطہ',
+ 'Security Checkup':'سیکیورٹی جائزہ','Practice Labs':'عملی لیبز','Research Desk':'تحقیق',
+ 'Certificate verification':'سرٹیفکیٹ کی تصدیق','About the initiative':'ادارے کے بارے میں',
+ 'Trust & Privacy':'اعتماد اور رازداری','Contact':'رابطہ','FOUNDED BY':'بانی',
+ 'EDUCATION · RESEARCH · SECURITY':'تعلیم · تحقیق · سیکیورٹی','BUILT WITH INTENTION.':'سوچ سمجھ کر بنایا گیا۔',
+ 'THE ZERO APPROACH':'ZERO LABS کا طریقۂ کار','NO SHORTCUTS':'کوئی شارٹ کٹ نہیں','WITH TRUST.':'اعتماد کے ساتھ۔',
+ 'STRAIGHT':'سیدھے','ANSWERS.':'جوابات۔','YOUR LEARNING':'آپ کی تعلیم','STARTS HERE.':'یہاں سے شروع ہوتی ہے۔'
+});
+function initLanguage(){
+ const picker=$('#zl-language-select');
+ if(!picker)return;
+ const storageKey='zl-site-language-v1';
+ const textSources=new WeakMap(),attributeSources=new WeakMap();
+ const skipped='SCRIPT,STYLE,TEXTAREA,CODE,PRE,KBD,SAMP,[data-no-translate]';
+ let locale='en';
+ try{locale=localStorage.getItem(storageKey)==='ur'?'ur':'en';}catch(error){}
+ const translated=value=>{
+  if(locale!=='ur')return value;
+  const key=String(value??'').trim().replace(/\s+/g,' ');
+  return ZL_URDU_TRANSLATIONS[key]||value;
+ };
+ const translateText=node=>{
+  if(!textSources.has(node))textSources.set(node,node.nodeValue);
+  const source=textSources.get(node),trimmed=source.trim();
+  const next=trimmed?source.replace(trimmed,translated(trimmed)):source;
+  if(node.nodeValue!==next)node.nodeValue=next;
+ };
+ const translateAttributes=element=>{
+  let originals=attributeSources.get(element);
+  if(!originals){originals={};attributeSources.set(element,originals);}
+  ['placeholder','aria-label','title'].forEach(name=>{
+   if(!element.hasAttribute(name))return;
+   if(!(name in originals))originals[name]=element.getAttribute(name);
+   const next=translated(originals[name]);
+   if(element.getAttribute(name)!==next)element.setAttribute(name,next);
+  });
+ };
+ const scan=root=>{
+  if(!root)return;
+  if(root.nodeType===Node.TEXT_NODE){if(!root.parentElement?.closest(skipped))translateText(root);return;}
+  if(root.nodeType!==Node.ELEMENT_NODE||root.matches(skipped))return;
+  translateAttributes(root);
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+   if(node.parentElement?.closest(skipped))continue;
+   translateText(node);
+  }
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(translateAttributes);
+ };
+ const apply=()=>{
+  document.documentElement.lang=locale==='ur'?'ur':'en';
+  document.documentElement.dir=locale==='ur'?'rtl':'ltr';
+  document.body.dataset.locale=locale;
+  picker.value=locale;
+  scan(document.body);
+ };
+ picker.addEventListener('change',()=>{
+  locale=picker.value==='ur'?'ur':'en';
+  try{localStorage.setItem(storageKey,locale);}catch(error){}
+  apply();
+ });
+ const observer=new MutationObserver(records=>{
+  records.forEach(record=>{
+   if(record.type==='characterData')scan(record.target);
+   else record.addedNodes.forEach(scan);
+  });
+ });
+ observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+ apply();
+}
+
 function contentForPage(){
  if(page==='certificate')return certificatePage();
  if(page==='home')return homePage();
@@ -522,7 +656,7 @@ function footer(){
 }
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)">SEARCH ⌕</button></div><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option></select></label><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
@@ -926,7 +1060,7 @@ function initGlobal(){
  $$('.reveal').forEach(x=>x.classList.add('in-view'));
 
 }
-shell();initGlobal();initSearch();
+shell();initLanguage();initGlobal();initSearch();
 if(page==='academy')initAcademyCatalogue();
 if(page==='checkup')initCheckup();
 /* Course initialization runs only after an authenticated session is confirmed. */
