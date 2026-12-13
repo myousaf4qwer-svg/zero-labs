@@ -6,8 +6,9 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 ## Experience
 
-- **Academy:** eighteen structured learning tracks from beginner to expert. Signed-in members can open protected lesson content, complete graded multi-question assessments and track lesson progress across devices.
+- **Academy:** twenty-two structured learning tracks: eighteen standard member tracks and four paid expert masterclasses. Signed-in members can open protected lesson content, complete graded multi-question assessments and track lesson progress across devices.
 - **Assessment integrity:** question prompts and options are available only to authenticated members. Correct answers and grading logic are stored in a private database schema; the database calculates scores and saves each member's attempts. The pass mark is 70%.
+- **Premium masterclasses:** four expert programmes in adversary emulation, cloud incident command, secure AI product assurance and executive security leadership. Premium access is checked by Supabase for every protected course read and quiz submission. A purchase request does not unlock content; a founder administrator verifies payment separately before granting an account-bound entitlement.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
 - **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
 - **Offline-ready public experience:** a web app manifest and service worker cache public learning pages and assets after the first successful visit. Protected Academy content still requires an active online member session.
@@ -21,7 +22,7 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 The public website is hosted with GitHub Pages. Supabase Auth provides member sessions. The browser uses only the Supabase publishable key; privileged database keys must never be committed to this repository or delivered to the browser.
 
-Academy lesson progress and assessment attempts are stored against the authenticated account and protected by Row Level Security. Quiz answer keys remain in the non-exposed `app_private` schema and scores are calculated by a database function. The public JavaScript bundle contains course metadata and interface code, not protected lesson content or answer keys.
+Academy lesson progress and assessment attempts are stored against the authenticated account and protected by Row Level Security. Quiz answer keys remain in the non-exposed `app_private` schema and scores are calculated by a database function. The public JavaScript bundle contains course metadata, proposed PKR prices and interface code, not protected lesson content or answer keys. Premium payment requests are currently handled through a manual verification workflow; the website does not process card payments or store card details.
 
 The personal checkup remains local to the visitor's browser. Browser-based utilities do not send their input to ZERO LABS. Do not enter passwords, authentication codes, government identifiers or confidential information.
 
@@ -31,6 +32,7 @@ All real security testing requires explicit written authorization, clear targets
 
 - `supabase/academy_private_schema.sql` documents the original private lesson and progress model.
 - `supabase/advanced_academy_assessments.sql` adds multi-question assessments, account-owned attempt records and server-side grading. Question content and correct answers are seeded privately in the connected Supabase project and are intentionally not stored in this public repository.
+- `supabase/premium_academy_access.sql` documents private purchase requests, account-bound entitlements, founder approval, course-level Row Level Security and premium quiz-grading gates. Premium lesson/question content and answer keys remain in Supabase and are not committed here.
 
 ## Contact
 
