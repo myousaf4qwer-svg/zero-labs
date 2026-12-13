@@ -4247,7 +4247,7 @@ body:before{
     radial-gradient(circle at 18% 22%,rgba(38,73,216,.11),transparent 21rem),
     radial-gradient(circle at 82% 68%,rgba(215,241,106,.10),transparent 24rem);
   background-size:140% 140%;
-  animation:zl-ambient-drift  thirty 1s ease-in-out infinite alternate;
+  animation:zl-ambient-drift 30s ease-in-out infinite alternate;
 }
 body:after{
   z-index:0;opacity:.48;
