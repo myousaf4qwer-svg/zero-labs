@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v13';
+const CACHE_NAME = 'zero-labs-shell-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -34,6 +34,14 @@ const CORE_ASSETS = [
   './course-cloud-resilience-incident-command.html',
   './course-secure-ai-product-assurance.html',
   './course-executive-security-leadership.html',
+  './course-web-app-ethical-hacking.html',
+  './course-network-pentest-segmentation.html',
+  './course-active-directory-security.html',
+  './course-cloud-pentest-assurance.html',
+  './course-red-team-operations.html',
+  './course-wireless-security-assessment.html',
+  './course-api-security-testing.html',
+  './course-reverse-engineering-malware-lab.html',
   './courses.html',
   './offline.html',
   './platform.css',
