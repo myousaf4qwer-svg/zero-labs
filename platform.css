@@ -4955,3 +4955,106 @@ body[data-page="academy"] .academy-course-card .progress-meta{font-size:10.5px}
 }
 @media print{.zl-atmosphere{display:none!important}}
 
+/* ZERO LABS / Official logo watermark on every course route */
+body[data-page="course"] .zl-course-canvas{
+  position:relative;
+  isolation:isolate;
+}
+body[data-page="course"] .zl-course-canvas > :not(.zl-course-watermark){
+  position:relative;
+  z-index:1;
+}
+body[data-page="course"] .zl-course-watermark{
+  position:fixed;
+  z-index:0;
+  top:54vh;
+  right:clamp(16px,4vw,72px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  width:clamp(112px,12vw,164px);
+  opacity:.065;
+  transform:rotate(-11deg);
+  pointer-events:none;
+  user-select:none;
+  mix-blend-mode:multiply;
+}
+body[data-page="course"] .zl-course-watermark .brand-mark{
+  position:relative;
+  width:clamp(72px,8vw,112px);
+  height:clamp(72px,8vw,112px);
+  font-size:clamp(42px,5.3vw,72px);
+  box-shadow:none!important;
+  border:1px solid rgba(38,73,216,.2);
+}
+body[data-page="course"] .zl-course-watermark .brand-mark:after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:43%;
+  width:34%;
+  height:18%;
+  background:var(--lime);
+}
+body[data-page="course"] .zl-course-watermark-name{
+  color:#203f9e;
+  font-size:clamp(14px,1.5vw,20px);
+  font-weight:900;
+  line-height:1;
+  letter-spacing:.12em;
+}
+body[data-page="course"] .zl-course-watermark small{
+  color:#41516a;
+  font:8px/1.5 var(--mono);
+  letter-spacing:.13em;
+  text-align:center;
+}
+body[data-page="course"] .lesson{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+body[data-page="course"] .lesson:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  right:18px;
+  bottom:14px;
+  width:62px;
+  height:62px;
+  background:url("./favicon.svg") center/contain no-repeat;
+  opacity:.075;
+  pointer-events:none;
+}
+body[data-page="course"] .lesson > summary,
+body[data-page="course"] .lesson > .lesson-content{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:760px){
+  body[data-page="course"] .zl-course-watermark{
+    top:auto;
+    bottom:18vh;
+    right:8px;
+    width:84px;
+    opacity:.045;
+    transform:rotate(-8deg);
+  }
+  body[data-page="course"] .zl-course-watermark .brand-mark{
+    width:58px;
+    height:58px;
+    font-size:35px;
+  }
+  body[data-page="course"] .zl-course-watermark-name{font-size:10px}
+  body[data-page="course"] .zl-course-watermark small{font-size:6px}
+  body[data-page="course"] .lesson:before{width:44px;height:44px;opacity:.055}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="course"] .zl-course-watermark{transform:none}
+}
+@media print{
+  body[data-page="course"] .zl-course-watermark{position:absolute;opacity:.055}
+  body[data-page="course"] .lesson:before{opacity:.06}
+}
+
