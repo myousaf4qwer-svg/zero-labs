@@ -20,8 +20,12 @@ Please do not include passwords, session tokens, personal data, or live exploit 
 - Do not test Supabase, GitHub, hosting providers, or other third-party infrastructure beyond the permissions those providers explicitly grant.
 - Stop testing and report immediately if you encounter sensitive data.
 
-## Privacy
+## Privacy and Academy access
 
-The website's member activity feature records authenticated account events and page paths for signed-in users. It is not a keystroke logger and does not monitor activity outside the website. Academy lessons and quizzes are served from Supabase tables protected by Row Level Security and are available only to authenticated, non-anonymous members. Each member's learning progress is restricted to their own account. Internal admin checks run through a non-exposed database schema; internal trigger functions are not granted as public client RPC endpoints. Public GitHub Pages files must not contain private lesson content, quiz answer keys, service-role keys, database passwords, or other privileged secrets. Do not submit secrets or sensitive personal information through public contact channels.
+The website's member activity feature records authenticated account events and page paths for signed-in users. It is not a keystroke logger and does not monitor activity outside the website.
 
-This policy does not grant permission to test any system.
+Academy lesson content and assessment prompts are available only to authenticated, non-anonymous members through Row Level Security. Each member's lesson progress and assessment-attempt history are restricted to their own account. Quiz answer keys are stored in the non-exposed `app_private` schema and are not granted to browser roles. Assessment scores are calculated by a database function after submission; browser code does not supply the score. The pass threshold is 70%.
+
+Internal admin checks run through a non-exposed database schema. Internal trigger functions are not granted as public client RPC endpoints. Public GitHub Pages files must not contain private lesson content, quiz answer keys, service-role keys, database passwords, or other privileged secrets. The browser may contain the Supabase publishable key, which is intended for public clients and must always be combined with restrictive RLS.
+
+Do not submit secrets or sensitive personal information through public contact channels. This policy does not grant permission to test any system.
