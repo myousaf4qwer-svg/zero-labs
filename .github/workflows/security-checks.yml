@@ -102,6 +102,30 @@ jobs:
               raise SystemExit('Authenticated lesson and quiz read grant is missing.')
           print('Private Academy schema, RLS policies, and public-content separation verified.')
           PY
+      - name: Validate existing authentication hardening
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          migration = Path('supabase/harden_existing_auth_functions.sql')
+          if not migration.exists():
+              raise SystemExit('Authentication hardening migration is missing.')
+          sql = migration.read_text(encoding='utf-8').lower()
+          required = [
+              'create schema if not exists app_private',
+              'create or replace function app_private.is_admin()',
+              'security definer',
+              'revoke all on function public.is_admin() from public, anon, authenticated',
+              'revoke all on function public.handle_new_user() from public, anon, authenticated',
+              'revoke all on function public.rls_auto_enable() from public, anon, authenticated',
+              'create policy "members and admins read permitted activity"',
+              'create policy "members and admins read permitted profiles"',
+          ]
+          missing = [item for item in required if item not in sql]
+          if missing:
+              raise SystemExit('Authentication hardening migration missing controls: ' + ', '.join(missing))
+          print('Internal auth functions and admin RLS helper are restricted.')
+          PY
       - name: Verify service-worker shell assets exist
         run: |
           python - <<'PY'
