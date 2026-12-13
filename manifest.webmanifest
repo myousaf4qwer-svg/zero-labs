@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "ZERO LABS — Independent Security Office",
+  "short_name": "ZERO LABS",
+  "description": "Cybersecurity learning, defensive research and privacy-first security tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2ec",
+  "theme_color": "#2649d8",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
