@@ -2960,3 +2960,78 @@ body{
 @media(prefers-reduced-motion:reduce){
   .course-download-panel:after{box-shadow:none}
 }
+
+
+/* ZERO LABS / Signature ambient field — a quiet technical backdrop */
+body[data-page="home"],
+body[data-page="academy"],
+body[data-page="course"]{
+  background-color:#f5f4ef!important;
+  background-image:
+    radial-gradient(ellipse 48rem 33rem at 8% 4%,rgba(38,73,216,.085),transparent 70%),
+    radial-gradient(ellipse 42rem 28rem at 96% 16%,rgba(215,241,106,.105),transparent 70%),
+    radial-gradient(ellipse 48rem 36rem at 54% 92%,rgba(36,96,140,.055),transparent 72%),
+    linear-gradient(180deg,#f8f7f2 0%,#f2f1eb 58%,#f7f6f1 100%)!important;
+  background-attachment:fixed!important;
+}
+#app:before{
+  content:""!important;
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  opacity:.44!important;
+  background-image:
+    linear-gradient(rgba(35,72,216,.042) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(35,72,216,.042) 1px,transparent 1px),
+    radial-gradient(circle,rgba(38,73,216,.19) 1px,transparent 1.7px),
+    repeating-linear-gradient(132deg,transparent 0 108px,rgba(38,73,216,.018) 109px,transparent 111px),
+    radial-gradient(ellipse at 78% 24%,rgba(255,255,255,.42),transparent 46%);
+  background-size:56px 56px,56px 56px,112px 112px,100% 100%,100% 100%;
+  background-position:0 0,0 0,28px 28px,0 0,0 0;
+  animation:zl-ambient-field-drift 54s ease-in-out infinite alternate;
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.48) 100%);
+}
+@keyframes zl-ambient-field-drift{
+  0%{
+    background-position:0 0,0 0,28px 28px,0 0,0 0;
+    opacity:.34;
+  }
+  100%{
+    background-position:22px 18px,-22px 18px,56px 52px,0 0,0 0;
+    opacity:.52;
+  }
+}
+.page-hero:before{
+  animation:zl-page-aura-drift 22s ease-in-out infinite alternate!important;
+}
+@keyframes zl-page-aura-drift{
+  from{transform:translate3d(0,-7px,0) scale(.97);opacity:.66}
+  to{transform:translate3d(-16px,12px,0) scale(1.035);opacity:1}
+}
+@media(max-width:760px){
+  body[data-page="home"],
+  body[data-page="academy"],
+  body[data-page="course"]{
+    background-attachment:scroll!important;
+  }
+  #app:before{
+    opacity:.28!important;
+    background-size:44px 44px,44px 44px,88px 88px,100% 100%,100% 100%;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #app:before,.page-hero:before{
+    animation:none!important;
+  }
+}
+@media print{
+  body[data-page="home"],
+  body[data-page="academy"],
+  body[data-page="course"]{
+    background:#fff!important;
+    background-image:none!important;
+  }
+  #app:before{display:none!important}
+}
