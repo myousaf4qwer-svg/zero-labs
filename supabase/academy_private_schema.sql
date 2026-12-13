@@ -160,8 +160,16 @@ drop policy if exists academy_progress_update_own on public.academy_progress;
 create policy academy_progress_update_own
   on public.academy_progress
   for update to authenticated
-  using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id);
+  using (
+    (select auth.uid()) is not null
+    and ((select auth.jwt())->>'is_anonymous') is distinct from 'true'
+    and (select auth.uid()) = user_id
+  )
+  with check (
+    (select auth.uid()) is not null
+    and ((select auth.jwt())->>'is_anonymous') is distinct from 'true'
+    and (select auth.uid()) = user_id
+  );
 
 -- These public catalogue fields are already displayed on the public Academy page.
 insert into public.academy_courses (course_id, title, level, estimated_time, lesson_count)
