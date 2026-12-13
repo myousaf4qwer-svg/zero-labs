@@ -54,8 +54,8 @@ jobs:
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v16'", sw):
-              raise SystemExit('Service-worker cache version must be v15 for the premium catalogue update.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v17'", sw):
+              raise SystemExit('Service-worker cache version must be v17 for the latest platform features.')
           missing_cached = [route for route in routes if f"'./{route}'" not in sw]
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
@@ -89,6 +89,41 @@ jobs:
               print('\n'.join(errors))
               raise SystemExit(1)
           print(f"Validated {len(pages)} HTML pages.")
+          PY
+      - name: Validate Academy study tools and certificate records
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          js = Path('premium.js').read_text(encoding='utf-8')
+          cert = Path('certificate.html').read_text(encoding='utf-8')
+          sql = Path('supabase/academy_platform_features.sql').read_text(encoding='utf-8').lower()
+          required_js = [
+              'initCourseStudyTools',
+              'data-study-bookmark',
+              'data-study-note',
+              'issue_academy_certificate',
+              'verify_academy_certificate',
+              'get_admin_academy_dashboard',
+          ]
+          missing = [item for item in required_js if item not in js]
+          if missing:
+              raise SystemExit('Missing Academy features: ' + ', '.join(missing))
+          required_sql = [
+              'create table if not exists public.academy_bookmarks',
+              'create table if not exists public.academy_notes',
+              'create table if not exists app_private.academy_certificates',
+              'create or replace function app_private.issue_academy_certificate',
+              'count(distinct item.lesson_id)',
+              'create or replace function public.verify_academy_certificate',
+              'create or replace function public.get_admin_academy_dashboard',
+              'enable row level security',
+          ]
+          missing = [item for item in required_sql if item not in sql]
+          if missing:
+              raise SystemExit('Platform feature SQL is missing controls: ' + ', '.join(missing))
+          if 'data-page="certificate"' not in cert:
+              raise SystemExit('Certificate verification route is not configured.')
+          print('Validated private study tools, distinct-lesson certificate gates, founder metrics and verification route.')
           PY
       - name: Verify Academy lesson content is not shipped in the public bundle
         run: |
