@@ -331,4 +331,7 @@ if(page==='course')initCourse();
 if(page==='labs')initLabs();
 if(page==='tools')initTools();
 if(page==='contact')initContact();
+if('serviceWorker' in navigator && location.protocol==='https:'){
+ navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+}
 })();
