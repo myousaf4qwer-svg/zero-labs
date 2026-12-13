@@ -4121,3 +4121,31 @@ body[data-page="home"] a.card .more{
 body[data-page="home"] a.card:hover .more{
   border-bottom-color:rgba(36,71,189,.38);
 }
+
+
+/* About page — founder profile layout */
+.founder-intro{padding:58px 0 76px;background:#fbfbfc}
+.founder-intro-inner{width:min(1088px,92vw);margin:0 auto}
+.founder-intro>.founder-intro-inner>.eyebrow{text-align:center;letter-spacing:.19em}
+.founder-intro h1{text-align:center;margin:18px 0 42px;font-size:clamp(36px,4vw,54px);line-height:1.05;letter-spacing:-.065em;color:#171727}
+.founder-intro h1 em{font-style:normal;color:#c51d3d}
+.founder-layout{display:grid;grid-template-columns:275px minmax(0,1fr);gap:42px;align-items:start}
+.founder-profile{padding:28px 25px 26px;background:linear-gradient(150deg,#11101f,#211d3a);border:1px solid rgba(22,18,42,.1);border-radius:13px;color:#f7f6fb;box-shadow:0 14px 34px rgba(24,20,43,.12)}
+.founder-avatar{position:relative;width:88px;height:88px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#59617c,#27243d 66%,#171629);border:1px solid rgba(255,255,255,.26);box-shadow:0 0 0 5px rgba(255,255,255,.045);overflow:hidden}
+.founder-avatar span{font-size:27px;font-weight:750;letter-spacing:-.08em;color:#fff}
+.founder-avatar i{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,transparent 35%,rgba(255,255,255,.12));pointer-events:none}
+.founder-profile h2{text-align:center;margin:0;font-size:20px;letter-spacing:-.04em;color:#fff}
+.founder-role{text-align:center;margin-top:7px;color:#b8b4c9;font:9px var(--mono);letter-spacing:.12em}
+.founder-rule{height:1px;background:rgba(255,255,255,.12);margin:22px 0}
+.founder-profile ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.founder-profile li{position:relative;padding-left:15px;color:#d2cfdd;font-size:11px;line-height:1.65}
+.founder-profile li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#d51c43}
+.founder-story{padding:0 0 8px}
+.founder-story h2{margin:0 0 15px;color:#171727;font-size:clamp(21px,2.2vw,27px);line-height:1.25;letter-spacing:-.045em}
+.founder-story>p{margin:0 0 16px;color:#4f515c;font-size:13px;line-height:1.9}
+.founder-story blockquote{margin:24px 0;padding:20px 24px;border-left:3px solid #c51d3d;background:#f5f4f6;color:#36333e;font-size:14px;font-style:italic;line-height:1.85}
+.founder-story blockquote span{display:block;margin-bottom:8px;color:#b51b39;font:9px var(--mono);font-style:normal;letter-spacing:.15em}
+.founder-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+.founder-mission{padding-top:66px}
+@media(max-width:760px){.founder-intro{padding:44px 0 54px}.founder-intro h1{margin-bottom:30px}.founder-layout{grid-template-columns:1fr;gap:28px}.founder-profile{width:min(100%,380px);margin:0 auto}.founder-story h2{font-size:23px}.founder-story blockquote{padding:17px 18px}.founder-actions .button,.founder-actions .button-outline{width:100%}}
+@media(prefers-reduced-motion:reduce){.founder-profile,.founder-avatar{transition:none}}
