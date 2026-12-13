@@ -14,6 +14,14 @@ The production Supabase project currently contains:
 
 The new advanced/expert track material and assessment data were inserted directly into the Supabase project. Question prompts/options are member-only. Correct answers and explanations remain in the non-exposed `app_private.academy_quiz_keys` table.
 
+## Expanded specialist curriculum
+
+The six additional tracks are:
+- **Advanced:** Identity & Access Management Engineering; Mobile Application Security Engineering; Container & Kubernetes Security; Malware Analysis & Defensive Triage.
+- **Expert:** AI & Machine Learning Security; Cybersecurity Governance, Risk & Compliance.
+
+Each new specialist track contains six lessons and eight assessment questions. Malware analysis content is limited to safe handling, isolated defensive analysis, detection and reporting.
+
 ## Database files
 
 - [academy_private_schema.sql](./academy_private_schema.sql) — original Academy tables, indexes, grants and RLS policies.
