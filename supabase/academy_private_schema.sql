@@ -96,6 +96,9 @@ begin
 end;
 $$;
 
+revoke all on function public.validate_academy_progress() from public, anon, authenticated;
+grant execute on function public.validate_academy_progress() to authenticated;
+
 drop trigger if exists academy_progress_validate on public.academy_progress;
 create trigger academy_progress_validate
 before insert or update on public.academy_progress
