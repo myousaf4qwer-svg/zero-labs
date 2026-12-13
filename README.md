@@ -6,7 +6,7 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 ## Experience
 
-- **Academy:** eighty-eight structured learning tracks: eighteen standard member tracks and seventy premium expert masterclasses. Every track contains protected, expanded lessons with practical examples, a hands-on brief and graded assessments. Signed-in members can track progress across devices.
+- **Academy:** one hundred sixteen structured learning tracks: eighteen standard member tracks and seventy premium expert masterclasses. Every track contains protected, expanded lessons with practical examples, a hands-on brief and graded assessments. Signed-in members can track progress across devices.
 - **Assessment integrity:** question prompts and options are available only to authenticated members. Correct answers and grading logic are stored in a private database schema; the database calculates scores and saves each member's attempts. The pass mark is 70%.
 - **Premium masterclasses:** seventy expert programmes spanning adversary emulation, cloud incident command, AI assurance, executive leadership, ethical web and API testing, network segmentation, enterprise directory security, cloud assessment, red-team operations, wireless defense and reverse engineering. Each has eight lessons and ten assessment questions, with practical examples and authorized lab exercises. Standard-member purchases are manually verified; administrator accounts receive complimentary access.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
@@ -48,3 +48,12 @@ The site is designed for GitHub Pages. In the repository, open **Settings → Pa
 ## Local development
 
 Open `index.html` in a browser for basic public-page review. For browser APIs that require a secure context (such as Web Crypto), test via GitHub Pages or a local HTTPS-capable development server.
+
+
+## Expanded specialist curriculum
+
+The Academy now contains **116 tracks**, including **98 premium expert masterclasses**, **880 protected lessons** and **1,106 graded assessment questions**. Every lesson includes technical foundations, reference material, tool explanations, locally scoped or read-only CLI examples, a professional workflow, two worked examples and an applied practice brief.
+
+The 28 newest premium specializations add binary and kernel security, UEFI and hardware assurance, Bluetooth/NFC/RF, space systems, BGP/RPKI, SD-WAN/SASE, hypervisors, memory and OS forensics, GraphQL, CDN security, exposure and vulnerability management, responsible disclosure, detection-as-code, security analytics, quantum-safe migration, AI agent assurance, physical access, NAC, deception and privileged-access governance.
+
+Command examples are restricted to local systems, synthetic artifacts or explicitly authorized training environments. No lesson or answer key is embedded in the public JavaScript bundle.

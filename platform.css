@@ -947,3 +947,101 @@ body{background-color:var(--paper)}
  .academy-premium-card,.academy-premium-card:after{transition:none!important}
  .academy-premium-card:hover{transform:none!important}
 }
+
+
+/* ZERO LABS / 2026 Academy refinement — restrained ambient depth and readable command labs */
+body[data-page="home"],body[data-page="academy"],body[data-page="course"]{
+ background-color:#f4f2ec;
+ background-image:
+  radial-gradient(ellipse at 8% 8%,rgba(38,73,216,.055),transparent 34%),
+  radial-gradient(ellipse at 92% 28%,rgba(30,96,139,.045),transparent 30%),
+  linear-gradient(180deg,rgba(255,255,255,.34),rgba(244,242,236,0) 42%);
+ background-attachment:fixed;
+}
+body[data-page="home"] #app::before,
+body[data-page="academy"] #app::before,
+body[data-page="course"] #app::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ opacity:.2;
+ background-image:
+  linear-gradient(rgba(38,73,216,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(38,73,216,.07) 1px,transparent 1px),
+  radial-gradient(circle at 78% 14%,rgba(76,112,220,.18),transparent 26%);
+ background-size:44px 44px,44px 44px,100% 100%;
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 16%,#000 78%,transparent 100%);
+ animation:zl-academy-grid-drift 52s ease-in-out infinite alternate;
+}
+@keyframes zl-academy-grid-drift{
+ from{background-position:0 0,0 0,0 0}
+ to{background-position:22px 18px,22px 18px,0 0}
+}
+.page-hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+}
+.page-hero::after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ width:min(52vw,620px);
+ aspect-ratio:1;
+ right:-15%;
+ top:-58%;
+ border-radius:50%;
+ border:1px solid rgba(38,73,216,.12);
+ box-shadow:0 0 0 26px rgba(38,73,216,.018),0 0 0 58px rgba(38,73,216,.014),0 0 90px rgba(38,73,216,.07);
+ pointer-events:none;
+}
+.lesson-code-block{
+ margin:18px 0 20px;
+ overflow:hidden;
+ border:1px solid rgba(164,184,220,.26);
+ border-radius:8px;
+ background:linear-gradient(145deg,#101827,#17243a);
+ box-shadow:0 12px 30px rgba(15,27,46,.09);
+}
+.lesson-code-block .eyebrow{
+ padding:12px 16px;
+ color:#c5d2e8;
+ border-bottom:1px solid rgba(210,224,248,.13);
+}
+.lesson-code-block pre{
+ margin:0;
+ padding:16px 18px;
+ overflow:auto;
+ color:#e5edfa;
+ font:12px/1.85 var(--mono);
+ tab-size:2;
+ white-space:pre;
+}
+.academy-course-safety{
+ margin:20px 0 22px;
+ border-left:3px solid var(--blue);
+ background:rgba(38,73,216,.045);
+}
+.academy-course-card{
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ .academy-course-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(38,73,216,.42);
+  box-shadow:0 16px 38px rgba(19,35,68,.09);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page="home"] #app::before,
+ body[data-page="academy"] #app::before,
+ body[data-page="course"] #app::before{animation:none!important}
+ .academy-course-card{transition:none!important}
+ .academy-course-card:hover{transform:none!important}
+ .page-hero::after{display:none}
+}
+@media(max-width:640px){
+ .lesson-code-block pre{font-size:11px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+}

@@ -127,8 +127,8 @@ Course metadata is mirrored in the public JavaScript because it is displayed on 
 
 ## Verification performed
 
-- Confirmed 22 course rows, 128 lesson rows and 166 question rows, with matching private answer keys.
-- Confirmed four premium courses have a database price and that purchase/entitlement tables are inaccessible to direct authenticated table reads.
+- Confirmed 116 course rows, 880 lesson rows and 1,106 question rows, with 1,106 matching private answer keys.
+- Confirmed ninety-eight premium courses have a database price and that purchase/entitlement tables are inaccessible to direct authenticated table reads.
 - Read-only member-session test confirmed free lessons remain visible while premium lessons are hidden without a purchase entitlement. The premium course access helper returned false for an unpaid member.
 - Confirmed anonymous access is not granted to private answer keys or the quiz submission RPC.
 - Confirmed authenticated members are allowed to submit a quiz while direct SELECT access to private answer keys remains denied.
@@ -143,3 +143,10 @@ A real browser sign-in and lesson-completion flow still needs a human end-to-end
 The live Supabase project is currently on the **Free** plan. Supabase's current project advisor still reports leaked-password protection as disabled. This cannot be fixed with a SQL migration. Review the project's plan and Auth password-security settings before considering an upgrade. Keep email confirmation enabled.
 
 Do not run destructive tests against real user data.
+
+
+## Expanded curriculum data
+
+The live catalogue contains 116 courses, including 98 premium courses, 880 lessons and 1,106 assessment questions with 1,106 matching private answer keys. All lesson bodies are stored in Supabase and fetched only after the authenticated session and course entitlement checks succeed. Private answer keys remain in `app_private.academy_quiz_keys`; correct choices are never shipped in the public bundle.
+
+Each lesson includes tool explanations, reference frameworks, local or read-only command examples, two worked cases, a professional method and a practice brief. Command examples are designed for localhost, synthetic artifacts or an explicitly authorized isolated lab.
