@@ -4457,3 +4457,128 @@ body[data-page="home"] .notice{
   body[data-page="home"] .hero-visual,
   body[data-page="home"] .hero h1{animation:none!important}
 }
+
+
+/* ZERO LABS homepage finishing pass: animated orbital SVG, tactile cards and ZERO SIGNAL. */
+body[data-page="home"] .hero-visual{
+  z-index:0;right:4.5%;top:10%;width:min(42vw,510px);
+  opacity:.88;filter:drop-shadow(0 18px 42px rgba(38,73,216,.13));
+  pointer-events:none;
+}
+body[data-page="home"] .hero-visual svg{overflow:visible}
+body[data-page="home"] .hero-visual .orbital-core{
+  opacity:.8;transform-origin:320px 320px;
+  animation:zl-core-breathe 7s ease-in-out infinite;
+}
+body[data-page="home"] .hero-visual .orbital-ring{
+  fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;
+}
+body[data-page="home"] .hero-visual .orbital-ring-a{
+  stroke:rgba(38,73,216,.44);stroke-dasharray:2 8;
+  animation:zl-ring-spin 52s linear infinite;
+}
+body[data-page="home"] .hero-visual .orbital-ring-b{
+  stroke:rgba(38,73,216,.32);stroke-dasharray:80 22 8 20;
+  animation:zl-ring-spin 37s linear infinite reverse;
+}
+body[data-page="home"] .hero-visual .orbital-ring-c{
+  stroke:rgba(38,73,216,.22);stroke-dasharray:38 16 3 17;
+  animation:zl-ring-spin 44s linear infinite;
+}
+body[data-page="home"] .hero-visual .orbital-ring-d{
+  stroke:rgba(215,241,106,.25);stroke-dasharray:1 13;
+  animation:zl-ring-spin 64s linear infinite reverse;
+}
+body[data-page="home"] .hero-visual .orbital-beam{
+  fill:none;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;
+  stroke-dasharray:90 340;filter:drop-shadow(0 0 7px rgba(38,73,216,.34));
+  animation:zl-beam-flow 8s ease-in-out infinite;
+}
+body[data-page="home"] .hero-visual .orbital-beam-blue{stroke:url(#zlOrbBlue)}
+body[data-page="home"] .hero-visual .orbital-beam-lime{
+  stroke:url(#zlOrbLime);animation-duration:10s;animation-delay:-3s;
+}
+body[data-page="home"] .hero-visual .orbital-beam-short{
+  stroke-width:1.6;opacity:.66;animation-duration:12s;animation-delay:-5s;
+}
+body[data-page="home"] .hero-visual .orbital-node{
+  stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;
+  transform-box:fill-box;transform-origin:center;
+  animation:zl-node-pulse 3.4s ease-in-out infinite;
+}
+body[data-page="home"] .hero-visual .orbital-node-blue{fill:#2649d8}
+body[data-page="home"] .hero-visual .orbital-node-lime{fill:#d7f16a;animation-delay:-1.2s}
+body[data-page="home"] .hero-visual .orbital-center{fill:#d7f16a;filter:drop-shadow(0 0 9px rgba(215,241,106,.9))}
+body[data-page="home"] .hero-copy,
+body[data-page="home"] .hero-aside{z-index:2}
+body[data-page="home"] .hero-bottom{z-index:3}
+@keyframes zl-ring-spin{to{transform:rotate(360deg)}}
+@keyframes zl-beam-flow{0%,100%{stroke-dashoffset:420;opacity:.36}50%{stroke-dashoffset:0;opacity:1}}
+@keyframes zl-core-breathe{0%,100%{opacity:.62;transform:scale(.94)}50%{opacity:.95;transform:scale(1.05)}}
+@keyframes zl-node-pulse{0%,100%{transform:scale(.82);opacity:.72}50%{transform:scale(1.32);opacity:1}}
+/* Lift content above the card's light sweep so text never loses contrast. */
+body[data-page="home"] .section .card{
+  isolation:isolate;border-radius:4px;
+  border-color:rgba(38,73,216,.14);
+  box-shadow:0 5px 18px rgba(16,27,43,.035);
+  transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease,background .28s ease;
+}
+body[data-page="home"] .section .card>*{position:relative;z-index:1}
+body[data-page="home"] .section .card:before{
+  z-index:0;opacity:0;
+  background:linear-gradient(112deg,transparent 16%,rgba(38,73,216,.09) 43%,rgba(215,241,106,.09) 54%,transparent 78%);
+  transform:translateX(-65%);
+}
+body[data-page="home"] .section .card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(38,73,216,.38);
+  box-shadow:0 18px 36px rgba(24,43,89,.11),0 0 0 1px rgba(38,73,216,.035);
+  background:#fff;
+}
+body[data-page="home"] .section .card:hover:before{
+  opacity:1;transform:translateX(55%);
+}
+body[data-page="home"] .section .card:after{z-index:2;color:var(--blue)}
+body[data-page="home"] .section .card:focus-visible{
+  outline:3px solid rgba(38,73,216,.35);outline-offset:3px;
+}
+body[data-page="home"] .premium-home-section .academy-course-card{
+  border-color:rgba(38,73,216,.17);
+}
+body[data-page="home"] .zero-signal-band{
+  isolation:isolate;border-radius:5px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(16,23,34,.18);
+}
+body[data-page="home"] .zero-signal-band:before{
+  animation:zl-signal-drift 24s ease-in-out infinite alternate;
+  background-size:42px 42px;
+}
+body[data-page="home"] .zero-signal-band:after{
+  animation:zl-signal-watermark 28s ease-in-out infinite alternate;
+}
+body[data-page="home"] .zero-signal-band h2{
+  text-shadow:0 5px 34px rgba(0,0,0,.20);
+}
+body[data-page="home"] .zero-signal-band .button{
+  border-radius:4px;transition:transform .24s ease,box-shadow .24s ease,background .24s ease;
+}
+body[data-page="home"] .zero-signal-band .button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(215,241,106,.2);
+}
+@keyframes zl-signal-drift{from{transform:translate3d(-1%,0,0)}to{transform:translate3d(1%,.7%,0)}}
+@keyframes zl-signal-watermark{from{transform:translate3d(0,0,0) rotate(-3deg)}to{transform:translate3d(-1.5%,-1%,0) rotate(2deg)}}
+@media(max-width:900px){
+ body[data-page="home"] .hero-visual{right:-2%;top:15%;width:min(48vw,390px);opacity:.48}
+}
+@media(max-width:680px){
+ body[data-page="home"] .hero-visual{right:-20%;top:8%;width:285px;opacity:.23}
+ body[data-page="home"] .hero-copy,body[data-page="home"] .hero-aside{z-index:2}
+ body[data-page="home"] .section .card:hover{transform:translateY(-2px)}
+ body[data-page="home"] .zero-signal-band:after{opacity:.75}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page="home"] .hero-visual *,
+ body[data-page="home"] .zero-signal-band:before,
+ body[data-page="home"] .zero-signal-band:after{animation:none!important}
+}
