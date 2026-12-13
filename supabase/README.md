@@ -22,6 +22,14 @@ Twelve expert programmes are available as paid masterclasses:
 - Cloud Resilience & Incident Command — PKR 8,500
 - Secure AI Product Assurance — PKR 9,500
 - Executive Security Leadership & Board Strategy — PKR 8,500
+- Web Application Ethical Hacking & Exploit Validation — PKR 11,900
+- Network Penetration Testing & Segmentation Assurance — PKR 12,500
+- Active Directory Security & Enterprise Attack Simulation — PKR 13,900
+- Cloud Penetration Testing & Configuration Assurance — PKR 13,900
+- Red Team Operations & Purple Team Validation — PKR 14,500
+- Wireless Security Assessment & Wi-Fi Defense — PKR 10,900
+- API Security Testing & Authorization Assurance — PKR 11,900
+- Reverse Engineering & Malware Analysis Lab — PKR 13,900
 
 Each includes eight lessons and ten assessment questions. The eight added ethical hacking masterclasses cover web applications, network segmentation, Active Directory, cloud assessment, red-team operations, wireless security, API security and reverse engineering. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
 
