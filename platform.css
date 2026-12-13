@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--paper:#f4f2ec;--paper-2:#ebe9e1;--ink:#101b2b;--blue:#2649d8;--blue-dark:#1c36a8;--muted:#66707d;--line:#d7d8d4;--white:#fff;--night:#101722;--night-2:#182334;--lime:#d7f16a;--mono:'DM Mono',ui-monospace,monospace;--sans:'Manrope',Inter,system-ui,sans-serif;--content:1220px;--radius:3px}
+500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--paper:#f4f2ec;--paper-2:#ebe9e1;--ink:#101b2b;--blue:#2649d8;--blue-dark:#1c36a8;--muted:#66707d;--line:#d7d8d4;--white:#fff;--night:#101722;--night-2:#182334;--lime:#d7f16a;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--content:1220px;--radius:3px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
