@@ -355,9 +355,9 @@ function initPremiumCourseDownload(course,lessons){
      }
      const split=line.indexOf(' — ');
      if(split>0&&split<60){
-      return '<p><strong>'+clean(line.slice(0,split))+' — </strong>'+clean(line.slice(split+3)).replace(/\\n/g,'<br>')+'</p>';
+      return '<p><strong>'+clean(line.slice(0,split))+' — </strong>'+clean(line.slice(split+3)).replace(/\n/g,'<br>')+'</p>';
      }
-     return '<p>'+clean(line).replace(/\\n/g,'<br>')+'</p>';
+     return '<p>'+clean(line).replace(/\n/g,'<br>')+'</p>';
     }).join('');
     return '<section class="lesson"><div class="eyebrow">MODULE '+String(index+1).padStart(2,'0')+'</div><h2>'+clean(lesson.title)+'</h2>'+blocks+'<aside class="practice"><strong>APPLIED PRACTICE</strong><p>'+clean(lesson.practice||'Review the lesson and apply the concepts only in an authorized training environment.')+'</p></aside></section>';
    }).join('');
