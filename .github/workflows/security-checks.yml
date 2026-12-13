@@ -129,7 +129,6 @@ jobs:
               raise SystemExit('Question content or answer keys must not be committed to the public repository.')
           print('Private assessment key storage, member-only attempts and server-side grading verified.')
           PY
-          PY
       - name: Validate existing authentication hardening
         run: |
           python - <<'PY'
