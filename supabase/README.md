@@ -5,10 +5,10 @@ The Academy front end is hosted on GitHub Pages. Supabase Auth provides member s
 ## Live project status
 
 The production Supabase project currently contains:
-- 30 Academy tracks: 3 beginner, 3 intermediate, 8 advanced, 4 standard expert and 12 paid expert masterclasses
-- 192 private lessons
-- 246 assessment questions and 246 private answer keys
-- 12 premium masterclasses with PKR catalogue prices and database-enforced account entitlements
+- 88 Academy tracks: 3 beginner, 3 intermediate, 8 advanced, 4 standard expert and 70 paid expert masterclasses
+- 656 private lessons
+- 826 assessment questions and 826 private answer keys
+- 70 premium masterclasses with PKR catalogue prices and database-enforced account entitlements
 - Account-owned lesson progress and quiz-attempt tables
 - Row Level Security on every exposed Academy table
 - Server-side grading with a 70% pass threshold
@@ -17,7 +17,7 @@ The new advanced/expert track material and assessment data were inserted directl
 
 ## Premium masterclasses
 
-Twelve expert programmes are available as paid masterclasses:
+Seventy expert programmes are available as paid masterclasses:
 - Adversary Emulation & Purple Team Command — PKR 7,500
 - Cloud Resilience & Incident Command — PKR 8,500
 - Secure AI Product Assurance — PKR 9,500
@@ -30,8 +30,66 @@ Twelve expert programmes are available as paid masterclasses:
 - Wireless Security Assessment & Wi-Fi Defense — PKR 10,900
 - API Security Testing & Authorization Assurance — PKR 11,900
 - Reverse Engineering & Malware Analysis Lab — PKR 13,900
+- Exploit Research & Secure Proof-of-Concept Engineering — PKR 14,900
+- Advanced Vulnerability Research & Coordinated Disclosure — PKR 15,900
+- Browser Security Architecture & Client-Side Defense — PKR 14,900
+- OAuth 2.1 & OpenID Connect Security Engineering — PKR 14,900
+- SAML Federation & Enterprise SSO Assurance — PKR 14,900
+- Enterprise PKI & Certificate Infrastructure Engineering — PKR 16,900
+- Cryptographic Engineering & Key Management — PKR 17,900
+- Windows Enterprise Endpoint Security & Hardening — PKR 15,900
+- Linux Server Hardening & Enterprise Defense — PKR 14,900
+- macOS Enterprise Security & Fleet Assurance — PKR 15,900
+- Endpoint Detection & Response Engineering — PKR 16,900
+- SIEM Architecture & Advanced Correlation Engineering — PKR 16,900
+- SOAR Security Automation & Response Orchestration — PKR 16,900
+- Elite SOC Operations & Security Program Engineering — PKR 15,900
+- Cyber Threat Intelligence & Strategic Analysis — PKR 15,900
+- Advanced Threat Hunting & Hypothesis-Driven Investigation — PKR 16,900
+- MITRE ATT&CK Mapping & Detection Engineering — PKR 15,900
+- Ransomware Resilience, Recovery & Crisis Leadership — PKR 16,900
+- Email Security & Business Email Compromise Defense — PKR 14,900
+- Phishing-Resistant Authentication & Identity Defense — PKR 14,900
+- Insider Risk Detection & Privacy-Aware User Analytics — PKR 15,900
+- Enterprise Database Security & Data Access Governance — PKR 15,900
+- PostgreSQL & Supabase Security Engineering — PKR 15,900
+- Secrets Management & Workload Identity Architecture — PKR 16,900
+- CI/CD Pipeline Security & Build Integrity — PKR 15,900
+- Software Supply Chain, SBOM & Artifact Assurance — PKR 16,900
+- Microservices & Service Mesh Security Engineering — PKR 16,900
+- Serverless & Event-Driven Application Security — PKR 15,900
+- AWS Security Engineering & Architecture Masterclass — PKR 17,900
+- Microsoft Azure Security Engineering Masterclass — PKR 17,900
+- Google Cloud Security Engineering Masterclass — PKR 17,900
+- SaaS Security Posture & Enterprise Application Governance — PKR 15,900
+- Cloud Forensics & Incident Investigation — PKR 16,900
+- Cloud-Native Runtime Threat Detection & Defense — PKR 16,900
+- Kubernetes Incident Response & Cluster Recovery — PKR 16,900
+- Network Traffic Forensics & Protocol Analysis — PKR 15,900
+- Advanced Firewall & Perimeter Security Architecture — PKR 15,900
+- VPN & Enterprise Remote Access Security Assurance — PKR 14,900
+- DNS Security & Critical Infrastructure Defense — PKR 14,900
+- SPF, DKIM & DMARC Enterprise Email Authentication — PKR 14,900
+- IoT Security Assessment & Device Lifecycle Assurance — PKR 15,900
+- Industrial OT & ICS Cybersecurity Assurance — PKR 17,900
+- Embedded Firmware Security & Secure Boot Engineering — PKR 17,900
+- Automotive Cybersecurity & Vehicle Systems Assurance — PKR 17,900
+- 5G Telecom Security & Core Network Assurance — PKR 19,900
+- Blockchain Security & Smart Contract Assurance — PKR 19,900
+- DeFi Protocol Risk & Decentralized Finance Assurance — PKR 19,900
+- Privacy Engineering & Enterprise Data Governance — PKR 15,900
+- Data Loss Prevention & Sensitive Data Governance — PKR 15,900
+- Digital Identity Verification & Fraud Defense — PKR 15,900
+- Payment Systems Security & PCI DSS Assurance — PKR 17,900
+- Advanced Threat Modeling & Security Architecture Masterclass — PKR 15,900
+- Security Testing Automation & Safe Fuzzing Engineering — PKR 16,900
+- Secure Code Review, SAST & DAST Engineering — PKR 15,900
+- Browser Extension & WebAssembly Security — PKR 15,900
+- Android Security Research & Platform Hardening — PKR 16,900
+- iOS Application Security & Privacy Engineering — PKR 16,900
+- Enterprise Backup, Disaster Recovery & Cyber Resilience — PKR 15,900
 
-Each includes eight lessons and ten assessment questions. The eight added ethical hacking masterclasses cover web applications, network segmentation, Active Directory, cloud assessment, red-team operations, wireless security, API security and reverse engineering. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
+Each includes eight detailed lessons, two worked examples per lesson, a practical brief and ten assessment questions. The eight added ethical hacking masterclasses cover web applications, network segmentation, Active Directory, cloud assessment, red-team operations, wireless security, API security and reverse engineering. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
 
 ## Expanded specialist curriculum
 
