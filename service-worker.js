@@ -22,7 +22,8 @@ const CORE_ASSETS = [
   './offline.html',
   './platform.css',
   './premium.js',
-  './favicon.svg'
+  './favicon.svg',
+  './manifest.webmanifest'
 ];
 
 self.addEventListener('install', event => {
@@ -69,16 +70,15 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  const update = fetch(request).then(response => {
+    if (response && response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    }
+    return response;
+  });
+  event.waitUntil(update.then(() => undefined).catch(() => undefined));
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      });
-    })
+    caches.match(request).then(cached => cached || update)
   );
 });
