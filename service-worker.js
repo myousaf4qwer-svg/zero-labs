@@ -131,7 +131,7 @@ const CORE_ASSETS = [
   './course-identity-governance-pam-engineering.html',
   './courses.html',
   './offline.html',
-  './platform.css?v=24',
+  './platform.css?v=25',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -143,7 +143,7 @@ self.addEventListener('install', event => {
       .then(async cache => {
         await cache.addAll(CORE_ASSETS);
         /* Force-refresh the shared stylesheet so every route receives the current design. */
-        const styleUrl = new URL('./platform.css?v=24', self.registration.scope);
+        const styleUrl = new URL('./platform.css?v=25', self.registration.scope);
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
