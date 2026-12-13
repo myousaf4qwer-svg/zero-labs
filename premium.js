@@ -940,6 +940,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 /* ZERO LABS / Supabase authentication and privacy-conscious activity */
 const ZL_SUPABASE_URL = 'https://zzteqqeidiznjvjvpimy.supabase.co';
 const ZL_SUPABASE_KEY = 'sb_publishable_s5Z--XxipIBvHpK38bWH1w_LBkQlGAw';
+const ZL_SITE_URL = 'https://myousaf4qwer-svg.github.io/zero-labs/';
 function zlLoadSupabase(){
  return new Promise((resolve,reject)=>{
   if(window.supabase?.createClient){resolve(window.supabase);return;}
@@ -955,7 +956,7 @@ function initZeroLabsAccounts(){
  const header=$('.header-actions');
  if(!header)return;
  const authButton=document.createElement('button');
- authButton.type='button';authButton.className='zl-control';authButton.id='zl-account-open';authButton.textContent='SIGN IN';
+ authButton.type='button';authButton.className='zl-control';authButton.id='zl-account-open';authButton.textContent='CONNECTING…';authButton.disabled=true;
  header.insertBefore(authButton,header.querySelector('.nav-cta'));
  const style=document.createElement('style');
  style.textContent=`
@@ -971,6 +972,11 @@ function initZeroLabsAccounts(){
  #zl-account-card button:disabled{opacity:.55;cursor:wait}
  .zl-auth-tabs,.zl-auth-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
  #zl-auth-feedback{min-height:24px;margin-top:13px;font:11px/1.7 monospace;color:#2348d8;overflow-wrap:anywhere}
+ #zl-auth-feedback[data-state="error"]{color:#a12e35}
+ #zl-auth-feedback[data-state="success"]{color:#276b48}
+ #zl-auth-help{margin-top:10px;padding:13px 14px;border-left:3px solid #c49a35;background:#fff8e6;color:#594a25;font:11px/1.7 monospace}
+ #zl-auth-help a{display:inline-block;margin-top:7px;color:#2348d8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+ #zl-auth-resend{font-size:10px!important}
  #zl-auth-close{float:right;background:transparent!important;color:#171a20!important;border-color:#c9cece!important}
  #zl-admin-area{margin-top:22px;border-top:1px solid #d5d8d5;padding-top:18px}
  #zl-admin-events{display:grid;gap:8px;margin-top:12px}
@@ -988,12 +994,12 @@ function initZeroLabsAccounts(){
  document.head.appendChild(style);
  const panel=document.createElement('div');
  panel.id='zl-account-panel';
- panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-admin-area" hidden><div id=\"zl-admin-dashboard\"><div class=\"eyebrow\">FOUNDER CONSOLE / PLATFORM OVERVIEW</div><h3>ACADEMY PERFORMANCE</h3><button type=\"button\" class=\"secondary\" id=\"zl-refresh-dashboard\">REFRESH OVERVIEW</button><div id=\"zl-admin-metrics\" class=\"zl-admin-metrics\"><div class=\"zl-event\">Loading aggregate platform metrics…</div></div></div><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-auth-help" hidden><span id="zl-auth-help-text"></span><br><a id="zl-auth-help-link" href="https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/providers" target="_blank" rel="noopener noreferrer">OPEN SUPABASE AUTH SETTINGS ↗</a></div><div class="zl-auth-actions"><button type="button" class="secondary" id="zl-auth-resend" hidden>RESEND CONFIRMATION EMAIL</button></div><div id="zl-admin-area" hidden><div id=\"zl-admin-dashboard\"><div class=\"eyebrow\">FOUNDER CONSOLE / PLATFORM OVERVIEW</div><h3>ACADEMY PERFORMANCE</h3><button type=\"button\" class=\"secondary\" id=\"zl-refresh-dashboard\">REFRESH OVERVIEW</button><div id=\"zl-admin-metrics\" class=\"zl-admin-metrics\"><div class=\"zl-event\">Loading aggregate platform metrics…</div></div></div><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=(msg,state='info')=>{$id('zl-auth-feedback').textContent=msg;$id('zl-auth-feedback').dataset.state=state;};
  let client=null,mode='login',busy=false,previousFocus=null;
- const open=()=>{previousFocus=document.activeElement;panel.classList.add('open');$id('zl-auth-email').focus();};
+ const open=()=>{previousFocus=document.activeElement;panel.classList.add('open');const target=$id('zl-auth-fields').hidden?$id('zl-auth-close'):$id('zl-auth-email');target.focus();if(!client)feedback('Connecting to the secure account service…');};
  const close=()=>{panel.classList.remove('open');if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();};
  authButton.addEventListener('click',open);
  $id('zl-auth-close').addEventListener('click',close);
@@ -1023,6 +1029,8 @@ function initZeroLabsAccounts(){
   $id('zl-auth-toggle-password').setAttribute('aria-pressed','false');
   $id('zl-auth-toggle-password').setAttribute('aria-label','Show password');
   $id('zl-auth-submit').textContent=next==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
+  $id('zl-auth-help').hidden=true;
+  $id('zl-auth-resend').hidden=true;
   feedback('');
  }
  function bindCourseGate(){
@@ -1138,39 +1146,109 @@ function initZeroLabsAccounts(){
    const sdk=await zlLoadSupabase();
    client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
    academySupabaseClient=client;
+   authButton.disabled=false;
    const {data:{session}}=await client.auth.getSession();
    await refreshSession(session);
    if(page==='certificate')initCertificateVerify();
    client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>refreshSession(nextSession),0);});
-  }catch(error){authButton.textContent='ACCOUNT UNAVAILABLE';authButton.title=error.message;}
+  }catch(error){
+   authButton.disabled=false;
+   authButton.textContent='ACCOUNT UNAVAILABLE';
+   authButton.title='The account service could not be initialized. Open the account panel for details.';
+   feedback('The secure account service could not be loaded. Check your connection and refresh the page.','error');
+  }
+ }
+ function showAuthHelp(message,url,label){
+  const panel=$id('zl-auth-help'),link=$id('zl-auth-help-link');
+  $id('zl-auth-help-text').textContent=message;
+  link.href=url;link.textContent=label+' ↗';
+  panel.hidden=false;
+ }
+ function authErrorMessage(error,action){
+  const code=String(error?.code||error?.error_code||'').toLowerCase();
+  const message=String(error?.message||'');
+  if(action==='signup'&&(code==='signup_disabled'||code==='email_provider_disabled')){
+   showAuthHelp('New member registration is disabled in the Supabase project. No account was created. Enable “Allow new users to sign up” for the Email provider, then retry.', 'https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/providers','OPEN EMAIL AUTH SETTINGS');
+   return 'Registration is currently turned off by the account server (signup_disabled).';
+  }
+  if(code==='redirect_to_not_allowed'||/redirect.*not.*allow|not.*allow.*redirect/i.test(message)){
+   showAuthHelp('Supabase rejected the email-confirmation destination. Add the official ZERO LABS URL to Authentication → URL Configuration → Redirect URLs.', 'https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/url-configuration','OPEN REDIRECT URL SETTINGS');
+   return 'The email confirmation redirect is not allowlisted.';
+  }
+  if(code==='email_address_not_authorized'){
+   showAuthHelp('Supabase default email delivery is restricted. Configure a custom SMTP provider before allowing registrations from the public.', 'https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/smtp','OPEN SMTP SETTINGS');
+   return 'Supabase could not send email to this address with the current email provider.';
+  }
+  if(code==='email_not_confirmed')return 'Confirm your email address using the link in your inbox, then sign in again.';
+  if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')return 'Too many requests were made. Wait a few minutes before trying again.';
+  if(code==='weak_password')return 'Choose a stronger password that meets the project password policy.';
+  if(action==='signup'&&(code==='email_exists'||code==='user_already_exists'))return 'This registration could not be completed. Try signing in with this address, or use a different email.';
+  return message||'Authentication failed. Please try again.';
  }
  async function submitAuth(action){
-  if(busy||!client)return;
+  if(busy)return;
+  if(!client){feedback('The secure account service is not ready yet. Wait a moment and retry.','error');return;}
   const email=$id('zl-auth-email').value.trim();
   const password=$id('zl-auth-password').value;
   const displayName=$id('zl-auth-name').value.trim();
-  if(!email||!password){feedback('Enter your email and password.','error');return;}
-  if(action==='signup'&&!displayName){feedback('Enter the display name for your member profile.','error');return;}
-  if(password.length<8){feedback('Use a password with at least 8 characters.','error');return;}
+  if(!email||!$id('zl-auth-email').checkValidity()){feedback('Enter a valid email address.','error');$id('zl-auth-email').focus();return;}
+  if(!password){feedback('Enter your password.','error');return;}
+  if(action==='signup'&&!displayName){feedback('Enter the display name for your member profile.','error');$id('zl-auth-name').focus();return;}
+  if(action==='signup'&&password.length<8){feedback('Use a password with at least 8 characters.','error');return;}
   busy=true;$id('zl-auth-submit').disabled=true;
   $id('zl-auth-submit').textContent=action==='signup'?'CREATING ACCOUNT…':'VERIFYING ACCOUNT…';
   feedback('SECURELY CONNECTING…');
+  $id('zl-auth-help').hidden=true;$id('zl-auth-resend').hidden=true;
   try{
    let result;
    if(action==='signup'){
-    result=await client.auth.signUp({email,password,options:{data:{display_name:displayName}}});
-   }else{result=await client.auth.signInWithPassword({email,password});}
-   if(result.error)throw result.error;
-   if(action==='signup'&&!result.data.session){
-    feedback('Account created. Check your inbox for the confirmation email before signing in.','success');
+    result=await client.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:ZL_SITE_URL}});
    }else{
-    feedback(action==='signup'?'Account created. You are signed in.':'Signed in successfully.','success');
-    if(result.data.session){await recordEvent(action==='signup'?'sign_up':'sign_in');await refreshSession(result.data.session);}
+    result=await client.auth.signInWithPassword({email,password});
    }
-  }catch(error){feedback(error.message||'Authentication failed.','error');}
-  finally{busy=false;$id('zl-auth-submit').disabled=false;$id('zl-auth-submit').textContent=mode==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';}
+   if(result.error)throw result.error;
+   const session=result.data?.session||null;
+   const user=result.data?.user||null;
+   if(action==='signup'&&!session){
+    if(user&&Array.isArray(user.identities)&&user.identities.length===0){
+     feedback('If this email already has an account, sign in instead. If it is a new registration, check your inbox for a confirmation link. For privacy, account existence is not disclosed.','success');
+    }else if(user){
+     feedback('Registration request accepted. Your account is not active yet. Check your inbox and confirm the email address before signing in.','success');
+     $id('zl-auth-resend').hidden=false;
+    }else{
+     feedback('Supabase did not return a member record. No active session was created; please retry or contact support.','error');
+    }
+   }else if(!session){
+    feedback('Sign-in did not establish an active session. Confirm your email address or retry.','error');
+   }else{
+    feedback(action==='signup'?'Account created and signed in successfully.':'Signed in successfully.','success');
+    await recordEvent(action==='signup'?'sign_up':'sign_in');
+    await refreshSession(session);
+   }
+  }catch(error){
+   feedback(authErrorMessage(error,action),'error');
+  }finally{
+   busy=false;$id('zl-auth-submit').disabled=false;
+   $id('zl-auth-submit').textContent=mode==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
+  }
  }
  $id('zl-auth-submit').addEventListener('click',()=>submitAuth(mode));
+ $id('zl-auth-resend').addEventListener('click',async()=>{
+  if(!client){feedback('The secure account service is not ready yet.','error');return;}
+  const email=$id('zl-auth-email').value.trim();
+  if(!email||!$id('zl-auth-email').checkValidity()){feedback('Enter the same valid email address used for registration.','error');$id('zl-auth-email').focus();return;}
+  const button=$id('zl-auth-resend');
+  button.disabled=true;button.textContent='SENDING…';
+  try{
+   const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:ZL_SITE_URL}});
+   if(error)throw error;
+   feedback('If this registration is pending, a new confirmation email has been requested. Check your inbox and spam folder.','success');
+  }catch(error){
+   feedback(authErrorMessage(error,'resend'),'error');
+  }finally{
+   button.disabled=false;button.textContent='RESEND CONFIRMATION EMAIL';
+  }
+ });
  ['zl-auth-name','zl-auth-email','zl-auth-password'].forEach(id=>$id(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitAuth(mode);}}));
  $id('zl-auth-signout').addEventListener('click',async()=>{
   const {error}=await client.auth.signOut();
