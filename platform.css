@@ -4004,3 +4004,105 @@ body[data-page="academy"] .academy-premium-tier .premium-enrolment-note strong{
     line-height:1.75!important;
   }
 }
+
+/* ZERO LABS / Professional responsive system v26
+   Quiet, consistent surfaces and accessible controls across shared routes. */
+:root{
+  --zl-surface:#fff;
+  --zl-surface-soft:#f8f9fb;
+  --zl-text:#172334;
+  --zl-muted:#4b5b70;
+  --zl-border:#d6dde6;
+  --zl-shadow-soft:0 8px 28px rgba(20,36,62,.055);
+  --zl-shadow-raised:0 14px 34px rgba(20,36,62,.09);
+}
+body{color:var(--zl-text)!important;text-rendering:optimizeLegibility}
+.site-header{
+  min-height:76px;gap:clamp(12px,1.6vw,22px);
+  background:rgba(248,248,244,.97)!important;
+  border-bottom:1px solid #d8dce1!important;
+  box-shadow:0 3px 18px rgba(19,35,58,.035);
+}
+.header-actions{gap:8px;flex:0 0 auto}
+#zl-controls{display:flex;align-items:center;gap:7px}
+#zl-search-open{min-width:46px;display:inline-flex;justify-content:center;align-items:center;gap:5px;padding-inline:11px}
+.zl-language-control{
+  display:inline-flex;align-items:center;gap:7px;min-height:42px;margin:0;
+  padding:3px 8px 3px 10px;border:1px solid #cbd4df;border-radius:5px;
+  background:#fff;color:#35465b;
+}
+.zl-language-control>span{color:#526176;font:700 9px/1.2 var(--mono);letter-spacing:.07em}
+#zl-language-select{
+  width:auto;min-width:82px;min-height:34px!important;padding:4px 22px 4px 6px;
+  border:0!important;outline-offset:1px;background:transparent!important;
+  color:#172334!important;font:650 12px/1.3 var(--sans)!important;cursor:pointer;
+}
+#zl-language-select:focus-visible{outline:2px solid #3155bd!important}
+.nav a{font-size:10px!important;font-weight:700!important;letter-spacing:.045em!important}
+.nav-cta{white-space:nowrap}
+.section{padding-block:clamp(58px,6.5vw,88px)}
+.section-head{align-items:flex-end;gap:clamp(22px,4vw,48px);margin-bottom:30px}
+.section-head p{max-width:540px}
+.card:not(.academy-premium-card){background:rgba(255,255,255,.91);border:1px solid #dce2e9;box-shadow:var(--zl-shadow-soft)}
+.card:not(.academy-premium-card):hover{background:#fff;border-color:#aab9d2;box-shadow:var(--zl-shadow-raised)}
+.card h3,.tool h3,.lesson h3{letter-spacing:-.025em}
+.button,.button-outline,.nav-cta,.zl-control,.menu-toggle{border-radius:5px}
+.footer{border-top:1px solid #d6dce4;background:#172638}
+.footer-grid{gap:clamp(22px,3vw,42px)}
+.footer h4{letter-spacing:.09em}
+.footer-bottom{color:#c7d1df;border-top-color:rgba(220,231,245,.16)}
+@media(max-width:1260px){
+  .site-header{padding:12px 4vw;gap:12px}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 5vw 22px;border-bottom:1px solid var(--line);background:#f7f7f2;flex-direction:column;align-items:flex-start;gap:8px}
+  .nav.open{display:flex}
+  .menu-toggle{display:block}
+  .nav-cta{display:none}
+}
+@media(max-width:760px){
+  .site-header{min-height:68px;padding:10px 3vw;gap:8px}
+  .header-actions{gap:6px}
+  .zl-language-control{min-height:42px;padding:3px 5px}
+  .zl-language-control>span{display:none}
+  #zl-language-select{min-width:72px;width:76px;padding-inline:3px}
+  #zl-search-open{width:42px;min-width:42px;padding:0}
+  .zl-search-label{display:none}
+  #zl-account-open{max-width:84px;padding-inline:8px!important;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:430px){
+  .site-header{flex-wrap:wrap;min-height:unset;padding:10px 4vw}
+  .site-header>.brand{min-height:38px}
+  .header-actions{margin-left:auto}
+  .brand{font-size:15px}
+  .brand-mark{width:30px;height:30px}
+  .header-actions .zl-control,.header-actions .menu-toggle{min-height:42px}
+  #zl-account-open{max-width:74px;font-size:9px!important}
+}
+/* Urdu is a true RTL presentation; technical strings stay LTR and readable. */
+html[dir="rtl"] body,html[dir="rtl"] button,html[dir="rtl"] input,
+html[dir="rtl"] select,html[dir="rtl"] textarea{
+  font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+}
+html[dir="rtl"] body{line-height:2!important;letter-spacing:0!important}
+html[dir="rtl"] .site-header,html[dir="rtl"] .header-actions,html[dir="rtl"] .nav,
+html[dir="rtl"] .hero,html[dir="rtl"] .page-hero,html[dir="rtl"] .section-head,
+html[dir="rtl"] .card,html[dir="rtl"] .tool,html[dir="rtl"] .lesson,html[dir="rtl"] .quiz,
+html[dir="rtl"] .form-panel,html[dir="rtl"] .faq-list,html[dir="rtl"] .footer,
+html[dir="rtl"] .academy-overview,html[dir="rtl"] .academy-catalogue-tools,
+html[dir="rtl"] .academy-pathway-grid{direction:rtl;text-align:right}
+html[dir="rtl"] .brand,html[dir="rtl"] .mono,html[dir="rtl"] .tag,
+html[dir="rtl"] pre,html[dir="rtl"] code,html[dir="rtl"] kbd,html[dir="rtl"] samp,
+html[dir="rtl"] .footer-contact a,html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"],html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"]{direction:ltr;text-align:left;unicode-bidi:isolate}
+html[dir="rtl"] pre{overflow-x:auto}
+html[dir="rtl"] .hero-aside{border-left:0!important;border-right:2px solid var(--zl-accent,#2649d8);padding:20px 22px 20px 0}
+html[dir="rtl"] .skip-link{left:auto;right:16px}
+html[dir="rtl"] #zl-top{right:auto;left:22px}
+html[dir="rtl"] .academy-filter-bar,html[dir="rtl"] .academy-catalogue-intro,
+html[dir="rtl"] .academy-overview-heading,html[dir="rtl"] .academy-filter-status,
+html[dir="rtl"] .academy-overview-foot,html[dir="rtl"] .premium-price-row{direction:rtl}
+html[dir="rtl"] .academy-overview-track,html[dir="rtl"] .progress-track{direction:rtl}
+html[dir="rtl"] .premium-price-row strong{direction:ltr}
+html[dir="rtl"] .hero-ctas{justify-content:flex-start}
+html[dir="rtl"] .footer-bottom{direction:rtl}
+@media(max-width:760px){html[dir="rtl"] .site-header{direction:rtl}html[dir="rtl"] .hero-aside{padding-right:16px}}

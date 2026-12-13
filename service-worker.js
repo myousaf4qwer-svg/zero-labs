@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v25';
+const CACHE_NAME = 'zero-labs-shell-v26';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -147,6 +147,11 @@ self.addEventListener('install', event => {
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
+        /* Refresh the shared application bundle so language support reaches every route. */
+        const scriptUrl = new URL('./premium.js', self.registration.scope);
+        const scriptResponse = await fetch(new Request(scriptUrl, { cache: 'reload' }));
+        if (!scriptResponse.ok) throw new Error('Could not refresh the shared application script.');
+        await cache.put(scriptUrl.toString(), scriptResponse);
       })
       .then(() => self.skipWaiting())
   );
