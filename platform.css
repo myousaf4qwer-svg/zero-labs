@@ -4880,3 +4880,78 @@ body[data-page="academy"] .academy-course-card .progress-meta{font-size:10.5px}
   .tool:before,.assessment-question:before{display:none!important}
 }
 
+/* ZERO LABS / Living Signal Atmosphere — visible on every page and course route */
+#app{position:relative;isolation:isolate;min-height:100vh;background:transparent!important}
+.zl-atmosphere{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  contain:layout paint;
+  background:radial-gradient(ellipse at 50% 0%,rgba(42,76,188,.035),transparent 52%),linear-gradient(180deg,rgba(255,255,255,.05),transparent 58%);
+}
+.zl-atmosphere:before{
+  content:"";position:absolute;inset:-3%;opacity:.48;
+  background-image:linear-gradient(rgba(30,54,103,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(30,54,103,.075) 1px,transparent 1px);
+  background-size:68px 68px;mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.72) 62%,transparent 100%);
+  animation:zl-atmo-grid 48s ease-in-out infinite alternate;
+}
+.zl-atmosphere:after{
+  content:"";position:absolute;inset:-40% -15%;opacity:.38;
+  background:linear-gradient(112deg,transparent 34%,rgba(55,91,220,.055) 46%,rgba(215,241,106,.075) 51%,transparent 62%);
+  transform:translateX(-35%);animation:zl-atmo-sweep 28s ease-in-out infinite;
+}
+.zl-atmo-glow{position:absolute;display:block;border-radius:50%;filter:blur(74px);will-change:transform}
+.zl-atmo-blue{
+  width:clamp(420px,56vw,780px);height:clamp(420px,56vw,780px);top:-34%;right:-20%;opacity:.34;
+  background:radial-gradient(circle,rgba(47,83,218,.30) 0%,rgba(47,83,218,.12) 42%,transparent 72%);
+  animation:zl-atmo-blue-drift 34s ease-in-out infinite alternate;
+}
+.zl-atmo-lime{
+  width:clamp(360px,44vw,610px);height:clamp(360px,44vw,610px);bottom:-36%;left:-20%;opacity:.30;
+  background:radial-gradient(circle,rgba(190,220,92,.26) 0%,rgba(190,220,92,.09) 44%,transparent 72%);
+  animation:zl-atmo-lime-drift 39s ease-in-out infinite alternate;
+}
+.zl-atmo-ring{
+  position:absolute;display:block;width:clamp(320px,40vw,570px);aspect-ratio:1;
+  border:1px solid rgba(47,83,218,.17);border-radius:50%;
+  box-shadow:0 0 0 24px rgba(47,83,218,.018),0 0 0 52px rgba(47,83,218,.012),0 0 90px rgba(47,83,218,.045);
+}
+.zl-atmo-ring:before{content:"";position:absolute;inset:13%;border:1px dashed rgba(47,83,218,.19);border-radius:50%}
+.zl-atmo-ring:after{
+  content:"";position:absolute;width:9px;height:9px;top:14%;right:16%;border-radius:50%;
+  background:var(--lime);box-shadow:0 0 0 5px rgba(215,241,106,.17),0 0 24px rgba(215,241,106,.46);
+}
+.zl-atmo-ring-one{top:9%;right:-14%;opacity:.52;animation:zl-atmo-orbit 82s linear infinite}
+.zl-atmo-ring-two{
+  width:clamp(230px,28vw,390px);left:-13%;bottom:-14%;opacity:.30;
+  border-color:rgba(215,241,106,.28);
+  box-shadow:0 0 0 20px rgba(215,241,106,.018),0 0 70px rgba(215,241,106,.045);
+  animation:zl-atmo-orbit 68s linear infinite reverse;
+}
+.zl-atmo-ring-two:before{border-color:rgba(215,241,106,.26)}
+.zl-atmo-ring-two:after{top:74%;right:12%;background:var(--blue);box-shadow:0 0 0 5px rgba(38,73,216,.13),0 0 24px rgba(38,73,216,.34)}
+.zl-atmo-sweep{
+  position:absolute;left:0;right:0;top:24%;height:1px;opacity:.3;
+  background:linear-gradient(90deg,transparent,rgba(38,73,216,.34),rgba(215,241,106,.42),transparent);
+  box-shadow:0 0 18px rgba(38,73,216,.10);animation:zl-atmo-line 18s ease-in-out infinite alternate;
+}
+@keyframes zl-atmo-grid{from{transform:translate3d(0,0,0)}to{transform:translate3d(12px,8px,0)}}
+@keyframes zl-atmo-sweep{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
+@keyframes zl-atmo-blue-drift{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(-7%,8%,0) scale(1.06)}}
+@keyframes zl-atmo-lime-drift{from{transform:translate3d(0,0,0) scale(1.02)}to{transform:translate3d(8%,-7%,0) scale(.94)}}
+@keyframes zl-atmo-orbit{to{transform:rotate(360deg)}}
+@keyframes zl-atmo-line{from{top:18%;opacity:.15}to{top:78%;opacity:.36}}
+#app>.zl-atmosphere{z-index:0}
+#app>.topline,#app>.site-header,#app>.wrap,#app>.footer,#app>main{position:relative;z-index:1}
+@media(max-width:760px){
+  .zl-atmosphere:before{background-size:54px 54px;opacity:.34}
+  .zl-atmo-blue,.zl-atmo-lime{filter:blur(54px)}
+  .zl-atmo-blue{opacity:.22}.zl-atmo-lime{opacity:.20}
+  .zl-atmo-ring-one{right:-48%;top:8%;opacity:.26}
+  .zl-atmo-ring-two{left:-43%;bottom:-18%;opacity:.18}
+  .zl-atmosphere:after{opacity:.22;animation-duration:38s}
+  .zl-atmo-sweep{opacity:.17}
+}
+@media(prefers-reduced-motion:reduce){
+  .zl-atmosphere:before,.zl-atmosphere:after,.zl-atmo-glow,.zl-atmo-ring,.zl-atmo-sweep{animation:none!important;will-change:auto!important}
+}
+@media print{.zl-atmosphere{display:none!important}}
+
