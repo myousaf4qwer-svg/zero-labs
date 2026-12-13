@@ -29,7 +29,15 @@ values
  ('adversary-emulation','Adversary Emulation & Purple Team Command','EXPERT','14–16 HOURS',8,true,7500),
  ('cloud-resilience-incident-command','Cloud Resilience & Incident Command','EXPERT','14–16 HOURS',8,true,8500),
  ('secure-ai-product-assurance','Secure AI Product Assurance','EXPERT','16–18 HOURS',8,true,9500),
- ('executive-security-leadership','Executive Security Leadership & Board Strategy','EXPERT','12–14 HOURS',8,true,8500)
+ ('executive-security-leadership','Executive Security Leadership & Board Strategy','EXPERT','12–14 HOURS',8,true,8500),
+ ('web-app-ethical-hacking','Web Application Ethical Hacking & Exploit Validation','EXPERT','18–20 HOURS',8,true,11900),
+ ('network-pentest-segmentation','Network Penetration Testing & Segmentation Assurance','EXPERT','18–20 HOURS',8,true,12500),
+ ('active-directory-security','Active Directory Security & Enterprise Attack Simulation','EXPERT','20–22 HOURS',8,true,13900),
+ ('cloud-pentest-assurance','Cloud Penetration Testing & Configuration Assurance','EXPERT','20–22 HOURS',8,true,13900),
+ ('red-team-operations','Red Team Operations & Purple Team Validation','EXPERT','20–22 HOURS',8,true,14500),
+ ('wireless-security-assessment','Wireless Security Assessment & Wi-Fi Defense','EXPERT','16–18 HOURS',8,true,10900),
+ ('api-security-testing','API Security Testing & Authorization Assurance','EXPERT','18–20 HOURS',8,true,11900),
+ ('reverse-engineering-malware-lab','Reverse Engineering & Malware Analysis Lab','EXPERT','20–22 HOURS',8,true,13900)
 on conflict(course_id) do update set
  title=excluded.title,level=excluded.level,estimated_time=excluded.estimated_time,
  lesson_count=excluded.lesson_count,is_premium=true,price_pkr=excluded.price_pkr;
