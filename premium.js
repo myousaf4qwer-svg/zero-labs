@@ -21,13 +21,19 @@ const courses = [
  {id:'incident-response',n:'09',name:'Incident Response & Digital Forensics',level:'ADVANCED',time:'9–11 HOURS',desc:'Lead evidence-led triage, preserve integrity, build timelines and coordinate recovery.',url:'course-incident-response.html',lessonCount:6},
  {id:'detection-engineering',n:'10',name:'Threat Hunting & Detection Engineering',level:'ADVANCED',time:'8–10 HOURS',desc:'Build telemetry coverage, investigate hypotheses and validate high-quality detections.',url:'course-detection-engineering.html',lessonCount:6},
  {id:'zero-trust',n:'11',name:'Zero Trust & Identity Engineering',level:'EXPERT',time:'10–12 HOURS',desc:'Architect identity-aware access patterns and continuous policy enforcement.',url:'course-zero-trust.html',lessonCount:6},
- {id:'security-architecture',n:'12',name:'Enterprise Security Architecture & Risk',level:'EXPERT',time:'10–12 HOURS',desc:'Connect business risk to trust boundaries, resilience, governance and architecture decisions.',url:'course-security-architecture.html',lessonCount:6}
+ {id:'security-architecture',n:'12',name:'Enterprise Security Architecture & Risk',level:'EXPERT',time:'10–12 HOURS',desc:'Connect business risk to trust boundaries, resilience, governance and architecture decisions.',url:'course-security-architecture.html',lessonCount:6},
+ {id:'identity-engineering',n:'13',name:'Identity & Access Management Engineering',level:'ADVANCED',time:'8–10 HOURS',desc:'Engineer federation, phishing-resistant authentication, workload identity and access governance.',url:'course-identity-engineering.html',lessonCount:6},
+ {id:'mobile-application-security',n:'14',name:'Mobile Application Security Engineering',level:'ADVANCED',time:'8–10 HOURS',desc:'Protect mobile data, sessions, APIs, permissions, software dependencies and release pipelines.',url:'course-mobile-application-security.html',lessonCount:6},
+ {id:'container-kubernetes-security',n:'15',name:'Container & Kubernetes Security',level:'ADVANCED',time:'9–11 HOURS',desc:'Secure image provenance, workload identity, cluster policy, runtime visibility and recovery.',url:'course-container-kubernetes-security.html',lessonCount:6},
+ {id:'malware-analysis-defensive',n:'16',name:'Malware Analysis & Defensive Triage',level:'ADVANCED',time:'8–10 HOURS',desc:'Learn safe sample handling, static and controlled dynamic analysis, defensive indicators and reporting.',url:'course-malware-analysis-defensive.html',lessonCount:6},
+ {id:'ai-ml-security',n:'17',name:'AI & Machine Learning Security',level:'EXPERT',time:'10–12 HOURS',desc:'Threat-model AI systems, prompt injection, retrieval access, model supply chains and governance.',url:'course-ai-ml-security.html',lessonCount:6},
+ {id:'grc-risk-compliance',n:'18',name:'Cybersecurity Governance, Risk & Compliance',level:'EXPERT',time:'9–11 HOURS',desc:'Build risk registers, control assurance, third-party oversight and executive security metrics.',url:'course-grc-risk-compliance.html',lessonCount:6}
 ];
 ;
 
 const allPages = [
  ['Home','index.html','Platform overview'],
- ['Academy','academy.html','Twelve cybersecurity learning paths'],
+ ['Academy','academy.html','Eighteen cybersecurity learning paths'],
  ['Security Checkup','checkup.html','Private personal security baseline'],
  ['Practice Labs','labs.html','Safe simulated exercises'],
  ['Tools','tools.html','URL anatomy and SHA-256 utility'],
@@ -49,29 +55,87 @@ function hero(label,title,lead,aside,actions){return '<section class="hero"><div
 function pageHero(label,title,lead,aside){return '<section class="page-hero"><div><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p>'+lead+'</p></div><aside class="page-hero-aside">'+aside+'</aside></section>';}
 function sectionHead(kicker,title,desc){return '<div class="section-head"><div><div class="eyebrow">'+kicker+'</div><h2>'+title.replace(/\n/g,'<br>')+'</h2></div><p>'+desc+'</p></div>';}
 function courseCard(c){
- const n=countCourseProgress(c.id),pct=Math.round(n/c.lessonCount*100);
- return '<a class="card reveal" href="'+c.url+'" data-course-card="'+c.id+'"><span class="tag">TRACK '+c.n+' / '+c.level+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div><span class="more">'+(pct===100?'REVISIT TRACK':'OPEN LEARNING PATH')+' ↗</span></a>';
+ const n=Math.min(countCourseProgress(c.id),c.lessonCount),pct=Math.round(n/c.lessonCount*100);
+ return '<a class="card reveal academy-course-card" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'"><span class="tag">TRACK '+c.n+' / '+c.level+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div><span class="more">'+(pct===100?'REVISIT TRACK':'OPEN LEARNING PATH')+' ↗</span></a>';
 }
 function homePage(){
  const preview=courses.slice(0,3).map(courseCard).join('');
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
  '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>Structured beginner-to-intermediate learning paths with plain-language lessons and knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
  '<div class="statrow"><div class="stat"><b>ACCOUNT</b><span>ACADEMY PROGRESS / SAVED TO YOUR MEMBER PROFILE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
- '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Twelve learning tracks. Clear topics. Practical exercises. Sign in to access lessons, knowledge checks and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL TWELVE LEARNING TRACKS ↗','button-outline')+'</p></section>'+
+ '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','Eighteen learning tracks. Clear topics. Practical exercises. Sign in to access protected lessons, graded assessments and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL EIGHTEEN LEARNING TRACKS ↗','button-outline')+'</p></section>'+
  '<section class="feature-band"><div class="eyebrow">ZERO SIGNAL / PRIVATE BY DESIGN</div><h2>YOUR NEXT STEP<br>SHOULD BE CLEAR.</h2><p>Run the ZERO LABS Security Baseline. Review everyday safeguards, mark what you already have in place and get a simple list of what to improve next. It is a learning checklist, not a certification or a formal security assessment.</p>'+link('checkup.html','START THE 3-MINUTE CHECKUP ↗','button')+'</section>'+
  '<section class="section">'+sectionHead('03 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
  '<div class="notice"><strong>ETHICS IS THE BASELINE.</strong> All security testing must be limited to systems you own or have explicit written permission to assess. ZERO LABS does not provide unauthorized access, covert tracking, subscriber lookups or private-data services.</div>';
 }
+function academyOverview(){
+ const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
+ return '<section class="academy-overview" aria-label="Your Academy progress"><div class="academy-overview-heading"><div><div class="eyebrow">MEMBER WORKSPACE / YOUR LEARNING</div><h2>YOUR PROGRESS.<br>YOUR NEXT MOVE.</h2></div><p id="academy-overview-message" aria-live="polite">Sign in to see your saved learning activity and progress across all tracks.</p></div><div class="academy-overview-metrics"><div><strong id="academy-overview-completed">0</strong><span>LESSONS COMPLETED</span></div><div><strong id="academy-overview-active">0</strong><span>TRACKS IN PROGRESS</span></div><div><strong id="academy-overview-finished">0</strong><span>TRACKS COMPLETED</span></div><div><strong>'+totalLessons+'</strong><span>LESSONS AVAILABLE</span></div></div><div class="academy-overview-track" role="progressbar" aria-label="Overall Academy lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="academy-overview-fill"></span></div><div class="academy-overview-foot"><span>OVERALL LEARNING COMPLETION</span><strong id="academy-overview-percent">0%</strong></div></section>';
+}
 function academyPage(){
- const foundation=courses.filter(c=>c.level==='BEGINNER'||c.level==='INTERMEDIATE');
- const advanced=courses.filter(c=>c.level==='ADVANCED');
- const expert=courses.filter(c=>c.level==='EXPERT');
- const tier=(kicker,title,desc,items)=>'<section class="section academy-tier">'+sectionHead(kicker,title,desc)+'<div class="grid">'+items.map(courseCard).join('')+'</div></section>';
- return pageHero('THE ACADEMY / LEARN WITH INTENTION','BUILD YOUR<br>SECURITY THINKING.','A twelve-track learning system, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','12 LEARNING TRACKS<br>BEGINNER → EXPERT<br>MEMBER ACCESS REQUIRED')+
- tier('01 / FOUNDATION & INTERMEDIATE / 06 TRACKS','MASTER THE<br>CORE DISCIPLINES.','Build the fundamentals in security, Linux, networking, web defence, forensics and privacy-aware OSINT.',foundation)+
- tier('02 / ADVANCED / 04 TRACKS','ENGINEER AND<br>RESPOND.','Move into secure delivery, cloud architecture, incident response and detection engineering.',advanced)+
- tier('03 / EXPERT / 02 TRACKS','DESIGN AT<br>ENTERPRISE SCALE.','Develop identity-first access patterns and connect enterprise architecture to measurable business risk.',expert)+
- '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Each track includes a graded multiple-choice assessment with explanations and a 70% pass mark. Assessment results are saved to your member account. Learning estimates are approximate; these courses are educational and are not professional certifications.</div>';
+ const levels=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT'];
+ const labels={
+  BEGINNER:['01 / BEGINNER / FOUNDATION','BUILD YOUR FIRST SECURITY SKILLS.','Start with core concepts, Linux and networking. Establish a strong base before moving into specialist work.'],
+  INTERMEDIATE:['02 / INTERMEDIATE / PRACTICE','TURN KNOWLEDGE INTO METHOD.','Develop practical skills in web defence, investigations and privacy-aware research.'],
+  ADVANCED:['03 / ADVANCED / ENGINEERING','DESIGN, BUILD AND RESPOND.','Move into identity, application, mobile, cloud, container, detection and incident-response engineering.'],
+  EXPERT:['04 / EXPERT / ARCHITECTURE','LEAD SECURITY AT SCALE.','Work through AI security, enterprise architecture, identity strategy and risk governance.']
+ };
+ const tiers=levels.map(level=>{
+  const list=courses.filter(c=>c.level===level);
+  const meta=labels[level];
+  return '<section class="section academy-tier" data-academy-tier="'+level+'">'+sectionHead(meta[0],meta[1],meta[2])+'<div class="grid academy-course-grid">'+list.map(courseCard).join('')+'</div></section>';
+ }).join('');
+ const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
+ return pageHero('THE ACADEMY / MEMBER LEARNING','BUILD YOUR<br>SECURITY THINKING.','An 18-track cybersecurity curriculum, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','18 LEARNING TRACKS<br>4 COMPETENCY LEVELS<br>'+totalLessons+' STRUCTURED LESSONS<br>MEMBER ACCESS REQUIRED')+
+ '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / COURSE FINDER</div><h2>FIND YOUR<br>NEXT DISCIPLINE.</h2></div><p>Search by subject or filter by level. Every course includes six structured lessons and an eight-question assessment.</p></div><div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH THE CATALOGUE</span><input type="search" id="academy-course-search" placeholder="Try identity, mobile, AI, cloud…" autocomplete="off"></label><label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label><button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div><div class="academy-filter-status"><span id="academy-results-count" aria-live="polite">'+courses.length+' TRACKS AVAILABLE</span><span>6 LESSONS · 8 QUESTIONS · 70% PASS MARK</span></div></section>'+
+ academyOverview()+tiers+
+ '<section class="section academy-pathways"><div class="eyebrow">ZERO LABS / RECOMMENDED PROGRESSION</div><h2>LEARN IN THE<br>RIGHT SEQUENCE.</h2><div class="academy-pathway-grid"><article><span>01</span><h3>FOUNDATION</h3><p>Cybersecurity Foundations → Linux → Networking.</p></article><article><span>02</span><h3>APPLICATION</h3><p>Web Security → Secure Software Engineering → Mobile Security.</p></article><article><span>03</span><h3>OPERATIONS</h3><p>Forensics → Incident Response → Detection Engineering.</p></article><article><span>04</span><h3>ARCHITECTURE</h3><p>Identity → Cloud → Kubernetes → Zero Trust → AI Security → GRC.</p></article></div></section>'+
+ '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Each track includes a graded eight-question assessment with explanations and a 70% pass mark. Results and lesson progress are saved to your member account. Completion is educational progress, not a professional certification or job guarantee.</div>';
+}
+function initAcademyCatalogue(){
+ const search=$('#academy-course-search'),level=$('#academy-level-filter'),clear=$('#academy-clear-filter'),count=$('#academy-results-count');
+ if(!search||!level||!count)return;
+ const cards=$$('[data-course-card]');
+ const tiers=$$('[data-academy-tier]');
+ function filter(){
+  const query=search.value.trim().toLowerCase(),selected=level.value;
+  let visible=0;
+  cards.forEach(card=>{
+   const matchesText=!query||card.textContent.toLowerCase().includes(query);
+   const matchesLevel=selected==='ALL'||card.dataset.courseLevel===selected;
+   const show=matchesText&&matchesLevel;
+   card.hidden=!show;
+   if(show)visible++;
+  });
+  tiers.forEach(tier=>{tier.hidden=!Array.from(tier.querySelectorAll('[data-course-card]')).some(card=>!card.hidden);});
+  count.textContent=visible+' OF '+cards.length+' TRACKS SHOWN';
+ }
+ search.addEventListener('input',filter);
+ level.addEventListener('change',filter);
+ clear?.addEventListener('click',()=>{search.value='';level.value='ALL';filter();search.focus();});
+ filter();
+}
+function updateAcademyOverview(){
+ const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
+ let completed=0,active=0,finished=0;
+ courses.forEach(course=>{
+  const count=Math.min(Array.isArray(academyProgressCache[course.id])?new Set(academyProgressCache[course.id]).size:0,course.lessonCount);
+  completed+=count;
+  if(count>0&&count<course.lessonCount)active++;
+  if(count===course.lessonCount)finished++;
+ });
+ const percent=totalLessons?Math.round(completed/totalLessons*100):0;
+ const ids=['academy-overview-completed','academy-overview-active','academy-overview-finished','academy-overview-percent','academy-overview-fill','academy-overview-message'];
+ const nodes=ids.map(id=>$('#'+id));
+ if(!nodes[0])return;
+ nodes[0].textContent=String(completed);
+ nodes[1].textContent=String(active);
+ nodes[2].textContent=String(finished);
+ nodes[3].textContent=percent+'%';
+ nodes[4].style.width=percent+'%';
+ const track=nodes[4].parentElement;
+ if(track)track.setAttribute('aria-valuenow',String(percent));
+ nodes[5].textContent=completed?'You have completed '+completed+' of '+totalLessons+' lessons across your member learning workspace.':'Sign in to load your saved progress, or start with a foundation track.';
 }
 function courseAccessGate(){
  return pageHero('THE ACADEMY / MEMBER ACCESS','YOUR LEARNING<br>STARTS HERE.','ZERO LABS Academy lessons, quizzes and learning progress are available to signed-in members. Create an account or sign in to continue.','MEMBER ACCESS REQUIRED<br>EMAIL CONFIRMATION MAY APPLY<br>SECURE ACCOUNT SESSION')+
@@ -496,6 +560,7 @@ function initGlobal(){
  }
 }
 shell();initGlobal();initSearch();
+if(page==='academy')initAcademyCatalogue();
 if(page==='checkup')initCheckup();
 /* Course initialization runs only after an authenticated session is confirmed. */
 if(page==='labs')initLabs();
