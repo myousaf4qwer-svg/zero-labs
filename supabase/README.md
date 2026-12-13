@@ -1,29 +1,47 @@
-# Private Academy database
+# ZERO LABS / Private Academy database
 
-The Academy frontend is hosted on GitHub Pages. Course lesson text and quiz answers are **not** kept in this public repository; they are requested from Supabase only after a member session is confirmed.
+The Academy front end is hosted on GitHub Pages. Lesson text, quiz questions and answer keys are stored in Supabase, not in the public JavaScript bundle.
 
-## Database schema
+## Live project status
 
-1. Open the [ZERO LABS Supabase SQL Editor](https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/sql/new).
-2. Open [academy_private_schema.sql](./academy_private_schema.sql) and copy its contents into a new SQL Editor query.
-3. Run the query once. It is repeat-safe: existing policies are replaced by the intended policies, and catalogue metadata is upserted.
-4. Privately provision the six courses' lesson and quiz rows in `academy_lessons` and `academy_quizzes`. Do not commit lesson text, quiz answers, admin tokens, database passwords, or a Supabase service-role key to this repository.
+The production Supabase project has been provisioned:
+- 6 Academy tracks
+- 24 private lessons
+- 6 knowledge checks
+- Row Level Security enabled on every Academy table
+- Authenticated members can read lessons and quizzes
+- Anonymous role has no table grants for lesson or quiz data
+- Members can read and update only their own learning progress
+- A database trigger rejects duplicate lesson IDs and lesson IDs from another track
+
+The private course rows were inserted directly into the Supabase database. Their content is intentionally not committed to this public repository.
+
+## Database files
+
+- [academy_private_schema.sql](./academy_private_schema.sql) — Academy tables, indexes, grants and RLS policies.
+- [harden_existing_auth_functions.sql](./harden_existing_auth_functions.sql) — restricts internal trigger functions, moves the admin-check helper out of the exposed public schema, and consolidates member/admin read policies.
+
+These SQL files document the schema and security setup. Do not rerun migrations against production unless you understand the change and have a current backup.
 
 ## Access model
 
-- Anonymous users receive no SELECT grant on the lesson or quiz tables.
-- Authenticated members can read Academy lessons and quizzes.
-- A member can read, create, and update only their own `academy_progress` row, as enforced by Row Level Security.
-- A database trigger rejects duplicate lesson IDs and lesson IDs that do not belong to the course.
-- Content administration is performed through the trusted Supabase dashboard or a protected server-side environment, never with a service-role key in browser JavaScript.
+- Anonymous users receive no SELECT grant on `academy_lessons` or `academy_quizzes`.
+- Authenticated, non-anonymous members can read lessons and quizzes.
+- A member can read, create and update only their own `academy_progress` row.
+- Progress writes are checked against actual lesson IDs for the selected course.
+- The internal admin helper is in the unexposed `app_private` schema; trigger functions are not callable as public client RPC endpoints.
+- Course administration belongs in the trusted Supabase dashboard or a protected server-side environment. Never put a service-role key in browser JavaScript.
 
-## Verification
+## Verification performed
 
-After private content is provisioned, check that:
-- an anonymous browser cannot read `academy_lessons` or `academy_quizzes`;
-- a signed-in member can read the four lessons and one quiz for a track;
-- a member cannot read or modify another member's progress;
-- a member cannot submit lesson IDs from another track;
-- marking a lesson complete updates the progress bar and persists after sign-out/sign-in.
+- Confirmed all 6 course catalogue rows, 24 lesson rows and 6 quiz rows exist.
+- Simulated an anonymous database request; SELECT on private lesson data was denied by PostgreSQL grants.
+- Simulated a normal member session; lesson/quiz reads and a temporary progress upsert passed the database checks. The test transaction was rolled back, leaving no test progress record.
+- Confirmed the founder profile has the admin role and the private admin helper is used by RLS.
+- Ran Supabase security/performance/health advisors after the changes.
+
+## Remaining dashboard setting
+
+Supabase currently reports that leaked-password protection is disabled. Enable it in **Authentication → Settings → Password Security → Leaked password protection**. This is an Auth dashboard setting and is not exposed through the connected database migration API. Keep email confirmation enabled.
 
 Do not run destructive tests against real user data.
