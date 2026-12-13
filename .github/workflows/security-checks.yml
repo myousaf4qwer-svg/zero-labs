@@ -64,6 +64,78 @@ jobs:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
+      - name: Audit sitemap and local page assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          import xml.etree.ElementTree as ET
+          import posixpath
+
+          SITE_PREFIX = '/zero-labs/'
+          SITE_ORIGIN = 'https://myousaf4qwer-svg.github.io'
+          errors = []
+
+          class LocalReferences(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  for key in ('href', 'src', 'action'):
+                      value = values.get(key)
+                      if value:
+                          self.refs.append((tag, key, value))
+
+          for page in sorted(Path('.').glob('*.html')):
+              parser = LocalReferences()
+              parser.feed(page.read_text(encoding='utf-8'))
+              for tag, key, value in parser.refs:
+                  value = value.strip()
+                  if not value or value.startswith(('#', 'mailto:', 'tel:', 'data:', 'javascript:', 'blob:', '//')):
+                      continue
+                  parts = urlsplit(value)
+                  if parts.scheme or parts.netloc:
+                      continue
+                  path = unquote(parts.path)
+                  if not path:
+                      continue
+                  if path.startswith(SITE_PREFIX):
+                      target = path[len(SITE_PREFIX):]
+                  elif path.startswith('/'):
+                      target = path.lstrip('/')
+                  else:
+                      target = posixpath.normpath(posixpath.join(page.parent.as_posix(), path))
+                  target = target or 'index.html'
+                  if target.endswith('/'):
+                      target += 'index.html'
+                  if not Path(target).is_file():
+                      errors.append(f'{page}: missing local {key} target {value!r} -> {target!r}')
+
+          sitemap = ET.parse('sitemap.xml').getroot()
+          locs = [node.text or '' for node in sitemap.iter() if node.tag.endswith('loc')]
+          if len(locs) != len(set(locs)):
+              errors.append('sitemap.xml contains duplicate URLs')
+          for loc in locs:
+              parts = urlsplit(loc)
+              if parts.scheme != 'https' or parts.netloc != 'myousaf4qwer-svg.github.io':
+                  errors.append(f'sitemap.xml contains an unexpected host or scheme: {loc}')
+                  continue
+              if not parts.path.startswith(SITE_PREFIX):
+                  errors.append(f'sitemap.xml URL is outside the project path: {loc}')
+                  continue
+              target = unquote(parts.path[len(SITE_PREFIX):]) or 'index.html'
+              if target in ('404.html', 'offline.html', 'courses.html'):
+                  errors.append(f'sitemap.xml contains a non-index page: {loc}')
+              elif not Path(target).is_file():
+                  errors.append(f'sitemap.xml references a missing page: {loc}')
+
+          if errors:
+              print('\n'.join(errors))
+              raise SystemExit(f'Found {len(errors)} local-link or sitemap issue(s).')
+          print(f'Validated local references across {len(list(Path(".").glob("*.html")))} HTML pages and {len(locs)} sitemap URLs.')
+          PY
       - name: Validate HTML and browser security metadata
         run: |
           python - <<'PY'
