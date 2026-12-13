@@ -1929,3 +1929,193 @@ body[data-page="academy"] .academy-course-card:hover{
   .premium-learning-card:hover:before{transform:none!important}
   .premium-tool-chip:hover{transform:none!important}
 }
+
+
+/* ZERO LABS / Signature 2026 visual system — precision, depth and restrained motion */
+/* Layered contour atmosphere: a quiet second visual language behind the existing signal grid. */
+.site-ambient:after{
+  opacity:.34;
+  background:
+    repeating-radial-gradient(ellipse at 13% 24%,transparent 0 48px,rgba(35,72,216,.026) 49px 50px,transparent 51px 88px),
+    radial-gradient(ellipse at 82% 16%,rgba(216,239,120,.09),transparent 29%),
+    radial-gradient(ellipse at 50% 78%,rgba(30,94,145,.055),transparent 38%),
+    radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(23,26,32,.055) 100%);
+}
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:104px;
+}
+#app{position:relative;z-index:1}
+.site-header{
+  background:linear-gradient(180deg,rgba(250,249,245,.97),rgba(244,242,236,.91));
+  box-shadow:0 8px 26px rgba(17,27,43,.035);
+}
+.site-header:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(35,72,216,.22) 24%,rgba(216,239,120,.55) 51%,rgba(35,72,216,.2) 76%,transparent);
+  pointer-events:none;
+}
+.brand-mark{
+  box-shadow:0 5px 14px rgba(35,72,216,.17),inset 0 1px rgba(255,255,255,.22);
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+.brand:hover .brand-mark{
+  transform:translateY(-2px) rotate(-2deg);
+  box-shadow:0 8px 20px rgba(35,72,216,.23),inset 0 1px rgba(255,255,255,.25);
+}
+.nav a{
+  position:relative;
+  background-image:linear-gradient(90deg,var(--blue),rgba(216,239,120,.9));
+  background-repeat:no-repeat;
+  background-position:left bottom;
+  background-size:0 1px;
+  transition:color .2s ease,background-size .28s ease;
+}
+.nav a:hover{background-size:100% 1px}
+.hero{
+  background-image:
+    radial-gradient(ellipse at 17% 20%,rgba(255,255,255,.72),transparent 39%),
+    radial-gradient(ellipse at 89% 51%,rgba(35,72,216,.045),transparent 34%);
+  background-repeat:no-repeat;
+}
+.hero:before{animation:zl-hero-ring 64s linear infinite}
+.hero:after{animation:zl-hero-ring-reverse 88s linear infinite}
+.hero-copy{isolation:isolate}
+.hero-copy:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(58vw,620px);
+  height:min(46vw,470px);
+  left:-12%;
+  top:-14%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,255,255,.78),rgba(230,235,249,.22) 48%,transparent 72%);
+  filter:blur(12px);
+  pointer-events:none;
+}
+.hero h1 em{
+  background:linear-gradient(112deg,#2348d8 8%,#4264df 55%,#1f7080 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+@keyframes zl-hero-ring{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes zl-hero-ring-reverse{
+  from{transform:rotate(360deg)}
+  to{transform:rotate(0deg)}
+}
+.page-hero{
+  position:relative;
+  isolation:isolate;
+  background-image:
+    radial-gradient(ellipse at 5% 20%,rgba(255,255,255,.72),transparent 43%),
+    radial-gradient(ellipse at 94% 85%,rgba(35,72,216,.045),transparent 36%);
+}
+.page-hero h1{
+  text-wrap:balance;
+}
+.section-head h2,.page-title{
+  text-wrap:balance;
+}
+.card:before,.tool:before,.academy-course-card:before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(35,72,216,.58),rgba(216,239,120,.72),transparent);
+  transition:opacity .28s ease;
+  pointer-events:none;
+}
+.card:hover:before,.tool:hover:before,.academy-course-card:hover:before{opacity:1}
+.card:hover,.tool:hover,.academy-course-card:hover{
+  box-shadow:0 16px 38px rgba(22,39,76,.085),inset 0 1px rgba(255,255,255,.7);
+}
+.feature-band{
+  isolation:isolate;
+  background-image:
+    radial-gradient(ellipse at 84% 8%,rgba(66,100,218,.22),transparent 35%),
+    linear-gradient(138deg,#111b2c 0%,#17243a 58%,#101a2a 100%);
+}
+.feature-band:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  opacity:.17;
+  background-image:
+    linear-gradient(rgba(190,208,239,.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(190,208,239,.18) 1px,transparent 1px),
+    linear-gradient(118deg,transparent 0 48%,rgba(216,239,120,.14) 49%,transparent 50% 100%);
+  background-size:46px 46px,46px 46px,100% 100%;
+  mask-image:linear-gradient(115deg,transparent 2%,#000 76%,transparent 100%);
+  pointer-events:none;
+}
+.feature-band > *{position:relative;z-index:1}
+.button,.button-outline,.nav-cta{
+  box-shadow:0 2px 7px rgba(20,35,70,.045);
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.button:hover,.nav-cta:hover{
+  box-shadow:0 8px 23px rgba(35,72,216,.2);
+}
+.button-outline:hover{
+  box-shadow:0 7px 20px rgba(35,72,216,.075);
+}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(35,72,216,.38);
+  outline-offset:3px;
+}
+.stat{
+  transition:background .22s ease,transform .22s ease;
+}
+.stat:hover{
+  background:rgba(255,255,255,.46);
+}
+.footer{
+  position:relative;
+  isolation:isolate;
+}
+.footer:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.16;
+  background:
+    radial-gradient(ellipse at 92% 12%,rgba(216,239,120,.14),transparent 30%),
+    repeating-linear-gradient(135deg,transparent 0 27px,rgba(255,255,255,.06) 28px,transparent 29px 54px);
+  pointer-events:none;
+}
+@media(max-width:720px){
+  html{scroll-padding-top:88px}
+  .hero{
+    background-position:center;
+  }
+  .hero-copy:before{
+    width:88vw;height:66vw;left:-8%;top:-5%;
+  }
+  .hero:before{width:290px;height:290px;right:-5%;top:12%}
+  .hero:after{width:205px;height:205px;right:calc(-5% + 43px);top:calc(12% + 43px)}
+  .site-header:after{opacity:.6}
+  .card:hover,.tool:hover,.academy-course-card:hover{box-shadow:none}
+}
+@media(hover:none),(pointer:coarse){
+  .brand:hover .brand-mark{transform:none}
+  .stat:hover{background:transparent}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero:before,.hero:after{animation:none!important}
+  .brand-mark,.nav a,.card:before,.tool:before,.academy-course-card:before,
+  .button,.button-outline,.nav-cta,.stat{transition:none!important}
+  .brand:hover .brand-mark{transform:none!important}
+}
+@media print{
+  .site-header:after,.hero-copy:before,.feature-band:before,.footer:before{display:none!important}
+}
