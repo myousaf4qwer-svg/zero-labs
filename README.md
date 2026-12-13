@@ -1,31 +1,38 @@
 # ZERO LABS
 
-**An independent cybersecurity education and research initiative founded by M. Yousaf Zia.**
+**Think in systems. Defend with intention.**
 
-ZERO LABS is a lightweight, responsive, static website built with HTML, CSS and vanilla JavaScript. It presents beginner learning paths, safe browser-based demonstrations, defensive research notes and authorized security services.
+ZERO LABS is an independent cybersecurity education and research initiative founded by **M. Yousaf Zia**. This repository contains its responsive, static website, built with HTML, CSS and vanilla JavaScript.
 
-## Website sections
+## Experience
 
-- **Academy** — six introductory learning tracks.
-- **Practice Labs** — short, safe knowledge exercises.
-- **Tools** — a local password-pattern demonstration, URL parser and security-header guide.
-- **Research** — defensive security explainers.
-- **Services** — security reviews that require written authorization and a defined scope.
-- **Trust Center** — privacy, responsible disclosure and limitations.
-- **Contact** — email and WhatsApp links.
+- **Academy:** six self-paced introductory learning tracks with lesson content, knowledge checks and browser-local progress.
+- **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
+- **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
+- **Toolbench:** a URL anatomy explainer, a browser-side SHA-256 utility for harmless sample text, and defensive security-header references.
+- **Research Desk:** plain-language defensive field notes.
+- **Services:** scope-led security review and education enquiries.
+- **Trust Center:** authorization, privacy, responsible disclosure and website limitations.
+- **Contact:** a project-brief form that opens a draft in the visitor's email application. There is no server-side submission endpoint.
 
-## Important limitations
+## Privacy and technical boundaries
 
-This is a static educational website. It does not provide user accounts, server-side storage, live scanning, monitoring, payments, certificates or a backend contact form. Tool inputs run in the visitor's browser. The password demo is not a security-grade strength estimator; visitors should use fictional samples only.
+This is a static website hosted with GitHub Pages. It does not provide user accounts, payments, a backend contact form, external-target scanning, device monitoring, or certificates.
 
-All security testing must be explicitly authorized by the system owner and limited to the agreed scope.
+Course progress and the personal checkup are stored locally in the visitor's browser. Clearing browser storage may remove this progress. Browser-based utilities do not send their input to ZERO LABS. Do not enter passwords, authentication codes, government identifiers or confidential information.
+
+All real security testing requires explicit written authorization, clear targets and exclusions, an agreed schedule, data-handling rules and a reporting process. Public accessibility is not permission.
 
 ## Contact
 
 - Founder: **M. Yousaf Zia**
 - Email: [myousaf4qwer@gmail.com](mailto:myousaf4qwer@gmail.com)
-- WhatsApp: [+92 342 6558342](https://wa.me/923426558342)
+- WhatsApp: [+92 342 655 8342](https://wa.me/923426558342)
 
-## Deploy with GitHub Pages
+## Publish
 
-In GitHub, open **Settings → Pages**, select **Deploy from a branch**, choose the `main` branch and `/(root)` folder, then save.
+The site is designed for GitHub Pages. In the repository, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`, then save.
+
+## Local development
+
+Open `index.html` in a browser for basic content review. For browser APIs that require a secure context (such as Web Crypto), test via GitHub Pages or a local HTTPS-capable development server.
