@@ -333,7 +333,7 @@ function initSearch(){
  const box=document.createElement('div');box.id='zl-search-panel';box.innerHTML='<div id="zl-search-box" role="dialog" aria-modal="true" aria-label="Search ZERO LABS"><div class="eyebrow">ZERO LABS / QUICK SEARCH</div><input id="zl-search-input" type="search" aria-label="Search ZERO LABS pages and learning tracks" placeholder="Search learning, checkup, tools, services…" autocomplete="off"><div id="zl-search-results"></div><p class="form-note">Press ESC to close · Ctrl / ⌘ + K to open</p></div>';document.body.appendChild(box);
  const input=$('#zl-search-input',box),results=$('#zl-search-results',box);let previous=null;
  function render(q){
-  const searchable=allPages.concat(courses.map(course=>[course.name,course.url,course.desc+' '+course.topics.map(topic=>topic.title).join(' ')]));
+  const searchable=allPages.concat(courses.map(course=>[course.name,course.url,course.desc+' '+course.level+' '+course.time]));
   const matches=searchable.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q.toLowerCase()));
   results.innerHTML=matches.length?matches.map(x=>'<a href="'+x[1]+'"><strong>'+x[0]+'</strong><br><span class="muted">'+x[2]+'</span></a>').join(''):'<div class="empty-state">No match found. Try “Linux”, “privacy”, “checkup” or “web security”.</div>';
  }
