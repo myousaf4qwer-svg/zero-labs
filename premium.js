@@ -1042,10 +1042,20 @@ function initZeroLabsAccounts(){
  $id('zl-auth-signup').addEventListener('click',()=>setMode('signup'));
  $id('zl-auth-toggle-password').addEventListener('click',()=>{const input=$id('zl-auth-password'),show=input.type==='password';input.type=show?'text':'password';$id('zl-auth-toggle-password').textContent=show?'HIDE':'SHOW';$id('zl-auth-toggle-password').setAttribute('aria-pressed',String(show));$id('zl-auth-toggle-password').setAttribute('aria-label',show?'Hide password':'Show password');});
  async function recordEvent(eventName){
-  if(!client)return;
-  const {data:{session}}=await client.auth.getSession();
-  if(!session?.user)return;
-  await client.from('activity_events').insert({user_id:session.user.id,event_name:eventName,page_path:location.pathname.slice(0,240)});
+  try{
+   if(!client)return false;
+   const {data,error:sessionError}=await client.auth.getSession();
+   if(sessionError||!data?.session?.user)return false;
+   const {error}=await client.from('activity_events').insert({
+    user_id:data.session.user.id,
+    event_name:eventName,
+    page_path:location.pathname.slice(0,240)
+   });
+   return !error;
+  }catch(_error){
+   // Analytics is best-effort and must never interrupt authentication or learning.
+   return false;
+  }
  }
  async function loadAdminDashboard(){
   const grid=$id('zl-admin-metrics');
@@ -1121,8 +1131,18 @@ function initZeroLabsAccounts(){
    return;
   }
   authButton.textContent='ACCOUNT';
-  if(page==='course')await loadSecureCourse(session,request);
-  else if(page==='academy'||page==='home')await refreshAcademyProgress(session,request);
+  try{
+   if(page==='course')await loadSecureCourse(session,request);
+   else if(page==='academy'||page==='home')await refreshAcademyProgress(session,request);
+  }catch(_error){
+   if(request!==academyLoadVersion)return;
+   if(page==='course')secureCourseLoadError([{code:'NETWORK_ERROR'}]);
+   else{
+    const message=$('#academy-overview-message');
+    if(message)message.textContent='You are signed in, but learning progress could not be refreshed. Check your connection and reload this page.';
+    applyAcademyProgressToCards();
+   }
+  }
   if(request!==academyLoadVersion)return;
   $id('zl-auth-fields').hidden=true;
   $id('zl-auth-tabs').hidden=true;
@@ -1130,14 +1150,24 @@ function initZeroLabsAccounts(){
   $id('zl-signed-in-actions').hidden=false;
   $id('zl-account-title').textContent='ACCESS ACTIVE.';
   $id('zl-auth-intro').textContent='Signed in as '+session.user.email+'.';
-  const {data:profile}=await client.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();
+  let profile=null;
+  try{
+   const response=await client.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();
+   if(!response.error)profile=response.data;
+  }catch(_error){
+   // A profile lookup failure must not undo a valid Auth session.
+  }
   if(request!==academyLoadVersion)return;
   if(profile?.role==='admin'){
    $id('zl-admin-area').hidden=false;
-   await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases()]);
+   try{await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases()]);}
+   catch(_error){feedback('You are signed in. Some founder dashboard data could not be refreshed.','error');}
   }else{$id('zl-admin-area').hidden=true;}
-  if(!sessionStorage.getItem('zl_page_event_'+location.pathname)){
-   sessionStorage.setItem('zl_page_event_'+location.pathname,'1');
+  let pageEventSeen=false;
+  const pageEventKey='zl_page_event_'+location.pathname;
+  try{pageEventSeen=sessionStorage.getItem(pageEventKey)==='1';}catch(_error){}
+  if(!pageEventSeen){
+   try{sessionStorage.setItem(pageEventKey,'1');}catch(_error){}
    await recordEvent('page_view');
   }
  }
@@ -1150,7 +1180,7 @@ function initZeroLabsAccounts(){
    const {data:{session}}=await client.auth.getSession();
    await refreshSession(session);
    if(page==='certificate')initCertificateVerify();
-   client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>refreshSession(nextSession),0);});
+   client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>{refreshSession(nextSession).catch(()=>{feedback('Your sign-in is active, but the member workspace could not refresh. Reload the page to retry.','error');});},0);});
   }catch(error){
    authButton.disabled=false;
    authButton.textContent='ACCOUNT UNAVAILABLE';
