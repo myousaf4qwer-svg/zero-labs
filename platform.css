@@ -276,3 +276,114 @@ body{
 @media(prefers-reduced-motion:reduce){
  .hero:before,.hero:after{animation:none!important}
 }
+
+
+/* ZERO LABS signature atmosphere — warm editorial surface with quiet motion */
+:root{
+  --paper:#f5f4ef;
+  --paper-2:#eeede7;
+  --ink:#171a20;
+  --blue:#2348d8;
+  --blue-dark:#1938b5;
+  --muted:#5e6875;
+  --line:#d8d9d5;
+  --lime:#d8ef78;
+}
+body{background-color:var(--paper)}
+.site-ambient{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  isolation:isolate;contain:layout paint;
+}
+.site-ambient:before{
+  content:"";position:absolute;inset:-5%;
+  opacity:.25;
+  background-image:
+    linear-gradient(rgba(35,72,216,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(35,72,216,.075) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:radial-gradient(ellipse at 50% 28%,#000 0%,transparent 76%);
+  animation:zl-mesh-drift 42s linear infinite;
+}
+.site-ambient:after{
+  content:"";position:absolute;inset:0;
+  opacity:.2;
+  background:radial-gradient(ellipse at 50% 45%,transparent 42%,rgba(23,26,32,.08) 100%);
+}
+.ambient-orb{
+  position:absolute;display:block;border-radius:50%;filter:blur(76px);
+  will-change:transform;opacity:.17;transform:translate3d(0,0,0);
+}
+.ambient-orb.blue{
+  width:clamp(300px,42vw,620px);height:clamp(300px,42vw,620px);
+  left:-15%;top:-18%;background:radial-gradient(circle,rgba(63,99,255,.42),rgba(63,99,255,0) 70%);
+  animation:zl-orb-one 34s ease-in-out infinite alternate;
+}
+.ambient-orb.lime{
+  width:clamp(260px,34vw,500px);height:clamp(260px,34vw,500px);
+  right:-13%;top:16%;background:radial-gradient(circle,rgba(210,232,111,.38),rgba(210,232,111,0) 70%);
+  animation:zl-orb-two 39s ease-in-out infinite alternate;
+}
+.ambient-orb.cyan{
+  width:clamp(300px,38vw,560px);height:clamp(300px,38vw,560px);
+  left:34%;bottom:-30%;background:radial-gradient(circle,rgba(93,151,226,.25),rgba(93,151,226,0) 70%);
+  animation:zl-orb-three 46s ease-in-out infinite alternate;
+}
+.topline,.site-header,.wrap,.footer{position:relative;z-index:1}
+.site-header{
+  background:rgba(245,244,239,.91);
+  border-bottom-color:rgba(23,26,32,.12);
+}
+.hero{isolation:isolate}
+.hero:before{
+  border-color:rgba(35,72,216,.16);
+  box-shadow:0 0 70px rgba(35,72,216,.045);
+}
+.hero:after{border-color:rgba(35,72,216,.23)}
+.hero-aside{color:#535e6b}
+.hero-lead{color:#46515e}
+.hero-index{color:#263142}
+.feature-band{
+  background:
+    radial-gradient(ellipse at 83% 13%,rgba(131,158,255,.34),transparent 35%),
+    radial-gradient(ellipse at 13% 108%,rgba(216,239,120,.16),transparent 37%),
+    linear-gradient(122deg,#2348d8 0%,#1d3caf 52%,#172d79 100%);
+}
+.feature-band:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.19;
+  background-image:
+    linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(110deg,transparent 4%,#000 66%,transparent 100%);
+}
+.feature-band:after{color:rgba(255,255,255,.06)}
+.card{background:rgba(255,255,255,.55)}
+.card:hover{box-shadow:0 16px 42px rgba(35,72,216,.09)}
+.button,.nav-cta{border-radius:2px}
+.button-outline{border-radius:2px}
+@keyframes zl-mesh-drift{
+  from{background-position:0 0,0 0}
+  to{background-position:88px 44px,-88px 44px}
+}
+@keyframes zl-orb-one{
+  0%{transform:translate3d(0,0,0) scale(.96)}
+  100%{transform:translate3d(9vw,7vh,0) scale(1.08)}
+}
+@keyframes zl-orb-two{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  100%{transform:translate3d(-8vw,10vh,0) scale(.94)}
+}
+@keyframes zl-orb-three{
+  0%{transform:translate3d(0,0,0) scale(.92)}
+  100%{transform:translate3d(7vw,-8vh,0) scale(1.06)}
+}
+@media(max-width:720px){
+  .site-ambient:before{background-size:64px 64px;opacity:.15}
+  .ambient-orb{filter:blur(58px);opacity:.13}
+  .ambient-orb.blue{left:-36%;top:-10%}
+  .ambient-orb.lime{right:-40%;top:24%}
+  .ambient-orb.cyan{left:15%;bottom:-35%}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-ambient:before,.ambient-orb{animation:none!important}
+}
