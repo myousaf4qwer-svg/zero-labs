@@ -74,10 +74,18 @@ revoke all on table app_private.academy_purchase_requests from public, anon, aut
 
 create index if not exists academy_entitlements_user_course_idx
   on app_private.academy_entitlements(user_id,course_id);
+create index if not exists academy_entitlements_course_id_idx
+  on app_private.academy_entitlements(course_id);
+create index if not exists academy_entitlements_granted_by_idx
+  on app_private.academy_entitlements(granted_by);
 create index if not exists academy_purchase_requests_user_created_idx
   on app_private.academy_purchase_requests(user_id,requested_at desc);
 create index if not exists academy_purchase_requests_status_created_idx
   on app_private.academy_purchase_requests(status,requested_at desc);
+create index if not exists academy_purchase_requests_course_id_idx
+  on app_private.academy_purchase_requests(course_id);
+create index if not exists academy_purchase_requests_reviewed_by_idx
+  on app_private.academy_purchase_requests(reviewed_by);
 create unique index if not exists academy_purchase_requests_one_pending_idx
   on app_private.academy_purchase_requests(user_id,course_id) where status='pending';
 
