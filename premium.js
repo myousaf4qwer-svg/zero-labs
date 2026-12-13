@@ -192,7 +192,7 @@ function footer(){
 }
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)">SEARCH ⌕</button></div><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<div class="site-ambient" aria-hidden="true"><span class="ambient-orb blue"></span><span class="ambient-orb lime"></span><span class="ambient-orb cyan"></span></div><a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)">SEARCH ⌕</button></div><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
@@ -472,7 +472,28 @@ function initGlobal(){
   const io=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in-view');io.unobserve(x.target);}}),{threshold:.08});
   $$('.reveal').forEach(x=>io.observe(x));
  }else{$('.reveal').forEach(x=>x.classList.add('in-view'));}
-
+ const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(finePointer&&!reducedMotion){
+  $('.card').forEach(card=>{
+   card.addEventListener('pointermove',event=>{
+    const rect=card.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const x=(event.clientX-rect.left)/rect.width;
+    const y=(event.clientY-rect.top)/rect.height;
+    card.style.setProperty('--spot-x',(x*100).toFixed(1)+'%');
+    card.style.setProperty('--spot-y',(y*100).toFixed(1)+'%');
+    card.style.setProperty('--tilt-x',((x-.5)*1.25).toFixed(2)+'deg');
+    card.style.setProperty('--tilt-y',((.5-y)*1.25).toFixed(2)+'deg');
+   },{passive:true});
+   card.addEventListener('pointerleave',()=>{
+    card.style.setProperty('--spot-x','50%');
+    card.style.setProperty('--spot-y','50%');
+    card.style.setProperty('--tilt-x','0deg');
+    card.style.setProperty('--tilt-y','0deg');
+   },{passive:true});
+  });
+ }
 }
 shell();initGlobal();initSearch();
 if(page==='checkup')initCheckup();
