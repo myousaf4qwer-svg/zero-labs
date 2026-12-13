@@ -796,20 +796,13 @@ body{background-color:var(--paper)}
  border-color:rgba(35,72,216,.58);
  box-shadow:0 18px 42px rgba(27,49,100,.12);
 }
+
+.course-progress-area{margin-top:auto}
 .academy-premium-card .tag{
  display:inline-flex;
  align-items:center;
  gap:7px;
  color:#263b78;
-}
-.academy-premium-card .tag:after{
- content:"PREMIUM";
- padding:3px 6px;
- border:1px solid rgba(35,72,216,.22);
- border-radius:2px;
- color:#2348d8;
- font-size:8px;
- letter-spacing:.09em;
 }
 .premium-price-row{
  display:flex;
