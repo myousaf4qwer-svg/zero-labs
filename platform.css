@@ -1429,7 +1429,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,
   box-shadow:0 0 0 4px rgba(35,72,216,.10);
   animation:zl-signal-pulse 4.8s ease-in-out infinite;
 }
+.feature-band .eyebrow{display:inline-flex;align-items:center;gap:10px}
 .feature-band .eyebrow:before{
+  display:inline-block;
   background:var(--lime);
   box-shadow:0 0 0 4px rgba(216,239,120,.12);
 }
