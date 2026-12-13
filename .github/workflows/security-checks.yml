@@ -346,6 +346,8 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           js = Path('premium.js').read_text(encoding='utf-8')
+          css = Path('platform.css').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
           indexes = Path('supabase/academy_foreign_key_indexes.sql').read_text(encoding='utf-8').lower()
           required_js = [
               "code==='signup_disabled'",
@@ -357,10 +359,25 @@ jobs:
               'OPEN REDIRECT URL SETTINGS',
               'Analytics is best-effort and must never interrupt authentication or learning.',
               'A profile lookup failure must not undo a valid Auth session.',
+              'function initPremiumCourseDownload(course,lessons)',
+              'const downloadPanel=c.isPremium?',
+              'initPremiumCourseDownload(course,lessonResult.data)',
+              'ZERO LABS • OFFICIAL COURSE MATERIAL',
+              'PRINT / SAVE AS PDF',
           ]
           missing = [item for item in required_js if item not in js]
           if missing:
-              raise SystemExit('Member registration handling is missing: ' + ', '.join(missing))
+              raise SystemExit('Member registration or premium download handling is missing: ' + ', '.join(missing))
+          required_css = [
+              'Visible signature background',
+              'zl-visible-grid-drift',
+              '.course-download-panel{',
+          ]
+          missing = [item for item in required_css if item not in css]
+          if missing:
+              raise SystemExit('Signature visual styling is missing: ' + ', '.join(missing))
+          if "const CACHE_NAME = 'zero-labs-shell-v18'" not in sw:
+              raise SystemExit('Service-worker cache version is not v18.')
           required_indexes = [
               'academy_certificates_course_id_idx',
               'academy_bookmarks_course_id_idx',
