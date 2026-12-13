@@ -54,7 +54,7 @@ jobs:
           PY
       - name: Check for accidentally committed private key material
         run: |
-          if grep -RInE --exclude-dir=.git --exclude='SECURITY.md' 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_|SUPABASE_SERVICE_ROLE_KEY[[:space:]]*=[[:space:]]*[^[:space:]]+' .; then
+          if grep -RInE --exclude-dir=.git --exclude='SECURITY.md' --exclude='security-checks.yml' 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_|SUPABASE_SERVICE_ROLE_KEY[[:space:]]*=[[:space:]]*[^[:space:]]+' .; then
             echo "Potential private key or privileged Supabase secret detected."
             exit 1
           fi
