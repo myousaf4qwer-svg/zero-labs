@@ -495,3 +495,114 @@ body{background-color:var(--paper)}
 .assessment-result{min-height:24px;margin-top:16px;color:#d7f16a;font-size:13px;line-height:1.7}
 @media(max-width:700px){.assessment-question .quiz-options{grid-template-columns:1fr}.assessment-topline{display:block}.assessment-standard{display:inline-block;margin-top:16px;text-align:left}}
 @media(prefers-reduced-motion:reduce){.assessment-question .quiz-options button{transition:none}}
+
+
+/* ZERO LABS / refined interaction layer */
+.topline{
+ background:linear-gradient(90deg,var(--blue) 0%,#5274f0 36%,var(--lime) 52%,var(--blue) 72%,var(--blue-dark) 100%);
+ background-size:220% 100%;
+ animation:zl-accent-flow 18s linear infinite;
+}
+.site-header{
+ position:sticky;
+}
+.site-header:after{
+ content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(35,72,216,.42),rgba(216,239,120,.72),rgba(35,72,216,.42),transparent);
+ background-size:200% 100%;opacity:.75;pointer-events:none;
+ animation:zl-header-line 16s ease-in-out infinite;
+}
+.nav a{position:relative;transition:color .24s ease,transform .24s ease}
+.nav a:hover{transform:translateY(-1px)}
+.nav a.active:after{transform-origin:left center;animation:zl-nav-enter .42s cubic-bezier(.2,.8,.2,1) both}
+.card{
+ --spot-x:50%;--spot-y:50%;--tilt-x:0deg;--tilt-y:0deg;
+ transform-style:preserve-3d;
+ transition:transform .34s cubic-bezier(.2,.75,.25,1),border-color .28s ease,background .28s ease,box-shadow .34s ease;
+}
+.card:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+ background:
+  radial-gradient(360px circle at var(--spot-x) var(--spot-y),rgba(77,111,245,.13),transparent 68%),
+  linear-gradient(125deg,rgba(255,255,255,.44),transparent 42%);
+ transition:opacity .32s ease;
+}
+.card>*{position:relative;z-index:1}
+.card:hover{
+ transform:perspective(1000px) translateY(-5px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));
+ border-color:rgba(35,72,216,.4);
+ box-shadow:0 18px 46px rgba(24,45,99,.105),0 2px 8px rgba(16,27,43,.035);
+}
+.card:hover:before{opacity:1}
+.card:after{z-index:2}
+.card .progress-track{border-radius:99px}
+.card .progress-fill{border-radius:99px}
+.button,.button-outline,.nav-cta,.zl-control,.menu-toggle{
+ transition:transform .24s cubic-bezier(.2,.75,.25,1),box-shadow .24s ease,background-color .24s ease,border-color .24s ease,color .24s ease;
+}
+.button:hover,.nav-cta:hover{
+ transform:translateY(-2px);
+ box-shadow:0 9px 22px rgba(35,72,216,.2);
+}
+.button-outline:hover,.zl-control:hover,.menu-toggle:hover{
+ box-shadow:0 7px 18px rgba(35,72,216,.08);
+}
+.hero-visual{
+ transform-origin:50% 50%;
+ animation:zl-hero-float 11s ease-in-out infinite;
+}
+.hero-visual svg{filter:drop-shadow(0 14px 28px rgba(35,72,216,.08))}
+.signal-dot{
+ filter:drop-shadow(0 0 7px rgba(216,239,120,.85));
+ animation:zl-signal-pulse 3.8s ease-in-out infinite;
+}
+.signal-dot:nth-of-type(2){animation-delay:1.25s}
+.signal-dot:nth-of-type(3){animation-delay:2.5s}
+#zl-progress{
+ background:linear-gradient(90deg,var(--blue),#6380ff 55%,var(--lime));
+ box-shadow:0 0 10px rgba(35,72,216,.38);
+}
+#zl-top{
+ transition:opacity .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+#zl-top.visible{animation:zl-top-enter .3s cubic-bezier(.2,.8,.2,1) both}
+.feature-band,.academy-progress-panel,.academy-secure-panel,.assessment-panel{
+ isolation:isolate;
+}
+.feature-band:before,.academy-secure-panel:after,.academy-progress-panel:after{
+ transition:opacity .4s ease;
+}
+.feature-band:hover:before{opacity:.26}
+.assessment-question{
+ transition:transform .25s ease,border-color .25s ease,background-color .25s ease;
+}
+.assessment-question:focus-within{
+ border-color:rgba(216,239,120,.56);
+ background:rgba(255,255,255,.065);
+}
+.assessment-question .quiz-options button{
+ border-radius:3px;
+}
+.assessment-question .quiz-options button:focus-visible{
+ outline:2px solid var(--lime);outline-offset:3px;
+}
+@keyframes zl-accent-flow{to{background-position:220% 0}}
+@keyframes zl-header-line{0%,100%{background-position:0 0;opacity:.45}50%{background-position:100% 0;opacity:.9}}
+@keyframes zl-nav-enter{from{transform:scaleX(.15);opacity:.3}to{transform:scaleX(1);opacity:1}}
+@keyframes zl-hero-float{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(0,-9px,0) rotate(1.2deg)}}
+@keyframes zl-signal-pulse{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes zl-top-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:none),(pointer:coarse){
+ .card:hover{transform:translateY(-2px)}
+ .card:before{display:none}
+}
+@media(max-width:720px){
+ .hero-visual{animation-duration:15s}
+ .site-header:after{opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){
+ .topline,.site-header:after,.nav a.active:after,.hero-visual,.signal-dot,#zl-top.visible{animation:none!important}
+ .card,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,#zl-top,.assessment-question{transition:none!important}
+ .card:hover,.button:hover,.nav-cta:hover,.button-outline:hover{transform:none!important}
+ .card:before{display:none}
+}
