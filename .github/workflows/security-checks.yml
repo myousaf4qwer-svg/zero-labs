@@ -52,6 +52,19 @@ jobs:
               raise SystemExit(1)
           print(f"Validated {len(pages)} HTML pages.")
           PY
+      - name: Verify Academy lesson content is not shipped in the public bundle
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          source = Path('premium.js').read_text(encoding='utf-8')
+          required = ['academy_lessons', 'academy_quizzes', 'academy_progress']
+          missing = [name for name in required if name not in source]
+          if missing:
+              raise SystemExit('Missing secure Academy integration: ' + ', '.join(missing))
+          if 'topics:' in source or 'Think in risk, not tools' in source:
+              raise SystemExit('Course lesson content appears to be embedded in the public JavaScript bundle.')
+          print('Academy data is fetched from Supabase; no bundled lesson topics detected.')
+          PY
       - name: Check for accidentally committed private key material
         run: |
           if grep -RInE --exclude-dir=.git --exclude='SECURITY.md' --exclude='security-checks.yml' 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_|SUPABASE_SERVICE_ROLE_KEY[[:space:]]*=[[:space:]]*[^[:space:]]+' .; then
