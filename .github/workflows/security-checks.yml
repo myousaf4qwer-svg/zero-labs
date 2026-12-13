@@ -57,7 +57,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           source = Path('premium.js').read_text(encoding='utf-8')
-          required = ['academy_lessons', 'academy_quizzes', 'academy_progress']
+          required = ['academy_lessons', 'academy_quiz_questions', 'academy_quiz_attempts', 'academy_progress', 'submit_academy_quiz']
           missing = [name for name in required if name not in source]
           if missing:
               raise SystemExit('Missing secure Academy integration: ' + ', '.join(missing))
@@ -101,6 +101,34 @@ jobs:
           if 'grant select on table public.academy_lessons, public.academy_quizzes to authenticated' not in sql:
               raise SystemExit('Authenticated lesson and quiz read grant is missing.')
           print('Private Academy schema, RLS policies, and public-content separation verified.')
+          PY
+      - name: Validate private multi-question assessment controls
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          migration = Path('supabase/advanced_academy_assessments.sql')
+          if not migration.exists():
+              raise SystemExit('Advanced assessment migration is missing.')
+          sql = migration.read_text(encoding='utf-8').lower()
+          required = [
+              'create table if not exists public.academy_quiz_questions',
+              'create table if not exists app_private.academy_quiz_keys',
+              'create table if not exists public.academy_quiz_attempts',
+              'alter table public.academy_quiz_questions enable row level security',
+              'alter table public.academy_quiz_attempts enable row level security',
+              'security definer',
+              "set search_path = ''",
+              'create or replace function public.submit_academy_quiz',
+              'grant execute on function public.submit_academy_quiz(text,jsonb) to authenticated',
+              'revoke all on table app_private.academy_quiz_keys from public, anon, authenticated',
+          ]
+          missing = [item for item in required if item not in sql]
+          if missing:
+              raise SystemExit('Assessment migration missing controls: ' + ', '.join(missing))
+          if 'insert into public.academy_quiz_questions' in sql or 'insert into app_private.academy_quiz_keys' in sql:
+              raise SystemExit('Question content or answer keys must not be committed to the public repository.')
+          print('Private assessment key storage, member-only attempts and server-side grading verified.')
+          PY
           PY
       - name: Validate existing authentication hardening
         run: |
