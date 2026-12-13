@@ -20,6 +20,7 @@ The private course rows were inserted directly into the Supabase database. Their
 
 - [academy_private_schema.sql](./academy_private_schema.sql) — Academy tables, indexes, grants and RLS policies.
 - [harden_existing_auth_functions.sql](./harden_existing_auth_functions.sql) — restricts internal trigger functions, moves the admin-check helper out of the exposed public schema, and consolidates member/admin read policies.
+- [index_academy_and_activity_foreign_keys.sql](./index_academy_and_activity_foreign_keys.sql) — indexes foreign keys and recent-activity query paths.
 
 These SQL files document the schema and security setup. Do not rerun migrations against production unless you understand the change and have a current backup.
 
@@ -40,8 +41,8 @@ These SQL files document the schema and security setup. Do not rerun migrations 
 - Confirmed the founder profile has the admin role and the private admin helper is used by RLS.
 - Ran Supabase security/performance/health advisors after the changes.
 
-## Remaining dashboard setting
+## Auth plan limitation
 
-Supabase currently reports that leaked-password protection is disabled. Enable it in **Authentication → Settings → Password Security → Leaked password protection**. This is an Auth dashboard setting and is not exposed through the connected database migration API. Keep email confirmation enabled.
+The live Supabase project is currently on the **Free** plan. Supabase documents leaked-password protection as available on the Pro plan and above. The current live security advisor still reports this feature as disabled, so it is not verified as enabled. This cannot be fixed with a SQL migration. Review the project's plan and the Auth password-security settings before considering an upgrade. Keep email confirmation enabled.
 
 Do not run destructive tests against real user data.
