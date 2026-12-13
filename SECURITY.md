@@ -22,6 +22,6 @@ Please do not include passwords, session tokens, personal data, or live exploit 
 
 ## Privacy
 
-The website's member activity feature records authenticated account events and page paths for signed-in users. It is not a keystroke logger and does not monitor activity outside the website. Academy lesson and quiz records are intended to be served from Supabase tables protected by Row Level Security; each member's progress is restricted to their own account. Public GitHub Pages files must not contain private lesson content, quiz answer keys, service-role keys, database passwords, or other privileged secrets. Do not submit secrets or sensitive personal information through public contact channels.
+The website's member activity feature records authenticated account events and page paths for signed-in users. It is not a keystroke logger and does not monitor activity outside the website. Academy lessons and quizzes are served from Supabase tables protected by Row Level Security and are available only to authenticated, non-anonymous members. Each member's learning progress is restricted to their own account. Internal admin checks run through a non-exposed database schema; internal trigger functions are not granted as public client RPC endpoints. Public GitHub Pages files must not contain private lesson content, quiz answer keys, service-role keys, database passwords, or other privileged secrets. Do not submit secrets or sensitive personal information through public contact channels.
 
 This policy does not grant permission to test any system.
