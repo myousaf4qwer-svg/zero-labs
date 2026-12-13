@@ -5,10 +5,10 @@ The Academy front end is hosted on GitHub Pages. Supabase Auth provides member s
 ## Live project status
 
 The production Supabase project currently contains:
-- 88 Academy tracks: 3 beginner, 3 intermediate, 8 advanced, 4 standard expert and 70 paid expert masterclasses
-- 656 private lessons
-- 826 assessment questions and 826 private answer keys
-- 70 premium masterclasses with PKR catalogue prices and database-enforced account entitlements
+- 116 Academy tracks: 18 standard tracks across beginner, intermediate, advanced and expert levels, plus 98 paid expert masterclasses
+- 880 protected lessons, including 784 premium lessons
+- 1,106 assessment questions and 1,106 private answer keys
+- 98 premium masterclasses with PKR catalogue prices and database-enforced account entitlements
 - Account-owned lesson progress and quiz-attempt tables
 - Row Level Security on every exposed Academy table
 - Server-side grading with a 70% pass threshold
@@ -17,7 +17,7 @@ The new advanced/expert track material and assessment data were inserted directl
 
 ## Premium masterclasses
 
-Seventy expert programmes are available as paid masterclasses:
+Ninety-eight expert programmes are available as paid masterclasses. The original 70-track catalogue includes:
 - Adversary Emulation & Purple Team Command — PKR 7,500
 - Cloud Resilience & Incident Command — PKR 8,500
 - Secure AI Product Assurance — PKR 9,500
@@ -89,7 +89,41 @@ Seventy expert programmes are available as paid masterclasses:
 - iOS Application Security & Privacy Engineering — PKR 16,900
 - Enterprise Backup, Disaster Recovery & Cyber Resilience — PKR 15,900
 
-Each includes eight detailed lessons, two worked examples per lesson, a practical brief and ten assessment questions. The eight added ethical hacking masterclasses cover web applications, network segmentation, Active Directory, cloud assessment, red-team operations, wireless security, API security and reverse engineering. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
+Each paid track includes eight protected lessons, eight applied lab briefs, two worked examples within each lesson, ten graded assessment questions and a 70% pass threshold. The course pages display the learning outcomes, relevant tool categories and expected capstone deliverables before enrolment. The programme is self-paced; estimated hours are guidance, not guaranteed completion times. It does not promise external accreditation, professional certification, instructor mentoring or employment. The eight added ethical hacking masterclasses cover web applications, network segmentation, Active Directory, cloud assessment, red-team operations, wireless security, API security and reverse engineering. Prices are stored on the database course record, not accepted from the browser. The current enrolment flow is **manual payment verification**: a member submits a request; the site does not charge a card; the founder verifies payment through the chosen external channel and approves the request in the founder console. The member receives an account-bound entitlement only after approval. No payment gateway or automatic card processing is currently connected.
+
+
+### Additional 28 specialist masterclasses
+
+The following specialist tracks complete the 98-course premium catalogue. The values below are the authoritative database prices in PKR:
+
+- Binary Program Security & Memory Safety Analysis — PKR 17,900
+- Windows Internals & Kernel Security Engineering — PKR 18,900
+- Linux Kernel, Drivers & System Call Security — PKR 17,900
+- UEFI, BIOS & Platform Firmware Assurance — PKR 18,900
+- Hardware Security, Side-Channel & Trusted Execution — PKR 19,900
+- Bluetooth & BLE Security Assessment — PKR 16,900
+- NFC, RFID & Physical Access Technology Assurance — PKR 16,900
+- Software-Defined Radio & RF Security Assessment — PKR 18,900
+- Satellite & Space Systems Cybersecurity — PKR 19,900
+- BGP, RPKI & Internet Routing Security — PKR 18,900
+- SD-WAN, SASE & Secure Edge Architecture — PKR 17,900
+- Hypervisor & Virtualization Security Engineering — PKR 18,900
+- Memory Forensics & Volatile Evidence Analysis — PKR 18,900
+- Windows Digital Forensics & Event Reconstruction — PKR 17,900
+- Linux Digital Forensics & Artifact Investigation — PKR 17,900
+- GraphQL Security & API Query Governance — PKR 16,900
+- CDN, Web Cache & Reverse Proxy Security — PKR 17,900
+- External Attack Surface & Exposure Management — PKR 16,900
+- Enterprise Vulnerability Management & Risk-Based Remediation — PKR 16,900
+- Bug Bounty Operations & Responsible Vulnerability Disclosure — PKR 17,900
+- Detection-as-Code & Sigma/YARA Rule Engineering — PKR 17,900
+- Security Data Science & Behavioral Analytics — PKR 18,900
+- Quantum-Safe Cryptography Migration & Post-Quantum Readiness — PKR 19,900
+- AI Agent Security & Tool-Boundary Assurance — PKR 19,900
+- Physical Security Systems & Access-Control Assurance — PKR 16,900
+- Network Access Control & Device Trust Engineering — PKR 16,900
+- Network Deception, Honeypots & Defensive Lure Operations — PKR 17,900
+- Identity Governance, Privileged Access & PAM Engineering — PKR 18,900
 
 ## Expanded specialist curriculum
 
@@ -107,7 +141,7 @@ Each new specialist track contains six lessons and eight assessment questions. M
 - [premium_academy_access.sql](./premium_academy_access.sql) — creates private purchase-request and entitlement tables; server-side access, request, approval and rejection functions; course-level RLS; and a premium entitlement check in quiz grading. It contains no lesson text, question prompts or correct answers.
 - [index_academy_and_activity_foreign_keys.sql](./index_academy_and_activity_foreign_keys.sql) — indexes foreign keys and recent-activity query paths.
 
-The live project has already had these changes applied. Do not rerun migrations against production unless you understand the change and have a current backup. Course metadata and public schema are safe to review, but premium lesson/question content and the 166 private answer keys must never be exported to this repository.
+The live project has already had these changes applied. Do not rerun migrations against production unless you understand the change and have a current backup. Course metadata and public schema are safe to review, but premium lesson/question content and the 1,106 private answer keys must never be exported to this repository.
 
 ## Access model
 
@@ -123,7 +157,7 @@ The live project has already had these changes applied. Do not rerun migrations 
 - The older answer-bearing `academy_quizzes` table has had browser-role SELECT privileges and its member-read policy revoked.
 - The internal admin helper is in the unexposed `app_private` schema; trigger functions are not callable as public client RPC endpoints.
 
-Course metadata is mirrored in the public JavaScript because it is displayed on the public Academy catalogue. Protected lesson content and answer keys are not embedded there. Never put a service-role key in browser JavaScript.
+Course metadata is mirrored in the public JavaScript because it is displayed on the public Academy catalogue. PKR remains the database price source; the public catalogue also shows a fixed, rounded USD reference for international visitors. It is not a live currency conversion, and settlement amount and currency are confirmed manually. Protected lesson content and answer keys are not embedded there. Never put a service-role key in browser JavaScript.
 
 ## Verification performed
 
