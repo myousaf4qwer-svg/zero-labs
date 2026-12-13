@@ -1,0 +1,60 @@
+name: Security and quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check premium.js
+      - name: Validate HTML and browser security metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          class Checker(HTMLParser):
+              pass
+
+          pages = sorted(Path('.').glob('*.html'))
+          errors = []
+          for page in pages:
+              source = page.read_text(encoding='utf-8')
+              try:
+                  Checker().feed(source)
+              except Exception as exc:
+                  errors.append(f"{page}: HTML parse error: {exc}")
+              if 'Content-Security-Policy' not in source:
+                  errors.append(f"{page}: missing Content-Security-Policy meta policy")
+              if 'strict-origin-when-cross-origin' not in source:
+                  errors.append(f"{page}: missing Referrer-Policy meta")
+          if errors:
+              print('\n'.join(errors))
+              raise SystemExit(1)
+          print(f"Validated {len(pages)} HTML pages.")
+          PY
+      - name: Check for accidentally committed private key material
+        run: |
+          if grep -RInE --exclude-dir=.git --exclude='SECURITY.md' 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|sb_secret_|service_role' .; then
+            echo "Potential private key or privileged Supabase secret detected."
+            exit 1
+          fi
