@@ -194,10 +194,10 @@ function updateCheckup(){
  $('#check-progress').style.width=pct+'%';
  $('#check-progress-label').textContent=pct+'% REVIEWED';
  $('#check-summary').textContent=selected.length===total?'You marked every safeguard as in place. Keep reviewing them periodically; this is still a self-check, not a verified security rating.':selected.length===0?'Start by reviewing the safeguards. Mark each item that is already in place.':selected.length+' safeguards marked as present. Your unmarked items are a practical starting point.';
- const next=$('[data-check-row]:not(.done)');
+ $('[data-check-row]').forEach(row=>row.classList.toggle('done',selected.includes(row.dataset.checkRow)));
+ const next=$('[data-check-row]').find(row=>!selected.includes(row.dataset.checkRow));
  const labels={mfa:'Enable multi-factor authentication on your primary email account.',unique:'Replace reused passwords with unique ones using a password manager.',updates:'Turn on automatic operating-system and browser updates.',backup:'Create a separate backup and test restoring one file.',recovery:'Review recovery details and store recovery codes securely.',device:'Set a strong screen lock and review device encryption.',phishing:'Pause before urgent requests and check the real sender and domain.',privacy:'Review app permissions and remove unnecessary extensions.'};
  $('#check-next').textContent=next?('NEXT SUGGESTED ACTION / '+labels[next.dataset.checkRow]):'NEXT STEP / Revisit these safeguards after major account, device or work changes.';
- $$('[data-check-row]').forEach(row=>row.classList.toggle('done',selected.includes(row.dataset.checkRow)));
  store.set('zl-checkup-v2',selected);
 }
 function initCheckup(){
