@@ -217,7 +217,7 @@ function initCourse(){
   button.setAttribute('aria-pressed',String(i<0));button.textContent=i>=0?'MARK LESSON COMPLETE':'MARK AS NOT DONE';
   button.classList.toggle('button-outline',i<0);
   const details=button.closest('details');
-  if(details){const tag=$('.pill',details);if(tag)tag.textContent=i<0?'OPEN LESSON':'DONE';}
+  if(details){const tag=$('.pill',details);if(tag)tag.textContent=i<0?'DONE':'OPEN LESSON';}
   const label=$('#course-progress-count');if(label)label.textContent=done+' OF '+total+' LESSONS COMPLETE';
   const fill=$('#course-progress-fill');if(fill)fill.style.width=pct+'%';
   const pc=$('#course-progress-pct');if(pc)pc.textContent=pct+'%';
@@ -290,7 +290,8 @@ function initSearch(){
  const box=document.createElement('div');box.id='zl-search-panel';box.innerHTML='<div id="zl-search-box" role="dialog" aria-modal="true" aria-label="Search ZERO LABS"><div class="eyebrow">ZERO LABS / QUICK SEARCH</div><input id="zl-search-input" type="search" placeholder="Search learning, checkup, tools, services…" autocomplete="off"><div id="zl-search-results"></div><p class="form-note">Press ESC to close · Ctrl / ⌘ + K to open</p></div>';document.body.appendChild(box);
  const input=$('#zl-search-input',box),results=$('#zl-search-results',box);let previous=null;
  function render(q){
-  const matches=allPages.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q.toLowerCase()));
+  const searchable=allPages.concat(courses.map(course=>[course.name,course.url,course.desc+' '+course.topics.map(topic=>topic.title).join(' ')]));
+  const matches=searchable.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q.toLowerCase()));
   results.innerHTML=matches.length?matches.map(x=>'<a href="'+x[1]+'"><strong>'+x[0]+'</strong><br><span class="muted">'+x[2]+'</span></a>').join(''):'<div class="empty-state">No match found. Try “Linux”, “privacy”, “checkup” or “web security”.</div>';
  }
  function open(){previous=document.activeElement;box.classList.add('open');render(input.value);input.focus();}
