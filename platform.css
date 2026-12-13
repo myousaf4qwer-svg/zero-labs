@@ -2824,3 +2824,139 @@ select:focus,textarea:focus{
 @media(prefers-reduced-motion:reduce){
   .button:after,.nav-cta:after{display:none}
 }
+
+
+/* ZERO LABS / restrained atmosphere + premium course download surface */
+body{
+  background-image:
+    radial-gradient(ellipse 42rem 28rem at 100% 0%,rgba(38,73,216,.045),transparent 72%),
+    radial-gradient(ellipse 34rem 24rem at 0% 42%,rgba(215,241,106,.045),transparent 74%);
+  background-attachment:fixed;
+}
+.page-hero{
+  position:relative;
+  isolation:isolate;
+}
+.page-hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-3vw;
+  top:8px;
+  width:min(48vw,560px);
+  height:260px;
+  background:radial-gradient(ellipse at 70% 35%,rgba(38,73,216,.075),transparent 70%);
+  pointer-events:none;
+}
+.page-hero:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:22px;
+  height:1px;
+  background:linear-gradient(90deg,rgba(38,73,216,.22),rgba(38,73,216,.035) 62%,transparent);
+  pointer-events:none;
+}
+.course-download-panel{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  padding:clamp(22px,3.5vw,34px);
+  color:#f5f7fb;
+  background:linear-gradient(116deg,#152338 0%,#1c3048 68%,#223b51 100%);
+  border:1px solid #394f68;
+  box-shadow:0 12px 30px rgba(16,27,43,.09),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.course-download-panel:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 auto 0 0;
+  width:3px;
+  background:linear-gradient(180deg,#d7f16a,rgba(215,241,106,.18));
+}
+.course-download-panel:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-115px;
+  top:-160px;
+  width:330px;
+  height:330px;
+  border:1px solid rgba(215,241,106,.11);
+  border-radius:50%;
+  box-shadow:0 0 0 26px rgba(215,241,106,.018),0 0 0 54px rgba(215,241,106,.012);
+  pointer-events:none;
+}
+.course-download-copy{
+  position:relative;
+  z-index:1;
+  max-width:720px;
+}
+.course-download-label{
+  color:#d7f16a;
+  font:10px/1.7 var(--mono);
+  letter-spacing:.15em;
+}
+.course-download-panel h2{
+  margin:10px 0 9px;
+  color:#fff;
+  font-size:clamp(24px,3.2vw,36px);
+  line-height:1.06;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.course-download-panel p{
+  margin:0;
+  max-width:68ch;
+  color:#cbd5e2;
+  font-size:12px;
+  line-height:1.8;
+}
+.course-download-action{
+  position:relative;
+  z-index:1;
+  flex:0 0 auto;
+  min-width:210px;
+}
+.course-download-panel .button{
+  width:100%;
+  justify-content:center;
+  color:#142033!important;
+  background:#d7f16a!important;
+  border:1px solid #d7f16a!important;
+  font-weight:800;
+}
+.course-download-panel .button:hover{
+  background:#e4f79a!important;
+  border-color:#e4f79a!important;
+}
+.course-download-action [data-premium-download-status]{
+  margin-top:10px;
+  max-width:260px;
+  color:#b9c6d6;
+  font:10px/1.6 var(--mono);
+}
+.course-download-panel button:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+@media(max-width:760px){
+  body{background-attachment:scroll}
+  .page-hero:before{right:-12vw;width:78vw;height:210px}
+  .course-download-panel{
+    align-items:stretch;
+    flex-direction:column;
+    gap:18px;
+  }
+  .course-download-action{min-width:0;width:100%}
+  .course-download-action [data-premium-download-status]{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .course-download-panel:after{box-shadow:none}
+}
