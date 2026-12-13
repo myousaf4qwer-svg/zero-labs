@@ -328,13 +328,13 @@ function coursePage(c,lessons,quiz,done,lastAttempt){
  const lessonHTML=lessons.map((t,i)=>{
   const isDone=completed.has(t.lesson_id);
   const paragraphs=Array.isArray(t.content)?t.content.map(x=>{const line=String(x);if(line.startsWith('COMMANDS — ')){const code=line.slice('COMMANDS — '.length);return '<div class="lesson-code-block"><div class="eyebrow">COMMAND REFERENCE / LOCAL LAB ONLY</div><pre><code>'+escapeHTML(code)+'</code></pre></div>';}const cut=line.indexOf(' — ');return cut>0&&cut<60?'<p><strong>'+escapeHTML(line.slice(0,cut))+' — </strong>'+escapeHTML(line.slice(cut+3))+'</p>':'<p>'+escapeHTML(line)+'</p>';}).join(''):'';
-  return '<details class="lesson academy-lesson" '+(i===0?'open':'')+'><summary><div><div class="eyebrow">LESSON '+String(i+1).padStart(2,'0')+' / '+(isDone?'COMPLETED':'IN THIS TRACK')+'</div><h3>'+escapeHTML(t.title)+'</h3></div><span class="pill">'+(isDone?'DONE':'OPEN LESSON')+'</span></summary><div class="lesson-content">'+paragraphs+'<div class="notice"><strong>PRACTICE / </strong>'+escapeHTML(t.practice)+'</div><div class="lesson-actions"><button type="button" class="button '+(isDone?'button-outline':'')+'" data-lesson="'+escapeHTML(t.lesson_id)+'" data-course="'+c.id+'" aria-pressed="'+isDone+'">'+(isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE')+'</button></div></div></details>';
+  return '<details class="lesson academy-lesson" '+(i===0?'open':'')+'><summary><div><div class="eyebrow">LESSON '+String(i+1).padStart(2,'0')+' / '+(isDone?'COMPLETED':'IN THIS TRACK')+'</div><h3>'+escapeHTML(t.title)+'</h3></div><span class="pill">'+(isDone?'DONE':'OPEN LESSON')+'</span></summary><div class="lesson-content">'+paragraphs+'<div class="notice"><strong>PRACTICE / </strong>'+escapeHTML(t.practice)+'</div><div class=\"lesson-study-tools\" data-study-tools=\"'+escapeHTML(t.lesson_id)+'\"><label for=\"study-note-'+escapeHTML(t.lesson_id)+'\">PERSONAL STUDY NOTE / PRIVATE TO YOUR ACCOUNT</label><textarea id=\"study-note-'+escapeHTML(t.lesson_id)+'\" data-study-note=\"'+escapeHTML(t.lesson_id)+'\" rows=\"3\" maxlength=\"5000\" placeholder=\"Record your observations, questions or remediation notes…\"></textarea><div class=\"study-tool-actions\"><button type=\"button\" class=\"button-outline\" data-study-save=\"'+escapeHTML(t.lesson_id)+'\">SAVE PRIVATE NOTE</button><button type=\"button\" class=\"button-outline\" data-study-bookmark=\"'+escapeHTML(t.lesson_id)+'\" aria-pressed=\"false\">☆ BOOKMARK LESSON</button><span data-study-status=\"'+escapeHTML(t.lesson_id)+'\" aria-live=\"polite\"></span></div></div><div class="lesson-actions"><button type="button" class="button '+(isDone?'button-outline':'')+'" data-lesson="'+escapeHTML(t.lesson_id)+'" data-course="'+c.id+'" aria-pressed="'+isDone+'">'+(isDone?'MARK AS NOT DONE':'MARK LESSON COMPLETE')+'</button></div></div></details>';
  }).join('');
  const total=lessons.length,pct=Math.round(completed.size/total*100);
  const attemptSummary=lastAttempt?('LAST ASSESSMENT / '+lastAttempt.score+'/'+lastAttempt.total_questions+' · '+(lastAttempt.passed?'PASSED':'NOT YET PASSED')):'NO ASSESSMENT ATTEMPT RECORDED YET';
  const quizHTML=quiz.map((q,i)=>'<article class="assessment-question" data-assessment-question="'+escapeHTML(q.question_id)+'"><div class="eyebrow">QUESTION '+String(i+1).padStart(2,'0')+' / '+String(quiz.length).padStart(2,'0')+'</div><h4>'+escapeHTML(q.question)+'</h4><div class="quiz-options">'+q.options.map((o,j)=>'<button type="button" data-question-id="'+escapeHTML(q.question_id)+'" data-quiz-choice="'+j+'" aria-pressed="false">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join('')+'</div><p class="assessment-explanation" data-explanation-for="'+escapeHTML(q.question_id)+'" hidden></p></article>').join('');
  return pageHero('ACADEMY / TRACK '+c.n,c.name.toUpperCase(),c.desc+' Each module includes specialist technical material, named tools and their purpose, safe lab references, worked cases and an applied practice brief. Use commands only on systems you own or are explicitly authorized to assess.',c.level+' LEVEL<br>'+c.time+' ESTIMATED<br>'+total+' LESSONS · '+quiz.length+' QUESTIONS')+
- premiumLearningPack(c)+'<section class="section"><div class="academy-progress-panel"><div class="eyebrow">YOUR MEMBER LEARNING RECORD</div><div class="academy-progress-heading"><h2>KEEP MOVING<br>FORWARD.</h2><strong id="course-progress-pct">'+pct+'%</strong></div><p id="course-progress-count">'+completed.size+' OF '+total+' LESSONS COMPLETE</p><div class="progress-track academy-progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill academy-progress-fill" id="course-progress-fill" style="width:'+pct+'%"></div></div><p class="academy-progress-note" id="course-progress-status" aria-live="polite">Your progress is saved to your signed-in account and follows you across devices.</p></div><div class="notice academy-course-safety"><strong>LAB SAFETY / </strong>Command examples are read-only or limited to localhost, synthetic artifacts and isolated training environments. Public accessibility is not permission. Do not substitute third-party targets or run disruptive actions without written authorization.</div><div class="path-list" style="margin-top:28px">'+lessonHTML+'</div><section class="quiz assessment-panel" data-quiz><div class="assessment-topline"><div><div class="eyebrow">FORMAL KNOWLEDGE ASSESSMENT / TRACK '+c.n+'</div><h3>ASSESS YOUR UNDERSTANDING.</h3></div><span class="assessment-standard">'+quiz.length+' QUESTIONS<br>70% PASS MARK</span></div><p class="assessment-intro">Select one answer for each question. Your submission is graded securely by the Academy database. You will receive a score and a short explanation for every answer.</p><p class="assessment-last" data-last-attempt>'+escapeHTML(attemptSummary)+'</p><div class="assessment-questions">'+quizHTML+'</div><div class="assessment-actions"><span id="assessment-progress" aria-live="polite">0 / '+quiz.length+' ANSWERED</span><button type="button" class="button" id="academy-quiz-submit" disabled>SUBMIT ASSESSMENT ↗</button><button type="button" class="button-outline" id="academy-quiz-retake" hidden>RETAKE ASSESSMENT ↻</button></div><div class="assessment-result" id="assessment-result" role="status" aria-live="polite"></div></section><p style="margin-top:25px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
+ premiumLearningPack(c)+'<section class="section"><div class="academy-progress-panel"><div class="eyebrow">YOUR MEMBER LEARNING RECORD</div><div class="academy-progress-heading"><h2>KEEP MOVING<br>FORWARD.</h2><strong id="course-progress-pct">'+pct+'%</strong></div><p id="course-progress-count">'+completed.size+' OF '+total+' LESSONS COMPLETE</p><div class="progress-track academy-progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill academy-progress-fill" id="course-progress-fill" style="width:'+pct+'%"></div></div><p class="academy-progress-note" id="course-progress-status" aria-live="polite">Your progress is saved to your signed-in account and follows you across devices.</p></div><div class="notice academy-course-safety"><strong>LAB SAFETY / </strong>Command examples are read-only or limited to localhost, synthetic artifacts and isolated training environments. Public accessibility is not permission. Do not substitute third-party targets or run disruptive actions without written authorization.</div><section class=\"certificate-panel\" data-certificate-panel hidden><div class=\"eyebrow\">ZERO LABS / COURSE COMPLETION RECORD</div><h3>YOU HAVE EARNED YOUR COURSE RECORD.</h3><p>Issue a verifiable record after completing every lesson and passing the latest assessment. This is a ZERO LABS course-completion record, not an accredited qualification or regulated professional certification.</p><button type=\"button\" class=\"button\" data-issue-certificate>ISSUE COURSE CERTIFICATE ↗</button><p data-certificate-status role=\"status\" aria-live=\"polite\"></p></section><div class="path-list" style="margin-top:28px">'+lessonHTML+'</div><section class="quiz assessment-panel" data-quiz><div class="assessment-topline"><div><div class="eyebrow">FORMAL KNOWLEDGE ASSESSMENT / TRACK '+c.n+'</div><h3>ASSESS YOUR UNDERSTANDING.</h3></div><span class="assessment-standard">'+quiz.length+' QUESTIONS<br>70% PASS MARK</span></div><p class="assessment-intro">Select one answer for each question. Your submission is graded securely by the Academy database. You will receive a score and a short explanation for every answer.</p><p class="assessment-last" data-last-attempt>'+escapeHTML(attemptSummary)+'</p><div class="assessment-questions">'+quizHTML+'</div><div class="assessment-actions"><span id="assessment-progress" aria-live="polite">0 / '+quiz.length+' ANSWERED</span><button type="button" class="button" id="academy-quiz-submit" disabled>SUBMIT ASSESSMENT ↗</button><button type="button" class="button-outline" id="academy-quiz-retake" hidden>RETAKE ASSESSMENT ↻</button></div><div class="assessment-result" id="assessment-result" role="status" aria-live="polite"></div></section><p style="margin-top:25px">'+link('academy.html','← BACK TO THE ACADEMY','button-outline')+'</p></section>';
 }
 function checkupPage(){
  const items=[
@@ -407,7 +407,43 @@ function contactPage(){
  return pageHero('CONTACT / START WITH A CLEAR QUESTION','LET’S TALK<br>ABOUT SECURITY.','For learning enquiries, research discussions or a possible authorized security review, send a short brief. Please do not include credentials or sensitive personal information.','GENERAL ENQUIRIES<br>zerolabs.sec@gmail.com<br><br>FOUNDER / DIRECT<br>myousaf4qwer@gmail.com<br><br>WHATSAPP<br>+92 342 655 8342')+
  '<section class="section"><div class="contact-layout"><form class="form-panel" id="contact-form"><div class="eyebrow">PROJECT BRIEF / EMAIL DRAFT</div><h2 style="font-size:34px;letter-spacing:-.06em;margin:12px 0">WHAT ARE YOU<br>WORKING ON?</h2><p class="muted" style="font-size:12px;line-height:1.8">This form prepares an email in your email application. It does not submit or store your message on this website.</p><div class="form-grid"><div class="form-field"><label for="contact-name">YOUR NAME / ORGANIZATION</label><input class="form-control" id="contact-name" name="name" maxlength="100" placeholder="Name or organization"></div><div class="form-field"><label for="contact-type">ENQUIRY TYPE</label><select class="form-control" id="contact-type" name="type"><option>General enquiry</option><option>Cybersecurity learning</option><option>Authorized security review</option><option>Research discussion</option><option>Responsible disclosure</option></select></div><div class="form-field full"><label for="contact-subject">SUBJECT</label><input class="form-control" id="contact-subject" name="subject" maxlength="120" placeholder="A short subject"></div><div class="form-field full"><label for="contact-message">BRIEF DESCRIPTION</label><textarea class="form-control" id="contact-message" name="message" maxlength="3000" placeholder="Describe your goal, ownership context and what kind of help you are seeking. Do not include passwords or private data."></textarea></div></div><p class="form-note">By continuing, your email application will open with the details you entered. Review the draft before sending.</p><button class="button" type="submit">PREPARE EMAIL ↗</button><div class="feedback" id="contact-feedback" aria-live="polite"></div></form><aside class="tool"><div class="eyebrow">DIRECT CONTACT</div><h3>Choose your channel.</h3><p>For the quickest route, use the direct contact options below. Keep the first message brief and avoid sensitive information.</p><p><strong>General enquiries</strong><br><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a></p><p><strong>Founder / direct contact</strong><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a></p><p><strong>WhatsApp</strong><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></p><div class="notice">For security work, be ready to confirm ownership or written authorization, target scope, exclusions and the expected outcome. No testing starts from an informal message.</div></aside></div></section>';
 }
+
+function certificatePage(){
+ return pageHero('ZERO LABS / CREDENTIAL VERIFICATION','VERIFY A COURSE<br>COMPLETION RECORD.','Enter the verification code printed on a ZERO LABS course-completion record. Only records issued by the Academy after verified lesson completion and a passing assessment can be confirmed.','PUBLIC LOOKUP<br>NO ACCOUNT REQUIRED<br>NO MEMBER EMAILS OR IDS DISPLAYED')+
+ '<section class="section"><div class="tool certificate-lookup"><div class="eyebrow">RECORD VALIDATION / PUBLIC CHECK</div><label for="certificate-code">VERIFICATION CODE</label><input id="certificate-code" maxlength="23" autocomplete="off" spellcheck="false" placeholder="ZL-XXXXXXXXXXXXXXXXXXXX"><button type="button" class="button" id="certificate-verify-submit">VERIFY RECORD ↗</button><div id="certificate-verify-result" class="tool-output" role="status" aria-live="polite">Enter a code to verify a course-completion record.</div><p class="form-note">ZERO LABS course-completion records are evidence of completion within this learning platform. They are not professional licences, regulated qualifications or third-party accreditations.</p></div></section>';
+}
+function initCertificateVerify(){
+ const input=$('#certificate-code'),button=$('#certificate-verify-submit'),output=$('#certificate-verify-result');
+ if(!input||!button||!output||!academySupabaseClient)return;
+ const codeFromLink=new URLSearchParams(location.search).get('code');
+ if(codeFromLink)input.value=codeFromLink;
+ button.addEventListener('click',async()=>{
+  const code=input.value.trim().toUpperCase();
+  if(!/^ZL-[A-F0-9]{20}$/.test(code)){output.textContent='Enter a valid ZERO LABS verification code.';return;}
+  button.disabled=true;output.textContent='Checking the public verification record…';
+  let response;
+  try{response=await academySupabaseClient.rpc('verify_academy_certificate',{p_code:code});}
+  catch(error){response={error};}
+  button.disabled=false;
+  if(response?.error){output.textContent='Verification service is temporarily unavailable. Please retry.';return;}
+  const record=Array.isArray(response.data)?response.data[0]:response.data;
+  if(!record){output.textContent='NO MATCH — this verification code was not found. Check the code with its issuer.';return;}
+  const issued=record.issued_at?new Date(record.issued_at).toLocaleDateString():'Date not available';
+  const percentage=record.assessment_total?Math.round(100*record.assessment_score/record.assessment_total):0;
+  output.innerHTML='<strong>VALID ZERO LABS COURSE-COMPLETION RECORD</strong>\n'+
+   'Learner: '+escapeHTML(record.holder_name)+'\n'+
+   'Course: '+escapeHTML(record.course_title)+'\n'+
+   'Lessons completed: '+Number(record.lesson_count)+'\n'+
+   'Assessment: '+Number(record.assessment_score)+' / '+Number(record.assessment_total)+' ('+percentage+'%)\n'+
+   'Issued: '+escapeHTML(issued)+'\n'+
+   'Verification code: '+escapeHTML(record.verification_code)+'\n\n'+
+   'This record is issued by ZERO LABS and is not an accredited or regulated qualification.';
+ });
+ if(codeFromLink)button.click();
+}
+
 function contentForPage(){
+ if(page==='certificate')return certificatePage();
  if(page==='home')return homePage();
  if(page==='academy'||page==='courses')return academyPage();
  if(page==='course')return courseAccessGate();
@@ -447,7 +483,7 @@ function initCheckup(){
  updateCheckup();
  $('#reset-checkup').addEventListener('click',()=>{$$('[data-check]').forEach(x=>x.checked=false);updateCheckup();});
 }
-function initSecureCourse(lessons,quiz,userId,initialDone){
+function initSecureCourse(lessons,quiz,userId,initialDone,lastAttempt){
  let done=new Set(initialDone),savingProgress=false;
  const courseId=courses.find(x=>x.url===location.pathname.split('/').pop())?.id;
  const total=lessons.length;
@@ -539,6 +575,8 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
    $$('[data-quiz-choice]',quizBox).forEach(button=>{button.disabled=true;});
    if(submit)submit.disabled=true;
    if(retake)retake.hidden=false;
+   const certificatePanel=$('[data-certificate-panel]');
+   if(certificatePanel&&gradedResult.passed&&done.size===total)certificatePanel.hidden=false;
    const last=$('[data-last-attempt]',quizBox);
    if(last)last.textContent='LATEST RESULT / '+gradedResult.score+'/'+gradedResult.total+' · '+(gradedResult.passed?'PASSED':'NOT YET PASSED');
   });
@@ -552,7 +590,96 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
   });
   updateAssessment();
  }
+ const certificatePanel=$('[data-certificate-panel]');
+ if(certificatePanel){
+  certificatePanel.hidden=!(done.size===total&&lastAttempt?.passed===true);
+  const issueButton=$('[data-issue-certificate]',certificatePanel);
+  issueButton?.addEventListener('click',async()=>{
+   if(issueButton.disabled)return;
+   issueButton.disabled=true;
+   const status=$('[data-certificate-status]',certificatePanel);
+   if(status)status.textContent='Checking your completion record securely…';
+   let response;
+   try{response=await academySupabaseClient.rpc('issue_academy_certificate',{p_course_id:courseId});}
+   catch(error){response={error};}
+   if(response?.error){
+    issueButton.disabled=false;
+    if(status)status.textContent='Certificate could not be issued. Confirm every lesson is complete and the latest assessment is passed.';
+    return;
+   }
+   const record=Array.isArray(response.data)?response.data[0]:response.data;
+   if(!record?.verification_code){
+    issueButton.disabled=false;
+    if(status)status.textContent='The certificate response was incomplete. Please retry.';
+    return;
+   }
+   issueButton.textContent='CERTIFICATE ISSUED';
+   if(status){
+    status.textContent='Verification code: '+record.verification_code+' — ';
+    const linkNode=document.createElement('a');
+    linkNode.href='certificate.html?code='+encodeURIComponent(record.verification_code);
+    linkNode.textContent='OPEN VERIFICATION RECORD ↗';
+    status.appendChild(linkNode);
+   }
+  });
+ }
  renderProgress();
+ initCourseStudyTools(courseId,userId);
+}
+async function initCourseStudyTools(courseId,userId){
+ const [notesResult,bookmarksResult]=await Promise.all([
+  academySupabaseClient.from('academy_notes').select('lesson_id,note').eq('user_id',userId).eq('course_id',courseId),
+  academySupabaseClient.from('academy_bookmarks').select('lesson_id').eq('user_id',userId).eq('course_id',courseId)
+ ]);
+ if(notesResult.error||bookmarksResult.error){
+  $('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
+  return;
+ }
+ const notes=new Map((notesResult.data||[]).map(row=>[row.lesson_id,row.note]));
+ const bookmarks=new Set((bookmarksResult.data||[]).map(row=>row.lesson_id));
+ $('[data-study-note]').forEach(input=>{input.value=notes.get(input.dataset.studyNote)||'';});
+ $('[data-study-bookmark]').forEach(button=>{
+  const saved=bookmarks.has(button.dataset.studyBookmark);
+  button.setAttribute('aria-pressed',String(saved));
+  button.textContent=saved?'★ BOOKMARKED':'☆ BOOKMARK LESSON';
+  button.classList.toggle('is-saved',saved);
+ });
+ $('[data-study-save]').forEach(button=>button.addEventListener('click',async()=>{
+  if(button.disabled)return;
+  const lessonId=button.dataset.studySave,tools=button.closest('[data-study-tools]');
+  const input=$('[data-study-note]',tools),status=$('[data-study-status]',tools),note=input?.value||'';
+  if(note.length>5000){if(status)status.textContent='Notes must be 5,000 characters or fewer.';return;}
+  button.disabled=true;if(status)status.textContent='Saving your private note…';
+  let response;
+  try{
+   if(note.trim())response=await academySupabaseClient.from('academy_notes').upsert({
+    user_id:userId,course_id:courseId,lesson_id:lessonId,note,updated_at:new Date().toISOString()
+   },{onConflict:'user_id,course_id,lesson_id'});
+   else response=await academySupabaseClient.from('academy_notes').delete()
+    .eq('user_id',userId).eq('course_id',courseId).eq('lesson_id',lessonId);
+  }catch(error){response={error};}
+  button.disabled=false;
+  if(response?.error){if(status)status.textContent='Your note was not saved. Check the connection and retry.';return;}
+  if(status)status.textContent=note.trim()?'PRIVATE NOTE SAVED':'EMPTY NOTE REMOVED';
+ }));
+ $('[data-study-bookmark]').forEach(button=>button.addEventListener('click',async()=>{
+  if(button.disabled)return;
+  const lessonId=button.dataset.studyBookmark,tools=button.closest('[data-study-tools]'),status=$('[data-study-status]',tools);
+  const saved=button.getAttribute('aria-pressed')==='true';
+  button.disabled=true;let response;
+  try{
+   response=saved
+    ?await academySupabaseClient.from('academy_bookmarks').delete().eq('user_id',userId).eq('course_id',courseId).eq('lesson_id',lessonId)
+    :await academySupabaseClient.from('academy_bookmarks').insert({user_id:userId,course_id:courseId,lesson_id:lessonId});
+  }catch(error){response={error};}
+  button.disabled=false;
+  if(response?.error){if(status)status.textContent='Bookmark could not be updated. Please retry.';return;}
+  const next=!saved;
+  button.setAttribute('aria-pressed',String(next));
+  button.textContent=next?'★ BOOKMARKED':'☆ BOOKMARK LESSON';
+  button.classList.toggle('is-saved',next);
+  if(status)status.textContent=next?'LESSON BOOKMARKED':'BOOKMARK REMOVED';
+ }));
 }
 function applyAcademyProgressToCards(){
  courses.forEach(c=>{
@@ -644,7 +771,7 @@ async function loadSecureCourse(session,requestVersion){
  const validIds=new Set(lessonResult.data.map(x=>x.lesson_id));
  const done=[...new Set((Array.isArray(progressResult.data?.completed_lessons)?progressResult.data.completed_lessons:[]).filter(id=>validIds.has(id)))];
  academyProgressCache[course.id]=done;
- if(main){main.innerHTML=coursePage(course,lessonResult.data,questionResult.data,done,attemptResult.data);initSecureCourse(lessonResult.data,questionResult.data,session.user.id,done);}
+ if(main){main.innerHTML=coursePage(course,lessonResult.data,questionResult.data,done,attemptResult.data);initSecureCourse(lessonResult.data,questionResult.data,session.user.id,done,attemptResult.data);}
 }
 function initLabs(){
  const data=[
@@ -823,7 +950,7 @@ function initZeroLabsAccounts(){
  document.head.appendChild(style);
  const panel=document.createElement('div');
  panel.id='zl-account-panel';
- panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-admin-area" hidden><div id=\"zl-admin-dashboard\"><div class=\"eyebrow\">FOUNDER CONSOLE / PLATFORM OVERVIEW</div><h3>ACADEMY PERFORMANCE</h3><button type=\"button\" class=\"secondary\" id=\"zl-refresh-dashboard\">REFRESH OVERVIEW</button><div id=\"zl-admin-metrics\" class=\"zl-admin-metrics\"><div class=\"zl-event\">Loading aggregate platform metrics…</div></div></div><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=(msg,state='info')=>{$id('zl-auth-feedback').textContent=msg;$id('zl-auth-feedback').dataset.state=state;};
@@ -873,6 +1000,31 @@ function initZeroLabsAccounts(){
   const {data:{session}}=await client.auth.getSession();
   if(!session?.user)return;
   await client.from('activity_events').insert({user_id:session.user.id,event_name:eventName,page_path:location.pathname.slice(0,240)});
+ }
+ async function loadAdminDashboard(){
+  const grid=$id('zl-admin-metrics');
+  if(!grid)return;
+  grid.innerHTML='<div class="zl-event">Loading aggregate platform metrics…</div>';
+  let response;
+  try{response=await client.rpc('get_admin_academy_dashboard');}
+  catch(error){response={error};}
+  if(response?.error){grid.textContent='Could not load the founder overview. Check administrator permissions.';return;}
+  const stats=Array.isArray(response.data)?response.data[0]:response.data;
+  if(!stats){grid.textContent='No platform metrics were returned.';return;}
+  const metrics=[
+   ['MEMBER ACCOUNTS','total_members'],['NEW MEMBERS / 30 DAYS','new_members_30d'],
+   ['ACTIVE MEMBERS / 30 DAYS','active_members_30d'],['ACTIVITY EVENTS / 7 DAYS','activity_events_7d'],
+   ['COURSE CATALOGUE','courses'],['PREMIUM TRACKS','premium_courses'],
+   ['ACTIVE PREMIUM ACCESS','active_premium_entitlements'],['PENDING ENROLMENTS','pending_purchase_requests'],
+   ['LESSONS MARKED COMPLETE','completed_lesson_marks'],['LEARNING RECORDS','active_learning_records'],
+   ['ASSESSMENT ATTEMPTS','quiz_attempts'],['ASSESSMENT PASS RATE','quiz_pass_rate'],
+   ['CERTIFICATES ISSUED','certificates_issued']
+  ];
+  grid.innerHTML=metrics.map(([label,key])=>{
+   const value=Number(stats[key]??0);
+   const formatted=key==='quiz_pass_rate'?value.toFixed(1)+'%':Math.round(value).toLocaleString();
+   return '<article class="zl-metric"><span>'+label+'</span><strong>'+formatted+'</strong></article>';
+  }).join('');
  }
  async function loadAdminEvents(){
   const list=$id('zl-admin-events');
@@ -936,7 +1088,7 @@ function initZeroLabsAccounts(){
   if(request!==academyLoadVersion)return;
   if(profile?.role==='admin'){
    $id('zl-admin-area').hidden=false;
-   await Promise.all([loadAdminEvents(),loadAdminPurchases()]);
+   await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases()]);
   }else{$id('zl-admin-area').hidden=true;}
   if(!sessionStorage.getItem('zl_page_event_'+location.pathname)){
    sessionStorage.setItem('zl_page_event_'+location.pathname,'1');
@@ -950,6 +1102,7 @@ function initZeroLabsAccounts(){
    academySupabaseClient=client;
    const {data:{session}}=await client.auth.getSession();
    await refreshSession(session);
+   if(page==='certificate')initCertificateVerify();
    client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>refreshSession(nextSession),0);});
   }catch(error){authButton.textContent='ACCOUNT UNAVAILABLE';authButton.title=error.message;}
  }
@@ -987,6 +1140,7 @@ function initZeroLabsAccounts(){
   feedback('You have signed out.');
   await refreshSession(null);
  });
+ $id('zl-refresh-dashboard').addEventListener('click',loadAdminDashboard);
  $id('zl-refresh-events').addEventListener('click',loadAdminEvents);
  $id('zl-refresh-purchases').addEventListener('click',loadAdminPurchases);
  $id('zl-admin-purchase-list').addEventListener('click',async event=>{
