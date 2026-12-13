@@ -53,27 +53,27 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(scopePath)) return;
 
   if (request.mode === 'navigate') {
+    const network = fetch(request).then(async response => {
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    });
+    event.waitUntil(network.then(() => undefined).catch(() => undefined));
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          return (await caches.match(request)) ||
-            (await caches.match(new URL('offline.html', self.registration.scope).toString()));
-        })
+      network.catch(async () => {
+        return (await caches.match(request)) ||
+          (await caches.match(new URL('offline.html', self.registration.scope).toString()));
+      })
     );
     return;
   }
 
-  const update = fetch(request).then(response => {
+  const update = fetch(request).then(async response => {
     if (response && response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
     }
     return response;
   });
