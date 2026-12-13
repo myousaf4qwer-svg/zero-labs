@@ -380,7 +380,7 @@ function initZeroLabsAccounts(){
  document.head.appendChild(style);
  const panel=document.createElement('div');
  panel.id='zl-account-panel';
- panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup">CREATE ACCOUNT</button></div><div class="zl-auth-actions"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / ACTIVITY</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup">CREATE ACCOUNT</button></div><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" aria-live="polite"></div><div id="zl-admin-area" hidden><div class="eyebrow">FOUNDER CONSOLE / ACTIVITY</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=msg=>$id('zl-auth-feedback').textContent=msg;
@@ -428,6 +428,7 @@ function initZeroLabsAccounts(){
    authButton.textContent='SIGN IN';
    $id('zl-auth-fields').hidden=false;
    $id('zl-auth-tabs').hidden=false;
+   $id('zl-auth-submit-wrap').hidden=false;
    $id('zl-signed-in-actions').hidden=true;
    $id('zl-admin-area').hidden=true;
    $id('zl-auth-name-wrap').hidden=mode!=='signup';
@@ -436,6 +437,7 @@ function initZeroLabsAccounts(){
   authButton.textContent='ACCOUNT';
   $id('zl-auth-fields').hidden=true;
   $id('zl-auth-tabs').hidden=true;
+  $id('zl-auth-submit-wrap').hidden=true;
   $id('zl-signed-in-actions').hidden=false;
   $id('zl-account-title').textContent='ACCESS ACTIVE.';
   $id('zl-auth-intro').textContent='Signed in as '+session.user.email+'.';
