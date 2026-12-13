@@ -19,7 +19,7 @@ body.zl-dark .tool input,body.zl-dark .tool textarea,body.zl-dark .tool select{b
 body.zl-dark .tool-output,body.zl-dark .notice{background:#252923;color:var(--ink)}
 body.zl-dark #zl-search-box{background:var(--paper)}
 body.zl-dark #zl-search-box input{background:var(--white);color:var(--ink)}
-@media(max-width:850px){#zl-controls{margin-left:auto}.zl-control{padding:8px}.site-header{flex-wrap:wrap}}
+@media(max-width:1080px){#zl-controls{margin-left:auto}.site-header{flex-wrap:wrap}}
 `;document.head.appendChild(style);
 const progress=document.createElement('div');progress.id='zl-progress';document.body.appendChild(progress);
 const header=document.querySelector('.site-header');if(header){const controls=document.createElement('div');controls.id='zl-controls';controls.innerHTML='<button class="zl-control" id="zl-search-open" aria-label="Open site search">SEARCH ⌕</button><button class="zl-control" id="zl-theme" aria-label="Toggle dark theme">◐ THEME</button>';header.insertBefore(controls,header.querySelector('.menu-toggle'));}
