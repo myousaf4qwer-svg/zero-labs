@@ -54,8 +54,8 @@ jobs:
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
-          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v19'", sw):
-              raise SystemExit('Service-worker cache version must be v19 for the latest platform features.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v20'", sw):
+              raise SystemExit('Service-worker cache version must be v20 for the latest platform features.')
           missing_cached = [route for route in routes if f"'./{route}'" not in sw]
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
@@ -370,6 +370,11 @@ jobs:
               raise SystemExit('Member registration or premium download handling is missing: ' + ', '.join(missing))
           required_css = [
               'ZERO LABS / Signature visual system v19',
+              'ZERO LABS / Live atmosphere and glass system v20',
+              '@keyframes zl-live-atmosphere',
+              '@keyframes zl-live-grid-drift',
+              '.glass-surface,',
+              'backdrop-filter:blur(20px) saturate(1.18)',
               'zl-signal-grid-drift',
               'zl-signal-aura-drift',
               '.course-download-panel{',
@@ -378,8 +383,8 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Signature visual styling is missing: ' + ', '.join(missing))
-          if "const CACHE_NAME = 'zero-labs-shell-v19'" not in sw:
-              raise SystemExit('Service-worker cache version is not v19.')
+          if "const CACHE_NAME = 'zero-labs-shell-v20'" not in sw:
+              raise SystemExit('Service-worker cache version is not v20.')
           required_indexes = [
               'academy_certificates_course_id_idx',
               'academy_bookmarks_course_id_idx',

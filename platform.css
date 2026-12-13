@@ -3213,3 +3213,143 @@ input:focus,textarea:focus,select:focus,.form-control:focus{
   body:before,body:after{display:none!important}
   #app:before{display:none!important}
 }
+
+
+/* ZERO LABS / Live atmosphere and glass system v20
+   Real rendered background layers (no external assets or JavaScript dependency). */
+body{
+  position:relative;
+  background-color:var(--paper);
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:-18%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 38% 42% at 17% 19%,rgba(35,72,216,.19),transparent 72%),
+    radial-gradient(ellipse 34% 38% at 83% 30%,rgba(216,239,120,.23),transparent 72%),
+    radial-gradient(ellipse 40% 36% at 53% 88%,rgba(79,139,224,.14),transparent 72%);
+  filter:blur(26px);
+  opacity:.9;
+  transform:translate3d(0,0,0);
+  animation:zl-live-atmosphere 44s cubic-bezier(.45,0,.55,1) infinite alternate;
+  will-change:transform;
+}
+#app{
+  position:relative;
+  z-index:1;
+  isolation:isolate;
+  background:transparent;
+}
+#app:before{
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(23,43,76,.052) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(23,43,76,.052) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.66),transparent 84%);
+  animation:zl-live-grid-drift 64s linear infinite;
+}
+
+/* Frosted-glass surfaces: clear enough for reading, translucent enough to feel layered. */
+.glass-surface,
+.card,
+.tool,
+.form-panel,
+.lesson,
+.quiz,
+.check-item{
+  background-color:rgba(255,255,255,.64);
+  border-color:rgba(255,255,255,.78);
+  box-shadow:
+    0 16px 46px rgba(23,42,78,.055),
+    inset 0 1px 0 rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(20px) saturate(1.18);
+  backdrop-filter:blur(20px) saturate(1.18);
+}
+.glass-surface{
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:4px;
+}
+.site-header{
+  background:rgba(247,247,242,.76);
+  border-bottom-color:rgba(255,255,255,.74);
+  box-shadow:0 8px 32px rgba(20,35,66,.045);
+  -webkit-backdrop-filter:blur(24px) saturate(1.28);
+  backdrop-filter:blur(24px) saturate(1.28);
+}
+.nav.open{
+  background:rgba(247,247,242,.88);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);
+  backdrop-filter:blur(22px) saturate(1.2);
+}
+.card{
+  position:relative;
+  background:rgba(255,255,255,.58);
+  border-color:rgba(255,255,255,.82);
+  transition:
+    border-color .28s ease,
+    background .28s ease,
+    box-shadow .28s ease,
+    transform .28s cubic-bezier(.2,.75,.25,1);
+}
+.card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.52;
+  background:linear-gradient(132deg,rgba(255,255,255,.72),transparent 42%);
+  transition:opacity .28s ease;
+}
+.card:hover{
+  background:rgba(255,255,255,.78);
+  border-color:rgba(112,139,226,.48);
+  box-shadow:0 20px 54px rgba(35,72,216,.10),inset 0 1px 0 rgba(255,255,255,.94);
+  transform:translateY(-4px);
+}
+.card:hover:before{opacity:.78}
+.tool,.form-panel,.lesson,.quiz{
+  background:rgba(255,255,255,.72);
+}
+.check-item{background:rgba(255,255,255,.58)}
+.tool-output{
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+#zl-search-box{
+  background:rgba(247,247,242,.92);
+  border-color:rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(24px) saturate(1.15);
+  backdrop-filter:blur(24px) saturate(1.15);
+  box-shadow:0 28px 90px rgba(8,18,38,.28),inset 0 1px 0 rgba(255,255,255,.75);
+}
+@keyframes zl-live-atmosphere{
+  0%{transform:translate3d(-1.8%,-1.2%,0) scale(.98)}
+  50%{transform:translate3d(1.5%,1.2%,0) scale(1.025)}
+  100%{transform:translate3d(2.4%,2.2%,0) scale(1.055)}
+}
+@keyframes zl-live-grid-drift{
+  from{background-position:0 0,0 0}
+  to{background-position:88px 44px,-88px 44px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass-surface,.card,.tool,.form-panel,.lesson,.quiz,.check-item{
+    background:rgba(255,255,255,.94);
+  }
+  .site-header,.nav.open{background:rgba(247,247,242,.97)}
+}
+@media(max-width:720px){
+  body:before{inset:-24%;opacity:.68;filter:blur(34px)}
+  #app:before{opacity:.14;background-size:68px 68px}
+  .glass-surface,.card,.tool,.form-panel,.lesson,.quiz,.check-item{
+    -webkit-backdrop-filter:blur(14px) saturate(1.12);
+    backdrop-filter:blur(14px) saturate(1.12);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,#app:before{animation:none!important;will-change:auto}
+  .card{transition:none}
+}
