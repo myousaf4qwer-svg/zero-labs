@@ -3703,3 +3703,181 @@ body:after{
   body:before,body:after,.feature-band:before{animation:none!important;will-change:auto}
 }
 @media print{body:before,body:after{display:none!important}}
+
+
+/* ZERO LABS / Readability + interaction system v24
+   Shared across every public page and all Academy learning routes. */
+:root{
+  --zl-readable-ink:#172334;
+  --zl-readable-muted:#455466;
+  --zl-readable-link:#2447bd;
+  --zl-readable-link-hover:#17378f;
+  --zl-readable-line:#cbd3dc;
+  --zl-readable-focus:rgba(35,72,216,.30);
+}
+html{
+  scroll-padding-top:112px!important;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  color:var(--zl-readable-ink)!important;
+  font-size:16px!important;
+  line-height:1.72!important;
+  -webkit-font-smoothing:antialiased;
+}
+p,li,dd,dt,blockquote{text-wrap:pretty}
+p{line-height:1.78}
+:where(.wrap,.page-hero,.section,.prose,.lesson,.tool,.form-panel,.faq-list,
+.academy-catalogue-tools,.academy-overview,.certificate-panel,.course-public-preview)
+a:not(.button):not(.button-outline):not(.nav-cta):not(.brand):not(.zl-control){
+  color:var(--zl-readable-link)!important;
+  text-decoration:underline;
+  text-decoration-color:rgba(36,71,189,.42);
+  text-decoration-thickness:.075em;
+  text-underline-offset:.18em;
+  text-decoration-skip-ink:auto;
+}
+:where(.wrap,.page-hero,.section,.prose,.lesson,.tool,.form-panel,.faq-list,
+.academy-catalogue-tools,.academy-overview,.certificate-panel,.course-public-preview)
+a:not(.button):not(.button-outline):not(.nav-cta):not(.brand):not(.zl-control):hover{
+  color:var(--zl-readable-link-hover)!important;
+  text-decoration-color:currentColor;
+}
+.nav a{
+  min-height:44px!important;padding:0 2px;display:inline-flex;align-items:center;
+  font-size:11px!important;font-weight:650;letter-spacing:.035em!important;color:#435164!important;
+}
+.nav a:hover,.nav a.active{color:var(--zl-readable-link)!important}
+.brand-word small,.eyebrow,.mono,.tag,.pill,.form-note,
+.progress-meta,.academy-filter-status,.academy-overview-foot{font-size:10px}
+.eyebrow{font-weight:700;letter-spacing:.12em}
+.hero-lead,.page-hero p,.section-head p{
+  color:#405064!important;font-size:clamp(15px,1.08vw,17px)!important;line-height:1.82!important;
+}
+.card p,.tool p,.lesson p,.prose p,.quiz p,.faq-list details p,
+.check-item small,.academy-catalogue-intro p,.page-hero-aside{
+  color:#405064!important;font-size:15px!important;line-height:1.78!important;
+}
+.card h3,.tool h3,.lesson h3,.academy-course-card h3{
+  color:#172334!important;line-height:1.25!important;
+}
+.section-head h2,.page-title,.page-hero h1{color:#111d2b;line-height:1.04!important}
+.footer p,.footer small,.footer-links,.footer-contact{font-size:13px!important;line-height:1.85!important}
+.footer-links a,.footer-contact a{
+  display:inline-flex;align-items:center;min-height:34px;text-decoration:underline;
+  text-decoration-color:rgba(215,237,120,.36);text-underline-offset:3px;
+}
+.footer-links a:hover,.footer-contact a:hover{text-decoration-color:var(--lime)}
+
+/* Controls have consistent size, clear labels, and visible interaction feedback. */
+:where(button,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,
+.academy-clear-filter,.quiz-options button,.choice-button){
+  min-height:46px;font-size:12px;font-weight:650;letter-spacing:.015em;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+:where(a[href],button:not(:disabled),summary,[role="button"],[role="link"]){-webkit-tap-highlight-color:transparent}
+:where(button,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,
+.academy-clear-filter,.quiz-options button,.choice-button):disabled,
+:where(button,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,
+.academy-clear-filter,.quiz-options button,.choice-button)[aria-disabled="true"]{
+  opacity:.56;cursor:not-allowed!important;transform:none!important;
+}
+:where(button,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,
+.academy-clear-filter,.quiz-options button,.choice-button):not(:disabled):active{transform:translateY(1px)}
+:where(button,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,
+.academy-clear-filter,.quiz-options button,.choice-button):focus-visible,
+:where(a[href],summary,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--zl-readable-focus)!important;outline-offset:3px!important;
+}
+.button,.button-outline,.nav-cta{font-size:12px!important;font-weight:700!important}
+.zl-control,.menu-toggle,.academy-clear-filter{font-size:11px!important}
+.nav-cta{min-height:46px}
+#zl-top{min-height:46px;min-width:46px;font-size:12px}
+
+/* Forms: readable labels, legible typing size, clear field boundaries and states. */
+:where(label,.form-field label,.tool label,.academy-search-field span,.academy-level-field span){
+  color:#39495d!important;font-size:11px!important;font-weight:700;line-height:1.5;letter-spacing:.045em;
+}
+:where(input,select,textarea,.form-control,.tool input,.tool textarea,.tool select){
+  color:#172334!important;background-color:#fff!important;border:1px solid #aeb9c7!important;
+  font-size:16px!important;line-height:1.5!important;min-height:48px;
+}
+:where(textarea,.tool textarea){min-height:132px}
+:where(input,select,textarea,.form-control,.tool input,.tool textarea,.tool select)::placeholder{
+  color:#677588!important;opacity:1;
+}
+:where(input,select,textarea,.form-control,.tool input,.tool textarea,.tool select):hover{border-color:#71829a!important}
+:where(input,select,textarea,.form-control,.tool input,.tool textarea,.tool select):focus{
+  border-color:#3155bd!important;box-shadow:0 0 0 3px rgba(49,85,189,.16)!important;outline:none!important;
+}
+:where(input,select,textarea):disabled{color:#667386!important;background:#edf0f3!important;cursor:not-allowed}
+.form-field,.form-grid{row-gap:10px}
+.form-note{color:#4c5b6c!important}
+
+/* Learning controls: make expandable lessons, quiz answers and progress clear. */
+:where(.lesson summary,.faq-list summary){
+  min-height:48px;padding:8px 0;color:#1c2c40;font-size:15px;font-weight:700;cursor:pointer;
+}
+:where(.lesson summary,.faq-list summary):hover{color:var(--zl-readable-link)!important}
+:where(.quiz-options button,.choice-button){
+  min-height:52px;padding:13px 16px;color:#243348!important;background:#fff!important;
+  border:1px solid #c5ced9!important;text-align:left;line-height:1.55;
+  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease;
+}
+:where(.quiz-options button,.choice-button):hover:not(:disabled){background:#f5f7fc!important;border-color:#6680c2!important}
+:where(.quiz-options button,.choice-button)[aria-pressed="true"],
+:where(.quiz-options button,.choice-button)[aria-checked="true"]{
+  background:#eaf0ff!important;border-color:#3155bd!important;box-shadow:inset 3px 0 #3155bd;
+}
+.feedback,[role="status"],[aria-live]{overflow-wrap:anywhere}
+.progress-track{border-radius:999px}
+.progress-fill{border-radius:999px}
+.check-item strong{color:#1c2b3e!important}
+.check-item small{color:#46566a!important}
+:where(.academy-filter-status,.academy-overview-foot,.progress-meta,.hero-bottom){color:#4e5d70!important}
+
+/* Code, data and long content stay legible on smaller screens. */
+:where(pre,code,kbd,samp){font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+pre{
+  max-width:100%;overflow-x:auto;padding:16px;color:#e9eef8;background:#172337;
+  border:1px solid #34445b;border-radius:5px;line-height:1.65;tab-size:2;
+}
+:where(table){width:100%;border-collapse:collapse;font-size:14px}
+:where(th,td){padding:12px 14px;border-bottom:1px solid #d5dce4;text-align:left;vertical-align:top;line-height:1.6}
+:where(th){color:#24364b;background:#edf1f5;font-size:11px;letter-spacing:.04em}
+:where(td){color:#344458}
+:where(img,video,iframe){max-width:100%}
+:where(.path,.check-item,.stat,.zl-metric){min-width:0}
+:where(.path h3,.card h3,.card p,.lesson p,.tool p,.footer a){overflow-wrap:anywhere}
+
+/* Consistent hover/focus visibility for cards and links, without forced motion. */
+:where(.card,.tool,.academy-course-card,.zl-metric,.path,.check-item):focus-within{
+  outline:2px solid rgba(49,85,189,.28);outline-offset:2px;
+}
+:where(.card,.tool,.academy-course-card,.zl-metric):hover{border-color:#9eacc1!important}
+@media(hover:hover) and (pointer:fine){
+  :where(a[href],button:not(:disabled),summary){
+    transition:color .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease;
+  }
+}
+@media(max-width:760px){
+  body{font-size:16px!important;line-height:1.7!important}
+  .nav a{width:100%;min-height:46px;font-size:12px!important}
+  :where(.hero-lead,.page-hero p,.section-head p,.card p,.tool p,.lesson p,.prose p,.quiz p){
+    font-size:15px!important;line-height:1.75!important;
+  }
+  :where(button,.button,.button-outline,.nav-cta,.zl-control,.menu-toggle,
+  .academy-clear-filter,.quiz-options button,.choice-button){min-height:48px}
+  :where(input,select,textarea,.form-control){font-size:16px!important}
+  .footer-links a,.footer-contact a{min-height:40px}
+  pre{font-size:13px}
+}
+@media(max-width:430px){
+  .hero h1{line-height:1!important}
+  .section-head h2{line-height:1.02!important}
+  :where(.pill,.tag,.eyebrow,.mono,.form-note){font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(a[href],button,summary,input,select,textarea){transition:none!important}
+}

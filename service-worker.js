@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v23';
+const CACHE_NAME = 'zero-labs-shell-v24';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -140,7 +140,14 @@ const CORE_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(async cache => {
+        await cache.addAll(CORE_ASSETS);
+        /* Force-refresh the shared stylesheet so every route receives the current design. */
+        const styleUrl = new URL('./platform.css?v=23', self.registration.scope);
+        const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
+        if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
+        await cache.put(styleUrl.toString(), styleResponse);
+      })
       .then(() => self.skipWaiting())
   );
 });
