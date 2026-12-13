@@ -21,7 +21,7 @@ create table if not exists app_private.academy_quiz_keys (
  explanation text not null check (char_length(explanation) between 10 and 1600)
 );
 alter table app_private.academy_quiz_keys enable row level security;
-revoke all on table app_private.academy_quiz_keys from public,anon,authenticated;
+revoke all on table app_private.academy_quiz_keys from public, anon, authenticated;
 
 create table if not exists public.academy_quiz_attempts (
  attempt_id uuid primary key default pg_catalog.gen_random_uuid(),
@@ -38,8 +38,8 @@ create index if not exists academy_quiz_attempts_user_course_submitted_idx on pu
 
 alter table public.academy_quiz_questions enable row level security;
 alter table public.academy_quiz_attempts enable row level security;
-revoke all on table public.academy_quiz_questions from public,anon,authenticated;
-revoke all on table public.academy_quiz_attempts from public,anon,authenticated;
+revoke all on table public.academy_quiz_questions from public, anon, authenticated;
+revoke all on table public.academy_quiz_attempts from public, anon, authenticated;
 grant select on table public.academy_quiz_questions to authenticated;
 grant select on table public.academy_quiz_attempts to authenticated;
 
@@ -51,10 +51,10 @@ create policy academy_quiz_attempts_read_own on public.academy_quiz_attempts for
 using ((select auth.uid()) is not null and ((select auth.jwt())->>'is_anonymous') is distinct from 'true' and (select auth.uid())=user_id);
 
 drop policy if exists academy_quizzes_member_read on public.academy_quizzes;
-revoke all on table public.academy_quizzes from public,anon,authenticated;
+revoke all on table public.academy_quizzes from public, anon, authenticated;
 
 create or replace function app_private.grade_academy_quiz(p_course_id text,p_answers jsonb)
-returns jsonb language plpgsql security definer set search_path=''
+returns jsonb language plpgsql security definer set search_path = ''
 as $function$
 declare
  v_user uuid:=auth.uid(); v_total integer; v_valid_answers integer; v_score integer:=0;
@@ -83,11 +83,11 @@ begin
  return pg_catalog.jsonb_build_object('attempt_id',v_attempt_id,'score',v_score,'total',v_total,'percentage',pg_catalog.round((100.0*v_score/v_total)::numeric,1),'passed',(v_score*100>=v_total*70),'pass_mark',70,'feedback',v_feedback);
 end;
 $function$;
-revoke all on function app_private.grade_academy_quiz(text,jsonb) from public,anon;
+revoke all on function app_private.grade_academy_quiz(text,jsonb) from public, anon;
 grant execute on function app_private.grade_academy_quiz(text,jsonb) to authenticated;
 create or replace function public.submit_academy_quiz(p_course_id text,p_answers jsonb)
-returns jsonb language sql security invoker set search_path=''
+returns jsonb language sql security invoker set search_path = ''
 as $function$ select app_private.grade_academy_quiz(p_course_id,p_answers); $function$;
-revoke all on function public.submit_academy_quiz(text,jsonb) from public,anon,authenticated;
+revoke all on function public.submit_academy_quiz(text,jsonb) from public, anon, authenticated;
 grant execute on function public.submit_academy_quiz(text,jsonb) to authenticated;
 commit;
