@@ -621,7 +621,7 @@ body{background-color:var(--paper)}
 .hero:before{animation-duration:24s}
 .hero:after{animation-duration:76s}
 .card{transition:transform .32s var(--zl-ease),border-color .28s ease,background-color .28s ease,box-shadow .32s ease}
-.card:hover{transform:perspective(1200px) translateY(-3px) rotateX(calc(var(--tilt-y)*.45)) rotateY(calc(var(--tilt-x)*.45));box-shadow:0 14px 34px rgba(24,45,99,.085),0 2px 8px rgba(16,27,43,.035)}
+.card:hover{transform:perspective(1200px) translateY(-3px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));box-shadow:0 14px 34px rgba(24,45,99,.085),0 2px 8px rgba(16,27,43,.035)}
 .card:before{background:radial-gradient(320px circle at var(--spot-x) var(--spot-y),rgba(77,111,245,.105),transparent 70%),linear-gradient(125deg,rgba(255,255,255,.38),transparent 44%);transition:opacity .3s ease}
 .button,.button-outline,.nav-cta,.zl-control,.menu-toggle{transition:transform .24s var(--zl-ease),box-shadow .24s ease,background-color .24s ease,border-color .24s ease,color .24s ease}
 .button:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(35,72,216,.16)}
