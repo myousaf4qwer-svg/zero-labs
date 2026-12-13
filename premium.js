@@ -192,7 +192,7 @@ function initCheckup(){
  $('#reset-checkup').addEventListener('click',()=>{$$('[data-check]').forEach(x=>x.checked=false);updateCheckup();});
 }
 function initSecureCourse(lessons,quiz,userId,initialDone){
- let done=new Set(initialDone);
+ let done=new Set(initialDone),savingProgress=false;
  const courseId=courses.find(x=>x.url===location.pathname.split('/').pop())?.id;
  const total=lessons.length;
  function renderProgress(){
@@ -205,12 +205,13 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
   if(status)status.textContent=pct===100?'TRACK COMPLETE — your progress is saved to your member account.':'Your progress is saved to your signed-in account and follows you across devices.';
  }
  $$('[data-lesson]').forEach(button=>button.addEventListener('click',async()=>{
-  if(button.disabled)return;
+  if(button.disabled||savingProgress)return;
   const lessonId=button.dataset.lesson;
   const next=new Set(done);
   if(next.has(lessonId))next.delete(lessonId);else next.add(lessonId);
   const saveVersion=academyLoadVersion;
-  button.disabled=true;
+  savingProgress=true;
+  $('[data-lesson]').forEach(control=>control.disabled=true);
   const status=$('#course-progress-status');
   if(status)status.textContent='Saving your progress securely…';
   let saveResult;
@@ -220,7 +221,8 @@ function initSecureCourse(lessons,quiz,userId,initialDone){
    },{onConflict:'user_id,course_id'});
   }catch(error){saveResult={error};}
   if(saveVersion!==academyLoadVersion)return;
-  button.disabled=false;
+  savingProgress=false;
+  $('[data-lesson]').forEach(control=>control.disabled=false);
   if(saveResult?.error){if(status)status.textContent='Progress could not be saved. Check your connection and try again.';return;}
   done=next;
   const isDone=done.has(lessonId);
