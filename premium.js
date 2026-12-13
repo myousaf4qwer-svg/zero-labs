@@ -521,6 +521,8 @@ function initSecureCourse(lessons,quiz,userId,initialDone,lastAttempt){
   if(details){const tag=$('.pill',details);if(tag)tag.textContent=isDone?'DONE':'OPEN LESSON';const eyebrow=$('.eyebrow',details.querySelector('summary'));if(eyebrow)eyebrow.textContent=eyebrow.textContent.replace(/\/ (COMPLETED|IN THIS TRACK)$/,'/ '+(isDone?'COMPLETED':'IN THIS TRACK'));}
   academyProgressCache[courseId]=Array.from(done);
   renderProgress();
+  const certificatePanel=$('[data-certificate-panel]');
+  if(certificatePanel&&lastAttempt?.passed===true)certificatePanel.hidden=done.size!==total;
  }));
  const quizBox=$('[data-quiz]');
  if(quizBox){
@@ -576,7 +578,7 @@ function initSecureCourse(lessons,quiz,userId,initialDone,lastAttempt){
    if(submit)submit.disabled=true;
    if(retake)retake.hidden=false;
    const certificatePanel=$('[data-certificate-panel]');
-   if(certificatePanel&&gradedResult.passed&&done.size===total)certificatePanel.hidden=false;
+   if(certificatePanel)certificatePanel.hidden=!(gradedResult.passed===true&&done.size===total);
    const last=$('[data-last-attempt]',quizBox);
    if(last)last.textContent='LATEST RESULT / '+gradedResult.score+'/'+gradedResult.total+' · '+(gradedResult.passed?'PASSED':'NOT YET PASSED');
   });
@@ -632,19 +634,19 @@ async function initCourseStudyTools(courseId,userId){
   academySupabaseClient.from('academy_bookmarks').select('lesson_id').eq('user_id',userId).eq('course_id',courseId)
  ]);
  if(notesResult.error||bookmarksResult.error){
-  $('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
+  $$('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
   return;
  }
  const notes=new Map((notesResult.data||[]).map(row=>[row.lesson_id,row.note]));
  const bookmarks=new Set((bookmarksResult.data||[]).map(row=>row.lesson_id));
- $('[data-study-note]').forEach(input=>{input.value=notes.get(input.dataset.studyNote)||'';});
- $('[data-study-bookmark]').forEach(button=>{
+ $$('[data-study-note]').forEach(input=>{input.value=notes.get(input.dataset.studyNote)||'';});
+ $$('[data-study-bookmark]').forEach(button=>{
   const saved=bookmarks.has(button.dataset.studyBookmark);
   button.setAttribute('aria-pressed',String(saved));
   button.textContent=saved?'★ BOOKMARKED':'☆ BOOKMARK LESSON';
   button.classList.toggle('is-saved',saved);
  });
- $('[data-study-save]').forEach(button=>button.addEventListener('click',async()=>{
+ $$('[data-study-save]').forEach(button=>button.addEventListener('click',async()=>{
   if(button.disabled)return;
   const lessonId=button.dataset.studySave,tools=button.closest('[data-study-tools]');
   const input=$('[data-study-note]',tools),status=$('[data-study-status]',tools),note=input?.value||'';
@@ -662,7 +664,7 @@ async function initCourseStudyTools(courseId,userId){
   if(response?.error){if(status)status.textContent='Your note was not saved. Check the connection and retry.';return;}
   if(status)status.textContent=note.trim()?'PRIVATE NOTE SAVED':'EMPTY NOTE REMOVED';
  }));
- $('[data-study-bookmark]').forEach(button=>button.addEventListener('click',async()=>{
+ $$('[data-study-bookmark]').forEach(button=>button.addEventListener('click',async()=>{
   if(button.disabled)return;
   const lessonId=button.dataset.studyBookmark,tools=button.closest('[data-study-tools]'),status=$('[data-study-status]',tools);
   const saved=button.getAttribute('aria-pressed')==='true';
