@@ -3463,3 +3463,105 @@ body:before{
   body:before{animation:none!important;opacity:.62!important}
   #app:before{animation:none!important;opacity:.24!important}
 }
+
+/* ZERO LABS / RedSec-inspired circuit atmosphere v22
+   Original circuit artwork and motion, taking inspiration from the reference's
+   burgundy cybersecurity graphics without copying its brand assets. */
+html,body{background-color:#f6f3f0!important}
+body{position:relative!important;isolation:isolate!important}
+body:before{
+  content:""!important;display:block!important;position:fixed!important;inset:-14%!important;
+  z-index:0!important;pointer-events:none!important;opacity:.95!important;
+  background:
+    radial-gradient(ellipse 34% 44% at 13% 17%,rgba(148,22,60,.23),transparent 72%),
+    radial-gradient(ellipse 36% 42% at 87% 24%,rgba(201,49,88,.16),transparent 72%),
+    radial-gradient(ellipse 38% 40% at 49% 91%,rgba(33,130,145,.11),transparent 74%),
+    radial-gradient(ellipse 60% 56% at 52% 47%,rgba(117,22,52,.07),transparent 82%)!important;
+  filter:blur(24px)!important;transform:translate3d(0,0,0)!important;
+  animation:zl-redsec-glow 38s ease-in-out infinite alternate!important;
+  will-change:transform;
+}
+body:after{
+  content:""!important;display:block!important;position:fixed!important;inset:0!important;
+  z-index:0!important;pointer-events:none!important;opacity:.62!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22360%22%20viewBox%3D%220%200%20520%20360%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9274e%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.64%22%3E%3Cpath%20d%3D%22M-12%2074H58V38H142V68H210%22%2F%3E%3Cpath%20d%3D%22M-10%20188H74V152H132V112H220V142H282%22%2F%3E%3Cpath%20d%3D%22M8%20318H88V280H154V248H226%22%2F%3E%3Cpath%20d%3D%22M254%20-12V42H300V86H352V122H420%22%2F%3E%3Cpath%20d%3D%22M530%2064H468V104H416V146H362%22%2F%3E%3Cpath%20d%3D%22M530%20224H468V192H406V228H338V264H280%22%2F%3E%3Cpath%20d%3D%22M520%20324H438V290H382V316H326%22%2F%3E%3Cpath%20d%3D%22M164%20370V326H204V286H252V246H294%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23258f9c%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.38%22%3E%3Cpath%20d%3D%22M0%20116H38V132H96%22%2F%3E%3Cpath%20d%3D%22M520%20150H490V168H452%22%2F%3E%3Cpath%20d%3D%22M288%200V22H332V52%22%2F%3E%3Cpath%20d%3D%22M238%20360V338H274V312%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23e14b71%22%20opacity%3D%22.84%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2238%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%2268%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%22112%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22280%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22352%22%20cy%3D%22122%22%20r%3D%222.8%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22146%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22338%22%20cy%3D%22264%22%20r%3D%222.8%22%2F%3E%3Ccircle%20cx%3D%22382%22%20cy%3D%22316%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22294%22%20cy%3D%22246%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%233da9b2%22%20opacity%3D%22.78%22%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22132%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22168%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%2252%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22312%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),radial-gradient(circle at 18% 22%,rgba(207,39,80,.11),transparent 30%),radial-gradient(circle at 82% 72%,rgba(40,155,165,.09),transparent 31%)!important;
+  background-repeat:repeat,no-repeat,no-repeat!important;
+  background-size:520px 360px,100% 100%,100% 100%!important;
+  background-position:0 0,0 0,0 0!important;
+  filter:drop-shadow(0 0 5px rgba(161,31,68,.12))!important;
+  mix-blend-mode:multiply;
+  animation:zl-redsec-circuit-flow 58s linear infinite!important;
+}
+#app{
+  position:relative!important;z-index:1!important;isolation:isolate!important;
+  background:transparent!important;
+}
+#app:before{display:none!important}
+.site-header{
+  background:rgba(249,246,244,.72)!important;
+  border-bottom:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 10px 34px rgba(55,13,31,.07),inset 0 1px rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.22)!important;
+  backdrop-filter:blur(24px) saturate(1.22)!important;
+}
+.nav.open{background:rgba(249,246,244,.88)!important}
+.card,.tool,.form-panel,.lesson,.quiz,.check-item,.academy-course-card{
+  background:rgba(255,255,255,.67)!important;
+  border-color:rgba(255,255,255,.92)!important;
+  box-shadow:0 14px 42px rgba(75,18,39,.075),inset 0 1px 0 rgba(255,255,255,.94)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.18)!important;
+  backdrop-filter:blur(22px) saturate(1.18)!important;
+}
+.card:hover,.tool:hover,.academy-course-card:hover{
+  background:rgba(255,255,255,.84)!important;
+  border-color:rgba(177,54,86,.34)!important;
+  box-shadow:0 18px 48px rgba(112,24,54,.12),inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+.academy-premium-tier .academy-premium-card{
+  background:rgba(25,23,36,.88)!important;
+  border-color:rgba(224,115,146,.28)!important;
+  box-shadow:0 18px 44px rgba(26,8,20,.24),inset 0 1px rgba(255,255,255,.09)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.2)!important;
+  backdrop-filter:blur(18px) saturate(1.2)!important;
+}
+.feature-band{
+  background:
+    radial-gradient(ellipse at 84% 14%,rgba(204,53,93,.36),transparent 39%),
+    radial-gradient(ellipse at 15% 100%,rgba(33,151,163,.18),transparent 38%),
+    linear-gradient(125deg,#260d1a 0%,#4b1027 52%,#1c1322 100%)!important;
+  border-color:rgba(207,83,117,.28)!important;
+}
+.feature-band:before{
+  opacity:.13!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22360%22%20viewBox%3D%220%200%20520%20360%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9274e%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.64%22%3E%3Cpath%20d%3D%22M-12%2074H58V38H142V68H210%22%2F%3E%3Cpath%20d%3D%22M-10%20188H74V152H132V112H220V142H282%22%2F%3E%3Cpath%20d%3D%22M8%20318H88V280H154V248H226%22%2F%3E%3Cpath%20d%3D%22M254%20-12V42H300V86H352V122H420%22%2F%3E%3Cpath%20d%3D%22M530%2064H468V104H416V146H362%22%2F%3E%3Cpath%20d%3D%22M530%20224H468V192H406V228H338V264H280%22%2F%3E%3Cpath%20d%3D%22M520%20324H438V290H382V316H326%22%2F%3E%3Cpath%20d%3D%22M164%20370V326H204V286H252V246H294%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23258f9c%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.38%22%3E%3Cpath%20d%3D%22M0%20116H38V132H96%22%2F%3E%3Cpath%20d%3D%22M520%20150H490V168H452%22%2F%3E%3Cpath%20d%3D%22M288%200V22H332V52%22%2F%3E%3Cpath%20d%3D%22M238%20360V338H274V312%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23e14b71%22%20opacity%3D%22.84%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2238%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%2268%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22132%22%20cy%3D%22112%22%20r%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22280%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22352%22%20cy%3D%22122%22%20r%3D%222.8%22%2F%3E%3Ccircle%20cx%3D%22420%22%20cy%3D%22146%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22338%22%20cy%3D%22264%22%20r%3D%222.8%22%2F%3E%3Ccircle%20cx%3D%22382%22%20cy%3D%22316%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%22294%22%20cy%3D%22246%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%233da9b2%22%20opacity%3D%22.78%22%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22132%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22452%22%20cy%3D%22168%22%20r%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%2252%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22312%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+  background-size:520px 360px!important;
+  animation:zl-redsec-circuit-flow 58s linear infinite!important;
+}
+#zl-search-box{
+  background:rgba(249,246,244,.94)!important;
+  border-color:rgba(255,255,255,.88)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(1.2)!important;
+  backdrop-filter:blur(26px) saturate(1.2)!important;
+}
+@keyframes zl-redsec-glow{
+  0%{transform:translate3d(-1.4%,-1%,0) scale(.98)}
+  50%{transform:translate3d(1.2%,.8%,0) scale(1.025)}
+  100%{transform:translate3d(2%,1.6%,0) scale(1.045)}
+}
+@keyframes zl-redsec-circuit-flow{
+  from{background-position:0 0,0 0,0 0}
+  to{background-position:104px 72px,0 0,0 0}
+}
+@media(max-width:760px){
+  body:before{inset:-20%!important;opacity:.72!important;filter:blur(30px)!important}
+  body:after{opacity:.4!important;background-size:360px 250px,100% 100%,100% 100%!important}
+  .site-header{-webkit-backdrop-filter:blur(18px) saturate(1.12)!important;backdrop-filter:blur(18px) saturate(1.12)!important}
+  .card,.tool,.form-panel,.lesson,.quiz,.check-item,.academy-course-card{
+    -webkit-backdrop-filter:blur(15px) saturate(1.1)!important;
+    backdrop-filter:blur(15px) saturate(1.1)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,body:after,.feature-band:before{animation:none!important;will-change:auto}
+}
+@media print{body:before,body:after{display:none!important}}
