@@ -486,7 +486,7 @@ function servicesPage(){
  '<section class="section">'+sectionHead('CAPABILITY AREAS / 06','DEFINE THE<br>RIGHT REVIEW.','An initial conversation establishes whether the request is appropriate, authorized and within available capability. No service is implied to be active until agreed in writing.')+'<div class="grid">'+items.map((x,i)=>'<article class="card reveal"><span class="tag">SERVICE / 0'+(i+1)+'</span><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span class="more">SCOPE-LED · AUTHORIZATION FIRST</span></article>').join('')+'</div></section><section class="section">'+sectionHead('HOW WE START','A RESPONSIBLE<br>PROCESS.','A clear process protects the system owner, the people whose data may be involved and the quality of the final recommendations.')+'<div class="path-list"><div class="path"><span class="num">01</span><div><h3>Context and ownership</h3><p>Understand the organization, assets, business objective and the person authorized to approve work.</p></div><span class="pill">DISCOVERY</span></div><div class="path"><span class="num">02</span><div><h3>Written scope and rules</h3><p>Document targets, exclusions, permitted techniques, schedule, emergency contacts and data-handling expectations.</p></div><span class="pill">AGREEMENT</span></div><div class="path"><span class="num">03</span><div><h3>Assessment and evidence</h3><p>Work only within the agreed boundaries, record evidence and stop if unexpected risk or scope ambiguity appears.</p></div><span class="pill">CONTROLLED WORK</span></div><div class="path"><span class="num">04</span><div><h3>Clear reporting</h3><p>Explain observations, impact, limitations and practical remediation priorities.</p></div><span class="pill">DELIVERABLE</span></div></div><p style="margin-top:24px">'+link('contact.html','DISCUSS A PROJECT ↗','button')+'</p></section>';
 }
 function aboutPage(){
- return '<section class="founder-intro"><div class="founder-intro-inner"><div class="eyebrow">LEADERSHIP / ZERO LABS</div><h1>Meet the <em>Founder</em></h1><div class="founder-layout"><aside class="founder-profile"><div class="founder-avatar" aria-hidden="true"><span>YZ</span><i></i></div><h2>M. Yousaf Zia</h2><div class="founder-role">FOUNDER · PROJECT LEAD</div><div class="founder-rule"></div><ul><li>Founder of an independent cybersecurity initiative</li><li>Focused on practical, structured security education</li><li>Promotes responsible research and authorized practice</li><li>Building accessible learning resources from the ground up</li></ul></aside><div class="founder-story"><h2>Building practical cybersecurity knowledge — from the foundations up.</h2><p>ZERO LABS was founded by M. Yousaf Zia with a simple purpose: make cybersecurity easier to understand, more practical to learn and more responsible to apply.</p><p>Through structured Academy courses, guided practice and research-led resources, ZERO LABS aims to help learners build skills step by step — from core concepts to advanced security engineering.</p><blockquote><span>THE ZERO LABS PRINCIPLE</span>“Learn deeply. Practice responsibly. Build security with purpose.”</blockquote><p>ZERO LABS is an independent initiative. Its work is centered on education, responsible research and security activities carried out only with appropriate authorization.</p><div class="founder-actions"><a class="button" href="academy.html">EXPLORE THE ACADEMY ↗</a><a class="button-outline" href="contact.html">CONTACT ZERO LABS</a></div></div></div></div></section><section class="section founder-mission"><div class="wrap">'+sectionHead('WHAT WE STAND FOR','A BETTER WAY<br>TO LEARN SECURITY.','Our approach is built around clear explanations, hands-on learning and respect for the systems and people that security work affects.')+'<div class="grid three"><article class="card"><span class="tag">01 / CLARITY</span><h3>Understand before you use.</h3><p>Learn the underlying concepts, why tools matter and where their limitations begin.</p></article><article class="card"><span class="tag">02 / RESPONSIBILITY</span><h3>Permission comes first.</h3><p>Practice in controlled labs and work only within clearly authorized scope.</p></article><article class="card"><span class="tag">03 / PROGRESS</span><h3>Keep building.</h3><p>Move from fundamentals to advanced topics through structured lessons and deliberate practice.</p></article></div></div></section>';
+ return '<section class="founder-intro"><div class="founder-intro-inner"><div class="eyebrow">LEADERSHIP / ZERO LABS</div><h1>Meet the <em>Founder</em></h1><div class="founder-layout"><aside class="founder-profile"><div class="founder-avatar" aria-hidden="true"><span>YZ</span><i></i></div><h2>M. Yousaf Zia</h2><div class="founder-role">FOUNDER · PROJECT LEAD</div><div class="founder-rule"></div><ul><li>Founder of an independent cybersecurity initiative</li><li>Focused on practical, structured security education</li><li>Promotes responsible research and authorized practice</li><li>Building accessible learning resources from the ground up</li></ul></aside><div class="founder-story"><h2>Building practical cybersecurity knowledge — from the foundations up.</h2><p>ZERO LABS was founded by M. Yousaf Zia with a simple purpose: make cybersecurity easier to understand, more practical to learn and more responsible to apply.</p><p>Through structured Academy courses, guided practice and research-led resources, ZERO LABS aims to help learners build skills step by step — from core concepts to advanced security engineering.</p><blockquote><span>THE ZERO LABS PRINCIPLE</span>“Learn deeply. Practice responsibly. Build security with purpose.”</blockquote><p>ZERO LABS is an independent initiative. Its work is centered on education, responsible research and security activities carried out only with appropriate authorization.</p><div class="founder-actions"><a class="button" href="academy.html">EXPLORE THE ACADEMY ↗</a><a class="button-outline" href="contact.html">CONTACT ZERO LABS</a></div></div></div></div></section><section class="section founder-mission"><div class="wrap">'+sectionHead('WHAT WE STAND FOR','A BETTER WAY<br>TO LEARN SECURITY.','Our approach is built around clear explanations, hands-on learning and respect for the systems and people that security work affects.')+'<div class="grid three"><article class="card"><span class="tag">01 / CLARITY</span><h3>Understand before you use.</h3><p>Learn the underlying concepts, why tools matter and where their limitations begin.</p></article><article class="card"><span class="tag">02 / RESPONSIBILITY</span><h3>Permission comes first.</h3><p>Practice in controlled labs and work only within clearly authorized scope.</p></article><article class="card"><span class="tag">03 / PROGRESS</span><h3>Keep building.</h3><p>Move from fundamentals to advanced topics through structured lessons and deliberate practice.</p></article></div></div></section><section class="section founder-mission"><div class="wrap">'+sectionHead('MISSION & VISION','BUILD KNOWLEDGE.<br>PROTECT WITH PURPOSE.','The long-term direction of ZERO LABS is an independent institute rooted in education, careful research and responsible security practice.')+'<div class="grid two"><article class="card"><span class="tag">MISSION</span><h3>Make cybersecurity more understandable and usable.</h3><p>Provide structured education, carefully referenced research notes and defensive resources that help people make safer technical decisions.</p></article><article class="card"><span class="tag">VISION</span><h3>Grow an independent security institute built on trust.</h3><p>Develop a respected education and research organization while keeping its claims transparent, its practice authorized and its resources accessible to a wide range of learners.</p></article></div></div></section>';
 }
 function trustPage(){
  const items=[
@@ -494,7 +494,9 @@ function trustPage(){
   ['Privacy and minimization','Do not send passwords, one-time codes, government identifiers, private records or customer data through public forms or chat. Collect only what is necessary for a legitimate task.'],
   ['Responsible disclosure','For a suspected issue in a ZERO LABS-owned property, send a concise report to the published email. Include a safe summary and impact. Do not access, alter, download or retain other people’s data.'],
   ['Website operation','This is a static GitHub Pages front end connected to Supabase Auth and a PostgreSQL database for member access, private Academy content and member-owned course progress. Contact links open third-party email or WhatsApp services.'],
-  ['Local and account data','The personal security self-check and browser utilities run locally. Academy lessons and quizzes are fetched from protected Supabase tables only for authenticated members; course progress is stored against the signed-in member account.'],
+  ['Local and account data','The personal security self-check and browser utilities run locally in your browser. Academy lessons and questions are fetched from protected Supabase tables for authenticated members. Account-linked records support course progress, private notes, bookmarks, quiz attempts and premium access.'],
+  ['Member activity and enrolment','When a member is signed in, the site can record a page-view event once per route per browser session, including the account association, event name, page path and timestamp. Premium requests and payment-verification references are handled manually. The site does not process card payments or ask for card numbers.'],
+  ['Retention and data requests','The current public policy does not specify a retention period for each account, activity or enrolment record. Do not submit sensitive information. For account or data-handling questions, contact ZERO LABS through the published contact channels.'],
   ['Limitations','Educational content and tools are not a formal audit, certification, legal opinion, monitoring service or guarantee of security. Findings and recommendations must be validated for the real environment.']
  ];
  return pageHero('TRUST & TRANSPARENCY / THE ZERO STANDARD','SECURITY STARTS<br>WITH TRUST.','Clear operating boundaries, privacy-aware features and honest capability statements are part of the product — not fine print.','PRIVACY FIRST<br>AUTHORIZED WORK ONLY<br>TRANSPARENT LIMITATIONS')+
@@ -502,7 +504,7 @@ function trustPage(){
 }
 function contactPage(){
  return pageHero('CONTACT / START WITH A CLEAR QUESTION','LET’S TALK<br>ABOUT SECURITY.','For learning enquiries, research discussions or a possible authorized security review, send a short brief. Please do not include credentials or sensitive personal information.','GENERAL ENQUIRIES<br>zerolabs.sec@gmail.com<br><br>FOUNDER / DIRECT<br>myousaf4qwer@gmail.com<br><br>WHATSAPP<br>+92 342 655 8342')+
- '<section class="section"><div class="contact-layout"><form class="form-panel" id="contact-form"><div class="eyebrow">PROJECT BRIEF / EMAIL DRAFT</div><h2 style="font-size:34px;letter-spacing:-.06em;margin:12px 0">WHAT ARE YOU<br>WORKING ON?</h2><p class="muted" style="font-size:12px;line-height:1.8">This form prepares an email in your email application. It does not submit or store your message on this website.</p><div class="form-grid"><div class="form-field"><label for="contact-name">YOUR NAME / ORGANIZATION</label><input class="form-control" id="contact-name" name="name" maxlength="100" placeholder="Name or organization"></div><div class="form-field"><label for="contact-type">ENQUIRY TYPE</label><select class="form-control" id="contact-type" name="type"><option>General enquiry</option><option>Cybersecurity learning</option><option>Authorized security review</option><option>Research discussion</option><option>Responsible disclosure</option></select></div><div class="form-field full"><label for="contact-subject">SUBJECT</label><input class="form-control" id="contact-subject" name="subject" maxlength="120" placeholder="A short subject"></div><div class="form-field full"><label for="contact-message">BRIEF DESCRIPTION</label><textarea class="form-control" id="contact-message" name="message" maxlength="3000" placeholder="Describe your goal, ownership context and what kind of help you are seeking. Do not include passwords or private data."></textarea></div></div><p class="form-note">By continuing, your email application will open with the details you entered. Review the draft before sending.</p><button class="button" type="submit">PREPARE EMAIL ↗</button><div class="feedback" id="contact-feedback" aria-live="polite"></div></form><aside class="tool"><div class="eyebrow">DIRECT CONTACT</div><h3>Choose your channel.</h3><p>For the quickest route, use the direct contact options below. Keep the first message brief and avoid sensitive information.</p><p><strong>General enquiries</strong><br><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a></p><p><strong>Founder / direct contact</strong><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a></p><p><strong>WhatsApp</strong><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></p><div class="notice">For security work, be ready to confirm ownership or written authorization, target scope, exclusions and the expected outcome. No testing starts from an informal message.</div></aside></div></section>';
+ '<section class="section"><div class="contact-layout"><form class="form-panel" id="contact-form"><div class="eyebrow">PROJECT BRIEF / EMAIL DRAFT</div><h2 style="font-size:34px;letter-spacing:-.06em;margin:12px 0">WHAT ARE YOU<br>WORKING ON?</h2><p class="muted" style="font-size:12px;line-height:1.8">This form prepares an email in your email application. It does not submit or store your message on this website.</p><div class="form-grid"><div class="form-field"><label for="contact-name">YOUR NAME / ORGANIZATION</label><input class="form-control" id="contact-name" name="name" maxlength="100" placeholder="Name or organization"></div><div class="form-field"><label for="contact-type">ENQUIRY TYPE</label><select class="form-control" id="contact-type" name="type" required><option>General enquiry</option><option>Cybersecurity learning</option><option>Authorized security review</option><option>Research discussion</option><option>Responsible disclosure</option></select></div><div class="form-field full"><label for="contact-subject">SUBJECT</label><input class="form-control" id="contact-subject" name="subject" maxlength="120" placeholder="A short subject"></div><div class="form-field full"><label for="contact-message">BRIEF DESCRIPTION</label><textarea class="form-control" id="contact-message" name="message" maxlength="3000" minlength="20" required aria-describedby="contact-message-help" placeholder="Describe your goal, ownership context and what kind of help you are seeking. Do not include passwords or private data."></textarea></div></div><p class="form-note" id="contact-message-help">Enter at least 20 characters. By continuing, your email application will open with a draft; ZERO LABS does not receive it directly.</p><button class="button" type="submit">PREPARE EMAIL ↗</button><div class="feedback" id="contact-feedback" aria-live="polite"></div></form><aside class="tool"><div class="eyebrow">DIRECT CONTACT</div><h3>Choose your channel.</h3><p>For the quickest route, use the direct contact options below. Keep the first message brief and avoid sensitive information.</p><p><strong>General enquiries</strong><br><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a></p><p><strong>Founder / direct contact</strong><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a></p><p><strong>WhatsApp</strong><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></p><div class="notice">For security work, be ready to confirm ownership or written authorization, target scope, exclusions and the expected outcome. No testing starts from an informal message.</div></aside></div></section>';
 }
 
 function certificatePage(){
@@ -1260,8 +1262,10 @@ function initTools(){
 function initContact(){
  $('#contact-form')?.addEventListener('submit',e=>{
   e.preventDefault();
+  const form=$('#contact-form');
+  if(!form.checkValidity()){form.reportValidity();return;}
   const name=$('#contact-name').value.trim(),type=$('#contact-type').value,subject=$('#contact-subject').value.trim()||type,message=$('#contact-message').value.trim();
-  if(!message){$('#contact-feedback').textContent='Please add a short description before preparing the email.';return;}
+  if(message.length<20){$('#contact-feedback').textContent='Please enter at least 20 characters so the email draft has enough context.';$('#contact-message').focus();return;}
   const body=['Name / organization: '+(name||'Not provided'),'Enquiry type: '+type,'','Message:',message,'','Sent from the ZERO LABS website.'].join('\n');
   const href='mailto:zerolabs.sec@gmail.com?cc=myousaf4qwer@gmail.com&subject='+encodeURIComponent('[ZERO LABS] '+subject)+'&body='+encodeURIComponent(body);
   $('#contact-feedback').textContent='Your email application should open with a draft. Review it before sending.';
@@ -1397,7 +1401,7 @@ function initZeroLabsAccounts(){
  document.head.appendChild(style);
  const panel=document.createElement('div');
  panel.id='zl-account-panel';
- panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><button type="button" class="zl-google-auth" id="zl-auth-google"><span aria-hidden="true" class="zl-google-g">G</span><span>CONTINUE WITH GOOGLE</span></button><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-auth-help" hidden><span id="zl-auth-help-text"></span><br><a id="zl-auth-help-link" href="https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/providers" target="_blank" rel="noopener noreferrer">OPEN SUPABASE AUTH SETTINGS ↗</a></div><div class="zl-auth-actions"><button type="button" class="secondary" id="zl-auth-resend" hidden>RESEND CONFIRMATION EMAIL</button></div><div id="zl-admin-area" hidden><div id=\"zl-admin-dashboard\"><div class=\"eyebrow\">FOUNDER CONSOLE / PLATFORM OVERVIEW</div><h3>ACADEMY PERFORMANCE</h3><button type=\"button\" class=\"secondary\" id=\"zl-refresh-dashboard\">REFRESH OVERVIEW</button><div id=\"zl-admin-metrics\" class=\"zl-admin-metrics\"><div class=\"zl-event\">Loading aggregate platform metrics…</div></div></div><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
+ panel.innerHTML='<section id="zl-account-card" role="dialog" aria-modal="true" aria-labelledby="zl-account-title"><button id="zl-auth-close" type="button" aria-label="Close">CLOSE ×</button><div class="zl-auth-brand"><span class="brand-mark" aria-hidden="true">Z</span><div><div class="eyebrow">ZERO LABS / SECURE ACCESS</div><div class="zl-auth-label">MEMBER IDENTITY</div></div></div><h2 id="zl-account-title">YOUR ACCOUNT.</h2><p id="zl-auth-intro">Create an account to access your member identity. Use an email address you control.</p><div id="zl-auth-fields"><div id="zl-auth-name-wrap"><label for="zl-auth-name">DISPLAY NAME (SIGN UP)</label><input id="zl-auth-name" autocomplete="name" maxlength="80" placeholder="Your display name"></div><label for="zl-auth-email">EMAIL</label><input id="zl-auth-email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"><label for="zl-auth-password">PASSWORD</label><div class="zl-password-field"><input id="zl-auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><button type="button" class="secondary" id="zl-auth-toggle-password" aria-label="Show password" aria-pressed="false">SHOW</button></div></div><div class="zl-auth-tabs" id="zl-auth-tabs"><button type="button" id="zl-auth-login" aria-pressed="true">SIGN IN</button><button type="button" class="secondary" id="zl-auth-signup" aria-pressed="false">CREATE ACCOUNT</button></div><button type="button" class="zl-google-auth" id="zl-auth-google"><span aria-hidden="true" class="zl-google-g">G</span><span>CONTINUE WITH GOOGLE</span></button><div class="zl-auth-actions" id="zl-auth-submit-wrap"><button type="button" id="zl-auth-submit">SIGN IN SECURELY</button></div><div class="zl-auth-actions" id="zl-auth-recovery-wrap"><button type="button" class="secondary" id="zl-auth-forgot">FORGOT PASSWORD?</button></div><div id="zl-auth-feedback" data-state="info" role="status" aria-live="polite"></div><div id="zl-auth-help" hidden><span id="zl-auth-help-text"></span><br><a id="zl-auth-help-link" href="https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/providers" target="_blank" rel="noopener noreferrer">OPEN SUPABASE AUTH SETTINGS ↗</a></div><div class="zl-auth-actions"><button type="button" class="secondary" id="zl-auth-resend" hidden>RESEND CONFIRMATION EMAIL</button></div><div id="zl-admin-area" hidden><div id=\"zl-admin-dashboard\"><div class=\"eyebrow\">FOUNDER CONSOLE / PLATFORM OVERVIEW</div><h3>ACADEMY PERFORMANCE</h3><button type=\"button\" class=\"secondary\" id=\"zl-refresh-dashboard\">REFRESH OVERVIEW</button><div id=\"zl-admin-metrics\" class=\"zl-admin-metrics\"><div class=\"zl-event\">Loading aggregate platform metrics…</div></div></div><div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div><div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div></div><div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div></section>';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=(msg,state='info')=>{$id('zl-auth-feedback').textContent=msg;$id('zl-auth-feedback').dataset.state=state;};
@@ -1420,10 +1424,16 @@ function initZeroLabsAccounts(){
  });
  function setMode(next){
   mode=next;
-  $id('zl-account-title').textContent=next==='login'?'YOUR ACCOUNT.':'JOIN ZERO LABS.';
-  $id('zl-auth-intro').textContent=next==='login'?'Sign in with your ZERO LABS member account.':'Create an account with an email address you control. Email confirmation may be required.';
+  const recovery=next==='recovery';
+  $id('zl-account-title').textContent=recovery?'RESET YOUR PASSWORD.':next==='login'?'YOUR ACCOUNT.':'JOIN ZERO LABS.';
+  $id('zl-auth-intro').textContent=recovery?'Choose a new password for your ZERO LABS member account.':next==='login'?'Sign in with your ZERO LABS member account.':'Create an account with an email address you control. Email confirmation may be required.';
+  $id('zl-auth-fields').hidden=false;
+  $id('zl-auth-tabs').hidden=recovery;
+  $id('zl-auth-google').hidden=recovery;
+  $id('zl-auth-submit-wrap').hidden=false;
   $id('zl-auth-name-wrap').hidden=next!=='signup';
   $id('zl-auth-name').required=next==='signup';
+  $id('zl-auth-email').readOnly=recovery;
   $id('zl-auth-login').setAttribute('aria-pressed',String(next==='login'));
   $id('zl-auth-signup').setAttribute('aria-pressed',String(next==='signup'));
   $id('zl-auth-password').autocomplete=next==='login'?'current-password':'new-password';
@@ -1431,10 +1441,21 @@ function initZeroLabsAccounts(){
   $id('zl-auth-toggle-password').textContent='SHOW';
   $id('zl-auth-toggle-password').setAttribute('aria-pressed','false');
   $id('zl-auth-toggle-password').setAttribute('aria-label','Show password');
-  $id('zl-auth-submit').textContent=next==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
+  $id('zl-auth-submit').textContent=recovery?'UPDATE PASSWORD':next==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
+  $id('zl-auth-forgot').hidden=next!=='login';
   $id('zl-auth-help').hidden=true;
   $id('zl-auth-resend').hidden=true;
+  $id('zl-signed-in-actions').hidden=true;
   feedback('');
+ }
+ function openPasswordRecovery(session){
+  setMode('recovery');
+  $id('zl-auth-email').value=session?.user?.email||$id('zl-auth-email').value;
+  $id('zl-auth-password').value='';
+  $id('zl-account-panel').classList.add('open');
+  authButton.textContent='RESET PASSWORD';
+  feedback('Reset link accepted. Choose a new password of at least 8 characters.','info');
+  $id('zl-auth-password').focus();
  }
  function bindCourseGate(){
   const signIn=$('#zl-course-signin'),signUp=$('#zl-course-signup');
@@ -1519,6 +1540,9 @@ function initZeroLabsAccounts(){
    $id('zl-auth-fields').hidden=false;
    $id('zl-auth-tabs').hidden=false;
    $id('zl-auth-submit-wrap').hidden=false;
+   $id('zl-auth-forgot').hidden=mode!=='login';
+   $id('zl-auth-google').hidden=false;
+   $id('zl-auth-email').readOnly=false;
    $id('zl-signed-in-actions').hidden=true;
    $id('zl-admin-area').hidden=true;
    $id('zl-auth-name-wrap').hidden=mode!=='signup';
@@ -1551,6 +1575,9 @@ function initZeroLabsAccounts(){
   $id('zl-auth-fields').hidden=true;
   $id('zl-auth-tabs').hidden=true;
   $id('zl-auth-submit-wrap').hidden=true;
+  $id('zl-auth-forgot').hidden=true;
+  $id('zl-auth-google').hidden=true;
+  $id('zl-auth-email').readOnly=false;
   $id('zl-signed-in-actions').hidden=false;
   $id('zl-account-title').textContent='ACCESS ACTIVE.';
   $id('zl-auth-intro').textContent='Signed in as '+session.user.email+'.';
@@ -1581,10 +1608,16 @@ function initZeroLabsAccounts(){
    client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
    academySupabaseClient=client;
    authButton.disabled=false;
+   client.auth.onAuthStateChange((event,nextSession)=>{
+    setTimeout(()=>{
+     if(event==='PASSWORD_RECOVERY'){openPasswordRecovery(nextSession);return;}
+     if(event==='INITIAL_SESSION')return;
+     refreshSession(nextSession).catch(()=>{feedback('Your sign-in is active, but the member workspace could not refresh. Reload the page to retry.','error');});
+    },0);
+   });
    const {data:{session}}=await client.auth.getSession();
-   await refreshSession(session);
+   if(mode!=='recovery')await refreshSession(session);
    if(page==='certificate')initCertificateVerify();
-   client.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>{refreshSession(nextSession).catch(()=>{feedback('Your sign-in is active, but the member workspace could not refresh. Reload the page to retry.','error');});},0);});
   }catch(error){
    authButton.disabled=false;
    authButton.textContent='ACCOUNT UNAVAILABLE';
@@ -1628,7 +1661,7 @@ function initZeroLabsAccounts(){
   if(!email||!$id('zl-auth-email').checkValidity()){feedback('Enter a valid email address.','error');$id('zl-auth-email').focus();return;}
   if(!password){feedback('Enter your password.','error');return;}
   if(action==='signup'&&!displayName){feedback('Enter the display name for your member profile.','error');$id('zl-auth-name').focus();return;}
-  if(action==='signup'&&password.length<8){feedback('Use a password with at least 8 characters.','error');return;}
+  if((action==='signup'||action==='recovery')&&password.length<8){feedback('Use a password with at least 8 characters.','error');return;}
   busy=true;$id('zl-auth-submit').disabled=true;
   $id('zl-auth-submit').textContent=action==='signup'?'CREATING ACCOUNT…':'VERIFYING ACCOUNT…';
   feedback('SECURELY CONNECTING…');
@@ -1637,13 +1670,19 @@ function initZeroLabsAccounts(){
    let result;
    if(action==='signup'){
     result=await client.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:ZL_SITE_URL}});
+   }else if(action==='recovery'){
+    result=await client.auth.updateUser({password});
    }else{
     result=await client.auth.signInWithPassword({email,password});
    }
    if(result.error)throw result.error;
    const session=result.data?.session||null;
    const user=result.data?.user||null;
-   if(action==='signup'&&!session){
+   if(action==='recovery'){
+    const current=await client.auth.getSession();
+    if(current.data?.session)await refreshSession(current.data.session);
+    feedback('Your password has been updated. Your member session remains active.','success');
+   }else if(action==='signup'&&!session){
     if(user&&Array.isArray(user.identities)&&user.identities.length===0){
      feedback('If this email already has an account, sign in instead. If it is a new registration, check your inbox for a confirmation link. For privacy, account existence is not disclosed.','success');
     }else if(user){
@@ -1663,10 +1702,33 @@ function initZeroLabsAccounts(){
    feedback(authErrorMessage(error,action),'error');
   }finally{
    busy=false;$id('zl-auth-submit').disabled=false;
-   $id('zl-auth-submit').textContent=mode==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
+   $id('zl-auth-submit').textContent=mode==='recovery'?'UPDATE PASSWORD':mode==='login'?'SIGN IN SECURELY':'CREATE ACCOUNT SECURELY';
   }
  }
  $id('zl-auth-submit').addEventListener('click',()=>submitAuth(mode));
+ $id('zl-auth-forgot').addEventListener('click',async()=>{
+  if(busy)return;
+  if(!client){feedback('The secure account service is not ready yet. Wait a moment and retry.','error');return;}
+  const email=$id('zl-auth-email').value.trim();
+  if(!email||!$id('zl-auth-email').checkValidity()){
+   feedback('Enter the email address for the account, then request a reset link.','error');
+   $id('zl-auth-email').focus();
+   return;
+  }
+  const button=$id('zl-auth-forgot');
+  busy=true;button.disabled=true;button.textContent='REQUESTING RESET…';
+  $id('zl-auth-help').hidden=true;
+  feedback('Requesting a secure password reset link…');
+  try{
+   const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:ZL_SITE_URL});
+   if(error)throw error;
+   feedback('If an account exists and email delivery is available, a password reset link has been requested. Check your inbox and spam folder.','success');
+  }catch(error){
+   feedback(authErrorMessage(error,'recovery'),'error');
+  }finally{
+   busy=false;button.disabled=false;button.textContent='FORGOT PASSWORD?';
+  }
+ });
  $id('zl-auth-google').addEventListener('click',async()=>{
   if(busy)return;
   if(!client){feedback('The secure account service is not ready yet. Wait a moment and retry.','error');return;}
