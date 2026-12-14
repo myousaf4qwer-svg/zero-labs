@@ -234,3 +234,22 @@ The V2 Trust Center now renders nine named sections with direct in-page navigati
 - The service-worker shell cache is `zero-labs-shell-v43`, so an installed client is instructed to refresh the updated application shell on deployment.
 
 **Scope limitation:** this is source/CI validation of the policy renderer and anchor mapping. The updated Trust Center has not yet received a new post-edit manual screenshot/assistive-technology review. This does not verify legal sufficiency, email delivery, Google OAuth, MFA, retention operations or real authenticated Academy journeys. No Supabase schema or data was changed.
+
+
+## 18. Current production baseline and new follow-up checks — 14 December 2026
+
+### Verified
+- Production tree: 190 entries; 136 HTML route files; 116 Academy course routes; live URL map: 129 discovered URLs.
+- Live Home, Academy, Research, Security and Trust Center fetches returned HTTP 200.
+- Read-only Supabase counts: 116 courses, 98 premium, 18 standard, 880 lessons and 1,106 assessment questions.
+- Read-only inspection confirmed owner-scoped member RLS, no direct browser SELECT on private Academy tables, empty search paths on inspected private security-definer functions, and admin guards on founder operations.
+- No Supabase schema/data/provider setting was changed.
+
+### Follow-up source changes (CI pending)
+- Account modal focus trap now includes anchors, buttons, inputs, selects, textareas and explicit tabindex elements. It ignores hidden and aria-hidden controls and wraps Tab/Shift+Tab based on the visible focusable sequence.
+- A new GitHub Actions step checks the focusable selector and continued Escape/Tab handling.
+- Service-worker cache is now `zero-labs-shell-v45`; canonical styles are `platform.css?v=39`. Homepage and Academy entry pages reference v39. This corrects legacy route references being normalized by the service worker to a different canonical URL.
+- **Status:** source committed on `redesign-v2`; the new CI result is pending. Do not call this regression passed until the workflow run for the current branch head is green.
+
+### End-to-end tests still not run
+A designated test member and inbox are still needed for registration/confirmation, password recovery email and completion, session persistence, protected lesson retrieval, progress writes, quiz grading/history, logout, admin boundaries, premium enrolment and certificate issuance. Google OAuth also requires owner-controlled provider credentials. No real member account was created or altered by this audit.
