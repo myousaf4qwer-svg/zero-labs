@@ -253,3 +253,10 @@ The V2 Trust Center now renders nine named sections with direct in-page navigati
 
 ### End-to-end tests still not run
 A designated test member and inbox are still needed for registration/confirmation, password recovery email and completion, session persistence, protected lesson retrieval, progress writes, quiz grading/history, logout, admin boundaries, premium enrolment and certificate issuance. Google OAuth also requires owner-controlled provider credentials. No real member account was created or altered by this audit.
+
+
+## 19. Follow-up CI result — 14 December 2026
+
+GitHub Actions run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) completed successfully on `redesign-v2` commit `d40a558107484c37e48935d9c9421b34808e34f3`: **24/24 workflow steps passed**. The dedicated account-dialog keyboard test passed, as did JavaScript syntax, selector audit, Academy course/cache checks, sitemap/assets, HTML security metadata, Trust Center anchors, certificate/study tools, protected lesson/answer controls, entitlement boundaries, authentication hardening, registration/index checks, service-worker assets, private-key scan, database grants/browser dependencies/homepage links and social metadata assets.
+
+This is an automated repository check. It does not replace real account/email flows, cross-device session tests, admin boundary testing with a QA identity, or deployed screenshot/assistive-technology review. The follow-up PR remains draft and production `main` has not been modified by this branch.
