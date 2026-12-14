@@ -5165,3 +5165,5 @@ body{background-color:var(--zl-off-white)}.site-header{border-bottom-color:#d8de
 @media(max-width:900px){.home-division-grid,.home-featured .academy-course-grid,.home-research-grid,.home-trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.home-intro-grid,.home-founder-panel,.home-contact-panel{grid-template-columns:1fr}.home-division-grid,.home-featured .academy-course-grid,.home-research-grid,.home-trust-grid,.home-security-process,.research-principles{grid-template-columns:1fr}.home-division{min-height:250px}.home-research-item{min-height:230px}.home-intro-panel{min-height:230px}}
 @media(prefers-reduced-motion:reduce){.home-division,.home-research-item{transition:none!important}.home-division:hover,.home-research-item:hover{transform:none}}
+
+.academy-overview-note{margin:16px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
