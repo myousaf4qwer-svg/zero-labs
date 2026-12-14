@@ -775,3 +775,37 @@ jobs:
               raise SystemExit('Logo/cache validation failed: ' + ', '.join(failed))
           print(f'Validated {len(checks)} original logo-color and asset-version checks.')
           PY
+
+
+      - name: Validate institutional design system and light/dark themes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          css = Path('platform.css').read_text(encoding='utf-8').lower()
+          js = Path('premium.js').read_text(encoding='utf-8').lower()
+          sw = Path('service-worker.js').read_text(encoding='utf-8').lower()
+          home = Path('index.html').read_text(encoding='utf-8').lower()
+          academy = Path('academy.html').read_text(encoding='utf-8').lower()
+
+          checks = {
+              'inter/manrope typography stack': '--zl-font-sans:inter,manrope' in css,
+              'spacing and radius tokens': '--zl-space-9:96px' in css and '--zl-radius-md:10px' in css,
+              'shadow and surface tokens': '--zl-shadow-raised:' in css and '--zl-surface-soft:' in css,
+              'dark theme token set': 'html[data-theme="dark"]' in css and '--paper:#0b1220' in css,
+              'dark navigation and form surfaces': 'body[data-theme="dark"] .site-header' in css and 'body[data-theme="dark"] .form-control' in css,
+              'dark theme preserves blue logo': 'body[data-theme="dark"] .brand-mark{background:#2649d8' in css,
+              'theme toggle control': 'id="zl-theme-toggle"' in js and 'function inittheme()' in js,
+              'system theme detection': "prefers-color-scheme: dark" in js,
+              'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
+              'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
+              'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
+              'cache versions advanced': "zero-labs-shell-v49" in sw and sw.count('platform.css?v=41') == 3,
+              'homepage stylesheet version': 'platform.css?v=41' in home,
+              'academy stylesheet version': 'platform.css?v=41' in academy,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          if failed:
+              raise SystemExit('Design-system validation failed: ' + ', '.join(failed))
+          print(f'Validated {len(checks)} institutional design, theme and asset-version checks.')
+          PY
