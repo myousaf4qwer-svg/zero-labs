@@ -203,3 +203,8 @@ The five educational notes now have dedicated HTML entry files and client-render
 - The sitemap has 133 unique URLs and zero duplicate entries.
 - A missing social-preview image asset was caught despite metadata references being present. The 1200×630 SVG is now added and a CI test verifies local social-image targets. This was a candidate-branch correction; production was not affected.
 - Homepage Organization structured data is present and limited to verified facts.
+
+
+## Trust Center policy-index follow-up — 14 December 2026
+
+The V2 Trust Center was further organized into nine distinct, directly navigable policy sections covering authorization, privacy, acceptable use, responsible disclosure, security contact, data handling/retention, account security, architecture and limitations. The new workflow assertion validates unique policy IDs and the shared navigation/card anchor mapping. Candidate CI run `49305102762` passed all 23 steps on the then-current code commit. No live database, account, provider or production branch was changed. Real authentication journeys, provider setup, operational retention, legal review and deployed-page visual/accessibility review remain outside that test result.
