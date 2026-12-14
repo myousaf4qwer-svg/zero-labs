@@ -442,3 +442,8 @@ The shared stylesheet/cache are `platform.css?v=41` and `zero-labs-shell-v49`. G
 A live browser measurement at a 320px viewport showed that the right edge of the menu control extended 2.53px beyond the viewport. The header controls remained separate and the light/dark switch was usable, but this minor horizontal overflow was corrected by reducing the menu button's horizontal padding under the 430px breakpoint.
 
 The correction advances the stylesheet to `platform.css?v=42` and the service-worker shell cache to `zero-labs-shell-v50`. A CI assertion protects the compact menu rule and its cache versions. A repeat live-browser measurement is recorded after the corrected release is deployed.
+
+
+### Full mobile header adjustment
+
+The first padding-only adjustment did not control the combined minimum widths of all header items in the live browser test. The follow-up uses a dedicated full-width control row at 430px and below, with explicit compact widths for theme, search, language, account and menu controls. The post-deployment 320px measurement remains the final acceptance test.
