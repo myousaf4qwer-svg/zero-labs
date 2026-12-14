@@ -1,36 +1,40 @@
-# ZERO LABS V2.0 — Candidate deployment and rollback guide
+# ZERO LABS V2.0 — deployment and rollback record
 
-**Current state:** draft release candidate on `redesign-v2`. Do not publish it by changing the Pages source or copying files into `main`.
+**Release decision:** The project owner explicitly requested production deployment on 14 December 2026. The application-code candidate passed the repository Security and quality checks (run [49305102762](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49305102762), 23/23 steps) on commit `4920077f8a358abc90754214b5accc81f88b337f`. Subsequent commits before merge update only audit/testing documentation; no app code changes were made after that successful code check.
 
-## Review before release
+## Release scope
 
-1. Open the [draft pull request](https://github.com/myousaf4qwer-svg/zero-labs/pull/1) and confirm its head commit is the latest `redesign-v2` commit.
-2. Wait for the repository's Security and quality checks workflow to complete successfully on that exact head SHA. A green run on an older commit is not sufficient.
-3. Complete the still-open authenticated tests using a dedicated QA account and a test inbox: login, registration confirmation, password recovery, session persistence, protected lesson retrieval, progress writes, quiz submission/history, logout and permitted admin boundaries.
-4. Verify Google OAuth only after the Google Cloud web client and Supabase Google provider have been deliberately configured by the project owner. Do not put OAuth secrets in GitHub source or frontend files.
-5. Confirm the contact email-draft behavior is acceptable. It is not a server-side submission endpoint and has no server-side spam protection.
-6. Check the SVG preview on the intended social platforms. Provide a PNG/JPEG fallback if a platform does not accept SVG cards.
-7. Review privacy/retention text and have the project owner approve it before public release.
+- Deploy the existing `redesign-v2` candidate through its pull request into `main`, preserving the configured GitHub Pages publishing path.
+- Do not change Pages settings or Supabase schema/data/provider settings as part of this UI release.
+- Keep the existing production recovery branch `backup/production-v1-2026-12-14` unchanged.
+- Preserve all existing course routes, the Supabase client integration, protected lesson and quiz flows, progress logic and manual premium-entitlement model.
+- This release does **not** claim that unconfigured integrations have become operational.
 
-## Release procedure
+## Known operational limitations at release
 
-- Keep the pull request as **Draft** until all release blockers are closed or explicitly accepted by the owner.
-- Before merging, confirm `main` still points to the expected production commit and the recovery branch `backup/production-v1-2026-12-14` still exists.
-- Only an authorized repository maintainer should mark the pull request ready and merge it after review. This guide does not authorize an automatic merge.
-- After merge, inspect **Repository → Settings → Pages** and confirm the repository's existing Pages publishing source. Do not change it to a new branch or workflow without confirming the current setup.
-- Verify the deployed site URL, representative pages, navigation, Academy route loading, CSP/referrer metadata and the social-preview asset. Confirm the GitHub Pages deployment has completed for the merge commit before announcing release.
-- If the configured Pages source does not publish from `main`, stop and reconcile its configuration; do not copy or force-push candidate files into another publishing branch.
+- Real registration/confirmation, sign-in, password-reset email delivery, session persistence, protected lesson retrieval, progress writes, quiz submission/history, logout, premium access and admin boundaries have not been end-to-end tested with a dedicated QA account and test inbox.
+- Google OAuth remains conditional on owner-created Google Cloud OAuth credentials and Supabase provider configuration. Never place its secret in frontend source.
+- The website does not have card checkout or Stripe integration. Premium enrolment remains manual.
+- The Contact form prepares an email draft; it does not submit to a server and has no server-side spam protection.
+- The current privacy page does not specify a record-by-record retention period. A jurisdiction-specific legal review has not been completed.
+- Supabase's security advisor reports leaked-password protection disabled. It is not represented as enabled by this release.
+- The 1200×630 social preview is SVG. Some crawlers may require a PNG/JPEG fallback.
+- This candidate is a website release; the Android wrapper has not been rebuilt or independently tested as part of this change.
+
+## Post-merge verification
+
+1. Confirm the merge commit is on `main` and the existing Pages publisher completes successfully.
+2. Verify the public homepage and representative routes, the seven-link navigation, Academy, Research, Security, Trust, Contact, page metadata and social image.
+3. Check the public homepage HTML and its versioned stylesheet to confirm the V2 bundle is being served.
+4. If Pages does not publish from `main`, stop and inspect the current Pages configuration. Do not force-push or change the publishing source without a separate decision.
+5. Carry out the remaining account journeys with approved QA accounts and a test inbox before promoting those account features as fully verified.
 
 ## Rollback
 
-- Stop further release changes and identify the merge commit that introduced V2.
-- Use a reviewed **revert commit** for that merge (or a reviewed sequence of revert commits). Do not force-push or delete the production branch.
-- Allow the existing Pages publisher to deploy the revert commit, then verify the production site and protected Academy access.
-- Keep the recovery branch unchanged until the rollback has been verified.
+- Identify the merge commit that introduced V2.
+- Use a reviewed **revert commit** for that merge; do not force-push or delete `main`.
+- Allow the existing Pages publisher to deploy the revert, verify the production site and protected Academy access, and keep the recovery branch unchanged until rollback is confirmed.
 
-## Current release limitations
+## Release integrity
 
-- No V2 deployment has been performed.
-- No Supabase schema, data or auth provider settings were changed for V2.
-- A successful source/renderer test is not a substitute for real authenticated backend testing.
-- The Android wrapper has not been rebuilt for this website-only candidate and is not part of this release candidate's tested scope.
+No destructive database operation, schema migration, user-data update or Auth-provider mutation is included in this release.
