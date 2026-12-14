@@ -249,3 +249,11 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Advanced the canonical stylesheet to `platform.css?v=45` and the service-worker shell cache to `zero-labs-shell-v53`.
 - Added CI checks for premium structure, contrast palette, typography, responsive breakpoints, and the existing course access/filter hooks.
 - No Supabase schema, data, accounts, authentication providers, policies, grants or payment configuration changed.
+
+
+## 14 December 2026 — Premium collection responsive geometry correction
+
+- A live viewport inspection found that two decorative orbital pseudo-elements expanded the internal scrollable area of the premium panel and access card, although the page itself did not show document-level horizontal scrolling.
+- Repositioned and constrained both decorative elements to stay within their parent surfaces at narrow and wide viewports.
+- Advanced stylesheet/cache to `platform.css?v=46` / `zero-labs-shell-v54`.
+- Added CI assertions for the bounded orbital geometry.

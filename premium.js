@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '45';
+const CURRENT_PLATFORM_CSS_VERSION = '46';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {

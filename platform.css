@@ -6260,3 +6260,22 @@ body[data-page="home"] .zl-home-learning .academy-premium-card .more:after{conte
   body[data-page="academy"] .academy-premium-tier .academy-premium-card:before{transition:none!important}
   body[data-page="academy"] .academy-premium-tier .academy-premium-card:hover{transform:none!important}
 }
+
+
+/* Premium responsive refinement v2:
+   Keep decorative orbital geometry inside the premium surfaces.
+   This prevents pseudo-elements from enlarging nested scroll areas on mobile. */
+body[data-page="academy"] .academy-premium-tier:after{
+  top:0!important;
+  right:0!important;
+  width:min(44vw,480px)!important;
+  max-width:100%!important;
+}
+body[data-page="academy"] .academy-premium-tier .zl-premium-access-panel:after{
+  top:0!important;
+  right:0!important;
+  width:min(42vw,170px)!important;
+  height:min(42vw,170px)!important;
+  max-width:52%!important;
+  max-height:52%!important;
+}

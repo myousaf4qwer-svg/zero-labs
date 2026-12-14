@@ -495,3 +495,8 @@ The following existing behaviors remain wired to their original data attributes 
 The new premium styling uses ivory and pale-blue type on deep-navy surfaces with a restrained lime accent. Responsive rules cover the desktop three-column catalogue, tablet two-column catalogue and narrow-screen single-column layout. Reduced-motion preferences disable the card motion transitions.
 
 The CI workflow now contains a dedicated regression step for premium markup, access hooks, type sizes, palette tokens, responsive breakpoints and stylesheet/service-worker versions. Post-deployment live viewport and interaction results are recorded after the production release.
+
+
+### Premium collection responsive refinement
+
+The first post-release viewport pass confirmed that the page document itself had no horizontal overflow, but identified two decorative pseudo-elements extending beyond the internal premium collection and enrolment panel scroll areas. The elements were not course text or card content. Their geometry has been constrained to the parent surfaces in stylesheet version 46, with a CI regression check. A second post-deployment viewport pass will confirm that the nested scroll widths are aligned with their client widths.
