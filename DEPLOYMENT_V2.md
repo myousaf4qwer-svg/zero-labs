@@ -1,0 +1,40 @@
+# ZERO LABS V2.0 — deployment and rollback record
+
+**Release decision:** The project owner explicitly requested production deployment on 14 December 2026. The application-code candidate passed the repository Security and quality checks (run [49305102762](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49305102762), 23/23 steps) on commit `4920077f8a358abc90754214b5accc81f88b337f`. Subsequent commits before merge update only audit/testing documentation; no app code changes were made after that successful code check.
+
+## Release scope
+
+- Deploy the existing `redesign-v2` candidate through its pull request into `main`, preserving the configured GitHub Pages publishing path.
+- Do not change Pages settings or Supabase schema/data/provider settings as part of this UI release.
+- Keep the existing production recovery branch `backup/production-v1-2026-12-14` unchanged.
+- Preserve all existing course routes, the Supabase client integration, protected lesson and quiz flows, progress logic and manual premium-entitlement model.
+- This release does **not** claim that unconfigured integrations have become operational.
+
+## Known operational limitations at release
+
+- Real registration/confirmation, sign-in, password-reset email delivery, session persistence, protected lesson retrieval, progress writes, quiz submission/history, logout, premium access and admin boundaries have not been end-to-end tested with a dedicated QA account and test inbox.
+- Google OAuth remains conditional on owner-created Google Cloud OAuth credentials and Supabase provider configuration. Never place its secret in frontend source.
+- The website does not have card checkout or Stripe integration. Premium enrolment remains manual.
+- The Contact form prepares an email draft; it does not submit to a server and has no server-side spam protection.
+- The current privacy page does not specify a record-by-record retention period. A jurisdiction-specific legal review has not been completed.
+- Supabase's security advisor reports leaked-password protection disabled. It is not represented as enabled by this release.
+- The 1200×630 social preview is SVG. Some crawlers may require a PNG/JPEG fallback.
+- This candidate is a website release; the Android wrapper has not been rebuilt or independently tested as part of this change.
+
+## Post-merge verification
+
+1. Confirm the merge commit is on `main` and the existing Pages publisher completes successfully.
+2. Verify the public homepage and representative routes, the seven-link navigation, Academy, Research, Security, Trust, Contact, page metadata and social image.
+3. Check the public homepage HTML and its versioned stylesheet to confirm the V2 bundle is being served.
+4. If Pages does not publish from `main`, stop and inspect the current Pages configuration. Do not force-push or change the publishing source without a separate decision.
+5. Carry out the remaining account journeys with approved QA accounts and a test inbox before promoting those account features as fully verified.
+
+## Rollback
+
+- Identify the merge commit that introduced V2.
+- Use a reviewed **revert commit** for that merge; do not force-push or delete `main`.
+- Allow the existing Pages publisher to deploy the revert, verify the production site and protected Academy access, and keep the recovery branch unchanged until rollback is confirmed.
+
+## Release integrity
+
+No destructive database operation, schema migration, user-data update or Auth-provider mutation is included in this release.

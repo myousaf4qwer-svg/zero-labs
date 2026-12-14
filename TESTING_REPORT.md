@@ -1,0 +1,222 @@
+# ZERO LABS V2.0 — Testing Report
+
+**Candidate branch:** `redesign-v2`  
+**Test date:** 14 December 2026  
+**Target:** Isolated branch preview. No production deployment.
+
+## 1. Responsive layout
+
+| Page template | 320px | 375px | 425px | 768px | 1024px | 1440px |
+|---|---|---|---|---|---|---|
+| Home | Pass | Pass | Pass | Pass | Pass | Pass |
+| Academy | Pass | Pass | Pass | Pass | Pass | Pass |
+| Research | Pass | Pass | Pass | Pass | Pass | Pass |
+| Security | Pass | Pass | Pass | Pass | Pass | Pass |
+
+**Result:** No document-level horizontal overflow was observed at the six tested widths on these four rendered templates. The report does not claim a manual screenshot review of every page or every nested course/lesson state.
+
+## 2. Browser interaction checks
+
+| Check | Result | Notes |
+|---|---|---|
+| Primary navigation | Pass | Seven primary destinations rendered with the page-active state. |
+| Mobile menu | Pass | Open/close exercised at a 375px viewport. |
+| Quick search | Pass | Search result interaction exercised; Escape closes the overlay. |
+| Academy search | Pass | Search for Kubernetes exercised. |
+| Academy level filter | Pass | Beginner filter exercised. |
+| Academy Clear Filters | Pass | Catalogue returned to 116 visible courses. |
+| Security hub | Pass | Four links rendered to Checkup, Labs, Tools and Research. |
+| Research notes | Pass | Five existing note cards rendered; a single principles section remains. |
+| Academy metrics | Pass | 880 catalogue lessons and 116 course cards displayed. |
+| Contact native validation | Partial | Enquiry type is required; message requires at least 20 characters. Email-client launch was not triggered. |
+
+## 3. Source checks
+
+- JavaScript syntax check passed on the candidate application source during implementation.
+- Service-worker source syntax check passed during implementation.
+- CSS brace-balance check passed after the design-system additions.
+- The existing production security workflow previously passed on the production baseline; a new final candidate workflow result must be reviewed before merge.
+- SEO source metadata has been added to the 136 HTML route shells: canonical URL, Open Graph title/description/type/url/image, Twitter large-card metadata; `404.html` and `offline.html` are noindex. `courses.html` points its canonical URL to `academy.html`.
+- `social-preview.svg` is included at 1200×630. Social-crawler compatibility for SVG must be verified on target services; use a PNG/JPEG fallback if a crawler rejects SVG.
+
+## 4. Backend and security verification
+
+- Supabase checks were read-only. No table, schema, record, role, grant, policy or auth-provider setting was changed for V2.
+- Existing RLS and grants were reviewed: private answer keys remain in the non-exposed schema, Academy access remains gated, and member-owned progress/notes/bookmarks remain account-scoped.
+- The existing leaked-password protection warning remains unresolved and is not presented as enabled.
+- No privileged database key was added to frontend assets.
+- Authentication state transitions, registration confirmation delivery, real password-reset email delivery, Google OAuth, protected lesson retrieval, quiz submission, progress persistence, logout, purchase approval and certificate issuance were **not** end-to-end verified with a dedicated QA account.
+
+## 5. Known functional boundaries
+
+- Contact form creates a `mailto:` draft; it does not submit to a ZERO LABS server. No server-side spam protection is claimed.
+- Google OAuth still requires owner-created Google OAuth credentials and Supabase provider configuration.
+- Password reset API/UI code is present, but a real inbox flow and recovery redirect must be tested before release.
+- Five Research items are short educational field notes, not peer-reviewed papers or formal audit reports.
+- Academy discovery and existing study access remain; a complete redesigned student dashboard and assessment-history experience remain future work.
+
+## 6. Release decision
+
+**Not release-approved.** The candidate is prepared on `redesign-v2` and must remain unmerged until final branch CI passes, authenticated user journeys are tested with approved QA accounts, and the SVG/raster social-preview compatibility decision is recorded. Production `main` and the recovery branch are intended to remain untouched.
+
+
+## 7. Academy personal dashboard — isolated synthetic-data test
+
+The latest V2 candidate commit was rendered with an in-page mocked Supabase client and synthetic member records; the mock CDN route prevented the real SDK from replacing the test client. No real account was signed in, no email was sent and no Supabase write was made.
+
+| Scenario | Result |
+|---|---|
+| Authenticated-shaped session | Dashboard visible |
+| Continue Learning | Cybersecurity Foundations displayed at 2/4 lessons (50%) |
+| Assessment history | A latest 8/10 passed attempt rendered with date and course |
+| Signed-out session | Dashboard hidden; sign-in prompt retained |
+| Assessment-history query error | Error state shown while course progress remains visible |
+| Console/page errors | None observed |
+| Responsive widths | 320, 375, 425, 768, 1024 and 1440px all passed with no horizontal overflow |
+
+This proves the UI rendering and data-shape handling only. It does not replace a real authenticated Supabase/RLS regression.
+
+
+## 8. Research library/detail regression
+
+The branch-pinned research preview was rendered from the latest candidate source.
+
+| Check | Result |
+|---|---|
+| Research listing | Pass — five field-note cards and five categories |
+| Search for “backup” | Pass — one matching backup/restoration note |
+| Privacy category filter | Pass — one matching privacy note |
+| Clear Filters | Pass — restored all five notes |
+| Privacy detail | Pass — three explanatory sections, four checklist items and two NIST source links |
+| Secure headers detail | Pass — three explanatory sections and two MDN references; response-header versus meta-element limitation is stated |
+| Mobile/responsive widths | Pass — 320, 375, 425, 768, 1024 and 1440px showed no horizontal overflow |
+| Browser errors | None observed |
+
+The tests rendered the unpublished branch code in an isolated preview. They do not establish third-party source availability from every user network, nor do they represent peer-review or formal research validation.
+
+
+## 9. Research search expansion retest
+
+The search index was expanded to include the text of each note's sections, checklist items and reference names/context, not just the card title and summary.
+
+| Search term | Result |
+|---|---|
+| `CSP` | Secure headers field note — 1 result |
+| `passkeys` | Account security field note — 1 result |
+| `recovery time` | Backup resilience field note — 1 result |
+| `retention` | Privacy field note — 1 result |
+| `parameterized queries` | Secure development field note — 1 result |
+
+The article-by-article browser test also rendered all five routes. Each showed three explanatory sections, four practical checklist items, a source list, the publisher/review disclosure, and a working back-to-library link. Every external source link tested included `noopener noreferrer`. No console/page errors were observed. The responsive check passed for the Research library and detail pages at 320, 375, 425, 768, 1024 and 1440 CSS pixels.
+
+
+## 10. Full route SEO and sharing-asset audit
+
+A source-level pass checked all **136 HTML route shells** in seven batches. It found no missing page descriptions, canonical URLs on indexable routes, Open Graph titles/descriptions/images, Twitter card metadata, Content-Security-Policy meta, Referrer-Policy meta, or versioned shared CSS references. The 404 and offline shells carry `noindex,nofollow`.
+
+The sitemap contains **133 unique URLs**, with no duplicates. The sitemap validator in the security workflow checks that local targets exist and that non-index pages are excluded.
+
+**QA correction:** the first metadata sweep referenced `social-preview.svg` without the file existing in the candidate tree. This was caught by checking the target asset itself, the SVG has now been added, and the security workflow has a dedicated assertion that every local `og:image` / `twitter:image` reference resolves to a real file. This is recorded as a resolved candidate defect, not a production issue.
+
+The homepage contains Organization structured data for ZERO LABS using only the verified organization name, URL, founder name, logo and general contact email. No founding date, qualifications, awards or unsupported social profiles are asserted.
+
+## 11. Academy dashboard summary unit test
+
+The exact V2 dashboard renderer was extracted from the candidate source and run with synthetic records, without loading the production Supabase SDK or connecting to the production database.
+
+| Indicator | Synthetic fixture | Rendered result |
+|---|---:|---:|
+| Tracks started | 2 accessible tracks with progress | 2 |
+| Tracks completed | 1 accessible track at all lessons complete | 1 |
+| Recent assessment average | 8/10 and 6/10 | 70% |
+| Recent pass rate | 1 pass of 2 recent attempts | 50% |
+| Continue Learning rows | 1 in-progress course | 1 |
+| Assessment history rows | 2 synthetic attempts | 2 |
+
+The member-only section rendered visibly with no JavaScript/page errors. A separate signed-out preview confirmed the panel remains hidden. This is renderer/data-shape testing only; real authenticated RLS and Supabase regression remains open.
+
+## 12. Candidate CI
+
+The security and quality workflow completed successfully for commit `862cb92ec6ae1649fbfdb2583641e49a9f66bd4e` (run `49298502781`). All 22 job steps passed, including the newly added social image asset check. The current stylesheet is `v38` and service-worker shell cache is `v42`.
+
+
+## 13. About, Trust, Contact and Services responsive regression
+
+The latest branch-pinned preview rendered each page template from the V2 JavaScript and stylesheet with Supabase/Auth endpoints blocked.
+
+| Page | 320px | 375px | 425px | 768px | 1024px | 1440px | Navigation |
+|---|---|---|---|---|---|---|---|
+| About | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+| Trust Center | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+| Contact | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+| Services | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+
+No document-level horizontal overflow and no console/page errors were observed. A follow-up DOM inspection confirmed Services uses the same navigation component; an earlier truncated text sample had made its header appear different, but no code defect was present.
+
+### Contact validation test
+
+- Enquiry type is required.
+- Message is required with a 20-character minimum.
+- A 5-character message was rejected by native validity checks.
+- A valid 78-character enquiry draft passed native validity checks.
+- No form was submitted and no email application was opened.
+
+## 14. Academy member account summary — isolated UI regression
+
+The candidate now shows a member-only account summary within the Academy workspace. It uses the authenticated Supabase session email and account creation timestamp, plus the existing profile display_name field. No new table, RPC, database write or privileged credential was introduced.
+
+| Check | Result |
+|---|---|
+| Account summary visible for authenticated-shaped session | Pass |
+| Display name rendered | Pass |
+| Signed-in email rendered | Pass |
+| Account creation date rendered when available | Pass |
+| HTML-sensitive display-name characters escaped | Pass — `QA Learner <Test>` was emitted as escaped text |
+| Existing learning metrics and history | Pass — 1 track started, 0 completed, 80% recent score average, 100% recent pass rate, 1 continue-learning row and 1 attempt row in the synthetic fixture |
+| Signed-out state | Pass — member dashboard is hidden |
+| Data source | Synthetic browser fixture; no real account, Supabase request or write |
+
+This verifies UI/data-shape behavior only. It does not verify real profile RLS, authentication or cross-device persistence; those remain release gates.
+
+## 15. Live production site comparison
+
+The published homepage was inspected separately from the unpublished candidate on 14 December 2026. The live site still displays the pre-V2 homepage heading “SECURITY WITHOUT THE NOISE.” and its legacy primary navigation: Home, Academy, Checkup, Labs, Tools, Research, Services and About. Trust and Contact are present as secondary/footer destinations. This is expected while PR #1 remains a draft and main is untouched; it is not evidence that V2 candidate navigation failed.
+
+Live production responsive smoke check:
+
+| Viewport | Horizontal overflow | Navigation observation |
+|---:|---|---|
+| 320px | None observed | Mobile menu control available |
+| 375px | None observed | Mobile menu opens; all eight legacy primary links are visible; closes successfully |
+| 425px | None observed | Mobile menu control available |
+| 768px | None observed | Collapsed navigation with menu control |
+| 1024px | None observed | Collapsed navigation with menu control |
+| 1440px | None observed | Desktop primary navigation visible |
+
+The candidate branch has its own separate responsive/interactions matrix above. The public site is still the production baseline; no candidate deployment or Pages configuration change was made.
+## 16. Academy completed-course list — isolated UI regression
+
+The member workspace now lists fully completed tracks separately from in-progress tracks. Completed rows are derived from the same accessible-course progress records already loaded for the signed-in member; premium tracks appear only when the existing entitlement check grants access. The UI does not infer paid enrolment or create any new backend record.
+
+| Check | Result |
+|---|---|
+| In-progress course list | Pass — one partially completed track rendered |
+| Completed course list | Pass — one fully completed track rendered with a 100% state |
+| Access boundary | Pass — list derives from courses currently accessible to the account |
+| Existing metrics and assessment history | Pass — 2 tracks started, 1 completed; one recent assessment rendered |
+| Member identity escaping and fields | Pass |
+| Signed-out dashboard | Pass — hidden |
+| Data source | Synthetic browser fixture; no real account or Supabase write |
+
+This confirms the rendering path only; authenticated course-access/RLS verification remains a release gate.
+
+## 17. Trust Center policy-index regression
+
+The V2 Trust Center now renders nine named sections with direct in-page navigation: authorization and scope; privacy and local processing; terms and acceptable use; responsible disclosure; security contact; data handling and retention; account security; security architecture; and current limitations.
+
+- Source-level check confirms each policy ID is defined exactly once and that the index and cards are generated from the same policy list.
+- The navigation `href` fragments and card `id` anchors are checked by the dedicated `Validate Trust Center policy sections` workflow step.
+- Candidate CI run [49305102762](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49305102762), commit `4920077f8a358abc90754214b5accc81f88b337f`: **all 23 workflow steps passed**.
+- The service-worker shell cache is `zero-labs-shell-v43`, so an installed client is instructed to refresh the updated application shell on deployment.
+
+**Scope limitation:** this is source/CI validation of the policy renderer and anchor mapping. The updated Trust Center has not yet received a new post-edit manual screenshot/assistive-technology review. This does not verify legal sufficiency, email delivery, Google OAuth, MFA, retention operations or real authenticated Academy journeys. No Supabase schema or data was changed.

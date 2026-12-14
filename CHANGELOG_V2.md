@@ -1,0 +1,82 @@
+# ZERO LABS V2.0 Candidate Changelog
+
+**Date:** 14 December 2026  
+**Branch:** `redesign-v2`  
+**Production:** unchanged; this is not a production release.
+
+## Added
+- Institutional homepage content structure for the organization, three divisions, selected courses, verified Academy metrics, existing research notes, founder, trust and contact.
+- Primary navigation for Home, Academy, Research, Security, About, Trust Center and Contact.
+- Dedicated `security.html` defensive resources hub.
+- Branded `social-preview.svg` share-card asset.
+- Canonical URL, Open Graph and Twitter card metadata across the indexable page routes; 404 and offline routes are noindex.
+- Supabase password-reset request and recovery-password UI path.
+
+## Improved
+- Academy overview separates full catalogue size (880 lessons) from account-accessible learning progress.
+- Research notes use one source list and avoid describing educational notes as formal peer-reviewed publications.
+- About page now includes mission and vision without invented founder credentials.
+- Trust Center better explains actual account, learning, activity and manual-enrolment data flows; certificate status now matches the current database state.
+- Contact form has required/minimum-length validation and explains that it opens an email draft, not a direct submission.
+- Service-worker shell cache incremented and Security hub added to precache.
+- V2 institutional palette, reusable design tokens, responsive homepage components and reduced-motion treatment added.
+
+## Preserved
+- Existing course routes, protected lesson/quiz access, progress tracking and Supabase architecture.
+- Existing email sign-in/sign-up, Google OAuth UI and premium manual-verification workflow.
+- Existing Checkup, Labs, Toolbench, Services, Trust and Contact destinations.
+- Existing Android application source and database structures.
+
+## Not yet verified
+- Real account registration/confirmation, Google OAuth, password-reset email delivery, signed-in lesson/quiz/progress, admin workflows and certificate issuance.
+- Server-side contact submissions and spam controls.
+- Social-platform support for SVG Open Graph images; use a raster fallback where a crawler rejects SVG.
+- Full accessibility, performance and manual screenshot review across all 131 HTML routes.
+
+- Added `TESTING_REPORT.md` to distinguish tested branch-preview behavior from authentication/backend flows that still need a designated QA account.
+
+
+## Academy member dashboard continuation
+- Added a member-only Continue Learning panel based on accessible course progress.
+- Added the latest five assessment results, including score, submission date and pass/review status.
+- Kept the dashboard hidden for signed-out users and isolated assessment-history failures from progress rendering.
+- Reused existing Supabase tables/RLS; no schema or data migration was performed.
+
+
+## Research library expansion
+- Added text search, category filters, counts and empty states for the five existing educational field notes.
+- Added five individual detail routes with three-part explanations, practical checklists, official references and transparent author/review status.
+- Added new routes to quick search, sitemap and service-worker cache.
+- Advanced shared stylesheet version to v37 and service-worker shell to v41.
+
+- Expanded Research search to index the complete educational note content, checklists and source metadata after a QA search-gap was identified.
+
+
+## Academy and SEO verification continuation
+- Added four member-only Academy dashboard summary metrics using the signed-in member's accessible track progress and latest five assessment attempts.
+- Unit-tested the exact renderer with synthetic records (2 started, 1 completed, 70% average, 50% pass rate).
+- Audited all 136 HTML shells for metadata/security-policy/CSS-version consistency; sitemap has 133 unique URLs.
+- Added the referenced 1200×630 social-preview SVG and a CI guard that checks every local Open Graph/Twitter image target.
+- Added deployment and rollback guidance in `DEPLOYMENT_V2.md`.
+
+
+## Final candidate verification snapshot
+- Final source/asset guard commit: `862cb92ec6ae1649fbfdb2583641e49a9f66bd4e`.
+- Security and quality workflow run `49298502781`: all 22 job steps passed.
+- Final tested UI versions at that commit: `platform.css?v=38`, service-worker shell `zero-labs-shell-v42`.
+- All 136 HTML route shells were checked for page metadata and browser-policy consistency; sitemap contains 133 unique URLs.
+- Candidate remains in draft PR #1. Production `main` and the recovery branch remain unchanged.
+
+## Academy workspace update
+- Added a member-only account summary to the Academy dashboard with the profile display name, signed-in email address and account creation date when available. Values are sourced from the existing authenticated session and existing profiles row; no new tables, RPCs or credentials are introduced.
+
+## Academy dashboard update
+- Added a Completed Tracks list for tracks with all lessons completed in the signed-in member's already-accessible course set. No new enrolment concept, table or database write was added.
+
+
+## Trust Center policy index continuation
+- Expanded Trust Center into nine anchor-linked policy areas: authorization, privacy, terms/acceptable use, responsible disclosure, security contact, data handling/retention, account security, architecture overview and limitations.
+- Made configuration gaps explicit: account email delivery and reset completion, Google OAuth credentials, MFA status, record retention schedule, 24/7 response and server-side contact submission are not represented as active services.
+- Added a CI assertion for the Trust Center policy IDs and shared navigation/card anchors.
+- Advanced the service-worker shell cache to `zero-labs-shell-v43` so installed clients refresh the updated shared application script.
+- These changes remain on `redesign-v2`; they are not live until an approved release is deployed.
