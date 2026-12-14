@@ -115,3 +115,9 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 - A formal publication workflow still needs versioned authorship, editorial review, citation format, publication dates, stable identifiers and documented research methodology before the organization claims formal publications.
 
 - Research search was broadened after QA found the abbreviation `CSP` did not match the secure-headers note. Follow-up tests confirmed `CSP`, `passkeys`, `recovery time`, `retention` and `parameterized queries` each resolve to the intended field note.
+
+
+## Additional resolved candidate findings
+
+- **MEDIUM — Missing Academy at-a-glance performance summary:** added accessible member-only indicators for tracks started/completed and up to the latest five assessment attempts. Verified with synthetic renderer data; live RLS/member regression is still pending.
+- **MEDIUM — Social image metadata pointed to a missing asset:** created the referenced 1200×630 SVG and added a CI check for local social image targets. This was caught and corrected before production deployment.

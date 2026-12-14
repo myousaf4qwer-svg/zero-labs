@@ -563,3 +563,63 @@ jobs:
           print(f'Validated security policies and external-link isolation on {len(pages)} HTML pages.')
           print('Verified least-privilege database SQL, pinned Supabase SDK, escaped request IDs and homepage card styling.')
           PY
+
+      - name: Verify social metadata image assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          import posixpath
+
+          SITE_ORIGIN = 'https://myousaf4qwer-svg.github.io'
+          SITE_PREFIX = '/zero-labs/'
+          errors = []
+          references = []
+
+          class SocialImages(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  if tag != 'meta':
+                      return
+                  values = dict(attrs)
+                  key = values.get('property', '').lower() or values.get('name', '').lower()
+                  if key in ('og:image', 'twitter:image'):
+                      references.append(values.get('content', ''))
+
+          for page in sorted(Path('.').glob('*.html')):
+              parser = SocialImages()
+              parser.feed(page.read_text(encoding='utf-8'))
+              for reference in references[-2:]:
+                  if not reference:
+                      errors.append(f'{page}: empty social image URL')
+                      continue
+                  parts = urlsplit(reference)
+                  if parts.scheme and parts.netloc:
+                      if parts.scheme != 'https' or parts.netloc != 'myousaf4qwer-svg.github.io':
+                          continue
+                      if not parts.path.startswith(SITE_PREFIX):
+                          errors.append(f'{page}: social image is outside the GitHub Pages project path: {reference}')
+                          continue
+                      target = unquote(parts.path[len(SITE_PREFIX):])
+                  else:
+                      target = unquote(parts.path)
+                  target = posixpath.normpath(target)
+                  if not target or target == '.':
+                      errors.append(f'{page}: empty social image path')
+                  elif not Path(target).is_file():
+                      errors.append(f'{page}: social image file does not exist: {reference} -> {target}')
+
+          image = Path('social-preview.svg')
+          if not image.is_file():
+              errors.append('The shared social-preview.svg asset is missing.')
+          else:
+              svg = image.read_text(encoding='utf-8')
+              if 'viewBox="0 0 1200 630"' not in svg:
+                  errors.append('social-preview.svg must use a 1200x630 viewBox.')
+              if '<svg' not in svg or '</svg>' not in svg:
+                  errors.append('social-preview.svg is not a complete SVG document.')
+
+          if errors:
+              raise SystemExit('\\n'.join(errors))
+          print(f'Validated {len(references)} social image metadata references and the 1200x630 SVG asset.')
+          PY

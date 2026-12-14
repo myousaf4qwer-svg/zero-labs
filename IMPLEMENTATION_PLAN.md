@@ -98,14 +98,14 @@ Use an explicitly approved disposable test account, never a real user's account 
 | 2. Backup and development branch | **Complete** | Recovery branch `backup/production-v1-2026-12-14` and isolated `redesign-v2`; `main` remains unchanged. |
 | 3. Brand/design system | **Initial implementation complete** | V2 color/spacing/radius tokens and institutional component styles; no framework/library replacement. |
 | 4. Navigation and homepage | **Implemented** | Seven primary destinations and institutional homepage. |
-| 5. Academy | **Partial; member dashboard added** | Catalogue count/access distinction, search/filter and existing access logic retained. New member-only Continue Learning and latest-five assessment history panel added. Full dashboard expansion and authenticated QA remain. |
+| 5. Academy | **Partial; member dashboard added** | Catalogue count/access distinction, search/filter and existing access logic retained. New member-only Continue Learning and latest-five assessment history panel added. Added member-only progress and recent-assessment summary metrics; synthetic renderer test passed. Real authenticated QA and broader dashboard interaction testing remain. |
 | 6. Research | **Initial article library implemented** | Five educational field notes now have dedicated detail routes, full-content/category search, checklists and official references. Formal publication workflow and peer-reviewed research remain future work. |
 | 7. Security | **Initial implementation complete** | Dedicated hub linking existing defensive resources; no external target scanner added. |
 | 8. About and Founder | **Initial implementation complete** | Mission/vision and factual founder presentation; credentials intentionally not invented. |
 | 9. Trust Center and Contact | **Partial** | Data-flow disclosure, certificate accuracy, contact validation. Retention schedule, provider-backed submission/spam controls remain. |
 | 10. Responsive/accessibility | **Representative responsive pass complete** | Home/Security/Research/Academy checked at 320/375/425/768/1024/1440; keyboard menu/search exercised. Full assistive-tech and every-route review remains. |
 | 11. Security/backend verification | **Read-only audit complete; functional auth tests pending** | RLS/grants/functions checked without database writes; password reset implemented in code, provider email and OAuth setup unverified. |
-| 12. SEO/performance | **Metadata implemented; performance partial** | Canonical, Open Graph title/description/type/image and Twitter large-card metadata across HTML route shells; SVG social preview included. Crawler compatibility, raster fallback and measured performance remain. |
+| 12. SEO/performance | **Metadata source audit complete; performance partial** | 136 HTML shells checked; indexable route metadata is complete, 133 sitemap URLs are unique, Organization structured data is present, and the local SVG social asset is now CI-validated. Crawler compatibility, raster fallback and measured performance remain. |
 | 13. Regression testing | **Partial** | Static source checks and isolated branch browser tests; protected member flows still require approved QA accounts. |
 | 14. Deployment preparation | **Release candidate only** | Changes remain on `redesign-v2`; no merge or production deployment. Final draft-PR CI must pass. |
 

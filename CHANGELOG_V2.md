@@ -50,3 +50,11 @@
 - Advanced shared stylesheet version to v37 and service-worker shell to v41.
 
 - Expanded Research search to index the complete educational note content, checklists and source metadata after a QA search-gap was identified.
+
+
+## Academy and SEO verification continuation
+- Added four member-only Academy dashboard summary metrics using the signed-in member's accessible track progress and latest five assessment attempts.
+- Unit-tested the exact renderer with synthetic records (2 started, 1 completed, 70% average, 50% pass rate).
+- Audited all 136 HTML shells for metadata/security-policy/CSS-version consistency; sitemap has 133 unique URLs.
+- Added the referenced 1200×630 social-preview SVG and a CI guard that checks every local Open Graph/Twitter image target.
+- Added deployment and rollback guidance in `DEPLOYMENT_V2.md`.

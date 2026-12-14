@@ -108,3 +108,33 @@ The search index was expanded to include the text of each note's sections, check
 | `parameterized queries` | Secure development field note — 1 result |
 
 The article-by-article browser test also rendered all five routes. Each showed three explanatory sections, four practical checklist items, a source list, the publisher/review disclosure, and a working back-to-library link. Every external source link tested included `noopener noreferrer`. No console/page errors were observed. The responsive check passed for the Research library and detail pages at 320, 375, 425, 768, 1024 and 1440 CSS pixels.
+
+
+## 10. Full route SEO and sharing-asset audit
+
+A source-level pass checked all **136 HTML route shells** in seven batches. It found no missing page descriptions, canonical URLs on indexable routes, Open Graph titles/descriptions/images, Twitter card metadata, Content-Security-Policy meta, Referrer-Policy meta, or versioned shared CSS references. The 404 and offline shells carry `noindex,nofollow`.
+
+The sitemap contains **133 unique URLs**, with no duplicates. The sitemap validator in the security workflow checks that local targets exist and that non-index pages are excluded.
+
+**QA correction:** the first metadata sweep referenced `social-preview.svg` without the file existing in the candidate tree. This was caught by checking the target asset itself, the SVG has now been added, and the security workflow has a dedicated assertion that every local `og:image` / `twitter:image` reference resolves to a real file. This is recorded as a resolved candidate defect, not a production issue.
+
+The homepage contains Organization structured data for ZERO LABS using only the verified organization name, URL, founder name, logo and general contact email. No founding date, qualifications, awards or unsupported social profiles are asserted.
+
+## 11. Academy dashboard summary unit test
+
+The exact V2 dashboard renderer was extracted from the candidate source and run with synthetic records, without loading the production Supabase SDK or connecting to the production database.
+
+| Indicator | Synthetic fixture | Rendered result |
+|---|---:|---:|
+| Tracks started | 2 accessible tracks with progress | 2 |
+| Tracks completed | 1 accessible track at all lessons complete | 1 |
+| Recent assessment average | 8/10 and 6/10 | 70% |
+| Recent pass rate | 1 pass of 2 recent attempts | 50% |
+| Continue Learning rows | 1 in-progress course | 1 |
+| Assessment history rows | 2 synthetic attempts | 2 |
+
+The member-only section rendered visibly with no JavaScript/page errors. A separate signed-out preview confirmed the panel remains hidden. This is renderer/data-shape testing only; real authenticated RLS and Supabase regression remains open.
+
+## 12. Candidate CI
+
+The security and quality workflow completed successfully for candidate commit `891867d834517e63ecb27aa3ba5397bb4b6c2ec0` (run `49295508977`). All workflow steps in the checks job passed. CI will run again after this documentation and asset-guard commit.

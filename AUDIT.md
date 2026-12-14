@@ -193,3 +193,13 @@ The five detail routes are linked from the Research library and the global quick
 
 ### Research article-level implementation note
 The five educational notes now have dedicated HTML entry files and client-rendered detail content. Search indexes note body/checklist/reference terms, not just titles. They remain educational notes with publisher ZERO LABS, review date 14 December 2026 and no individual author assigned. This is not a claim of peer-reviewed research, formal publication or independent audit.
+
+
+## Additional V2 continuation — dashboard, route audit and SEO asset correction
+
+- The member-only Academy workspace now has a four-metric summary: accessible tracks started, accessible tracks completed, recent assessment average and recent pass rate. It reads existing progress and latest-five quiz-attempt records under the signed-in member ID; no schema changes were required.
+- A synthetic renderer test produced 2 tracks started, 1 completed, a 70% recent average and 50% recent pass rate; real-account/RLS validation remains pending.
+- All 136 HTML route shells were checked in batches for required SEO and browser-policy metadata. No missing descriptions, canonical URLs on indexable routes, Open Graph/Twitter metadata, CSP/referrer declarations or versioned shared CSS were found.
+- The sitemap has 133 unique URLs and zero duplicate entries.
+- A missing social-preview image asset was caught despite metadata references being present. The 1200×630 SVG is now added and a CI test verifies local social-image targets. This was a candidate-branch correction; production was not affected.
+- Homepage Organization structured data is present and limited to verified facts.
