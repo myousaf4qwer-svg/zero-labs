@@ -424,3 +424,14 @@ No real registration, confirmation email, password reset email, sign-in, Google 
 The original ZERO LABS logo colors were restored from the pre-V2.0 source history: vivid blue `#2649D8`, off-white `#F4F2EC` and lime `#D7F16A`. The correction covers the SVG favicon/PWA icon, shared navigation/account/course marks, course watermark border/shadows and the branded watermark in generated course material. The V2.0 institutional palette, layout and application-shell theme colors remain unchanged.
 
 The canonical stylesheet is now `platform.css?v=40`; the service-worker shell cache is `zero-labs-shell-v48`. A new CI step verifies the restored logo colors and related asset-version references. Automated checks run before the change is promoted. This section records source changes; it does not claim a fresh visual review at every viewport or an authenticated user-journey test.
+
+
+## 27. Institutional design system and light/dark appearance — 14 December 2026
+
+Source changes add consistent design tokens for typography, spacing, radius, borders, shadows and surfaces. Shared header controls, buttons, cards and form fields have consistent treatments. The existing V2.0 palette and original blue logo are retained.
+
+The header now includes a keyboard-accessible light/dark switch. With no saved preference, the site follows the operating-system color preference; a manual selection is stored locally and persists across routes. The browser theme-color meta tag follows the active appearance. The dark palette uses navy surfaces and readable text with a restrained lime accent.
+
+Continuous decorative loops in the homepage orbital artwork and selected Academy/ambient details are disabled; component focus states and brief interaction feedback remain. The site's existing `prefers-reduced-motion` safeguards are retained.
+
+The shared stylesheet/cache are `platform.css?v=41` and `zero-labs-shell-v49`. GitHub Actions now validates 14 source-level design/theme/version assertions. This is not a full manual color-contrast audit, screen-reader review or authenticated member-flow test; those remain separate QA tasks.
