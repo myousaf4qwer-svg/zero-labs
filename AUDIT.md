@@ -327,3 +327,8 @@ The current V2.0 working branch now includes a controlled institutional palette 
 - PR branch CI run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) completed successfully: 25/25 workflow steps passed, including the repaired cache-version regression assertion.
 
 The PR remains unmerged and is not deployed. Production `main` remains at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`. No Supabase schema, data, policy, grant, user, payment or Auth setting was modified. A fresh visual screenshot sweep and real authenticated QA have not been run after this styling commit.
+
+
+## Academy catalogue refinement — subject taxonomy
+
+The current candidate includes a Subject Area control in the Academy course finder. Its nine categories are a deterministic display facet derived from stable course IDs, covering all 116 tracks. Course card category badges and the category dropdown are linked to the same helper; search, competency level and subject category combine, and Clear Filters resets all controls. No course data, access decisions or Supabase records are changed. PR CI run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed 26/26 steps, including full 116-ID category coverage. Browser-level viewport and interaction QA remains pending.

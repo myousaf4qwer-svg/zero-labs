@@ -71,3 +71,17 @@ No Supabase data/schema/auth-provider changes were part of this release. Email a
 Before release, complete the fresh viewport screenshots and assistive-technology review, plus authorized authenticated tests for registration/confirmation, password recovery, session persistence, protected Academy access, progress, assessments, certificates and admin/premium boundaries. Confirm Google OAuth and email delivery with owner-controlled configuration. The current Contact form is still a validated `mailto:` draft; premium payment approval remains manual. No database migration is part of this candidate.
 
 **Rollback:** because no production commit or database migration was made by this candidate, there is nothing to roll back in the live system. Close or revise the pull request if review finds a regression; never reset Supabase data to roll back frontend work.
+
+
+## Academy subject filter — 14 December 2026
+
+The Academy catalogue now adds a third discovery control, **Subject Area**, alongside the existing free-text search and competency-level filter. Nine display categories are derived deterministically from existing course IDs: Foundations & Systems; Identity & Access; Detection & Response; Network & Connectivity; Cloud & Platform; Application & Software; Governance, Risk & Privacy; Hardware & Emerging Technology; and Architecture & Assurance.
+
+Every one of the 116 existing course IDs maps to exactly one category. The category appears on each course card and is available as a combined filter with search and level; Clear Filters resets all three controls. This is a frontend classification only: no Academy database record, course slug, price, entitlement, content, lesson or assessment changed.
+
+GitHub Actions run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed **26/26 steps**, including the category taxonomy check (9 unique categories, 116 unique course IDs, no unmapped courses, card metadata and reset wiring). It remains a source/CI validation; a fresh browser interaction test at all target viewport sizes has not been run.
+
+
+## Academy subject-category update — candidate only
+
+PR #4 adds the Academy Subject Area filter and card category labels. Nine derived categories cover all 116 course IDs; CI run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed 26/26 steps. This is a static validation; repeat the actual filtering and responsive checks in a browser before merge. The change does not touch Supabase or production and is not deployed.

@@ -125,3 +125,21 @@
 - Reconciled audit, feature inventory, redesign plan, testing and security review documentation with current production and live Supabase evidence.
 - CI passed 25/25 steps in run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384).
 - This work remains on an unmerged review branch; production deployment and authenticated QA are pending.
+
+
+## Academy subject filter — 14 December 2026
+
+The Academy catalogue now adds a third discovery control, **Subject Area**, alongside the existing free-text search and competency-level filter. Nine display categories are derived deterministically from existing course IDs: Foundations & Systems; Identity & Access; Detection & Response; Network & Connectivity; Cloud & Platform; Application & Software; Governance, Risk & Privacy; Hardware & Emerging Technology; and Architecture & Assurance.
+
+Every one of the 116 existing course IDs maps to exactly one category. The category appears on each course card and is available as a combined filter with search and level; Clear Filters resets all three controls. This is a frontend classification only: no Academy database record, course slug, price, entitlement, content, lesson or assessment changed.
+
+GitHub Actions run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed **26/26 steps**, including the category taxonomy check (9 unique categories, 116 unique course IDs, no unmapped courses, card metadata and reset wiring). It remains a source/CI validation; a fresh browser interaction test at all target viewport sizes has not been run.
+
+
+## 14 December 2026 — Academy catalogue subject filters (PR #4)
+
+- Added nine subject-area facets derived from the existing 116 course IDs.
+- Added category labels on course cards and combined subject, level and text filtering.
+- Clear Filters now resets all three discovery controls.
+- CI verified all 116 courses map to exactly one category; run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed 26/26 checks.
+- No Supabase/database records or existing course access rules changed; not deployed to production.

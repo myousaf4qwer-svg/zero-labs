@@ -312,3 +312,19 @@ The branch refreshed the shared institutional color system, favicon and PWA them
 | Production deploy | Not performed; PR remains open and `main` is unchanged |
 
 The contrast values cover representative foreground/background pairs only. No fresh screenshot comparison at the target viewport widths, manual assistive-technology test, or real authenticated end-to-end QA was run after this styling change. Those remain release gates.
+
+
+## 23. Academy subject taxonomy and filtering — 14 December 2026
+
+| Check | Result |
+|---|---|
+| Subject categories | 9 unique labels and ID patterns |
+| Course coverage | 116 unique course IDs; 116 classified; zero unmapped |
+| Course cards | Subject category is exposed as a data attribute and displayed as a label |
+| Combined filters | Text, competency level and subject area all participate in visibility filtering |
+| Clear Filters | Resets search, level and category together |
+| CI | Run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) — 26/26 steps passed |
+| Backend | No schema, course data, entitlement or Supabase records changed |
+| Production | No deployment; PR #4 remains open |
+
+This is source-level test coverage, not a live browser interaction or screenshot review. Mobile layout and accessible select behavior should still be exercised in a real browser before merge.

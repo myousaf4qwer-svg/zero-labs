@@ -209,3 +209,13 @@ This appendix is the current source-of-truth snapshot; older candidate/baseline 
 - **SEO:** the homepage canonical and Open Graph URL now resolve to the project root. Existing page-level metadata, social preview, robots, sitemap and structured data remain.
 - **Regression:** PR run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) passed all 25 workflow steps. This is repository CI, not a new live authenticated or all-viewports browser run.
 - **Release status:** implementation is on the unmerged review branch. The production branch and Supabase backend remain unchanged.
+
+
+## Academy subject-category filter — added in V2.0 branch
+
+- **Course discovery:** three combined controls now exist: text search, competency level and subject area.
+- **Nine subject areas:** Foundations & Systems; Identity & Access; Detection & Response; Network & Connectivity; Cloud & Platform; Application & Software; Governance, Risk & Privacy; Hardware & Emerging Technology; Architecture & Assurance.
+- **Course cards:** each card exposes and displays its derived subject category. One helper derives the category from existing stable course IDs; no metadata has been guessed or inserted into the database.
+- **Interaction:** changing any filter recomputes the visible card set and section visibility; Clear Filters resets search, level and category.
+- **Coverage:** CI confirms 116 unique course IDs, nine unique categories and zero unclassified tracks in run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) (26/26 steps passed).
+- **Release boundary:** no live browser screenshot/interaction sweep after this change is claimed. Production remains untouched.

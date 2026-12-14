@@ -175,3 +175,10 @@ Keep `main` unchanged until PR review. Do not reset or destructively alter Supab
 - Continue research publication work only with genuine authors, publication dates and citations; the current five entries are educational field notes.
 - No dark theme toggle has been added: the existing design uses carefully composed light and dark sections, and a partial toggle would create inconsistent pages. Reconsider only with a complete, tested token-based dark palette.
 - Review and approve PR #4 before merge. No production deployment has been made by this branch.
+
+
+## Academy phase update — subject filter
+
+The candidate now has a ninth-derived subject taxonomy? No — nine **display categories** applied to all 116 existing tracks. The catalogue search, existing competency-level selection and new subject-area select work together; each course card displays its category and Clear Filters resets all criteria. Classification is derived from stable IDs in frontend code and does not create new database fields. Static CI validation passed with 116/116 courses mapped and 26/26 workflow steps green in run [49321474216](https://github.com/myousaf4qwer/zero-labs/actions/runs/49321474216).
+
+**Still required:** real-browser filtering checks and fresh responsive review (320, 375, 768, 1024 and 1440px), plus the previously documented authenticated and assistive-technology QA. This category change is not deployed to production.
