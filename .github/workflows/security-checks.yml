@@ -731,7 +731,7 @@ jobs:
               raise SystemExit(f'Expected 9 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
 
           course_start = source.find('const courses = [')
-          course_end = source.find('\\n];', course_start)
+          course_end = source.find('];', course_start)
           course_block = source[course_start:course_end]
           course_ids = re.findall("id:'([a-z0-9-]+)'", course_block)
           if len(course_ids) != 116 or len(set(course_ids)) != 116:
