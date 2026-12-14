@@ -72,3 +72,11 @@
 
 ## Academy dashboard update
 - Added a Completed Tracks list for tracks with all lessons completed in the signed-in member's already-accessible course set. No new enrolment concept, table or database write was added.
+
+
+## Trust Center policy index continuation
+- Expanded Trust Center into nine anchor-linked policy areas: authorization, privacy, terms/acceptable use, responsible disclosure, security contact, data handling/retention, account security, architecture overview and limitations.
+- Made configuration gaps explicit: account email delivery and reset completion, Google OAuth credentials, MFA status, record retention schedule, 24/7 response and server-side contact submission are not represented as active services.
+- Added a CI assertion for the Trust Center policy IDs and shared navigation/card anchors.
+- Advanced the service-worker shell cache to `zero-labs-shell-v43` so installed clients refresh the updated shared application script.
+- These changes remain on `redesign-v2`; they are not live until an approved release is deployed.
