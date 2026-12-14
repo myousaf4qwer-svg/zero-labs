@@ -32,3 +32,5 @@
 - Server-side contact submissions and spam controls.
 - Social-platform support for SVG Open Graph images; use a raster fallback where a crawler rejects SVG.
 - Full accessibility, performance and manual screenshot review across all 131 HTML routes.
+
+- Added `TESTING_REPORT.md` to distinguish tested branch-preview behavior from authentication/backend flows that still need a designated QA account.

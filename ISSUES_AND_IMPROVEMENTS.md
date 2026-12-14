@@ -87,3 +87,8 @@ No critical exploitable vulnerability was confirmed in this pass. That is not a 
 7. **MEDIUM — Full route/accessibility/performance sweep:** browser-tested representative pages and breakpoints do not constitute a manual screenshot and assistive-technology review of every route.
 
 No destructive database operations were performed and production remains the baseline branch.
+
+
+## QA report reference
+
+The V2 responsive/browser/source test matrix and explicit unverified flows are recorded in `TESTING_REPORT.md`. The branch is not release-approved until the stated authenticated regression and final CI gates pass.

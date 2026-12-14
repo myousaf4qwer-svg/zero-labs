@@ -1,0 +1,60 @@
+# ZERO LABS V2.0 — Testing Report
+
+**Candidate branch:** `redesign-v2`  
+**Test date:** 14 December 2026  
+**Target:** Isolated branch preview. No production deployment.
+
+## 1. Responsive layout
+
+| Page template | 320px | 375px | 425px | 768px | 1024px | 1440px |
+|---|---|---|---|---|---|---|
+| Home | Pass | Pass | Pass | Pass | Pass | Pass |
+| Academy | Pass | Pass | Pass | Pass | Pass | Pass |
+| Research | Pass | Pass | Pass | Pass | Pass | Pass |
+| Security | Pass | Pass | Pass | Pass | Pass | Pass |
+
+**Result:** No document-level horizontal overflow was observed at the six tested widths on these four rendered templates. The report does not claim a manual screenshot review of every page or every nested course/lesson state.
+
+## 2. Browser interaction checks
+
+| Check | Result | Notes |
+|---|---|---|
+| Primary navigation | Pass | Seven primary destinations rendered with the page-active state. |
+| Mobile menu | Pass | Open/close exercised at a 375px viewport. |
+| Quick search | Pass | Search result interaction exercised; Escape closes the overlay. |
+| Academy search | Pass | Search for Kubernetes exercised. |
+| Academy level filter | Pass | Beginner filter exercised. |
+| Academy Clear Filters | Pass | Catalogue returned to 116 visible courses. |
+| Security hub | Pass | Four links rendered to Checkup, Labs, Tools and Research. |
+| Research notes | Pass | Five existing note cards rendered; a single principles section remains. |
+| Academy metrics | Pass | 880 catalogue lessons and 116 course cards displayed. |
+| Contact native validation | Partial | Enquiry type is required; message requires at least 20 characters. Email-client launch was not triggered. |
+
+## 3. Source checks
+
+- JavaScript syntax check passed on the candidate application source during implementation.
+- Service-worker source syntax check passed during implementation.
+- CSS brace-balance check passed after the design-system additions.
+- The existing production security workflow previously passed on the production baseline; a new final candidate workflow result must be reviewed before merge.
+- SEO source metadata has been added to the 131 HTML route shells: canonical URL, Open Graph title/description/type/url/image, Twitter large-card metadata; `404.html` and `offline.html` are noindex. `courses.html` points its canonical URL to `academy.html`.
+- `social-preview.svg` is included at 1200×630. Social-crawler compatibility for SVG must be verified on target services; use a PNG/JPEG fallback if a crawler rejects SVG.
+
+## 4. Backend and security verification
+
+- Supabase checks were read-only. No table, schema, record, role, grant, policy or auth-provider setting was changed for V2.
+- Existing RLS and grants were reviewed: private answer keys remain in the non-exposed schema, Academy access remains gated, and member-owned progress/notes/bookmarks remain account-scoped.
+- The existing leaked-password protection warning remains unresolved and is not presented as enabled.
+- No privileged database key was added to frontend assets.
+- Authentication state transitions, registration confirmation delivery, real password-reset email delivery, Google OAuth, protected lesson retrieval, quiz submission, progress persistence, logout, purchase approval and certificate issuance were **not** end-to-end verified with a dedicated QA account.
+
+## 5. Known functional boundaries
+
+- Contact form creates a `mailto:` draft; it does not submit to a ZERO LABS server. No server-side spam protection is claimed.
+- Google OAuth still requires owner-created Google OAuth credentials and Supabase provider configuration.
+- Password reset API/UI code is present, but a real inbox flow and recovery redirect must be tested before release.
+- Five Research items are short educational field notes, not peer-reviewed papers or formal audit reports.
+- Academy discovery and existing study access remain; a complete redesigned student dashboard and assessment-history experience remain future work.
+
+## 6. Release decision
+
+**Not release-approved.** The candidate is prepared on `redesign-v2` and must remain unmerged until final branch CI passes, authenticated user journeys are tested with approved QA accounts, and the SVG/raster social-preview compatibility decision is recorded. Production `main` and the recovery branch are intended to remain untouched.

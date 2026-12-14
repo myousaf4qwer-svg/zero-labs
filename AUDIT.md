@@ -151,7 +151,7 @@ The existing project has substantive functionality worth preserving. V2 should p
 - Contact form uses native required/minimum-length validation. It still opens an email draft; it does not send a server-side submission.
 - Account modal now includes a password-reset request and recovery-password update path. The code path is present, but outbound reset email delivery and redirect allow-list configuration have not been end-to-end verified.
 - Shared design tokens, new institutional component styling and reduced-motion rules were added. Service-worker shell cache was incremented and the Security hub is precached.
-- Route-level canonical, Open Graph image/url and Twitter-card metadata were added to the primary routes and course wrappers. A 1200×630 branded SVG social preview is included. Some third-party social crawlers may not accept SVG images; a raster social-card fallback remains a compatibility improvement.
+- Route-level canonical URLs, Open Graph title/description/type/url/image and Twitter large-card metadata were added across the 131 HTML route shells. The 404 and offline routes are noindex, and the legacy courses alias canonicalizes to Academy. A 1200×630 branded SVG social preview is included. Some third-party social crawlers may not accept SVG images; a raster social-card fallback remains a compatibility improvement.
 
 ### Verified source and backend facts
 - The audited Academy catalogue contains 116 courses, 880 lessons, 1,106 assessment questions and matching private answer keys (18 standard courses; 98 premium masterclasses).

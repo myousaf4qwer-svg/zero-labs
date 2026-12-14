@@ -105,7 +105,7 @@ Use an explicitly approved disposable test account, never a real user's account 
 | 9. Trust Center and Contact | **Partial** | Data-flow disclosure, certificate accuracy, contact validation. Retention schedule, provider-backed submission/spam controls remain. |
 | 10. Responsive/accessibility | **Representative responsive pass complete** | Home/Security/Research/Academy checked at 320/375/425/768/1024/1440; keyboard menu/search exercised. Full assistive-tech and every-route review remains. |
 | 11. Security/backend verification | **Read-only audit complete; functional auth tests pending** | RLS/grants/functions checked without database writes; password reset implemented in code, provider email and OAuth setup unverified. |
-| 12. SEO/performance | **Partial** | Route-level canonical/Open Graph/Twitter metadata and SVG social preview; raster social card/crawler verification and deeper performance measurements pending. |
+| 12. SEO/performance | **Metadata implemented; performance partial** | Canonical, Open Graph title/description/type/image and Twitter large-card metadata across HTML route shells; SVG social preview included. Crawler compatibility, raster fallback and measured performance remain. |
 | 13. Regression testing | **Partial** | Static source checks and isolated branch browser tests; protected member flows still require approved QA accounts. |
 | 14. Deployment preparation | **Release candidate only** | Changes remain on `redesign-v2`; no merge or production deployment. Final draft-PR CI must pass. |
 
