@@ -271,3 +271,25 @@ This is an automated repository check. It does not replace real account/email fl
 - Uncached live fetch status: Home 200; Academy 200; Research 200; Security 200; Trust Center 200; Contact 200; service-worker.js 200.
 - The live service worker contains cache `zero-labs-shell-v45` and stylesheet reference `platform.css?v=39`.
 - The new automated modal keyboard-focus test passed. This does not replace manual screen-reader testing or real QA-account testing for auth, email, lesson writes, quiz, admin and premium workflows.
+
+
+## 21. Current production and PR regression status — 14 December 2026
+
+### Source and database snapshot
+
+- Production `main` baseline inspected at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`; its latest production security/quality run #335 (`49313470717`) completed successfully.
+- Live read-only Supabase counts: 116 courses, 98 premium courses, 880 lessons, 1,106 assessment questions and zero questions missing private answer keys.
+- RLS/grants and privileged function configuration were inspected read-only. No database mutation or account activity was performed.
+
+### Existing development PR
+
+PR #4 (`v2.0/phase-02-security-hardening`) contains the stylesheet cache-key correction and `SECURITY_HARDENING_REVIEW.md`; it does not change production `main`. Its new CI run #336 (`49317781543`) passed steps 1–21 and failed step 22 because the just-added Python regular expressions were double-escaped and one expression raised `re.PatternError`. This is a test-script defect, not evidence of an application stylesheet-version mismatch. The test must be corrected and the complete workflow rerun before marking the branch green.
+
+### Not run in this pass
+
+- Real email signup/confirmation, password-reset email, Google OAuth, sign-in/session persistence and logout with a QA account.
+- Authenticated lesson loading, real progress writes, quiz grading/history, certificate issue/verification or founder-admin boundaries with controlled test identities.
+- Payment processing (the platform still uses manual verification), server-side contact submission (current form opens an email draft), or production HTTP response-header inspection.
+- New screenshot review at all requested viewport widths and manual screen-reader/assistive-technology testing.
+
+A successful repository workflow does not substitute for these real-world integration and accessibility tests. The production branch and Supabase data remain unchanged.
