@@ -259,3 +259,8 @@ No Supabase schema, data, RLS policies, grants or Auth provider configuration we
 - Added a dedicated CI assertion for the keyboard-focus selector and Escape/Tab behavior.
 - Bumped the service-worker cache to `zero-labs-shell-v45` and its canonical stylesheet to `platform.css?v=39`; homepage and Academy links now use v39.
 - These follow-up fixes are committed to `redesign-v2` and await its new CI result. They are not claimed as deployed.
+
+
+## Follow-up branch CI result — 14 December 2026
+
+The incremental accessibility/cache follow-up on `redesign-v2` passed GitHub Actions run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) on commit `d40a558107484c37e48935d9c9421b34808e34f3`: **24/24 steps passed**, including the new account dialog keyboard focus assertion. Production `main` remains unchanged by this follow-up.
