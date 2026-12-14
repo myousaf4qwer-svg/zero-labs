@@ -85,3 +85,44 @@ GitHub Actions run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/a
 ## Academy subject-category update — candidate only
 
 PR #4 adds the Academy Subject Area filter and card category labels. Nine derived categories cover all 116 course IDs; CI run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed 26/26 steps. This is a static validation; repeat the actual filtering and responsive checks in a browser before merge. The change does not touch Supabase or production and is not deployed.
+
+
+## Production release verification — 14 December 2026
+
+**Status: deployed to GitHub Pages.** V2.0 was merged through PR #4 and deployed from production `main`.
+
+- **PR:** https://github.com/myousaf4qwer-svg/zero-labs/pull/4 — merged.
+- **Production commit:** `6c8a6bee49942196ca0b52de5ece7d6604e367d6`.
+- **Production security/quality workflow:** run [49322292895](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322292895) — success; all 26 workflow checks passed.
+- **GitHub Pages build/deployment:** run [49322289795](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322289795) — build, deploy and report-build-status jobs completed successfully.
+- **Published URL configured for the project:** https://myousaf4qwer-svg.github.io/zero-labs/
+- **Academy counts rechecked read-only after release:** 116 courses, 98 premium courses, 880 lessons, 1,106 questions, zero questions missing private answer keys.
+- **Release content:** institutional brand palette and shared styling; cache version v47; canonical homepage URL; founder/project wording; footer policy links; nine Academy subject categories with all 116 course IDs classified; updated audit/inventory/plan/testing/security/changelog/deployment docs.
+
+### Post-release verification limits
+
+The GitHub Actions source/security and Pages deployment workflows are verified successful. A direct page-fetch attempt from this working session could not resolve/reach the GitHub Pages host, so this session did not independently verify rendered HTTP responses or browser screenshots after deployment. No fresh all-viewport screenshot review, manual screen-reader test, or real authenticated user end-to-end test was performed as part of release. These remain follow-up checks, not claimed successes.
+
+### Backend and service boundaries remain unchanged
+
+- No Supabase tables, rows, policies, grants, Auth configuration, payment records or credentials were modified as part of V2.0 deployment.
+- RLS and private answer-key boundaries remain as audited.
+- Supabase leaked-password protection is still disabled under the current Free-plan limitation.
+- Google OAuth still requires owner-controlled Google credentials and Supabase provider/callback configuration.
+- Email confirmation and password recovery delivery still require owner-controlled email provider and redirect configuration.
+- The Contact form still prepares a mail draft rather than sending a server-side ticket.
+- Premium enrolment/payment verification remains manual; no automated card checkout is connected.
+- No accreditation, regulatory certification, independent audit or 24/7 monitoring capability is claimed.
+
+
+## Final production deployment — 14 December 2026
+
+- **Status:** Deployed successfully.
+- **Production URL:** https://myousaf4qwer-svg.github.io/zero-labs/
+- **Merge commit:** `6c8a6bee49942196ca0b52de5ece7d6604e367d6`.
+- **Pages workflow:** [49322289795](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322289795) — build and deploy jobs passed.
+- **Production quality workflow:** [49322292895](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322292895) — 26/26 checks passed.
+
+No database migration or manual GitHub Pages publish action was required. The release is delivered from `main`. For an installed PWA or stale browser tab, close the old tab and reload the site to let the v47 service worker refresh the application shell. Clear the site's cached files only if a normal reload continues to show an older version.
+
+**Known release boundary:** the deployment pipeline succeeded, but a direct browser fetch from this working session could not reach the GitHub Pages host due to DNS/network restrictions. Confirm the rendered site from a normal browser; then perform the documented post-release QA for mobile layout, screen reader, Auth/email/OAuth, Academy and admin journeys. Do not change Supabase policies or grant credentials as a workaround.

@@ -332,3 +332,36 @@ The PR remains unmerged and is not deployed. Production `main` remains at `9eb84
 ## Academy catalogue refinement — subject taxonomy
 
 The current candidate includes a Subject Area control in the Academy course finder. Its nine categories are a deterministic display facet derived from stable course IDs, covering all 116 tracks. Course card category badges and the category dropdown are linked to the same helper; search, competency level and subject category combine, and Clear Filters resets all controls. No course data, access decisions or Supabase records are changed. PR CI run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed 26/26 steps, including full 116-ID category coverage. Browser-level viewport and interaction QA remains pending.
+
+
+## Production release verification — 14 December 2026
+
+**Status: deployed to GitHub Pages.** V2.0 was merged through PR #4 and deployed from production `main`.
+
+- **PR:** https://github.com/myousaf4qwer-svg/zero-labs/pull/4 — merged.
+- **Production commit:** `6c8a6bee49942196ca0b52de5ece7d6604e367d6`.
+- **Production security/quality workflow:** run [49322292895](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322292895) — success; all 26 workflow checks passed.
+- **GitHub Pages build/deployment:** run [49322289795](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322289795) — build, deploy and report-build-status jobs completed successfully.
+- **Published URL configured for the project:** https://myousaf4qwer-svg.github.io/zero-labs/
+- **Academy counts rechecked read-only after release:** 116 courses, 98 premium courses, 880 lessons, 1,106 questions, zero questions missing private answer keys.
+- **Release content:** institutional brand palette and shared styling; cache version v47; canonical homepage URL; founder/project wording; footer policy links; nine Academy subject categories with all 116 course IDs classified; updated audit/inventory/plan/testing/security/changelog/deployment docs.
+
+### Post-release verification limits
+
+The GitHub Actions source/security and Pages deployment workflows are verified successful. A direct page-fetch attempt from this working session could not resolve/reach the GitHub Pages host, so this session did not independently verify rendered HTTP responses or browser screenshots after deployment. No fresh all-viewport screenshot review, manual screen-reader test, or real authenticated user end-to-end test was performed as part of release. These remain follow-up checks, not claimed successes.
+
+### Backend and service boundaries remain unchanged
+
+- No Supabase tables, rows, policies, grants, Auth configuration, payment records or credentials were modified as part of V2.0 deployment.
+- RLS and private answer-key boundaries remain as audited.
+- Supabase leaked-password protection is still disabled under the current Free-plan limitation.
+- Google OAuth still requires owner-controlled Google credentials and Supabase provider/callback configuration.
+- Email confirmation and password recovery delivery still require owner-controlled email provider and redirect configuration.
+- The Contact form still prepares a mail draft rather than sending a server-side ticket.
+- Premium enrolment/payment verification remains manual; no automated card checkout is connected.
+- No accreditation, regulatory certification, independent audit or 24/7 monitoring capability is claimed.
+
+
+## Production release — final status
+
+The V2.0 review has now been merged and deployed. The previous candidate-only status notes are historical; the release commit, successful production CI/Pages workflow and remaining verification limits are recorded in the Production release verification section below.

@@ -92,3 +92,36 @@ The Performance Advisor listed 14 currently unused indexes. These are informatio
 - [ ] Final human review and merge decision.
 
 **Production state:** `main` remains at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`; PR #4 is still unmerged and nothing from this branch has been deployed. No Supabase database/schema/policy/grant/Auth setting was modified.
+
+
+## Production release verification — 14 December 2026
+
+**Status: deployed to GitHub Pages.** V2.0 was merged through PR #4 and deployed from production `main`.
+
+- **PR:** https://github.com/myousaf4qwer-svg/zero-labs/pull/4 — merged.
+- **Production commit:** `6c8a6bee49942196ca0b52de5ece7d6604e367d6`.
+- **Production security/quality workflow:** run [49322292895](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322292895) — success; all 26 workflow checks passed.
+- **GitHub Pages build/deployment:** run [49322289795](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322289795) — build, deploy and report-build-status jobs completed successfully.
+- **Published URL configured for the project:** https://myousaf4qwer-svg.github.io/zero-labs/
+- **Academy counts rechecked read-only after release:** 116 courses, 98 premium courses, 880 lessons, 1,106 questions, zero questions missing private answer keys.
+- **Release content:** institutional brand palette and shared styling; cache version v47; canonical homepage URL; founder/project wording; footer policy links; nine Academy subject categories with all 116 course IDs classified; updated audit/inventory/plan/testing/security/changelog/deployment docs.
+
+### Post-release verification limits
+
+The GitHub Actions source/security and Pages deployment workflows are verified successful. A direct page-fetch attempt from this working session could not resolve/reach the GitHub Pages host, so this session did not independently verify rendered HTTP responses or browser screenshots after deployment. No fresh all-viewport screenshot review, manual screen-reader test, or real authenticated user end-to-end test was performed as part of release. These remain follow-up checks, not claimed successes.
+
+### Backend and service boundaries remain unchanged
+
+- No Supabase tables, rows, policies, grants, Auth configuration, payment records or credentials were modified as part of V2.0 deployment.
+- RLS and private answer-key boundaries remain as audited.
+- Supabase leaked-password protection is still disabled under the current Free-plan limitation.
+- Google OAuth still requires owner-controlled Google credentials and Supabase provider/callback configuration.
+- Email confirmation and password recovery delivery still require owner-controlled email provider and redirect configuration.
+- The Contact form still prepares a mail draft rather than sending a server-side ticket.
+- Premium enrolment/payment verification remains manual; no automated card checkout is connected.
+- No accreditation, regulatory certification, independent audit or 24/7 monitoring capability is claimed.
+
+
+## Final deployment state
+
+PR #4 was merged to production `main` as `6c8a6bee49942196ca0b52de5ece7d6604e367d6`. Production security/quality run [49322292895](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322292895) and GitHub Pages build/deployment run [49322289795](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322289795) succeeded. No Supabase schema, data, grants, RLS policies or Auth settings were altered. The leaked-password protection warning remains documented and unresolved under the current Free-plan limitation; provider-dependent/Auth flows still need a designated QA identity.
