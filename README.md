@@ -57,8 +57,18 @@ Open `index.html` in a browser for basic public-page review. For browser APIs th
 
 ## Expanded specialist curriculum
 
-The Academy now contains **116 tracks**, including **98 premium expert masterclasses**, **880 protected lessons** and **1,106 graded assessment questions**. Every lesson includes technical foundations, reference material, tool explanations, locally scoped or read-only CLI examples, a professional workflow, two worked examples and an applied practice brief.
+The Academy now contains **156 tracks**, including **112 premium specialist masterclasses**, **1,148 protected lessons** and **1,454 graded assessment questions**. Every lesson includes technical foundations, reference material, tool explanations, locally scoped or read-only CLI examples, a professional workflow, two worked examples and an applied practice brief.
 
 The 28 newest premium specializations add binary and kernel security, UEFI and hardware assurance, Bluetooth/NFC/RF, space systems, BGP/RPKI, SD-WAN/SASE, hypervisors, memory and OS forensics, GraphQL, CDN security, exposure and vulnerability management, responsible disclosure, detection-as-code, security analytics, quantum-safe migration, AI agent assurance, physical access, NAC, deception and privileged-access governance.
 
 Command examples are restricted to local systems, synthetic artifacts or explicitly authorized training environments. No lesson or answer key is embedded in the public JavaScript bundle.
+
+## Academy expansion — 14 December 2026
+
+The verified catalogue contains **156 courses**: **44 standard tracks** and **112 premium masterclasses**, with **1,148 protected lessons**, **1,454 graded questions** and **1,454 private answer keys**. Forty programmes were added across programming languages, digital marketing, SEO, social media, freelancing, product design and video production.
+
+Programming coverage includes HTML/CSS, Python, JavaScript/TypeScript, Java, C/C++, C#/.NET, Go, Rust, PHP/Laravel, Ruby/Rails, Swift, Kotlin, Dart/Flutter, SQL, R, Bash/PowerShell, Lua, MATLAB, Perl and Scala. Premium programmes extend selected languages into production architecture, systems, data and cloud engineering.
+
+Professional tracks include digital marketing foundations, SEO strategy, social media/community management, freelance client delivery, UI/UX design and video production. Premium offerings add growth experimentation, technical SEO operations, paid-media measurement and freelance studio operations.
+
+All new material is original ZERO LABS instruction supported by official documentation. Market relevance was informed by developer and workforce skills reports; those sources are signals, not employment or income guarantees. Premium access and manual payment verification remain unchanged. Quiz keys stay in `app_private`; no premium lesson body or answer key is shipped in frontend JavaScript.

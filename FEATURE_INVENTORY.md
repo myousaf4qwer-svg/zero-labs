@@ -280,3 +280,8 @@ Live public checks now confirm HTTP 200 and expected content for Home, Academy, 
 - Reusable light/dark SVG ZERO LABS wordmark lockups in `brand/`, both built around the retained vivid-blue Z-mark.
 - Updated About social metadata to the current Independent Security Office page title and description.
 - Post-deployment responsive QA across six viewport widths, with no document horizontal overflow.
+
+
+## 2026-12-14 Academy expansion
+
+Current database verification: **156 courses (44 standard / 112 premium), 1,148 lessons, 1,454 assessment questions, 1,454 private answer keys**. Integrity verification returned zero missing private keys, zero course-to-lesson count mismatches and zero premium metadata/assessment invariant failures. Forty course routes, four category facets and service-worker precache entries are included in the release candidate.
