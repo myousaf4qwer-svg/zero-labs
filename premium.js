@@ -1,5 +1,20 @@
 (() => {
 'use strict';
+/* Normalize legacy route shells to the current shared stylesheet cache key. */
+const CURRENT_PLATFORM_CSS_VERSION = '34';
+const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
+if (sharedStylesheet) {
+  try {
+    const stylesheetUrl = new URL(sharedStylesheet.href, document.baseURI);
+    if (stylesheetUrl.searchParams.get('v') !== CURRENT_PLATFORM_CSS_VERSION) {
+      stylesheetUrl.searchParams.set('v', CURRENT_PLATFORM_CSS_VERSION);
+      sharedStylesheet.href = stylesheetUrl.toString();
+    }
+  } catch (_error) {
+    // A stylesheet URL failure must not stop the public site from rendering.
+  }
+}
+
 const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -1030,10 +1045,16 @@ function initSecureCourse(lessons,quiz,userId,initialDone,lastAttempt){
  initCourseStudyTools(courseId,userId);
 }
 async function initCourseStudyTools(courseId,userId){
- const [notesResult,bookmarksResult]=await Promise.all([
-  academySupabaseClient.from('academy_notes').select('lesson_id,note').eq('user_id',userId).eq('course_id',courseId),
-  academySupabaseClient.from('academy_bookmarks').select('lesson_id').eq('user_id',userId).eq('course_id',courseId)
- ]);
+ let notesResult,bookmarksResult;
+ try {
+  [notesResult,bookmarksResult]=await Promise.all([
+   academySupabaseClient.from('academy_notes').select('lesson_id,note').eq('user_id',userId).eq('course_id',courseId),
+   academySupabaseClient.from('academy_bookmarks').select('lesson_id').eq('user_id',userId).eq('course_id',courseId)
+  ]);
+ } catch (_error) {
+  $('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
+  return;
+ }
  if(notesResult.error||bookmarksResult.error){
   $$('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
   return;
@@ -1624,10 +1645,14 @@ function initZeroLabsAccounts(){
  });
  ['zl-auth-name','zl-auth-email','zl-auth-password'].forEach(id=>$id(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitAuth(mode);}}));
  $id('zl-auth-signout').addEventListener('click',async()=>{
-  const {error}=await client.auth.signOut();
-  if(error){feedback(error.message);return;}
-  feedback('You have signed out.');
-  await refreshSession(null);
+  try {
+   const {error}=await client.auth.signOut();
+   if(error)throw error;
+   feedback('You have signed out.','success');
+   await refreshSession(null);
+  } catch (_error) {
+   feedback('Sign-out could not be confirmed. Check your connection and retry.','error');
+  }
  });
  $id('zl-refresh-dashboard').addEventListener('click',loadAdminDashboard);
  $id('zl-refresh-events').addEventListener('click',loadAdminEvents);

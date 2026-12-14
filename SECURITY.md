@@ -38,3 +38,8 @@ On 2026-12-13, excessive table-level privileges were removed from `public.profil
 The frontend also pins the Supabase JavaScript browser SDK to a specific release instead of following the moving major-version CDN alias. Dynamic administrative values inserted into HTML attributes are escaped before insertion.
 
 **Hosting limitation:** this site is deployed on GitHub Pages. The repository can set supported HTML meta policies, but GitHub Pages does not provide a repository setting for arbitrary HTTP response security headers. In particular, meta CSP cannot supply `frame-ancestors`, HSTS or `X-Content-Type-Options`. Those response headers require a host or proxy that supports them. Do not treat a meta tag as a substitute for those response headers.
+
+
+## Future database function permissions
+
+New PostgreSQL functions created by the application migration role now default to no browser-role execution. The database revokes default `EXECUTE` from `PUBLIC`, `anon` and `authenticated`; required API functions must explicitly grant execution to the intended role. This protects future `SECURITY DEFINER` routines from accidentally becoming public RPC endpoints. The applied SQL is documented in `supabase/harden_future_function_privileges.sql`.
