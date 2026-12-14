@@ -217,3 +217,14 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Assigned explicit mobile widths to theme toggle, search, language selector, account and menu controls to prevent their combined minimum widths from overflowing narrow screens.
 - Advanced stylesheet/cache to `platform.css?v=43` and `zero-labs-shell-v51`.
 - Updated CI coverage for the complete mobile control row.
+
+
+## 14 December 2026 — Institutional editorial homepage, founder and About redesign
+
+- Re-art-directed the homepage with an editorial institutional hero and the specified mission-led statement and calls to action.
+- Replaced the compact founder teaser with a two-column founder/project-lead profile, a non-photographic geometric identity panel and links into the About profile.
+- Rebuilt About into purpose, mission, vision, five core values, three divisions, operating approach, founder profile and closing statement.
+- Kept the current recognizable ZERO LABS Z-mark, wordmark and favicon. Added only a secondary geometric zero motif for page art direction.
+- Added `DESIGN_SYSTEM.md` documenting the brand palette, typography, layout, dark mode, logo governance and accessibility approach.
+- Advanced stylesheet/cache to `platform.css?v=44` / `zero-labs-shell-v52`.
+- No Supabase schema, data, account, Auth, policy, grants or payment configuration changed.
