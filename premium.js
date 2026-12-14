@@ -1663,7 +1663,7 @@ function initZeroLabsAccounts(){
   if(action==='signup'&&!displayName){feedback('Enter the display name for your member profile.','error');$id('zl-auth-name').focus();return;}
   if((action==='signup'||action==='recovery')&&password.length<8){feedback('Use a password with at least 8 characters.','error');return;}
   busy=true;$id('zl-auth-submit').disabled=true;
-  $id('zl-auth-submit').textContent=action==='signup'?'CREATING ACCOUNT…':'VERIFYING ACCOUNT…';
+  $id('zl-auth-submit').textContent=action==='recovery'?'UPDATING PASSWORD…':action==='signup'?'CREATING ACCOUNT…':'VERIFYING ACCOUNT…';
   feedback('SECURELY CONNECTING…');
   $id('zl-auth-help').hidden=true;$id('zl-auth-resend').hidden=true;
   try{
@@ -1679,6 +1679,7 @@ function initZeroLabsAccounts(){
    const session=result.data?.session||null;
    const user=result.data?.user||null;
    if(action==='recovery'){
+    setMode('login');
     const current=await client.auth.getSession();
     if(current.data?.session)await refreshSession(current.data.session);
     feedback('Your password has been updated. Your member session remains active.','success');
