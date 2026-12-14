@@ -131,3 +131,8 @@ No database migration or manual GitHub Pages publish action was required. The re
 ## Live route smoke test — 14 December 2026
 
 Post-deployment cache-bypassed live browser fetches returned HTTP 200 for Home, Academy, Research, Security, About, Trust Center and Contact. The homepage canonical/social metadata and the Academy Subject Area filter were confirmed. The Academy subject filter was interacted with live: 116 catalogue cards, 10 Network & Connectivity matches and 116 restored after clearing. A 320px live viewport measurement found no document-level horizontal overflow. Full details and untested checks are in `TESTING_REPORT.md` section 25. Other target widths and assistive-technology testing remain follow-up work.
+
+
+## Logo identity correction — 14 December 2026
+
+The logo's pre-V2.0 colors have been restored in the favicon, shared brand marks and course/PDF watermark while the V2.0 website palette remains in place. The change is released through a dedicated branch and pull request with a logo-color CI assertion. Asset refresh versions are `platform.css?v=40` and `zero-labs-shell-v48`. After deployment, normal reload should refresh the app shell; installed PWAs may need to be closed and reopened once.

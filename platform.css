@@ -14,7 +14,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .topline{height:4px;background:var(--blue)}
 .site-header{position:sticky;top:0;z-index:100;min-height:82px;padding:14px max(4vw,calc((100vw - var(--content))/2));display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line);background:rgba(244,242,236,.94);backdrop-filter:blur(18px)}
 .brand{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;font-size:17px;font-weight:800;letter-spacing:-.075em;line-height:.9}
-.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:19px;letter-spacing:-.08em;font-weight:800;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:#2649d8;color:#fff;font-size:19px;letter-spacing:-.08em;font-weight:800;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
 .brand-word{display:block}.brand-word small{display:block;margin-top:5px;font:8px var(--mono);letter-spacing:.16em;color:var(--muted)}
 .nav{display:flex;gap:clamp(10px,1.35vw,20px);align-items:center;white-space:nowrap}
 .nav a{font:9px var(--mono);letter-spacing:.07em;color:var(--muted);transition:color .18s ease}
@@ -442,7 +442,7 @@ body{background-color:var(--paper)}
 #zl-account-panel.open #zl-account-card{transform:translateY(0) scale(1)}
 #zl-account-card:before{content:"";position:absolute;z-index:-1;right:-85px;top:-130px;width:330px;height:330px;border:1px solid rgba(23,43,73,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(23,43,73,.035),0 0 0 70px rgba(23,43,73,.025);pointer-events:none}
 .zl-auth-brand{display:flex;align-items:center;gap:12px;margin:14px 0 25px}
-.zl-auth-brand .brand-mark{width:40px;height:40px;box-shadow:0 8px 20px rgba(23,43,73,.2)}
+.zl-auth-brand .brand-mark{width:40px;height:40px;box-shadow:0 8px 20px rgba(38,73,216,.2)}
 .zl-auth-label{margin-top:5px;font:9px var(--mono);letter-spacing:.16em;color:#526074}
 .zl-password-field{display:flex;align-items:stretch;gap:8px}
 .zl-password-field input{min-width:0;flex:1}
@@ -1958,12 +1958,12 @@ html{
   pointer-events:none;
 }
 .brand-mark{
-  box-shadow:0 5px 14px rgba(23,43,73,.17),inset 0 1px rgba(255,255,255,.22);
+  box-shadow:0 5px 14px rgba(35,72,216,.17),inset 0 1px rgba(255,255,255,.22);
   transition:transform .28s ease,box-shadow .28s ease;
 }
 .brand:hover .brand-mark{
   transform:translateY(-2px) rotate(-2deg);
-  box-shadow:0 8px 20px rgba(23,43,73,.23),inset 0 1px rgba(255,255,255,.25);
+  box-shadow:0 8px 20px rgba(35,72,216,.23),inset 0 1px rgba(255,255,255,.25);
 }
 .nav a{
   position:relative;
@@ -2902,12 +2902,12 @@ body:after{
   backdrop-filter:blur(18px) saturate(135%);
 }
 .brand-mark{
-  box-shadow:0 3px 9px rgba(23,43,73,.16);
+  box-shadow:0 3px 9px rgba(38,73,216,.16);
   transition:transform .22s ease,box-shadow .22s ease;
 }
 .brand:hover .brand-mark{
   transform:translateY(-1px);
-  box-shadow:0 6px 15px rgba(23,43,73,.22);
+  box-shadow:0 6px 15px rgba(38,73,216,.22);
 }
 .nav a{
   position:relative;
@@ -4986,7 +4986,7 @@ body[data-page="course"] .zl-course-watermark .brand-mark{
   height:clamp(72px,8vw,112px);
   font-size:clamp(42px,5.3vw,72px);
   box-shadow:none!important;
-  border:1px solid rgba(23,43,73,.2);
+  border:1px solid rgba(38,73,216,.2);
 }
 body[data-page="course"] .zl-course-watermark .brand-mark:after{
   content:"";

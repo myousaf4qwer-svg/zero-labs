@@ -370,3 +370,8 @@ The V2.0 review has now been merged and deployed. The previous candidate-only st
 ## Post-release browser evidence
 
 The live Home, Academy, Research, Security, About, Trust Center and Contact routes have all been fetched successfully (HTTP 200) after the V2.0 deployment. A live Academy interaction confirmed 116 courses, nine subject options, 10 matching Network & Connectivity courses and restoration to 116 after clearing. At a 320px browser viewport the document width remained 305px with no horizontal overflow. Full details and the remaining untested viewport, accessibility and authenticated flows are recorded in section 25 of `TESTING_REPORT.md`.
+
+
+## Logo color correction — 14 December 2026
+
+A focused brand-asset correction restores the original logo colors from the pre-V2.0 source: `#2649D8` blue, `#F4F2EC` off-white and `#D7F16A` lime. The favicon, shared brand mark, account logo treatment, course watermark and PDF-style course watermark are included. The global V2.0 institutional design tokens and general application theme are intentionally unchanged. The cache/version pair advances to `zero-labs-shell-v48` and `platform.css?v=40`; a CI assertion protects the logo palette from accidental drift.

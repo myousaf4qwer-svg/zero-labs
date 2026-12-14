@@ -746,3 +746,32 @@ jobs:
               raise SystemExit('Course cards do not expose the subject category used by the filter.')
           print(f'Validated {len(options)} subject categories; all {len(course_ids)} courses are classified and filter reset is wired.')
           PY
+
+
+      - name: Validate restored original ZERO LABS logo colors
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          favicon = Path('favicon.svg').read_text(encoding='utf-8').lower()
+          css = Path('platform.css').read_text(encoding='utf-8').lower()
+          js = Path('premium.js').read_text(encoding='utf-8').lower()
+          sw = Path('service-worker.js').read_text(encoding='utf-8').lower()
+
+          checks = {
+              'favicon original blue': '#2649d8' in favicon,
+              'favicon original off-white': '#f4f2ec' in favicon,
+              'favicon original lime': '#d7f16a' in favicon,
+              'header logo original blue': '.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:#2649d8;' in css,
+              'account logo original blue shadow': 'rgba(38,73,216,.2)' in css,
+              'logo blue shadows restored': 'rgba(35,72,216,.17)' in css and 'rgba(35,72,216,.23)' in css,
+              'course watermark original blue border': 'border:1px solid rgba(38,73,216,.2);' in css,
+              'PDF watermark original blue': 'background:#2649d8;color:#f4f2ec' in js,
+              'new service-worker cache': "zero-labs-shell-v48" in sw,
+              'canonical CSS v40': "const current_platform_css_version = '40'" in js and sw.count('platform.css?v=40') == 3,
+          }
+          failed = [name for name, passed in checks.items() if not passed]
+          if failed:
+              raise SystemExit('Logo/cache validation failed: ' + ', '.join(failed))
+          print(f'Validated {len(checks)} original logo-color and asset-version checks.')
+          PY
