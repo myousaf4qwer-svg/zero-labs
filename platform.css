@@ -5726,3 +5726,18 @@ body[data-theme="dark"] .zl-about-close h2 em{color:var(--zl-editorial-accent)}
   .zl-action,.zl-editorial-link:after,.zl-division,.zl-about-division-grid a{transition:none!important}
   .zl-division:hover,.zl-about-division-grid a:hover{transform:none}
 }
+
+
+/* Restrained editorial entrance: short, low-distance and disabled on reduced motion. */
+@keyframes zl-editorial-arrive{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.zl-home-hero__copy{animation:zl-editorial-arrive .58s cubic-bezier(.2,.7,.2,1) both}
+.zl-home-hero__visual{animation:zl-editorial-arrive .68s .08s cubic-bezier(.2,.7,.2,1) both}
+.zl-founder-art svg{transition:transform .3s ease}
+.zl-founder-art:hover svg{transform:scale(1.012)}
+@media(prefers-reduced-motion:reduce){
+  .zl-home-hero__copy,.zl-home-hero__visual{animation:none!important}
+  .zl-founder-art svg{transition:none!important}
+}
