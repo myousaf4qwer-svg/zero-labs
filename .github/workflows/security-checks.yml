@@ -768,8 +768,8 @@ jobs:
               'logo blue shadows restored': 'rgba(35,72,216,.17)' in css and 'rgba(35,72,216,.23)' in css,
               'course watermark original blue border': 'border:1px solid rgba(38,73,216,.2);' in css,
               'PDF watermark original blue': 'background:#2649d8;color:#f4f2ec' in js,
-              'new service-worker cache': bool(re.search(r"const CACHE_NAME = 'zero-labs-shell-v\\d+'", sw)),
-              'canonical stylesheet and worker cache references': bool(re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '(\\d+)'", js)) and sw.count('platform.css?v=' + re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '(\\d+)'", js).group(1)) == 3,
+              'new service-worker cache': bool(re.search(r"const CACHE_NAME = 'zero-labs-shell-v[0-9]+'", sw)),
+              'canonical stylesheet and worker cache references': bool(re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)) and sw.count('platform.css?v=' + re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js).group(1)) == 3,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
