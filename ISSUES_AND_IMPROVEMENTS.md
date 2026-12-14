@@ -130,3 +130,9 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 ## Latest Academy dashboard update — completed tracks
 - **MEDIUM — Completed learning was only visible as a total:** the dashboard now shows actual completed track rows separately from in-progress learning. It only displays tracks available to the current account, and it derives completion from existing account-scoped lesson-progress data.
 - **Verification:** isolated synthetic browser test rendered one in-progress track and one completed track; signed-out dashboard remained hidden. Real account/RLS checks remain outstanding.
+
+
+## Resolved in the latest Trust Center candidate update
+- **MEDIUM — Policy information was grouped without direct section navigation:** added a Trust Center policy index with nine stable anchor sections covering privacy, terms, disclosure, account security, data handling and architecture.
+- **Remaining controls are explicit rather than implied:** jurisdiction-specific legal review, published retention schedule, real password-reset delivery, Google OAuth provider setup, MFA verification, security-response SLA and server-side contact/spam protection remain open configuration or operational tasks.
+- **Verification:** source-level anchor mapping and a dedicated CI assertion were added; the resulting workflow run must pass before this update is considered validated.
