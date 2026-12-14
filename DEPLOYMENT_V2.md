@@ -143,3 +143,8 @@ The logo's pre-V2.0 colors have been restored in the favicon, shared brand marks
 The shared application now uses a refined Inter-first/Manrope-fallback typography stack, tokenized spacing, borders, radii, shadows and surfaces, plus a persistent light/dark control. Unset preferences follow the user's operating-system theme; manual choices are saved in local storage. The original vivid-blue ZERO LABS logo remains unchanged in both appearances.
 
 Decorative continuous motion has been toned down while retaining low-key component feedback. Cache identifiers: `platform.css?v=41` and `zero-labs-shell-v49`. The added CI step checks theme markup, tokens, key dark-surface rules and cache references before promotion.
+
+
+## Institutional editorial presentation — 14 December 2026
+
+The homepage and About page now use the V3 institutional editorial system, with an abstract geometric founder identity treatment in place of an unapproved portrait. The existing application renderer and all backend integrations remain unchanged. Shared asset versions: `platform.css?v=44` and `zero-labs-shell-v52`. See `DESIGN_SYSTEM.md` for the visual specification and logo governance.

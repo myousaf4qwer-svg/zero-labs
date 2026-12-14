@@ -265,3 +265,12 @@ Live public checks now confirm HTTP 200 and expected content for Home, Academy, 
 - Persistent light/dark theme switch with system-preference default, local preference storage and dynamic browser theme-color metadata.
 - Shared responsive button, navigation, card and input styling; original vivid-blue ZERO LABS logo remains intact in both themes.
 - Reduced continuous decorative motion while retaining interactive states and support for reduced-motion preferences.
+
+
+## Institutional brand and editorial presentation
+
+- Editorial homepage hero with the “THINK IN SYSTEMS. DEFEND WITH INTENTION.” statement and direct Academy/Mission actions.
+- Full About page: introduction, purpose, mission, vision, five values, three divisions, education/research/defensive-practice approach, founder profile and closing brand statement.
+- Founder profile uses a two-column design with an abstract geometric identity panel; no synthetic or unapproved portrait is presented.
+- Existing Z-mark and favicon retained; secondary zero geometry is used only as page art direction.
+- Existing course cards, progress, research previews, navigation, authentication and Supabase-backed features remain on the existing HTML/CSS/vanilla-JS stack.
