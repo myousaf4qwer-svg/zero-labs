@@ -128,3 +128,31 @@ A later release proceeds only when:
 The incremental follow-up was merged through PR #2 and deployed as production commit `0babaa475d167ed4aeb667b97176b591d651fee7`. Release-head CI passed 24/24 checks; post-merge production security/quality and GitHub Pages deployment workflows both succeeded. Post-deployment HTTP 200 checks passed for Home, Academy, Research, Security, Trust Center and Contact. The public service worker reports cache `zero-labs-shell-v45` and stylesheet `platform.css?v=39`.
 
 The remaining end-to-end Auth/email flows, OAuth provider setup, paid checkout, server-side contact intake, legal/retention review, broader localization and full dark theme remain explicit backlog items; the deployment does not claim these are completed.
+
+
+## 10. Current execution status — 14 December 2026
+
+The new V2 directive is being executed as a staged extension of the existing site, not a framework replacement.
+
+| Phase | Current status | Next acceptance gate |
+|---|---|---|
+| 1. Repository/backend audit | Read-only inventory and live RLS/grants/function review completed for current baseline | Reconcile the historical inventory documents with the current baseline; retain the audit evidence and known limits |
+| 2. Design system/navigation | Existing seven-link navigation and shared component system are present; the requested exact institutional palette needs refinement | Review the global tokens and responsive/contrast behavior before publishing styling changes |
+| 3. Homepage | Existing homepage already has the requested hero, divisions, featured courses, verified stats, research, founder, trust and contact sections | Refine wording and founder title without adding unsupported claims |
+| 4. Academy | Existing search/filter, 116 tracks, protected lessons, grading, progress, notes, bookmarks, dashboards and certificates retained | Real student and admin regression remains a release gate |
+| 5. Research | Five indexed educational field notes and references are present | Build a real publication workflow only when there are genuine publications, dates, named authors and citations; do not fabricate these fields |
+| 6. Security | Existing defensive resources and local utilities are present | Confirm authorization labels, privacy boundaries and accurate feature descriptions |
+| 7. About/Founder | Mission/vision and founder information are present | Keep credentials, affiliations and achievements limited to independently supplied/verified facts |
+| 8. Trust/Contact | Nine Trust Center sections and validated mailto draft are present | Owner/legal review; choose a server-side intake and spam-control provider before changing form transport |
+| 9. Responsive/accessibility | Responsive breakpoints, keyboard focus and reduced-motion rules exist | Repeat multi-viewport browser QA and add assistive-technology review after the design change |
+| 10. Performance/SEO | Static metadata, sitemap, robots, manifest, cache and CDN-compatible assets exist | Recheck cache alignment, route metadata, asset weight and social-card crawler compatibility |
+| 11. Regression | Main workflow passed; PR #4's added cache-version check currently fails because its Python regex literals are over-escaped | Correct the test expression and rerun the entire PR workflow; do not label it passed until green |
+| 12. Deployment | Production main remains untouched | Review and explicitly approve PR before any merge/deployment |
+
+### Required visual tokens
+
+Use the directive's institutional palette as CSS design tokens: deep navy `#101B2A`, primary blue `#172B49`, off-white `#F4F3EE`, lime `#D8ED65`, muted grey `#53657A`, and white `#FFFFFF`. Retain readable contrast, the established component layout and a low-motion approach. A dedicated dark theme is optional only if it can be added and tested without creating inconsistent route states.
+
+### Operating guardrails
+
+Keep `main` unchanged until PR review. Do not reset or destructively alter Supabase, change its Auth architecture, expose private credentials, broaden RLS, remove working routes, fabricate publications/metrics/accreditation, or describe email-draft/payment/manual flows as automated services. Every claimed test must name its actual evidence and limits.
