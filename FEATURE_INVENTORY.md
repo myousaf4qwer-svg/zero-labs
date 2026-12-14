@@ -127,3 +127,12 @@ Real account registration, email delivery, password recovery, session persistenc
 | Offline/PWA | Manifest and service worker | Cache version increment and Security hub precache | Static syntax/source check; offline real-browser test pending |
 | Account | Supabase email auth, member records, Google OAuth UI | Password-reset request and recovery-password UI | Code/source check only; real email flow pending |
 | Database | Existing Supabase schema/RLS | No schema or data changes | Read-only review only |
+
+
+## Academy member workspace — incremental V2 update
+
+- **Continue learning:** member-owned progress is mapped to existing courses. Accessible courses with partial progress are displayed with lesson counts, a progress bar and a direct course link.
+- **Assessment history:** the latest five attempts are displayed with course name, score, date and pass/review status.
+- **Access boundary:** the dashboard is hidden when signed out. Quiz-attempt retrieval is scoped to the current Auth user and governed by the existing `academy_quiz_attempts` RLS policy.
+- **Graceful failure:** an assessment-history query error shows an unavailable message; it does not hide the progress list or prevent Academy use.
+- **No schema change:** the UI consumes existing tables and policies only.

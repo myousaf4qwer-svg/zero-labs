@@ -98,7 +98,7 @@ Use an explicitly approved disposable test account, never a real user's account 
 | 2. Backup and development branch | **Complete** | Recovery branch `backup/production-v1-2026-12-14` and isolated `redesign-v2`; `main` remains unchanged. |
 | 3. Brand/design system | **Initial implementation complete** | V2 color/spacing/radius tokens and institutional component styles; no framework/library replacement. |
 | 4. Navigation and homepage | **Implemented** | Seven primary destinations and institutional homepage. |
-| 5. Academy | **Partial** | Catalogue count/access distinction corrected, search/filter and existing access logic retained; full student dashboard/lesson/assessment redesign and authenticated QA remain. |
+| 5. Academy | **Partial; member dashboard added** | Catalogue count/access distinction, search/filter and existing access logic retained. New member-only Continue Learning and latest-five assessment history panel added. Full dashboard expansion and authenticated QA remain. |
 | 6. Research | **Initial implementation complete** | Five actual current field notes, primary-reference shelf and single principles section; publication management/article pages remain. |
 | 7. Security | **Initial implementation complete** | Dedicated hub linking existing defensive resources; no external target scanner added. |
 | 8. About and Founder | **Initial implementation complete** | Mission/vision and factual founder presentation; credentials intentionally not invented. |

@@ -58,3 +58,20 @@
 ## 6. Release decision
 
 **Not release-approved.** The candidate is prepared on `redesign-v2` and must remain unmerged until final branch CI passes, authenticated user journeys are tested with approved QA accounts, and the SVG/raster social-preview compatibility decision is recorded. Production `main` and the recovery branch are intended to remain untouched.
+
+
+## 7. Academy personal dashboard — isolated synthetic-data test
+
+The latest V2 candidate commit was rendered with an in-page mocked Supabase client and synthetic member records; the mock CDN route prevented the real SDK from replacing the test client. No real account was signed in, no email was sent and no Supabase write was made.
+
+| Scenario | Result |
+|---|---|
+| Authenticated-shaped session | Dashboard visible |
+| Continue Learning | Cybersecurity Foundations displayed at 2/4 lessons (50%) |
+| Assessment history | A latest 8/10 passed attempt rendered with date and course |
+| Signed-out session | Dashboard hidden; sign-in prompt retained |
+| Assessment-history query error | Error state shown while course progress remains visible |
+| Console/page errors | None observed |
+| Responsive widths | 320, 375, 425, 768, 1024 and 1440px all passed with no horizontal overflow |
+
+This proves the UI rendering and data-shape handling only. It does not replace a real authenticated Supabase/RLS regression.

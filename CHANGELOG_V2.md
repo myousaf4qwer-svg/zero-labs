@@ -34,3 +34,10 @@
 - Full accessibility, performance and manual screenshot review across all 131 HTML routes.
 
 - Added `TESTING_REPORT.md` to distinguish tested branch-preview behavior from authentication/backend flows that still need a designated QA account.
+
+
+## Academy member dashboard continuation
+- Added a member-only Continue Learning panel based on accessible course progress.
+- Added the latest five assessment results, including score, submission date and pass/review status.
+- Kept the dashboard hidden for signed-out users and isolated assessment-history failures from progress rendering.
+- Reused existing Supabase tables/RLS; no schema or data migration was performed.

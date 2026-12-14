@@ -92,3 +92,13 @@ No destructive database operations were performed and production remains the bas
 ## QA report reference
 
 The V2 responsive/browser/source test matrix and explicit unverified flows are recorded in `TESTING_REPORT.md`. The branch is not release-approved until the stated authenticated regression and final CI gates pass.
+
+
+## Resolved in the latest V2 candidate update
+
+- **MEDIUM — Student progress visibility:** added a member-only Continue Learning panel with partial-course progress and an assessment-history list (latest five attempts). It does not yet replace the founder console or provide every requested dashboard metric.
+- **MEDIUM — Assessment-history failure isolation:** history load errors are displayed separately so the progress panel continues working.
+
+### Remaining Academy work
+- The dashboard does not yet aggregate notes/bookmarks into a unified library view or offer advanced analytics, date filters, or downloadable learner transcripts.
+- A real signed-in QA account is still required to verify database permissions, persistence across devices, real quiz history and premium access. The current dashboard browser checks used synthetic mocked records only.

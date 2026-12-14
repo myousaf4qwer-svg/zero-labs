@@ -175,3 +175,10 @@ The existing project has substantive functionality worth preserving. V2 should p
 - Add a server-side contact endpoint and spam protection only after choosing and configuring a suitable provider; until then the UI correctly remains email-draft-only.
 - Confirm an SVG social-preview image is accepted by target sharing crawlers or provide a 1200×630 PNG/JPEG fallback.
 - Run the final repository security workflow on the draft PR and review the result before considering merge.
+
+
+## Academy member workspace continuation — 14 December 2026
+
+A member-only learning dashboard has been added to the V2 candidate without a schema migration. It reads the signed-in member's existing `academy_progress` rows and the latest five rows from `academy_quiz_attempts`; the query filters by the current Auth user ID and remains subject to existing RLS. It displays in-progress accessible courses with completion counts and links back to the existing course routes, plus recent score/date/pass status. The panel stays hidden when signed out. Assessment-history read failures degrade to an explanatory message while progress remains available. No other member's record is fetched, and no database objects or records were changed.
+
+A synthetic browser test verified 2/4 lessons in Cybersecurity Foundations and two assessment outcomes using a fully mocked client. This is UI/data-shape verification, not authenticated production end-to-end testing.
