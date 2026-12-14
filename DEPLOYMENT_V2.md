@@ -46,3 +46,15 @@ The release has not changed Supabase schema/data or provider settings. Real auth
 ## Release integrity
 
 No destructive database operation, schema migration, user-data update or Auth-provider mutation is included in this release.
+
+## Follow-up production deployment — 14 December 2026
+
+- PR #2: https://github.com/myousaf4qwer-svg/zero-labs/pull/2
+- Production commit: `0babaa475d167ed4aeb667b97176b591d651fee7`
+- Pre-merge release-head security/quality checks: [49310756520](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310756520), success (24/24 steps).
+- Post-merge production security/quality checks: [49312790104](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312790104), success.
+- GitHub Pages deployment: [49312787537](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312787537), success.
+- Live uncached HTTP checks passed for Home, Academy, Research, Security, Trust Center, Contact and service-worker.js.
+- Published cache: `zero-labs-shell-v45`; stylesheet: `platform.css?v=39`.
+
+No Supabase data/schema/auth-provider changes were part of this release. Email and Google OAuth journeys, Stripe/card checkout, server-side contact intake, branch protection, dark theme and additional languages remain unconfigured or incomplete and must not be represented as active.
