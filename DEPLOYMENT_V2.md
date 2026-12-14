@@ -58,3 +58,16 @@ No destructive database operation, schema migration, user-data update or Auth-pr
 - Published cache: `zero-labs-shell-v45`; stylesheet: `platform.css?v=39`.
 
 No Supabase data/schema/auth-provider changes were part of this release. Email and Google OAuth journeys, Stripe/card checkout, server-side contact intake, branch protection, dark theme and additional languages remain unconfigured or incomplete and must not be represented as active.
+
+
+## Current candidate — 14 December 2026
+
+- **Branch:** `v2.0/phase-02-security-hardening`
+- **Pull request:** [#4 — ZERO LABS V2.0 institutional redesign and security hardening](https://github.com/myousaf4qwer-svg/zero-labs/pull/4)
+- **Candidate commit:** `db665bfa7eb007391d56d525884d01845ec7d42f` (design pass); documentation reconciliation follows on the same branch.
+- **CI:** 25/25 checks passed on design commit in run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384). A documentation-only follow-up commit triggers its own required check.
+- **Production:** unchanged; do not deploy this branch directly. GitHub Pages deploys from `main` after an approved merge.
+
+Before release, complete the fresh viewport screenshots and assistive-technology review, plus authorized authenticated tests for registration/confirmation, password recovery, session persistence, protected Academy access, progress, assessments, certificates and admin/premium boundaries. Confirm Google OAuth and email delivery with owner-controlled configuration. The current Contact form is still a validated `mailto:` draft; premium payment approval remains manual. No database migration is part of this candidate.
+
+**Rollback:** because no production commit or database migration was made by this candidate, there is nothing to roll back in the live system. Close or revise the pull request if review finds a regression; never reset Supabase data to roll back frontend work.

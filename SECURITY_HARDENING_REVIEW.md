@@ -72,3 +72,23 @@ The Performance Advisor listed 14 currently unused indexes. These are informatio
 - [ ] No production merge or deployment performed.
 
 **ZERO LABS · Independent Security Office · SECURE. RESEARCH. INNOVATE.**
+
+
+## Verification follow-up — 14 December 2026
+
+- The initial CI failure was isolated to over-escaped regular expressions in the new cache-version test. The test source was corrected on the branch; no application mismatch or production code failure was indicated by that Python exception.
+- Current PR workflow run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) completed successfully: **25/25 steps passed**, including the repaired cache-version check.
+- The same branch now applies the ZERO LABS institutional palette to the design tokens and major legacy color literals, aligns the favicon and PWA theme colors, changes the shell cache to `zero-labs-shell-v47`, corrects the home canonical/OG URL, and adds footer links to Trust Center policy anchors.
+- Representative contrast calculations: primary blue/off-white 12.79:1, deep navy/off-white 15.59:1, muted grey/off-white 5.38:1, lime/deep navy 13.38:1 and white/primary blue 14.21:1. This does not constitute a full WCAG audit of all rendered components/states.
+
+### Updated release gates
+
+- [x] Current branch CI passed 25/25.
+- [x] Read-only repository and Supabase audit captured in `AUDIT.md`, `FEATURE_INVENTORY.md`, `REDESIGN_PLAN.md` and `TESTING_REPORT.md`.
+- [ ] Fresh screenshot review at 320, 375, 768, 1024 and 1440px after the palette change.
+- [ ] Manual screen-reader/assistive-technology review.
+- [ ] Real registration, email confirmation, password recovery, session, lesson, progress, assessment, certificate, admin and premium workflows with an approved QA identity.
+- [ ] Owner-controlled Google OAuth and email-provider setup, followed by safe end-to-end tests.
+- [ ] Final human review and merge decision.
+
+**Production state:** `main` remains at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`; PR #4 is still unmerged and nothing from this branch has been deployed. No Supabase database/schema/policy/grant/Auth setting was modified.
