@@ -51,3 +51,13 @@ New sections use semantic headings, descriptive labels, real links and visible k
 ## Preserved application architecture
 
 HTML, CSS and vanilla JavaScript remain in place. The current page renderer, global shell, service worker, Academy course cards, member progress, account dialog, Supabase client and existing route behavior remain in the shared application script. No backend schema, access policy, authentication setting or payment setting is changed.
+
+
+## Reusable wordmark lockups
+
+The existing recognized blue Z-mark remains in the shared navigation and favicon. Two standalone, scalable SVG wordmark lockups are supplied for documents, research covers, presentations and future brand materials:
+
+- [Light-surface lockup](brand/zero-labs-lockup-light.svg): vivid-blue Z mark, deep-navy wordmark and muted-grey descriptor.
+- [Dark-surface lockup](brand/zero-labs-lockup-dark.svg): the same vivid-blue Z mark with warm-white wordmark and muted light-grey descriptor.
+
+These files are presentation variants of the retained ZERO LABS identity, not a replacement logo design. The abstract YZ graphic in the founder section remains a clearly labelled identity motif, not a portrait.

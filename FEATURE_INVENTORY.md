@@ -274,3 +274,9 @@ Live public checks now confirm HTTP 200 and expected content for Home, Academy, 
 - Founder profile uses a two-column design with an abstract geometric identity panel; no synthetic or unapproved portrait is presented.
 - Existing Z-mark and favicon retained; secondary zero geometry is used only as page art direction.
 - Existing course cards, progress, research previews, navigation, authentication and Supabase-backed features remain on the existing HTML/CSS/vanilla-JS stack.
+
+
+## Brand and editorial assets
+- Reusable light/dark SVG ZERO LABS wordmark lockups in `brand/`, both built around the retained vivid-blue Z-mark.
+- Updated About social metadata to the current Independent Security Office page title and description.
+- Post-deployment responsive QA across six viewport widths, with no document horizontal overflow.

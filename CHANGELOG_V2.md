@@ -230,3 +230,11 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - No Supabase schema, data, account, Auth, policy, grants or payment configuration changed.
 
 - Added a low-distance, reduced-motion-aware reveal to the homepage hero while preserving an entirely static experience for users who request reduced motion.
+
+
+## 14 December 2026 — Brand lockups and responsive QA record
+
+- Added standalone SVG wordmark lockups for light and dark surfaces while keeping the original live header Z-mark and favicon unchanged.
+- Updated the About page Twitter title and description to match its new Independent Security Office presentation.
+- Recorded live responsive browser results at 320px, 375px, 425px, 768px, 1024px and 1440px for both homepage and About page.
+- Recorded light/dark theme colors and reload persistence verified on the deployed About page.

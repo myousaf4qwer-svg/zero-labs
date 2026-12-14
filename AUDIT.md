@@ -387,3 +387,10 @@ The shared CSS adds reusable type, spacing, radius, shadow and surface tokens; a
 The V3 editorial presentation adds a mission-led homepage hero, a two-column founder/project-lead overview and a structured About page with purpose, mission, vision, values, divisions, approach, founder profile and closing signature. Biography copy is grounded in the publicly stated purpose and direction of the project; no qualifications, certifications, employment, awards or years of experience are claimed.
 
 Repository inspection found no approved founder portrait asset. The new founder panels therefore use abstract ZERO LABS geometry and a YZ monogram, labelled as an identity mark rather than a photographic likeness. The existing Z-mark header logo and favicon remain unchanged. The implementation stays on HTML, CSS and vanilla JavaScript and does not alter Supabase schema, data, authentication, entitlements or access policies. See `DESIGN_SYSTEM.md` for the design and brand specification.
+
+
+## Post-deployment responsive and theme verification — 14 December 2026
+
+The deployed homepage and About page were browser-tested at 320px, 375px, 425px, 768px, 1024px and 1440px. All tested widths reported no document horizontal overflow, and the inspected header controls did not overlap. At phone widths the founder graphic appears before the founder text; the wider tablet/desktop layout uses the intended two-column composition. The About theme switch was tested in both directions, including dark-mode persistence after a reload.
+
+Two reusable SVG wordmark lockups were added for light and dark surfaces. They reuse the retained vivid-blue Z-mark; the shared navigation logo and favicon were not replaced. The About page Twitter metadata now agrees with its updated title and description. See `TESTING_REPORT.md` and `DESIGN_SYSTEM.md`.

@@ -460,3 +460,25 @@ The About page has been restructured into purpose, mission, vision, five core va
 Stylesheet/cache versions: `platform.css?v=44` / `zero-labs-shell-v52`. The system-level test suite and multi-viewport live checks are recorded below after release verification.
 
 The homepage hero uses a brief opacity/translation entrance that is disabled for `prefers-reduced-motion: reduce`. The geometric founder identity artwork is vector-only and does not imitate a photograph.
+
+
+## 30. Institutional homepage/About responsive and theme QA — 14 December 2026
+
+A post-deployment live-browser pass tested the homepage and About page at 320px, 375px, 425px, 768px, 1024px and 1440px.
+
+| Viewport | Homepage | About page | Header overlap | Founder artwork |
+|---:|---|---|---|---|
+| 320px | No horizontal overflow | No horizontal overflow | None | Artwork above copy |
+| 375px | No horizontal overflow | No horizontal overflow | None | Artwork above copy |
+| 425px | No horizontal overflow | No horizontal overflow | None | Artwork above copy |
+| 768px | No horizontal overflow | No horizontal overflow | None | Two-column |
+| 1024px | No horizontal overflow | No horizontal overflow | None | Two-column |
+| 1440px | No horizontal overflow | No horizontal overflow | None | Two-column |
+
+At 320px, the emulated viewport was 320 CSS px and the document content width was 305px because the browser reserved a 15px vertical scrollbar. Both `documentElement.scrollWidth` and `body.scrollWidth` were 305px, so there was no horizontal document overflow. All sampled hero, header, values, divisions and founder elements remained within the document content width.
+
+The About-page theme control was also exercised live. Light mode used a warm-ivory body (`rgb(244, 243, 238)`) with a readable dark founder panel (`rgb(20, 34, 56)`). Dark mode changed the body to `rgb(11, 18, 32)`, the About page to `rgb(16, 23, 34)` and the founder panel to `rgb(13, 20, 31)`, with ivory founder copy. The dark preference persisted after reload and switching back restored the light palette.
+
+The home and About pages both returned HTTP 200 after deployment. Homepage and About social metadata titles/descriptions were checked. Browser viewport emulation is not a substitute for testing on physical devices, a formal screen-reader audit or a complete WCAG contrast audit.
+
+Production assets: `platform.css?v=44`, service-worker cache `zero-labs-shell-v52`. Production commit: `9bc41bb41335930df4d4d208f2813136f3084896`.

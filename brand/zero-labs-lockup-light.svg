@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="96" viewBox="0 0 560 96" role="img" aria-labelledby="title desc">
+  <title id="title">ZERO LABS — light logo lockup</title>
+  <desc id="desc">The existing vivid-blue Z mark with the ZERO LABS wordmark and Independent Security Office descriptor, for light surfaces.</desc>
+  <path d="M8 8H88V65L65 88H8Z" fill="#2649D8"/>
+  <text x="48" y="66" fill="#FFFFFF" font-family="Inter,Manrope,Arial,sans-serif" font-size="58" font-weight="800" letter-spacing="-5" text-anchor="middle">Z</text>
+  <text x="112" y="50" fill="#101B2A" font-family="Inter,Manrope,Arial,sans-serif" font-size="34" font-weight="750" letter-spacing="-1.8">ZERO LABS</text>
+  <text x="114" y="73" fill="#718096" font-family="Inter,Manrope,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2.1">INDEPENDENT SECURITY OFFICE</text>
+</svg>
