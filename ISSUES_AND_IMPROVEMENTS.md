@@ -154,3 +154,9 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 ### Fixed on the follow-up development branch
 - **MEDIUM — Account modal keyboard trap omitted links and select/textarea controls:** fixed by extending the visible focusable selector and wrapping navigation correctly. CI regression was added; result pending on the current branch.
 - **LOW — Legacy CSS references differed from current canonical cache:** service-worker cache bumped to v45 and canonical stylesheet to v39; homepage and Academy links now match. Existing service worker already normalizes remaining route requests.
+
+
+## Follow-up verification update — 14 December 2026
+- **Resolved in source and CI:** the account dialog now includes all visible standard keyboard-focusable elements in its focus trap; dedicated GitHub Actions regression passed in run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838), 24/24 steps.
+- **Resolved in source and CI:** homepage/Academy stylesheet references and service-worker canonical URL now use `platform.css?v=39`; service-worker shell cache uses `zero-labs-shell-v45`; Academy route/cache and stylesheet alignment checks passed.
+- **Still open:** real member/email flows, Google OAuth provider setup, leaked-password protection on the Free plan, server-side contact intake/spam controls, branch protection, dark theme and broader language coverage.
