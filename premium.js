@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '34';
+const CURRENT_PLATFORM_CSS_VERSION = '35';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -182,11 +182,12 @@ function courseCard(c){
 }
 function homePage(){
  const preview=courses.filter(c=>['foundations','container-kubernetes-security','ai-ml-security'].includes(c.id)).map(courseCard).join('');
+ const premiumFeatured=courses.filter(c=>['adversary-emulation','secure-ai-product-assurance','executive-security-leadership'].includes(c.id)).map(courseCard).join('');
  return hero('ZERO LABS / INDEPENDENT SECURITY OFFICE','SECURITY<br>WITHOUT THE<br><em>NOISE.</em>','Cybersecurity is more than tools and terminal windows. ZERO LABS makes security easier to understand through practical learning, responsible research and clear defensive thinking.','A focused independent initiative for curious minds, developers and organizations that value clarity over hype.',link('academy.html','EXPLORE THE ACADEMY ↗','button')+link('checkup.html','RUN A SECURITY CHECKUP','button-outline'))+
  '<section class="section">'+sectionHead('01 / THE ZERO APPROACH','LESS NOISE.<br>MORE SIGNAL.','A deliberately focused platform: learn the foundations, practice safely, understand your exposure and make better security decisions.')+'<div class="grid"><a class="card reveal" href="academy.html"><span class="tag">01 / LEARN</span><h3>Build real understanding.</h3><p>One hundred sixteen structured learning paths from foundations to expert practice, with protected lessons and graded knowledge checks.</p><span class="more">EXPLORE ACADEMY ↗</span></a><a class="card reveal" href="labs.html"><span class="tag">02 / PRACTICE</span><h3>Learn by doing — safely.</h3><p>Short browser-based scenarios that teach decision-making without touching real systems.</p><span class="more">ENTER THE LABS ↗</span></a><a class="card reveal" href="checkup.html"><span class="tag">03 / IMPROVE</span><h3>See what to strengthen.</h3><p>A privacy-first personal security checklist. Your selections stay in this browser.</p><span class="more">START YOUR CHECKUP ↗</span></a></div></section>'+
- '<div class="statrow"><div class="stat"><b>ACCOUNT</b><span>ACADEMY PROGRESS / SAVED TO YOUR MEMBER PROFILE</span></div><div class="stat"><b>PRIVATE</b><span>CHECKUP ANSWERS / NOT SENT TO ZERO LABS</span></div><div class="stat"><b>OFFLINE</b><span>CORE PAGES / AVAILABLE AFTER CACHING ON SUPPORTED BROWSERS</span></div></div>'+
+ '<div class="statrow home-proof" aria-label="ZERO LABS learning catalogue"><div class="stat"><b>116</b><span>STRUCTURED LEARNING TRACKS</span></div><div class="stat"><b>880</b><span>PROTECTED LESSONS</span></div><div class="stat"><b>1,106</b><span>GRADED ASSESSMENT QUESTIONS</span></div></div>'+
  '<section class="section">'+sectionHead('02 / LEARNING SYSTEM','START WITH<br>THE FUNDAMENTALS.','One hundred sixteen learning tracks. Clear topics. Practical exercises. Sign in to access protected lessons, graded assessments and your learning workspace.')+'<div class="grid">'+preview+'</div><p style="margin-top:22px">'+link('academy.html','VIEW ALL ONE HUNDRED SIXTEEN LEARNING TRACKS ↗','button-outline')+'</p></section>'+
- '<section class="section premium-home-section">'+sectionHead('03 / PREMIUM MASTERCLASSES','GO BEYOND THE<br>STANDARD CURRICULUM.','Expert programmes for advanced security engineering, controlled defensive validation, AI product assurance and executive leadership. Members purchase separately; administrator accounts receive complimentary access to every premium masterclass.')+'<div class="grid academy-course-grid">'+courses.filter(c=>c.isPremium).map(courseCard).join('')+'</div><p style="margin-top:22px">'+link('academy.html','EXPLORE ALL PREMIUM MASTERCLASSES ↗','button-outline')+'</p></section>'+
+ '<section class="section premium-home-section">'+sectionHead('03 / PREMIUM MASTERCLASSES','SPECIALIST STUDY.<br>WITHOUT THE CLUTTER.','Explore a curated selection from ninety-eight expert masterclasses covering adversary simulation, secure AI products and executive security leadership. The full catalogue is available in the Academy.')+'<div class="grid academy-course-grid">'+premiumFeatured+'</div><div class="home-premium-note"><strong>PREMIUM ENROLMENT</strong><span>Members request access, arrange payment separately and wait for manual verification. Card checkout is not currently available on this website.</span></div><p style="margin-top:22px">'+link('academy.html','EXPLORE ALL 98 MASTERCLASSES ↗','button-outline')+'</p></section>'+
  '<section class="feature-band zero-signal-band"><div class="eyebrow">ZERO SIGNAL / PRIVATE BY DESIGN</div><h2>YOUR NEXT STEP<br>SHOULD BE CLEAR.</h2><p>Run the ZERO LABS Security Baseline. Review everyday safeguards, mark what you already have in place and get a simple list of what to improve next. It is a learning checklist, not a certification or a formal security assessment.</p>'+link('checkup.html','START THE 3-MINUTE CHECKUP ↗','button')+'</section>'+
  '<section class="section">'+sectionHead('04 / SERVICES','THOUGHTFUL SECURITY.<br>DEFINED SCOPE.','For organizations and creators seeking practical security guidance. Every engagement starts with ownership, authorization, scope and a clear deliverable.')+'<div class="grid two"><a class="card reveal" href="services.html"><span class="tag">FOR ORGANIZATIONS</span><h3>Review the things that matter.</h3><p>Explore application, network and security-posture review options, subject to written authorization and capability fit.</p><span class="more">VIEW SERVICE APPROACH ↗</span></a><a class="card reveal" href="contact.html"><span class="tag">START A CONVERSATION</span><h3>Bring a clear question.</h3><p>Tell us what you want to learn or protect. We will start with context, boundaries and the right next step.</p><span class="more">CONTACT ZERO LABS ↗</span></a></div></section>'+
  '<div class="notice"><strong>ETHICS IS THE BASELINE.</strong> All security testing must be limited to systems you own or have explicit written permission to assess. ZERO LABS does not provide unauthorized access, covert tracking, subscriber lookups or private-data services.</div>';
@@ -1252,18 +1253,37 @@ function initContact(){
  });
 }
 function initSearch(){
- const box=document.createElement('div');box.id='zl-search-panel';box.innerHTML='<div id="zl-search-box" role="dialog" aria-modal="true" aria-label="Search ZERO LABS"><div class="eyebrow">ZERO LABS / QUICK SEARCH</div><input id="zl-search-input" type="search" aria-label="Search ZERO LABS pages and learning tracks" placeholder="Search learning, checkup, tools, services…" autocomplete="off"><div id="zl-search-results"></div><p class="form-note">Press ESC to close · Ctrl / ⌘ + K to open</p></div>';document.body.appendChild(box);
- const input=$('#zl-search-input',box),results=$('#zl-search-results',box);let previous=null;
- function render(q){
+ const box=document.createElement('div');
+ box.id='zl-search-panel';
+ box.innerHTML='<div id="zl-search-box" role="dialog" aria-modal="true" aria-labelledby="zl-search-title"><div class="zl-search-head"><div class="eyebrow" id="zl-search-title">ZERO LABS / QUICK SEARCH</div><button id="zl-search-close" type="button" aria-label="Close search">CLOSE ×</button></div><input id="zl-search-input" type="search" aria-label="Search ZERO LABS pages and learning tracks" placeholder="Search learning, checkup, tools, services…" autocomplete="off"><div id="zl-search-results" aria-live="polite"></div><p class="form-note">Press ESC to close · Ctrl / ⌘ + K to open</p></div>';
+ document.body.appendChild(box);
+ const input=$('#zl-search-input',box),results=$('#zl-search-results',box),closeButton=$('#zl-search-close',box);
+ let previous=null;
+ function render(value){
+  const query=String(value||'').trim().toLowerCase();
+  if(query.length<2){
+   results.innerHTML='<div class="zl-search-empty"><p>TYPE AT LEAST TWO CHARACTERS TO SEARCH THE SITE AND ALL 116 LEARNING TRACKS.</p><div class="zl-search-shortcuts"><a href="academy.html"><strong>ACADEMY</strong><span>116 learning tracks</span></a><a href="labs.html"><strong>PRACTICE LABS</strong><span>Safe browser exercises</span></a><a href="checkup.html"><strong>SECURITY CHECKUP</strong><span>Private personal checklist</span></a></div></div>';
+   return;
+  }
   const searchable=allPages.concat(courses.map(course=>[course.name,course.url,course.desc+' '+course.level+' '+course.time]));
-  const matches=searchable.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(q.toLowerCase()));
-  results.innerHTML=matches.length?matches.map(x=>'<a href="'+x[1]+'"><strong>'+x[0]+'</strong><br><span class="muted">'+x[2]+'</span></a>').join(''):'<div class="empty-state">No match found. Try “Linux”, “privacy”, “checkup” or “web security”.</div>';
+  const matches=searchable.filter(x=>(x[0]+' '+x[2]).toLowerCase().includes(query));
+  const visible=matches.slice(0,12);
+  results.innerHTML=visible.length?visible.map(x=>'<a href="'+x[1]+'"><strong>'+x[0]+'</strong><br><span class="muted">'+x[2]+'</span></a>').join('')+(matches.length>visible.length?'<div class="zl-search-more">SHOWING 12 OF '+matches.length+' MATCHES. REFINE YOUR SEARCH TO NARROW THE RESULTS.</div>':''):'<div class="empty-state">No match found. Try “Linux”, “privacy”, “checkup” or “web security”.</div>';
  }
  function open(){previous=document.activeElement;box.classList.add('open');render(input.value);input.focus();}
- function close(){box.classList.remove('open');if(previous)previous.focus();}
+ function close(){box.classList.remove('open');if(previous&&typeof previous.focus==='function')previous.focus();}
  $('#zl-search-open').addEventListener('click',open);
+ closeButton.addEventListener('click',close);
  input.addEventListener('input',()=>render(input.value));
  box.addEventListener('click',e=>{if(e.target===box)close();});
+ box.addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||!box.classList.contains('open'))return;
+  const focusable=Array.from(box.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href]'));
+  if(!focusable.length)return;
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+ });
  document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}
   if(e.key==='Escape'&&box.classList.contains('open'))close();
