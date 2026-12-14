@@ -1138,7 +1138,7 @@ function initLanguage(){
  };
  const translated=value=>{
   if(locale==='en')return value;
-  const key=String(value??'').trim().replace(/\\s+/g,' ');
+  const key=String(value??'').trim().replace(/\s+/g,' ');
   const dictionary=translations[locale]||{};
   return dictionary[key]||value;
  };
