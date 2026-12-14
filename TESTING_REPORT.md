@@ -435,3 +435,10 @@ The header now includes a keyboard-accessible light/dark switch. With no saved p
 Continuous decorative loops in the homepage orbital artwork and selected Academy/ambient details are disabled; component focus states and brief interaction feedback remain. The site's existing `prefers-reduced-motion` safeguards are retained.
 
 The shared stylesheet/cache are `platform.css?v=41` and `zero-labs-shell-v49`. GitHub Actions now validates 14 source-level design/theme/version assertions. This is not a full manual color-contrast audit, screen-reader review or authenticated member-flow test; those remain separate QA tasks.
+
+
+## 28. Compact mobile header correction — 14 December 2026
+
+A live browser measurement at a 320px viewport showed that the right edge of the menu control extended 2.53px beyond the viewport. The header controls remained separate and the light/dark switch was usable, but this minor horizontal overflow was corrected by reducing the menu button's horizontal padding under the 430px breakpoint.
+
+The correction advances the stylesheet to `platform.css?v=42` and the service-worker shell cache to `zero-labs-shell-v50`. A CI assertion protects the compact menu rule and its cache versions. A repeat live-browser measurement is recorded after the corrected release is deployed.
