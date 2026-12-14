@@ -199,3 +199,13 @@ This appendix is the current source-of-truth snapshot; older candidate/baseline 
 - [x] Research, security, checkup, labs, utilities, Trust, About, Contact and PWA assets retained.
 - [ ] Real Auth/Academy end-to-end regression with approved QA identities still required.
 - [ ] Server-side Contact intake, payment gateway, Google OAuth credentials and host-level security headers are not currently connected/configured.
+
+
+## Institutional brand system and current branch status — 14 December 2026
+
+- **Brand tokens:** the shared stylesheet now maps the requested ZERO LABS palette into reusable global and V2 design variables. The favicon, PWA background/theme colors and account modal accents have been aligned; the service-worker shell is v47.
+- **Homepage identity:** the hero/supporting copy and Founder & Project Lead title match the current project directive. Existing organization divisions, verified statistics, course previews, research notes, trust, founder and contact sections remain intact.
+- **Navigation/footer:** all seven primary routes remain. The footer provides direct Privacy Policy, Terms of Use and Responsible Disclosure links to the Trust Center's existing policy anchors.
+- **SEO:** the homepage canonical and Open Graph URL now resolve to the project root. Existing page-level metadata, social preview, robots, sitemap and structured data remain.
+- **Regression:** PR run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) passed all 25 workflow steps. This is repository CI, not a new live authenticated or all-viewports browser run.
+- **Release status:** implementation is on the unmerged review branch. The production branch and Supabase backend remain unchanged.

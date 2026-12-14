@@ -313,3 +313,17 @@ A read-only query on 14 December 2026 confirmed 116 courses, 98 premium courses,
 The repository's static checks and current database inventory were inspected. This pass did not create or mutate accounts, test real email delivery, complete OAuth, read protected lessons as a test student, submit a real quiz, write progress, issue a certificate or verify a real premium payment. Nor does a source scan prove the deployed HTTP headers or a complete assistive-technology experience. These remain explicit release gates.
 
 **Production safety:** this audit did not change `main`, deploy a release, modify Supabase, or touch user records. Follow-up code and documentation are isolated in `v2.0/phase-02-security-hardening` and PR #4 for review.
+
+
+## Institutional brand refresh and current CI — 14 December 2026
+
+The current V2.0 working branch now includes a controlled institutional palette pass and navigation/footer cleanup. Commit: `db665bfa7eb007391d56d525884d01845ec7d42f`; branch: `v2.0/phase-02-security-hardening`.
+
+- Shared CSS now uses the directive palette through the existing global and V2 tokens: deep navy `#101B2A`, primary blue `#172B49`, off-white `#F4F3EE`, lime `#D8ED65`, muted grey `#53657A`, and white.
+- The brand favicon, PWA theme/background colors, account-panel accents and shared CSS colors were aligned with the institutional palette. The PWA shell cache was advanced to `zero-labs-shell-v47`.
+- The homepage canonical and Open Graph URL now use the canonical project root `https://myousaf4qwer-svg.github.io/zero-labs/` (not the redundant `index.html` path).
+- Homepage wording now uses the requested educational/research positioning and identifies the founder as Founder & Project Lead. Footer includes direct links to Privacy Policy, Terms of Use and Responsible Disclosure anchors in the Trust Center.
+- Contrast calculations for representative theme pairs: primary blue/off-white 12.79:1, deep navy/off-white 15.59:1, muted grey/off-white 5.38:1, lime/deep navy 13.38:1, white/primary blue 14.21:1. These are color-pair calculations, not a complete automated or manual WCAG audit of every state.
+- PR branch CI run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) completed successfully: 25/25 workflow steps passed, including the repaired cache-version regression assertion.
+
+The PR remains unmerged and is not deployed. Production `main` remains at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`. No Supabase schema, data, policy, grant, user, payment or Auth setting was modified. A fresh visual screenshot sweep and real authenticated QA have not been run after this styling commit.

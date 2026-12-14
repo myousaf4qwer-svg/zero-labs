@@ -293,3 +293,22 @@ PR #4 (`v2.0/phase-02-security-hardening`) contains the stylesheet cache-key cor
 - New screenshot review at all requested viewport widths and manual screen-reader/assistive-technology testing.
 
 A successful repository workflow does not substitute for these real-world integration and accessibility tests. The production branch and Supabase data remain unchanged.
+
+
+## 22. Institutional palette regression — 14 December 2026
+
+The branch refreshed the shared institutional color system, favicon and PWA theme colors and updated the homepage canonical URL. The service-worker cache is now `zero-labs-shell-v47`. The footer gained direct links to the Trust Center privacy, terms and disclosure sections.
+
+| Validation | Result |
+|---|---|
+| GitHub Actions run | [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) — success |
+| Workflow steps | 25/25 passed, including JS syntax, course routes, policy metadata, Academy controls, assets and cache consistency |
+| Primary blue on off-white | 12.79:1 calculated contrast |
+| Deep navy on off-white | 15.59:1 calculated contrast |
+| Muted grey on off-white | 5.38:1 calculated contrast |
+| Lime on deep navy | 13.38:1 calculated contrast |
+| White on primary blue | 14.21:1 calculated contrast |
+| Supabase schema/data/Auth | Not changed; live queries in the audit were read-only |
+| Production deploy | Not performed; PR remains open and `main` is unchanged |
+
+The contrast values cover representative foreground/background pairs only. No fresh screenshot comparison at the target viewport widths, manual assistive-technology test, or real authenticated end-to-end QA was run after this styling change. Those remain release gates.

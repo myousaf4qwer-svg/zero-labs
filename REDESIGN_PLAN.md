@@ -156,3 +156,22 @@ Use the directive's institutional palette as CSS design tokens: deep navy `#101B
 ### Operating guardrails
 
 Keep `main` unchanged until PR review. Do not reset or destructively alter Supabase, change its Auth architecture, expose private credentials, broaden RLS, remove working routes, fabricate publications/metrics/accreditation, or describe email-draft/payment/manual flows as automated services. Every claimed test must name its actual evidence and limits.
+
+
+## 10. V2.0 current branch progress — 14 December 2026
+
+### Completed in the current review branch
+- Reconciled the audit, feature inventory, redesign plan and test report against the active production baseline and current live Supabase counts/security configuration.
+- Corrected the stylesheet cache-version CI assertion and aligned application/service-worker stylesheet handling. The worker shell is now v47.
+- Applied the exact institutional palette to the shared design tokens, key existing color declarations, favicon, PWA theme/background and account dialog accents.
+- Corrected the homepage canonical/OG URL to the project root, refined homepage positioning and Founder & Project Lead label, and added policy deep-links to the footer.
+- The latest PR workflow run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) passed 25/25 steps.
+
+### Still open before release
+- Confirm the final visual appearance with fresh screenshots at 320, 375, 768, 1024 and 1440 CSS-pixel widths; review any focus/hover/disabled/error states and perform a screen-reader pass.
+- Conduct authenticated regression with approved test member/admin identities for confirmation, recovery, session persistence, protected lessons, progress, assessments, certificates and admin boundaries.
+- Test real Google OAuth only after the owner configures Google credentials and Supabase provider/callback settings. Test email delivery only with an approved inbox.
+- Decide on a server-side contact/ticket provider before representing contact as submitted; currently the form opens a mail draft.
+- Continue research publication work only with genuine authors, publication dates and citations; the current five entries are educational field notes.
+- No dark theme toggle has been added: the existing design uses carefully composed light and dark sections, and a partial toggle would create inconsistent pages. Reconsider only with a complete, tested token-based dark palette.
+- Review and approve PR #4 before merge. No production deployment has been made by this branch.
