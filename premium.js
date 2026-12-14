@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '44';
+const CURRENT_PLATFORM_CSS_VERSION = '45';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -223,8 +223,9 @@ function courseCard(c){
  const unlocked=!c.isPremium||academyUnlockedCourses.includes(c.id);
  const n=Math.min(countCourseProgress(c.id),c.lessonCount),pct=Math.round(n/c.lessonCount*100);
  const progressHTML='<div class="course-progress-area" data-course-progress-area="'+c.id+'"'+(c.isPremium&&!unlocked?' hidden':'')+'><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div></div>';
+ const premiumStamp=c.isPremium?'<span class="zl-premium-card-overline"><span>ZERO LABS / EXPERT SERIES</span><span>NO. '+escapeHTML(c.n)+'</span></span>':'';
  const priceHTML=c.isPremium?'<div class="premium-price-row" data-premium-meta="'+c.id+'"'+(unlocked?' hidden':'')+'><span>PREMIUM MASTERCLASS</span><strong>$'+Number(c.priceUsd).toLocaleString('en-US',{maximumFractionDigits:0})+' USD</strong></div><div class="premium-price-row premium-admin-free" data-premium-admin="'+c.id+'" hidden><span>ADMIN ACCESS</span><strong>FREE</strong></div>':'';
- return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-course-category="'+category+'" data-premium="'+(c.isPremium?'true':'false')+'"><span class="tag">TRACK '+c.n+' / '+c.level+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="course-category-label">'+academyCategoryLabel(category)+'</span>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
+ return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-course-category="'+category+'" data-premium="'+(c.isPremium?'true':'false')+'">'+premiumStamp+'<span class="tag">TRACK '+c.n+' / '+c.level+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="course-category-label">'+academyCategoryLabel(category)+'</span>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
 }
 function homePage(){
  const featured=courses.filter(c=>['foundations','cloud-security','secure-ai-product-assurance'].includes(c.id)).map(courseCard).join('');
@@ -250,7 +251,39 @@ function academyPage(){
  }).join('');
  const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
  const categoryOptions=academyCategoryFilters.map(item=>'<option value="'+item.value+'">'+item.label+'</option>').join('');
- const premiumTier='<section class="section academy-premium-tier" data-premium-tier>'+sectionHead('05 / PREMIUM / EXPERT MASTERCLASSES','SPECIALIST KNOWLEDGE.<br>MEMBER-VERIFIED ACCESS.','Ninety-eight expert masterclasses, each with eight in-depth lessons and a ten-question graded assessment. Standard members complete the purchase-verification process; administrator accounts receive free access automatically.')+'<div class="grid academy-course-grid">'+courses.filter(c=>c.isPremium).map(courseCard).join('')+'</div><div class="premium-enrolment-note"><strong>HOW PREMIUM ACCESS WORKS</strong><span>Standard members request enrolment, arrange payment separately and wait for verification. Administrator accounts can open every masterclass at no charge.</span></div></section>';
+ const premiumCourses=courses.filter(c=>c.isPremium);
+ const premiumCount=premiumCourses.length;
+ const premiumTier=
+  '<section class="section academy-premium-tier" data-premium-tier aria-labelledby="academy-premium-title">'+
+   '<div class="zl-premium-shell">'+
+    '<div class="zl-premium-topline"><span>ZERO LABS / SPECIALIST COLLECTION</span><span>05 / 05 · EXPERT PROGRAMMES</span></div>'+
+    '<div class="zl-premium-hero">'+
+     '<div class="zl-premium-hero-copy">'+
+      '<span class="zl-premium-kicker"><span aria-hidden="true"></span>ADVANCED STUDY / MEMBER ACCESS</span>'+
+      '<h2 id="academy-premium-title">THE SPECIALIST<br><em>COLLECTION.</em></h2>'+
+      '<p>Go deeper into the disciplines that shape modern security. A focused collection of expert masterclasses built around technical understanding, responsible application and structured assessment.</p>'+
+      '<div class="zl-premium-stats" aria-label="Premium curriculum facts">'+
+       '<div><strong>'+premiumCount+'</strong><span>MASTERCLASSES</span></div>'+
+       '<div><strong>08</strong><span>LESSONS PER PROGRAMME</span></div>'+
+       '<div><strong>10</strong><span>GRADED QUESTIONS</span></div>'+
+      '</div>'+
+     '</div>'+
+     '<aside class="zl-premium-access-panel" aria-label="Premium enrolment and access information">'+
+      '<div class="zl-premium-panel-top"><span class="zl-premium-sigil" aria-hidden="true">ZL<span>+</span></span><span>THE ACCESS STANDARD<br><strong>PROTECTED / VERIFIED</strong></span></div>'+
+      '<h3>Depth over shortcuts.<br>Practice with purpose.</h3>'+
+      '<p>Protected lessons and graded assessments open only when the signed-in account has the relevant course entitlement.</p>'+
+      '<div class="zl-premium-access-routes">'+
+       '<div><span>01 / STANDARD MEMBER</span><strong>Request enrolment</strong><small>Payment is arranged separately. Course access follows manual verification.</small></div>'+
+       '<div><span>02 / ADMINISTRATOR</span><strong>Role-based access</strong><small>Eligible administrator accounts receive complimentary access through the existing access controls.</small></div>'+
+      '</div>'+
+      '<p class="zl-premium-payment-note">Prices are listed per course in USD. This page does not collect or process card details.</p>'+
+     '</aside>'+
+    '</div>'+
+    '<div class="zl-premium-list-header"><div><span>THE PROGRAMMES / 01—'+String(premiumCount).padStart(2,'0')+'</span><h3>Choose your next specialism.</h3></div><p>Compare each programme by subject, level, estimated study time and listed price. Open a course to review its outline and current enrolment requirements.</p></div>'+
+    '<div class="grid academy-course-grid" aria-label="Premium cybersecurity masterclasses">'+premiumCourses.map(courseCard).join('')+'</div>'+
+    '<div class="zl-premium-footnote"><span>LEARNING STANDARD / RESPONSIBLE PRACTICE</span><p>Each masterclass includes eight structured lessons and a ten-question graded assessment with a 70% pass mark. Course completion records educational progress; it is not a professional accreditation or guarantee of employment.</p></div>'+
+   '</div>'+
+  '</section>';
  return pageHero('THE ACADEMY / MEMBER LEARNING','BUILD YOUR<br>SECURITY THINKING.','A 116-track cybersecurity curriculum, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','116 LEARNING TRACKS<br>4 COMPETENCY LEVELS<br>'+totalLessons+' STRUCTURED LESSONS<br>MEMBER ACCESS REQUIRED')+
  '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / COURSE FINDER</div><h2>FIND YOUR<br>NEXT DISCIPLINE.</h2></div><p>Search by subject or filter by level. Track structure varies by level: foundation courses include four lessons and five-question assessments; specialist tracks include six lessons and eight-question assessments.</p></div><div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH THE CATALOGUE</span><input type="search" id="academy-course-search" placeholder="Try identity, mobile, AI, cloud…" autocomplete="off"></label><label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label><label class="academy-category-field"><span>SUBJECT AREA</span><select id="academy-category-filter"><option value="ALL">ALL CATEGORIES</option>'+categoryOptions+'</select></label><button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div><div class="academy-filter-status"><span id="academy-results-count" aria-live="polite">'+courses.length+' TRACKS AVAILABLE</span><span>MIXED TRACK LENGTHS · GRADED ASSESSMENTS · 70% PASS MARK</span></div></section>'+
  academyOverview()+tiers+premiumTier+
