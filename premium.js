@@ -528,7 +528,7 @@ function securityPage(){
 function researchPage(){
  const cards=researchNotes.map((n,i)=>{
   const id=String(i+1).padStart(3,'0'),detail=researchNoteDetails[id];
-  const searchable=(n[0]+' '+n[1]+' '+n[2]+' '+detail.category).toLowerCase();
+  const searchable=(n[0]+' '+n[1]+' '+n[2]+' '+detail.category+' '+detail.sections.map(section=>section.join(' ')).join(' ')+' '+detail.checklist.join(' ')+' '+detail.references.map(ref=>ref[0]+' '+ref[2]).join(' ')).toLowerCase();
   return '<article class="card reveal research-library-card" id="field-note-'+id+'" data-research-card data-research-category="'+detail.slug+'" data-research-search="'+escapeHTML(searchable)+'"><span class="tag">'+n[0]+'</span><h3>'+n[1]+'</h3><p>'+n[2]+'</p><div class="research-card-meta"><span>'+detail.category+'</span><span>REVIEWED / 14 DEC 2026</span></div><a class="more" href="research-note-'+id+'.html">READ FIELD NOTE ↗</a></article>';
  }).join('');
  const filters='<div class="research-library-tools"><label><span>SEARCH FIELD NOTES</span><input type="search" id="research-search" placeholder="Try privacy, backups, headers…" autocomplete="off"></label><label><span>RESEARCH CATEGORY</span><select id="research-category"><option value="all">ALL CATEGORIES</option><option value="account-security">ACCOUNT SECURITY</option><option value="web-defence">WEB DEFENCE</option><option value="incident-readiness">INCIDENT READINESS</option><option value="privacy">PRIVACY</option><option value="secure-development">SECURE DEVELOPMENT</option></select></label><button type="button" class="button-outline" id="research-clear">CLEAR FILTERS</button><span id="research-results" aria-live="polite">5 FIELD NOTES</span></div>';
