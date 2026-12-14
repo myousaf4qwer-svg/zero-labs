@@ -449,3 +449,12 @@ The correction advances the stylesheet to `platform.css?v=42` and the service-wo
 The first live 320px recheck showed that reducing the menu button alone did not constrain the total width of all header controls. The follow-up now gives the header a dedicated full-width control row at 430px and below, with explicit compact widths for the theme, search, language, account and menu controls. The brand remains on its own row.
 
 This CSS-only refinement advances the shared stylesheet to `platform.css?v=43` and the service-worker shell to `zero-labs-shell-v51`. CI checks the complete compact row and cache alignment. Final acceptance requires a repeat live-browser measurement after deployment; no manual all-device or screen-reader certification is claimed.
+
+
+## Institutional homepage, founder and About redesign — 14 December 2026
+
+The homepage now uses a restrained editorial hero with the requested institutional statement and mission route. The founder presentation is a two-column editorial profile supported by an abstract geometric ZERO LABS monogram. It is deliberately not represented as a photographic portrait because no approved founder image exists in the repository.
+
+The About page has been restructured into purpose, mission, vision, five core values, three divisions, operating approach, founder profile and closing statement. The existing Z-mark and favicon are retained. Existing home Academy courses/progress, verified catalogue totals, research previews, Trust Center route, contact routes and Security Baseline entry point are still rendered by the existing vanilla-JavaScript page system.
+
+Stylesheet/cache versions: `platform.css?v=44` / `zero-labs-shell-v52`. The system-level test suite and multi-viewport live checks are recorded below after release verification.
