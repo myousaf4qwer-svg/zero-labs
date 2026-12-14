@@ -138,3 +138,25 @@ The member-only section rendered visibly with no JavaScript/page errors. A separ
 ## 12. Candidate CI
 
 The security and quality workflow completed successfully for commit `862cb92ec6ae1649fbfdb2583641e49a9f66bd4e` (run `49298502781`). All 22 job steps passed, including the newly added social image asset check. The current stylesheet is `v38` and service-worker shell cache is `v42`.
+
+
+## 13. About, Trust, Contact and Services responsive regression
+
+The latest branch-pinned preview rendered each page template from the V2 JavaScript and stylesheet with Supabase/Auth endpoints blocked.
+
+| Page | 320px | 375px | 425px | 768px | 1024px | 1440px | Navigation |
+|---|---|---|---|---|---|---|---|
+| About | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+| Trust Center | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+| Contact | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+| Services | Pass | Pass | Pass | Pass | Pass | Pass | Shared seven-link V2 nav |
+
+No document-level horizontal overflow and no console/page errors were observed. A follow-up DOM inspection confirmed Services uses the same navigation component; an earlier truncated text sample had made its header appear different, but no code defect was present.
+
+### Contact validation test
+
+- Enquiry type is required.
+- Message is required with a 20-character minimum.
+- A 5-character message was rejected by native validity checks.
+- A valid 78-character enquiry draft passed native validity checks.
+- No form was submitted and no email application was opened.
