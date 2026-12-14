@@ -41,6 +41,34 @@ jobs:
               raise SystemExit(1)
           print('Collection operations use multi-element selectors.')
           PY
+      - name: Validate account dialog keyboard focus trap
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          source = Path('premium.js').read_text(encoding='utf-8')
+          start = source.find('function initZeroLabsAccounts(){')
+          end = source.find('/* ZERO LABS / Cursor-responsive Signal Lightfield.', start)
+          if start < 0 or end < 0:
+              raise SystemExit('Account dialog initializer is missing or malformed.')
+          dialog = source[start:end]
+          required = [
+              'a[href]',
+              'button:not([disabled])',
+              'input:not([disabled])',
+              'select:not([disabled])',
+              'textarea:not([disabled])',
+              '[tabindex]:not([tabindex="-1"])',
+              'getClientRects().length',
+              'focusables.indexOf(document.activeElement)',
+          ]
+          missing = [item for item in required if item not in dialog]
+          if missing:
+              raise SystemExit('Account dialog focus trap omits focusable controls: ' + ', '.join(missing))
+          if "if(e.key==='Escape')" not in dialog or "if(e.key==='Tab')" not in dialog:
+              raise SystemExit('Account dialog must retain Escape and Tab keyboard handling.')
+          print('Validated links, buttons, inputs, selects, textareas, tabindex controls and modal keyboard boundaries.')
+          PY
       - name: Validate Academy course routes and cache version
         run: |
           python - <<'PY'
