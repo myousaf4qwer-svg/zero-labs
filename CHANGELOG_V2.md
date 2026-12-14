@@ -41,3 +41,10 @@
 - Added the latest five assessment results, including score, submission date and pass/review status.
 - Kept the dashboard hidden for signed-out users and isolated assessment-history failures from progress rendering.
 - Reused existing Supabase tables/RLS; no schema or data migration was performed.
+
+
+## Research library expansion
+- Added text search, category filters, counts and empty states for the five existing educational field notes.
+- Added five individual detail routes with three-part explanations, practical checklists, official references and transparent author/review status.
+- Added new routes to quick search, sitemap and service-worker cache.
+- Advanced shared stylesheet version to v37 and service-worker shell to v41.

@@ -75,3 +75,21 @@ The latest V2 candidate commit was rendered with an in-page mocked Supabase clie
 | Responsive widths | 320, 375, 425, 768, 1024 and 1440px all passed with no horizontal overflow |
 
 This proves the UI rendering and data-shape handling only. It does not replace a real authenticated Supabase/RLS regression.
+
+
+## 8. Research library/detail regression
+
+The branch-pinned research preview was rendered from the latest candidate source.
+
+| Check | Result |
+|---|---|
+| Research listing | Pass — five field-note cards and five categories |
+| Search for “backup” | Pass — one matching backup/restoration note |
+| Privacy category filter | Pass — one matching privacy note |
+| Clear Filters | Pass — restored all five notes |
+| Privacy detail | Pass — three explanatory sections, four checklist items and two NIST source links |
+| Secure headers detail | Pass — three explanatory sections and two MDN references; response-header versus meta-element limitation is stated |
+| Mobile/responsive widths | Pass — 320, 375, 425, 768, 1024 and 1440px showed no horizontal overflow |
+| Browser errors | None observed |
+
+The tests rendered the unpublished branch code in an isolated preview. They do not establish third-party source availability from every user network, nor do they represent peer-review or formal research validation.

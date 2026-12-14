@@ -102,3 +102,14 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 ### Remaining Academy work
 - The dashboard does not yet aggregate notes/bookmarks into a unified library view or offer advanced analytics, date filters, or downloadable learner transcripts.
 - A real signed-in QA account is still required to verify database permissions, persistence across devices, real quiz history and premium access. The current dashboard browser checks used synthetic mocked records only.
+
+
+## Resolved in the latest Research update
+
+- **MEDIUM — Research discovery:** added text search and five category filters with result count and empty state.
+- **MEDIUM — Missing article-level context:** each of the five existing notes now has a dedicated route with deeper explanation, a practical checklist, source references and transparent publisher/review/author metadata.
+- **MEDIUM — Discoverability/offline routing:** detail pages are included in the sitemap, quick search and service-worker shell cache.
+
+### Remaining research work
+- These five documents are educational field notes, not peer-reviewed research or independent technical reports.
+- A formal publication workflow still needs versioned authorship, editorial review, citation format, publication dates, stable identifiers and documented research methodology before the organization claims formal publications.

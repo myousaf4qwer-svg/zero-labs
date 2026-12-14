@@ -136,3 +136,17 @@ Real account registration, email delivery, password recovery, session persistenc
 - **Access boundary:** the dashboard is hidden when signed out. Quiz-attempt retrieval is scoped to the current Auth user and governed by the existing `academy_quiz_attempts` RLS policy.
 - **Graceful failure:** an assessment-history query error shows an unavailable message; it does not hide the progress list or prevent Academy use.
 - **No schema change:** the UI consumes existing tables and policies only.
+
+
+## Research library — incremental V2 implementation
+
+- Five searchable educational field notes now have dedicated detail routes:
+  - `research-note-001.html` — account security and email protection.
+  - `research-note-002.html` — CSP and defensive browser headers.
+  - `research-note-003.html` — backup isolation and restore testing.
+  - `research-note-004.html` — responsible handling of public information and privacy risk.
+  - `research-note-005.html` — server-side validation and complementary application controls.
+- Research index now supports text search, category filtering, result counts, clear filters and empty state.
+- Detail views include a publisher/review metadata row, no individual author claim, practical checklist, and official source links.
+- Five routes added to global quick search, the sitemap and the service-worker core asset list.
+- These remain educational field notes. No peer-reviewed publication, original publication date or individual byline is claimed.

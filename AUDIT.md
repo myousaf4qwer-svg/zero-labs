@@ -182,3 +182,10 @@ The existing project has substantive functionality worth preserving. V2 should p
 A member-only learning dashboard has been added to the V2 candidate without a schema migration. It reads the signed-in member's existing `academy_progress` rows and the latest five rows from `academy_quiz_attempts`; the query filters by the current Auth user ID and remains subject to existing RLS. It displays in-progress accessible courses with completion counts and links back to the existing course routes, plus recent score/date/pass status. The panel stays hidden when signed out. Assessment-history read failures degrade to an explanatory message while progress remains available. No other member's record is fetched, and no database objects or records were changed.
 
 A synthetic browser test verified 2/4 lessons in Cybersecurity Foundations and two assessment outcomes using a fully mocked client. This is UI/data-shape verification, not authenticated production end-to-end testing.
+
+
+## Research library continuation — 14 December 2026
+
+The V2 candidate now has five individual educational field-note routes, plus a searchable/category-filtered Research index. The entries cover account security, browser security headers, backup and restore readiness, privacy handling and server-side input validation. Each entry contains explanatory sections, a practical checklist and links to primary or official reference material. Publisher is stated as ZERO LABS; individual author is explicitly marked not assigned; the review date is shown separately from a publication date. The pages are labelled as educational notes and not peer-reviewed papers or formal audit reports.
+
+The five detail routes are linked from the Research library and the global quick-search index, included in the sitemap and precached by the service worker. Stylesheet cache-bust was advanced to v37 and the service-worker shell to v41. No database or account records were changed.
