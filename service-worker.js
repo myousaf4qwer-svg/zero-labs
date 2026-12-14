@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v55';
+const CACHE_NAME = 'zero-labs-shell-v56';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -135,9 +135,49 @@ const CORE_ASSETS = [
   './course-network-access-control-device-trust.html',
   './course-network-deception-honeypot-operations.html',
   './course-identity-governance-pam-engineering.html',
+  './course-html-css-frontend.html',
+  './course-python-programming.html',
+  './course-javascript-typescript.html',
+  './course-java-programming.html',
+  './course-c-cpp-programming.html',
+  './course-csharp-dotnet.html',
+  './course-go-programming.html',
+  './course-rust-programming.html',
+  './course-php-laravel.html',
+  './course-ruby-rails.html',
+  './course-swift-ios.html',
+  './course-kotlin-android.html',
+  './course-dart-flutter.html',
+  './course-sql-database.html',
+  './course-r-data-analysis.html',
+  './course-bash-powershell.html',
+  './course-lua-game-scripting.html',
+  './course-matlab-scientific-computing.html',
+  './course-perl-automation.html',
+  './course-scala-functional-systems.html',
+  './course-digital-marketing-foundations.html',
+  './course-seo-content-strategy.html',
+  './course-social-media-community-growth.html',
+  './course-freelancing-client-delivery.html',
+  './course-ui-ux-product-design.html',
+  './course-video-editing-content-production.html',
+  './course-advanced-python-data-automation.html',
+  './course-typescript-fullstack-architecture.html',
+  './course-java-enterprise-distributed-systems.html',
+  './course-cpp-systems-performance.html',
+  './course-rust-systems-security.html',
+  './course-go-cloud-platform-engineering.html',
+  './course-dotnet-cloud-native.html',
+  './course-laravel-high-scale-backend.html',
+  './course-mobile-engineering-at-scale.html',
+  './course-database-performance-engineering.html',
+  './course-growth-marketing-experimentation.html',
+  './course-technical-seo-content-operations.html',
+  './course-paid-media-attribution.html',
+  './course-freelance-studio-agency-operations.html',
   './courses.html',
   './offline.html',
-  './platform.css?v=47',
+  './platform.css?v=48',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -149,7 +189,7 @@ self.addEventListener('install', event => {
       .then(async cache => {
         await cache.addAll(CORE_ASSETS);
         /* Force-refresh the shared stylesheet so every route receives the current design. */
-        const styleUrl = new URL('./platform.css?v=47', self.registration.scope);
+        const styleUrl = new URL('./platform.css?v=48', self.registration.scope);
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
@@ -183,7 +223,7 @@ self.addEventListener('fetch', event => {
 
   /* Normalize every page's legacy stylesheet URL to the current shared stylesheet. */
   if (url.pathname.endsWith('/platform.css')) {
-    const canonicalStyleUrl = new URL('./platform.css?v=47', self.registration.scope);
+    const canonicalStyleUrl = new URL('./platform.css?v=48', self.registration.scope);
     event.respondWith(
       fetch(new Request(canonicalStyleUrl, { cache: 'reload' }))
         .then(async response => {

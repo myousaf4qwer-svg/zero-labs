@@ -533,3 +533,8 @@ A final, narrowly scoped dark-theme correction now assigns light foreground colo
 The correction advances the shared stylesheet to `platform.css?v=47`, application normalization to version `47`, and service-worker shell to `zero-labs-shell-v55`. A CI regression step checks the presence of the dark-theme selectors and calculates contrast ratios for the selected foreground/background pairs. All checked pairs exceed 4.5:1 (WCAG AA normal-text threshold) against the three specified dark surfaces.
 
 This is a targeted source/contrast check, not a claim that every rendered state on every route has received a complete manual WCAG audit. The live site still requires a post-deployment visual pass across all route families and both themes. No database, authentication, entitlement, payment or course-content behavior is changed.
+
+
+## 2026-12-14 Academy expansion verification
+
+Supabase verification: **156 courses**, **44 standard**, **112 premium**, **1,148 declared and actual lessons**, **1,454 assessment questions**, **1,454 private answer keys**, **0 missing keys**, **0 course lesson-count mismatches** and **0 premium metadata/assessment invariant failures**. This verifies database integrity, not a complete authenticated learner journey or full manual screen-reader review. Repository CI and deployment are the final release gates.

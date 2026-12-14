@@ -394,3 +394,8 @@ Repository inspection found no approved founder portrait asset. The new founder 
 The deployed homepage and About page were browser-tested at 320px, 375px, 425px, 768px, 1024px and 1440px. All tested widths reported no document horizontal overflow, and the inspected header controls did not overlap. At phone widths the founder graphic appears before the founder text; the wider tablet/desktop layout uses the intended two-column composition. The About theme switch was tested in both directions, including dark-mode persistence after a reload.
 
 Two reusable SVG wordmark lockups were added for light and dark surfaces. They reuse the retained vivid-blue Z-mark; the shared navigation logo and favicon were not replaced. The About page Twitter metadata now agrees with its updated title and description. See `TESTING_REPORT.md` and `DESIGN_SYSTEM.md`.
+
+
+## Academy expansion — 14 December 2026
+
+Forty course records and protected lesson/assessment material were added to the existing Supabase Academy model. The verified catalogue contains 156 tracks (44 standard, 112 premium), 1,148 lessons, 1,454 assessment questions and 1,454 private keys. Existing authentication, RLS, member entitlements, progress, roles and manual payment approval were preserved.

@@ -77,8 +77,8 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           routes = re.findall(r"url:'(course-[a-z0-9-]+\.html)'", js)
-          if len(routes) != 116:
-              raise SystemExit(f'Expected 116 Academy routes, found {len(routes)}.')
+          if len(routes) != 156:
+              raise SystemExit(f'Expected 156 Academy routes, found {len(routes)}.')
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
@@ -94,7 +94,7 @@ jobs:
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
           academy = Path('academy.html').read_text(encoding='utf-8')
-          if 'Explore 116 cybersecurity courses from beginner to expert, including 98 specialist masterclasses' not in academy:
+          if 'Explore 156 structured ZERO LABS learning tracks' not in academy:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
@@ -727,15 +727,18 @@ jobs:
           block = source[block_start:block_end]
           options = re.findall("value:'([a-z0-9-]+)',label:", block)
           patterns = re.findall("pattern:/([^/]+)/", block)
-          if len(options) != 9 or len(set(options)) != 9 or len(patterns) != 9:
-              raise SystemExit(f'Expected 9 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
+          if len(options) != 13 or len(set(options)) != 13 or len(patterns) != 13:
+              raise SystemExit(f'Expected 13 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
 
           course_start = source.find('const courses = [')
           course_end = source.find('];', course_start)
           course_block = source[course_start:course_end]
           course_ids = re.findall("id:'([a-z0-9-]+)'", course_block)
-          if len(course_ids) != 116 or len(set(course_ids)) != 116:
-              raise SystemExit(f'Expected 116 unique course IDs, found {len(course_ids)}.')
+          if len(course_ids) != 156 or len(set(course_ids)) != 156:
+              raise SystemExit(f'Expected 156 unique course IDs, found {len(course_ids)}.')
+          premium_count = len(re.findall(r"isPremium:true", course_block))
+          if premium_count != 112:
+              raise SystemExit(f'Expected 112 premium course entries, found {premium_count}.')
           unmapped = [course_id for course_id in course_ids if not any(re.search(pattern, course_id) for pattern in patterns)]
           if unmapped:
               raise SystemExit('Courses without a category: ' + ', '.join(unmapped))
@@ -801,9 +804,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v55" in sw and sw.count('platform.css?v=47') == 3,
-              'homepage stylesheet version': 'platform.css?v=47' in home,
-              'academy stylesheet version': 'platform.css?v=47' in academy,
+              'cache versions advanced': "zero-labs-shell-v56" in sw and sw.count('platform.css?v=48') == 3,
+              'homepage stylesheet version': 'platform.css?v=48' in home,
+              'academy stylesheet version': 'platform.css?v=48' in academy,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
@@ -833,11 +836,11 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
-          if not match or match.group(1) != '47':
-              raise SystemExit('Mobile header CSS version must be 47.')
-          if sw.count('platform.css?v=47') != 3 or 'zero-labs-shell-v55' not in sw:
+          if not match or match.group(1) != '48':
+              raise SystemExit('Mobile header CSS version must be 48.')
+          if sw.count('platform.css?v=48') != 3 or 'zero-labs-shell-v56' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 47/55.')
+          print('Validated compact 320px header controls and CSS/cache version 48/56.')
           PY
 
 
@@ -895,7 +898,7 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Institutional design tokens or responsive rules are missing: ' + ', '.join(missing))
-          if 'platform.css?v=47' not in home or 'platform.css?v=47' not in about:
+          if 'platform.css?v=48' not in home or 'platform.css?v=48' not in about:
               raise SystemExit('Homepage and About page must use canonical stylesheet version 47.')
           if 'About ZERO LABS — Independent Security Office' not in about:
               raise SystemExit('About page title metadata was not updated.')
@@ -984,9 +987,9 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Premium typography, contrast or responsive rules are missing: ' + ', '.join(missing))
-          if 'platform.css?v=47' not in academy:
+          if 'platform.css?v=48' not in academy:
               raise SystemExit('Academy must request the current premium stylesheet.')
-          if "zero-labs-shell-v55" not in sw or sw.count('platform.css?v=47') != 3:
+          if "zero-labs-shell-v56" not in sw or sw.count('platform.css?v=48') != 3:
               raise SystemExit('Service-worker premium stylesheet/cache references are not aligned.')
           print('Validated premium collection structure, readable type scale, responsive layout and existing access/filter hooks.')
           PY
@@ -1029,11 +1032,11 @@ jobs:
                       raise SystemExit(f'Contrast failure: #{foreground} on #{background} = {ratio:.2f}:1')
           js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
-          if not js_match or not sw_match or js_match.group(1) != '47' or sw_match.group(1) != '47':
+          if not js_match or not sw_match or js_match.group(1) != '48' or sw_match.group(1) != '48':
               raise SystemExit('Application and service-worker CSS versions must both be 47.')
-          if 'zero-labs-shell-v55' not in sw or sw.count('platform.css?v=47') != 3:
+          if 'zero-labs-shell-v56' not in sw or sw.count('platform.css?v=48') != 3:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
-          if 'platform.css?v=47' not in academy:
+          if 'platform.css?v=48' not in academy:
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
           print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 47 is aligned.')
           PY
