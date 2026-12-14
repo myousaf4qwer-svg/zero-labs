@@ -1195,7 +1195,7 @@ function applyAcademyProgressToCards(){
  updateAcademyOverview();
 }
 async function refreshAcademyProgress(session,requestVersion){
- academyProgressCache={};academyUnlockedCourses=[];academyIsAdmin=false;
+ academyProgressCache={};academyUnlockedCourses=[];academyIsAdmin=false;academyMemberActive=false;academyRecentAttempts=[];
  applyAcademyProgressToCards();
  const [progressResult,entitlementResult,profileResult,attemptResult]=await Promise.all([
   academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id),
