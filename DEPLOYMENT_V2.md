@@ -126,3 +126,8 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 No database migration or manual GitHub Pages publish action was required. The release is delivered from `main`. For an installed PWA or stale browser tab, close the old tab and reload the site to let the v47 service worker refresh the application shell. Clear the site's cached files only if a normal reload continues to show an older version.
 
 **Known release boundary:** the deployment pipeline succeeded, but a direct browser fetch from this working session could not reach the GitHub Pages host due to DNS/network restrictions. Confirm the rendered site from a normal browser; then perform the documented post-release QA for mobile layout, screen reader, Auth/email/OAuth, Academy and admin journeys. Do not change Supabase policies or grant credentials as a workaround.
+
+
+## Live route smoke test — 14 December 2026
+
+Post-deployment cache-bypassed live browser fetches returned HTTP 200 for Home, Academy, Research, Security, About, Trust Center and Contact. The homepage canonical/social metadata and the Academy Subject Area filter were confirmed. The Academy subject filter was interacted with live: 116 catalogue cards, 10 Network & Connectivity matches and 116 restored after clearing. A 320px live viewport measurement found no document-level horizontal overflow. Full details and untested checks are in `TESTING_REPORT.md` section 25. Other target widths and assistive-technology testing remain follow-up work.

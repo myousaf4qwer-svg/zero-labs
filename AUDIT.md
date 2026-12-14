@@ -365,3 +365,8 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 ## Production release — final status
 
 The V2.0 review has now been merged and deployed. The previous candidate-only status notes are historical; the release commit, successful production CI/Pages workflow and remaining verification limits are recorded in the Production release verification section below.
+
+
+## Post-release browser evidence
+
+The live Home, Academy, Research, Security, About, Trust Center and Contact routes have all been fetched successfully (HTTP 200) after the V2.0 deployment. A live Academy interaction confirmed 116 courses, nine subject options, 10 matching Network & Connectivity courses and restoration to 116 after clearing. At a 320px browser viewport the document width remained 305px with no horizontal overflow. Full details and the remaining untested viewport, accessibility and authenticated flows are recorded in section 25 of `TESTING_REPORT.md`.

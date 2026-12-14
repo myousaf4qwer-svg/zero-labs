@@ -252,3 +252,8 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 ## Production status after V2.0 release
 
 The V2.0 institutional palette and Academy Subject Area facet are now in production. The subject filter exposes nine categories across all 116 existing tracks and combines with text search and competency level. All original route, Auth, lesson, assessment, entitlement, progress and certificate systems remain present. The release does not convert provider-dependent or manual processes into automated services.
+
+
+## Post-release live verification
+
+Live public checks now confirm HTTP 200 and expected content for Home, Academy, Research, Security, About, Trust Center and Contact. The Academy Subject Area selector is live and was interacted with: 116 total cards, 10 matches for Network & Connectivity, and 116 restored after reset. At 320px the page reported no document overflow. Remaining viewport, assistive-technology, Auth/email/OAuth and member-only journeys are not claimed tested; see `TESTING_REPORT.md` section 25.

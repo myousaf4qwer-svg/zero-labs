@@ -374,3 +374,46 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 | Supabase writes or policy/config changes during release | None |
 
 Repository CI and the Pages deployment workflow are the available deployment evidence. They do not substitute for real-browser screenshot and authenticated integration tests.
+
+
+## 25. Live post-deployment browser verification — 14 December 2026
+
+### Public route fetches
+
+A live Firecrawl browser fetch with cache bypass (`maxAge=0`) returned HTTP 200 for each of the following published routes. Each page returned its expected title and a non-empty main heading/content:
+
+| Route | HTTP | Expected content observed |
+|---|---:|---|
+| Home `/` | 200 | THINK IN SYSTEMS. DEFEND WITH INTENTION.; all institutional homepage sections |
+| Academy `/academy.html` | 200 | 116-track catalogue, 880 lesson metric and Subject Area filter |
+| Research `/research.html` | 200 | ZERO RESEARCH field-note library |
+| Security `/security.html` | 200 | Defensive resources and authorization boundary |
+| About `/about.html` | 200 | Founder and project mission |
+| Trust Center `/trust.html` | 200 | Trust policy index |
+| Contact `/contact.html` | 200 | Enquiry form, correctly described as an email draft |
+
+The live homepage metadata also reported the expected project-root canonical/Open Graph URL, the ZERO LABS title/description, SVG preview image, favicon, English language and theme color `#172b49`.
+
+### Live Academy subject-filter interaction
+
+The public Academy route was exercised in a live browser without signing in or changing account data:
+
+- The page displayed **116** course cards and all nine Subject Area options.
+- Selecting `network-connectivity` showed **10** matching tracks: Network Penetration Testing & Segmentation Assurance; Wireless Security Assessment & Wi-Fi Defense; Advanced Firewall & Perimeter Security Architecture; VPN & Enterprise Remote Access Security Assurance; DNS Security & Critical Infrastructure Defense; 5G Telecom Security & Core Network Assurance; Bluetooth & BLE Security Assessment; NFC, RFID & Physical Access Technology Assurance; Software-Defined Radio & RF Security Assessment; and SD-WAN, SASE & Secure Edge Architecture.
+- Selecting `ALL CATEGORIES` restored all **116** tracks.
+- No login, payment, form submission or account mutation was performed.
+
+### Live small-screen layout measurement
+
+At a live browser viewport with `window.innerWidth=320` and height 900:
+
+- `documentElement.clientWidth`: 305px.
+- `documentElement.scrollWidth`: 305px.
+- `body.scrollWidth`: 305px.
+- Result: **no document-level horizontal overflow** at 320px. Decorative ambient rings/glows may extend outside their own boxes, but do not expand the document's scroll width.
+
+A mobile screenshot was captured at 375×812 but was not manually reviewed in this session. Measurements at 375, 768, 1024 and 1440px, mobile-menu open/close behavior, manual screen-reader review and a full automated axe-core audit remain open. Do not claim those checks passed.
+
+### Authenticated and external-provider boundaries
+
+No real registration, confirmation email, password reset email, sign-in, Google OAuth, protected lesson access, progress write, quiz submission, certificate issuance or admin action was attempted. Those require an approved QA identity and, for email/OAuth, owner-controlled provider settings. Contact and payment behavior remain unchanged: email draft only and manual premium verification.
