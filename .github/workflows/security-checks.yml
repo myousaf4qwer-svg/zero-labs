@@ -676,3 +676,28 @@ jobs:
               raise SystemExit('\\n'.join(errors))
           print(f'Validated {len(references)} social image metadata references and the 1200x630 SVG asset.')
           PY
+
+      - name: Validate canonical stylesheet version across app and service worker
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          js = Path('premium.js').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          pages = [Path('index.html'), Path('academy.html')]
+          js_match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '(\\d+)'", js)
+          sw_match = re.search(r"new URL\\('./platform\\.css\\?v=(\\d+)'", sw)
+          if not js_match or not sw_match:
+              raise SystemExit('Application or service worker stylesheet version is missing.')
+          if js_match.group(1) != sw_match.group(1):
+              raise SystemExit(f"Stylesheet version mismatch: premium.js={js_match.group(1)}, service-worker.js={sw_match.group(1)}.")
+          for page in pages:
+              source = page.read_text(encoding='utf-8')
+              match = re.search(r"platform\\.css\\?v=(\\d+)", source)
+              if not match or match.group(1) != js_match.group(1):
+                  raise SystemExit(f'{page}: canonical stylesheet version is stale.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\\d+'", sw):
+              raise SystemExit('Service-worker cache version is missing.')
+          print(f"Validated canonical platform.css?v={js_match.group(1)} across app, service worker, homepage and Academy.")
+          PY

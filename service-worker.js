@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v45';
+const CACHE_NAME = 'zero-labs-shell-v46';
 const CORE_ASSETS = [
   './',
   './index.html',
