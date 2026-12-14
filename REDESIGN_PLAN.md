@@ -179,6 +179,6 @@ Keep `main` unchanged until PR review. Do not reset or destructively alter Supab
 
 ## Academy phase update — subject filter
 
-The candidate now has a ninth-derived subject taxonomy? No — nine **display categories** applied to all 116 existing tracks. The catalogue search, existing competency-level selection and new subject-area select work together; each course card displays its category and Clear Filters resets all criteria. Classification is derived from stable IDs in frontend code and does not create new database fields. Static CI validation passed with 116/116 courses mapped and 26/26 workflow steps green in run [49321474216](https://github.com/myousaf4qwer/zero-labs/actions/runs/49321474216).
+The candidate now has nine **display categories** applied to all 116 existing tracks. The catalogue search, existing competency-level selection and new subject-area select work together; each course card displays its category and Clear Filters resets all criteria. Classification is derived from stable IDs in frontend code and does not create new database fields. Static CI validation passed with 116/116 courses mapped and 26/26 workflow steps green in run [49321474216](https://github.com/myousaf4qwer/zero-labs/actions/runs/49321474216).
 
 **Still required:** real-browser filtering checks and fresh responsive review (320, 375, 768, 1024 and 1440px), plus the previously documented authenticated and assistive-technology QA. This category change is not deployed to production.
