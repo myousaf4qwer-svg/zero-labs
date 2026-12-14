@@ -93,3 +93,18 @@ The branch-pinned research preview was rendered from the latest candidate source
 | Browser errors | None observed |
 
 The tests rendered the unpublished branch code in an isolated preview. They do not establish third-party source availability from every user network, nor do they represent peer-review or formal research validation.
+
+
+## 9. Research search expansion retest
+
+The search index was expanded to include the text of each note's sections, checklist items and reference names/context, not just the card title and summary.
+
+| Search term | Result |
+|---|---|
+| `CSP` | Secure headers field note — 1 result |
+| `passkeys` | Account security field note — 1 result |
+| `recovery time` | Backup resilience field note — 1 result |
+| `retention` | Privacy field note — 1 result |
+| `parameterized queries` | Secure development field note — 1 result |
+
+The article-by-article browser test also rendered all five routes. Each showed three explanatory sections, four practical checklist items, a source list, the publisher/review disclosure, and a working back-to-library link. Every external source link tested included `noopener noreferrer`. No console/page errors were observed. The responsive check passed for the Research library and detail pages at 320, 375, 425, 768, 1024 and 1440 CSS pixels.

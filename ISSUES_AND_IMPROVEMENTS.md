@@ -113,3 +113,5 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 ### Remaining research work
 - These five documents are educational field notes, not peer-reviewed research or independent technical reports.
 - A formal publication workflow still needs versioned authorship, editorial review, citation format, publication dates, stable identifiers and documented research methodology before the organization claims formal publications.
+
+- Research search was broadened after QA found the abbreviation `CSP` did not match the secure-headers note. Follow-up tests confirmed `CSP`, `passkeys`, `recovery time`, `retention` and `parameterized queries` each resolve to the intended field note.

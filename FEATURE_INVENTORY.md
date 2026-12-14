@@ -150,3 +150,5 @@ Real account registration, email delivery, password recovery, session persistenc
 - Detail views include a publisher/review metadata row, no individual author claim, practical checklist, and official source links.
 - Five routes added to global quick search, the sitemap and the service-worker core asset list.
 - These remain educational field notes. No peer-reviewed publication, original publication date or individual byline is claimed.
+
+- Research search index includes article sections, practical checklists and source names/context; individual notes have stable static routes, sitemap entries and service-worker precache.

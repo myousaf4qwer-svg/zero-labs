@@ -99,7 +99,7 @@ Use an explicitly approved disposable test account, never a real user's account 
 | 3. Brand/design system | **Initial implementation complete** | V2 color/spacing/radius tokens and institutional component styles; no framework/library replacement. |
 | 4. Navigation and homepage | **Implemented** | Seven primary destinations and institutional homepage. |
 | 5. Academy | **Partial; member dashboard added** | Catalogue count/access distinction, search/filter and existing access logic retained. New member-only Continue Learning and latest-five assessment history panel added. Full dashboard expansion and authenticated QA remain. |
-| 6. Research | **Initial article library implemented** | Five educational field notes now have dedicated detail routes, text/category search, checklists and official references. Formal publication workflow and peer-reviewed research remain future work. |
+| 6. Research | **Initial article library implemented** | Five educational field notes now have dedicated detail routes, full-content/category search, checklists and official references. Formal publication workflow and peer-reviewed research remain future work. |
 | 7. Security | **Initial implementation complete** | Dedicated hub linking existing defensive resources; no external target scanner added. |
 | 8. About and Founder | **Initial implementation complete** | Mission/vision and factual founder presentation; credentials intentionally not invented. |
 | 9. Trust Center and Contact | **Partial** | Data-flow disclosure, certificate accuracy, contact validation. Retention schedule, provider-backed submission/spam controls remain. |

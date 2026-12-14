@@ -48,3 +48,5 @@
 - Added five individual detail routes with three-part explanations, practical checklists, official references and transparent author/review status.
 - Added new routes to quick search, sitemap and service-worker cache.
 - Advanced shared stylesheet version to v37 and service-worker shell to v41.
+
+- Expanded Research search to index the complete educational note content, checklists and source metadata after a QA search-gap was identified.

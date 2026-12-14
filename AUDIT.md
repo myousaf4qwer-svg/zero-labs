@@ -189,3 +189,7 @@ A synthetic browser test verified 2/4 lessons in Cybersecurity Foundations and t
 The V2 candidate now has five individual educational field-note routes, plus a searchable/category-filtered Research index. The entries cover account security, browser security headers, backup and restore readiness, privacy handling and server-side input validation. Each entry contains explanatory sections, a practical checklist and links to primary or official reference material. Publisher is stated as ZERO LABS; individual author is explicitly marked not assigned; the review date is shown separately from a publication date. The pages are labelled as educational notes and not peer-reviewed papers or formal audit reports.
 
 The five detail routes are linked from the Research library and the global quick-search index, included in the sitemap and precached by the service worker. Stylesheet cache-bust was advanced to v37 and the service-worker shell to v41. No database or account records were changed.
+
+
+### Research article-level implementation note
+The five educational notes now have dedicated HTML entry files and client-rendered detail content. Search indexes note body/checklist/reference terms, not just titles. They remain educational notes with publisher ZERO LABS, review date 14 December 2026 and no individual author assigned. This is not a claim of peer-reviewed research, formal publication or independent audit.
