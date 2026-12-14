@@ -1052,7 +1052,7 @@ async function initCourseStudyTools(courseId,userId){
    academySupabaseClient.from('academy_bookmarks').select('lesson_id').eq('user_id',userId).eq('course_id',courseId)
   ]);
  } catch (_error) {
-  $('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
+  $$('[data-study-status]').forEach(node=>node.textContent='Study tools are temporarily unavailable. Your lesson content is unaffected.');
   return;
  }
  if(notesResult.error||bookmarksResult.error){
