@@ -810,3 +810,26 @@ jobs:
               raise SystemExit('Design-system validation failed: ' + ', '.join(failed))
           print(f'Validated {len(checks)} institutional design, theme and asset-version checks.')
           PY
+
+
+      - name: Validate 320px mobile header spacing
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          css = Path('platform.css').read_text(encoding='utf-8')
+          rule = re.search(r'@media\\s*\\(max-width:\\s*430px\\)\\s*\\{[^}]*\\.menu-toggle\\s*\\{([^}]*)\\}', css, re.S)
+          if not rule:
+              raise SystemExit('Compact mobile menu button rule is missing.')
+          block = rule.group(1)
+          if 'padding:8px 9px' not in block or 'font-size:9px' not in block:
+              raise SystemExit('320px menu button spacing is not compact enough.')
+          js = Path('premium.js').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
+          if not match or match.group(1) != '42':
+              raise SystemExit('Mobile header CSS version must be 42.')
+          if sw.count('platform.css?v=42') != 3 or 'zero-labs-shell-v50' not in sw:
+              raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
+          print('Validated compact 320px menu control and CSS/cache version 42/50.')
+          PY
