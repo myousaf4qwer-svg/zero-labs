@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '40';
+const CURRENT_PLATFORM_CSS_VERSION = '41';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -1047,9 +1047,41 @@ function contentForPage(){
 function footer(){
  return '<footer class="footer"><div class="footer-grid"><div>'+brand()+'<p style="max-width:260px;margin-top:20px">Think in systems. Defend with intention.<br>Independent cybersecurity education and research.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="academy.html">Academy</a><a href="checkup.html">Security Checkup</a><a href="labs.html">Practice Labs</a><a href="tools.html">Tools</a><a href="research.html">Research Desk</a><a href="security.html">Zero Security</a></div></div><div><h4>ZERO LABS</h4><div class="footer-links"><a href="certificate.html">Certificate verification</a><a href="services.html">Services</a><a href="about.html">About the initiative</a><a href="trust.html">Trust Center</a><a href="trust.html#privacy-policy">Privacy Policy</a><a href="trust.html#terms-of-use">Terms of Use</a><a href="trust.html#responsible-disclosure">Responsible Disclosure</a><a href="contact.html">Contact</a></div></div><div><h4>DIRECT CONTACT</h4><div class="footer-contact"><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></div><p>FOUNDED BY<br><strong>M. YOUSAF ZIA</strong></p></div></div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' ZERO LABS</span><span>SECURE. RESEARCH. INNOVATE.</span><span>BUILT WITH INTENTION.</span></div></footer>';
 }
+function initTheme(){
+ const toggle=$('#zl-theme-toggle');
+ const meta=document.querySelector('meta[name="theme-color"]');
+ const media=typeof window.matchMedia==='function'?window.matchMedia('(prefers-color-scheme: dark)'):null;
+ let mode=store.get('zl-theme-preference','system');
+ if(!['system','light','dark'].includes(mode))mode='system';
+ const activeTheme=()=>mode==='system'?(media&&media.matches?'dark':'light'):mode;
+ function apply(){
+  const active=activeTheme(),dark=active==='dark';
+  document.documentElement.dataset.theme=active;
+  document.body.dataset.theme=active;
+  document.documentElement.style.colorScheme=active;
+  if(meta)meta.content=dark?'#0B1220':'#172B49';
+  if(toggle){
+   toggle.innerHTML=dark?'<span aria-hidden="true">☀</span><span class="zl-theme-label">LIGHT</span>':'<span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span>';
+   toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+   toggle.setAttribute('aria-pressed',String(dark));
+   toggle.title=dark?'Switch to light theme':'Switch to dark theme';
+  }
+ }
+ toggle?.addEventListener('click',()=>{
+  mode=activeTheme()==='dark'?'light':'dark';
+  store.set('zl-theme-preference',mode);
+  apply();
+ });
+ if(media){
+  const onSystemChange=()=>{if(mode==='system')apply();};
+  if(typeof media.addEventListener==='function')media.addEventListener('change',onSystemChange);
+  else if(typeof media.addListener==='function')media.addListener(onSystemChange);
+ }
+ apply();
+}
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<div class="zl-atmosphere" aria-hidden="true"><span class="zl-atmo-glow zl-atmo-blue"></span><span class="zl-atmo-glow zl-atmo-lime"></span><span class="zl-atmo-ring zl-atmo-ring-one"></span><span class="zl-atmo-ring zl-atmo-ring-two"></span><span class="zl-atmo-sweep"></span></div><a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option></select></label><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<div class="zl-atmosphere" aria-hidden="true"><span class="zl-atmo-glow zl-atmo-blue"></span><span class="zl-atmo-glow zl-atmo-lime"></span><span class="zl-atmo-ring zl-atmo-ring-one"></span><span class="zl-atmo-ring zl-atmo-ring-two"></span><span class="zl-atmo-sweep"></span></div><a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option></select></label><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
@@ -1488,7 +1520,7 @@ function initGlobal(){
  $$('.reveal').forEach(x=>x.classList.add('in-view'));
 
 }
-shell();initLanguage();initGlobal();initSearch();
+shell();initTheme();initLanguage();initGlobal();initSearch();
 if(page==='academy')initAcademyCatalogue();
 if(page==='research')initResearchLibrary();
 if(page==='checkup')initCheckup();
