@@ -375,3 +375,8 @@ The live Home, Academy, Research, Security, About, Trust Center and Contact rout
 ## Logo color correction — 14 December 2026
 
 A focused brand-asset correction restores the original logo colors from the pre-V2.0 source: `#2649D8` blue, `#F4F2EC` off-white and `#D7F16A` lime. The favicon, shared brand mark, account logo treatment, course watermark and PDF-style course watermark are included. The global V2.0 institutional design tokens and general application theme are intentionally unchanged. The cache/version pair advances to `zero-labs-shell-v48` and `platform.css?v=40`; a CI assertion protects the logo palette from accidental drift.
+
+
+## Institutional design-system update — 14 December 2026
+
+The shared CSS adds reusable type, spacing, radius, shadow and surface tokens; a persistent light/dark mode control; system-preference detection; and a runtime browser theme-color update. Dark mode is scoped to the presentation layer and does not change user data or backend access. The original ZERO LABS vivid-blue logo colors are preserved. Decorative automatic motion is reduced in selected ambient and Academy elements. CI validates the core design/theme implementation and cache consistency. No Supabase data, schema, policy, grant, Auth or payment configuration was changed.

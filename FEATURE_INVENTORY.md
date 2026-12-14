@@ -257,3 +257,11 @@ The V2.0 institutional palette and Academy Subject Area facet are now in product
 ## Post-release live verification
 
 Live public checks now confirm HTTP 200 and expected content for Home, Academy, Research, Security, About, Trust Center and Contact. The Academy Subject Area selector is live and was interacted with: 116 total cards, 10 matches for Network & Connectivity, and 116 restored after reset. At 320px the page reported no document overflow. Remaining viewport, assistive-technology, Auth/email/OAuth and member-only journeys are not claimed tested; see `TESTING_REPORT.md` section 25.
+
+
+## Appearance and visual system
+
+- Institutional design tokens for Inter-first/Manrope-fallback typography, spacing, component radius, shadows, borders and surface colors.
+- Persistent light/dark theme switch with system-preference default, local preference storage and dynamic browser theme-color metadata.
+- Shared responsive button, navigation, card and input styling; original vivid-blue ZERO LABS logo remains intact in both themes.
+- Reduced continuous decorative motion while retaining interactive states and support for reduced-motion preferences.

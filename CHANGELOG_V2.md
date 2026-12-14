@@ -189,3 +189,15 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Preserved the V2.0 browser/PWA theme colors; those describe the application shell, not the logo artwork.
 - Advanced the canonical stylesheet to `platform.css?v=40` and the service-worker shell cache to `zero-labs-shell-v48` so installed and returning clients can refresh the corrected assets.
 - Added a dedicated GitHub Actions validation step for the original logo colors and cache/version consistency.
+
+
+## 14 December 2026 — Institutional design system and appearance controls
+
+- Consolidated the Inter-first / Manrope-fallback typography stack, spacing scale, component radii, surface tokens and reusable shadow tokens.
+- Refined shared navigation, button, form and card treatments for a more consistent institutional interface.
+- Added an accessible light/dark appearance switch. New visitors follow the operating-system preference; an explicit choice is saved locally and applied across site routes.
+- Updated the browser theme-color meta tag when the appearance changes; the original ZERO LABS vivid-blue logo is unchanged in both themes.
+- Reduced continuous decorative motion in the homepage orbital treatment, atmospheric accents and Academy progress decoration while retaining hover/focus feedback and the existing reduced-motion support.
+- Advanced the shared stylesheet to `platform.css?v=41` and service-worker shell cache to `zero-labs-shell-v49`.
+- Added CI assertions for the design tokens, theme switch, persisted preference, dark-surface selectors and cache versions.
+- No Supabase schema, data, accounts, policies, grants, authentication provider or payment configuration was changed.

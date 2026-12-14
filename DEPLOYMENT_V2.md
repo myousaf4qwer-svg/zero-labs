@@ -136,3 +136,10 @@ Post-deployment cache-bypassed live browser fetches returned HTTP 200 for Home, 
 ## Logo identity correction — 14 December 2026
 
 The logo's pre-V2.0 colors have been restored in the favicon, shared brand marks and course/PDF watermark while the V2.0 website palette remains in place. The change is released through a dedicated branch and pull request with a logo-color CI assertion. Asset refresh versions are `platform.css?v=40` and `zero-labs-shell-v48`. After deployment, normal reload should refresh the app shell; installed PWAs may need to be closed and reopened once.
+
+
+## Institutional design system and appearance control — 14 December 2026
+
+The shared application now uses a refined Inter-first/Manrope-fallback typography stack, tokenized spacing, borders, radii, shadows and surfaces, plus a persistent light/dark control. Unset preferences follow the user's operating-system theme; manual choices are saved in local storage. The original vivid-blue ZERO LABS logo remains unchanged in both appearances.
+
+Decorative continuous motion has been toned down while retaining low-key component feedback. Cache identifiers: `platform.css?v=41` and `zero-labs-shell-v49`. The added CI step checks theme markup, tokens, key dark-surface rules and cache references before promotion.
