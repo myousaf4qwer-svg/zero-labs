@@ -152,3 +152,9 @@ Real account registration, email delivery, password recovery, session persistenc
 - These remain educational field notes. No peer-reviewed publication, original publication date or individual byline is claimed.
 
 - Research search index includes article sections, practical checklists and source names/context; individual notes have stable static routes, sitemap entries and service-worker precache.
+
+
+## Trust Center policy-index update — V2 candidate
+- The Trust Center now has direct section anchors for authorization/scope, privacy/local processing, terms/acceptable use, responsible disclosure, security contact, data handling/retention, account security, security architecture and service limitations.
+- Claims are intentionally bounded: no retention period, safe-harbor or response-time promise, verified MFA, working Google OAuth, 24/7 incident response, server-side form submission or card checkout is claimed.
+- This is a front-end transparency update only; no Supabase schema, policy, user row, account or provider configuration was changed.
