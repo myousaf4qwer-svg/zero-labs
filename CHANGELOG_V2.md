@@ -80,3 +80,12 @@
 - Added a CI assertion for the Trust Center policy IDs and shared navigation/card anchors.
 - Advanced the service-worker shell cache to `zero-labs-shell-v43` so installed clients refresh the updated shared application script.
 - These changes remain on `redesign-v2`; they are not live until an approved release is deployed.
+
+
+## Production deployment — 14 December 2026
+- ZERO LABS V2.0 merged into `main` as commit `01599be87520c70163ad43190c036bb9048cd63c` through PR #1.
+- GitHub Pages deployment run [49306195263](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306195263) completed successfully.
+- Production security/quality run [49306198421](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306198421) passed all 23 steps on the merge commit.
+- Live fetches returned HTTP 200 for Home, Academy, Research, Security and Trust Center. The Home response showed the new institutional hero, three divisions, featured learning, verified catalogue counters, research highlights and founder/trust/contact sections.
+- The deployed Trust Center language now describes the current published website rather than a release candidate. The service-worker shell cache advances to `zero-labs-shell-v44` for this final wording update.
+- No Supabase schema, user rows, RLS policies or authentication provider settings were changed. Real member and email-provider regression remains a follow-up; Google OAuth and card checkout are not represented as enabled.

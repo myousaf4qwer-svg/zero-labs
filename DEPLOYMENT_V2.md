@@ -2,6 +2,14 @@
 
 **Release decision:** The project owner explicitly requested production deployment on 14 December 2026. The application-code candidate passed the repository Security and quality checks (run [49305102762](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49305102762), 23/23 steps) on commit `4920077f8a358abc90754214b5accc81f88b337f`. Subsequent commits before merge update only audit/testing documentation; no app code changes were made after that successful code check.
 
+
+
+## Production deployment record — 14 December 2026
+
+**Deployed successfully.** PR #1 was merged to `main` as `01599be87520c70163ad43190c036bb9048cd63c`. GitHub Pages run [49306195263](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306195263) finished successfully, and production quality/security run [49306198421](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306198421) passed all 23 steps. Live requests returned HTTP 200 for Home, Academy, Research, Security and Trust Center. The home response exposed the V2 hero, division cards, course highlights, verified catalogue totals and founder/trust/contact sections. The public metadata includes the branded SVG social-preview asset.
+
+The release has not changed Supabase schema/data or provider settings. Real authenticated-member journeys, email delivery, Google OAuth provider setup, social-platform SVG acceptance and full deployed-site visual/accessibility review remain outstanding. These limits are not presented as completed functionality.
+
 ## Release scope
 
 - Deploy the existing `redesign-v2` candidate through its pull request into `main`, preserving the configured GitHub Pages publishing path.

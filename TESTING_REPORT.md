@@ -178,22 +178,36 @@ The candidate now shows a member-only account summary within the Academy workspa
 
 This verifies UI/data-shape behavior only. It does not verify real profile RLS, authentication or cross-device persistence; those remain release gates.
 
-## 15. Live production site comparison
+## 15. Production release and live-site verification — 14 December 2026
 
-The published homepage was inspected separately from the unpublished candidate on 14 December 2026. The live site still displays the pre-V2 homepage heading “SECURITY WITHOUT THE NOISE.” and its legacy primary navigation: Home, Academy, Checkup, Labs, Tools, Research, Services and About. Trust and Contact are present as secondary/footer destinations. This is expected while PR #1 remains a draft and main is untouched; it is not evidence that V2 candidate navigation failed.
+ZERO LABS V2.0 was merged into production `main` through PR [#1](https://github.com/myousaf4qwer-svg/zero-labs/pull/1).
 
-Live production responsive smoke check:
+- **Production merge commit:** `01599be87520c70163ad43190c036bb9048cd63c`.
+- **GitHub Pages deployment:** run [49306195263](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306195263) completed successfully; build/upload and deploy jobs passed.
+- **Production security/quality workflow:** run [49306198421](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306198421) completed successfully; all 23 steps passed on the merge commit.
+- **Published homepage source:** `index.html` on `main` now references `platform.css?v=38`; the service-worker cache is `zero-labs-shell-v43` at the initial deployment.
+- A live page fetch with cache bypass returned HTTP 200 for the homepage, Academy, Research, Security and Trust Center.
 
-| Viewport | Horizontal overflow | Navigation observation |
-|---:|---|---|
-| 320px | None observed | Mobile menu control available |
-| 375px | None observed | Mobile menu opens; all eight legacy primary links are visible; closes successfully |
-| 425px | None observed | Mobile menu control available |
-| 768px | None observed | Collapsed navigation with menu control |
-| 1024px | None observed | Collapsed navigation with menu control |
-| 1440px | None observed | Desktop primary navigation visible |
+### Published content observed
 
-The candidate branch has its own separate responsive/interactions matrix above. The public site is still the production baseline; no candidate deployment or Pages configuration change was made.
+| Live route | Result | Content confirmed in live response |
+|---|---:|---|
+| Home | HTTP 200 | “THINK IN SYSTEMS. DEFEND WITH INTENTION.”; three divisions; three featured courses; 116 courses, 880 lessons and 1,106 questions; research highlights; founder, trust and contact sections |
+| Academy | HTTP 200 | 116 of 116 tracks; 880 catalogue lessons; member-workspace shell; course discovery and level filters |
+| Research | HTTP 200 | Five searchable field-note entries and category filtering |
+| Security | HTTP 200 | Links to Checkup, Practice Labs, Toolbench and Research |
+| Trust Center | HTTP 200 | Nine policy areas and the updated transparency content |
+
+Open Graph, Twitter-card, canonical, favicon and description metadata were present in the live homepage response. The live homepage returned the branded SVG social-card URL.
+
+### Verification limits
+
+- The live content was fetched and inspected. A pixel-by-pixel screenshot audit of the deployed site at every viewport was **not** completed during the final deployment check. Earlier isolated candidate browser tests covered 320, 375, 425, 768, 1024 and 1440 CSS-pixel widths without document-level horizontal overflow on representative templates.
+- No real test member was created or used. Registration/confirmation email delivery, password recovery, session persistence, protected lessons, progress writes, quiz grading/history, logout, admin boundaries and premium access remain unverified end-to-end.
+- Google OAuth remains dependent on owner-created Google credentials and Supabase provider configuration. Card checkout is not connected; premium enrolment remains manual.
+- The live page fetch verifies public HTML/content and HTTP status, not authenticated data access or external email services.
+- No Supabase schema, user data or Auth-provider settings were changed by the release.
+
 ## 16. Academy completed-course list — isolated UI regression
 
 The member workspace now lists fully completed tracks separately from in-progress tracks. Completed rows are derived from the same accessible-course progress records already loaded for the signed-in member; premium tracks appear only when the existing entitlement check grants access. The UI does not infer paid enrolment or create any new backend record.

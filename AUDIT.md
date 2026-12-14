@@ -208,3 +208,10 @@ The five educational notes now have dedicated HTML entry files and client-render
 ## Trust Center policy-index follow-up — 14 December 2026
 
 The V2 Trust Center was further organized into nine distinct, directly navigable policy sections covering authorization, privacy, acceptable use, responsible disclosure, security contact, data handling/retention, account security, architecture and limitations. The new workflow assertion validates unique policy IDs and the shared navigation/card anchor mapping. Candidate CI run `49305102762` passed all 23 steps on the then-current code commit. No live database, account, provider or production branch was changed. Real authentication journeys, provider setup, operational retention, legal review and deployed-page visual/accessibility review remain outside that test result.
+
+
+## Production deployment follow-up — 14 December 2026
+
+The V2 candidate was deployed to GitHub Pages after explicit owner authorization. PR #1 merged to `main` as `01599be87520c70163ad43190c036bb9048cd63c`. Pages run [49306195263](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306195263) succeeded, and production security/quality run [49306198421](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306198421) passed 23/23 steps. Live HTTP-200 fetches confirmed the V2 homepage, Academy, Research, Security and Trust Center. This updates the earlier audit snapshot that described the pre-V2 production homepage.
+
+No Supabase schema, data, RLS policies, grants or Auth provider configuration were changed. Real account/member journeys and external email/OAuth integrations remain unverified, as documented in `TESTING_REPORT.md`.
