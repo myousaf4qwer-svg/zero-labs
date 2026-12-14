@@ -818,7 +818,7 @@ jobs:
           from pathlib import Path
           import re
           css = Path('platform.css').read_text(encoding='utf-8')
-          rule = re.search(r'@media\\s*\\(max-width:\\s*430px\\)\\s*\\{[^}]*\\.menu-toggle\\s*\\{([^}]*)\\}', css, re.S)
+          rule = re.search(r'@media\s*\(max-width:\s*430px\)\s*\{[^}]*\.menu-toggle\s*\{([^}]*)\}', css, re.S)
           if not rule:
               raise SystemExit('Compact mobile menu button rule is missing.')
           block = rule.group(1)
