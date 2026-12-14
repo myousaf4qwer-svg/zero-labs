@@ -168,6 +168,31 @@ jobs:
               raise SystemExit(1)
           print(f"Validated {len(pages)} HTML pages.")
           PY
+      - name: Validate Trust Center policy sections
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          source = Path('premium.js').read_text(encoding='utf-8')
+          start = source.find('function trustPage(){')
+          end = source.find('\\nfunction contactPage(){', start)
+          if start < 0 or end < 0:
+              raise SystemExit('Trust Center renderer is missing or malformed.')
+          trust = source[start:end]
+          required = [
+              'authorization', 'privacy-policy', 'terms-of-use',
+              'responsible-disclosure', 'security-contact', 'data-handling',
+              'account-security', 'security-architecture', 'limitations',
+          ]
+          missing = [item for item in required if trust.count("['" + item + "',") != 1]
+          if missing:
+              raise SystemExit('Missing or duplicate Trust Center policy IDs: ' + ', '.join(missing))
+          if 'const policyLinks=policies.map' not in trust or 'const policyCards=policies.map' not in trust:
+              raise SystemExit('Trust Center policy navigation/cards are not generated from the same policy list.')
+          if "href=\\"#'+item[0]+'\\">" not in trust or "id=\\"'+item[0]+'\\">" not in trust:
+              raise SystemExit('Trust Center navigation and policy card anchors are not linked.')
+          print('Validated all nine Trust Center policy sections and their shared anchor mapping.')
+          PY
       - name: Validate Academy study tools and certificate records
         run: |
           python - <<'PY'
