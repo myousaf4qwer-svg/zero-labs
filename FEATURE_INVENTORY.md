@@ -167,3 +167,55 @@ Real account registration, email delivery, password recovery, session persistenc
 - RLS and private routine grants were reviewed read-only. Member data is owner-scoped, private Academy tables are not browser-selectable, and the inspected private SECURITY DEFINER functions use empty search paths. No DB mutation took place.
 - Limitations remain: email/provider journeys need test-member QA; Google OAuth needs owner credentials; leaked-password protection is disabled on the current Free plan; checkout is manual; Contact opens an email draft; current languages are English and Urdu.
 - Accessibility follow-up: account dialog focus containment expanded to visible anchors, buttons, inputs, selects, textareas and explicit tabindex elements; CI assertion passed in run [49310756520](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310756520) (24/24) and the change was deployed in Pages run [49312787537](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312787537).
+
+
+## Current-source feature reconciliation — 14 December 2026
+
+This appendix is the current source-of-truth snapshot; older candidate/baseline labels above are historical notes.
+
+| Area | Present implementation | Verification boundary |
+|---|---|---|
+| Public site | Home, Academy, Research, Security, About, Trust, Contact, Services and utility pages | Source and route inventory checked; every page has not been manually browser-tested |
+| Navigation | Seven primary destinations, responsive menu, active states, quick search, English/Urdu selector | CI source assertions and earlier representative browser checks; no new screen-reader test in this pass |
+| Academy | 116 tracks; 98 premium; 880 lessons; 1,106 questions | Live database counts verified read-only; no content or records changed |
+| Lesson and assessment controls | Authenticated course access, protected lesson/question reads, server-side grading, saved progress, member notes/bookmarks and assessment history | Code, RLS and grants inspected; real learner journey not executed in this pass |
+| Member dashboard | Continue learning, completed courses, recent assessment history and account summary | Renderer/source present; real authenticated cross-device testing remains pending |
+| Authentication | Email sign-up/sign-in, confirmation resend, reset request/update, persisted PKCE session, logout, Google OAuth UI call | Google provider and live mail flows require owner configuration and a designated QA inbox |
+| Premium | Entitlement-gated tracks, purchase requests, founder review/approval/rejection, manual verification | No online card checkout or automated payment processor is connected |
+| Research | Five searchable educational field notes and primary-reference links | Not represented as peer-reviewed research or formal audits |
+| Security | Local checkup, safe browser exercises, browser-only utilities, authorization-led guidance | No remote scanning or covert collection claimed |
+| Trust | Nine policy sections cover authorization, privacy, terms, disclosure, data handling, accounts, architecture and limitations | Legal sufficiency and operational retention schedule still need owner review |
+| Contact | Native validation and an email draft addressed to ZERO LABS | Email is not sent or stored by the site; server-side intake/spam protection is absent |
+| Delivery/SEO | GitHub Pages, PWA service worker, manifest, favicon, robots, sitemap, canonical/OG/Twitter metadata and SVG preview | Static checks present; SVG social-crawler compatibility and host-level response headers remain deployment considerations |
+
+### Preservation checklist
+
+- [x] Existing HTML routes and 116 course pages retained.
+- [x] Shared vanilla-JS renderer and CSS architecture retained.
+- [x] Supabase Auth/session model retained.
+- [x] Protected lesson and assessment architecture retained.
+- [x] Member progress, notes, bookmarks, certificates and dashboard routes retained.
+- [x] Manual premium enrolment and founder review retained.
+- [x] Research, security, checkup, labs, utilities, Trust, About, Contact and PWA assets retained.
+- [ ] Real Auth/Academy end-to-end regression with approved QA identities still required.
+- [ ] Server-side Contact intake, payment gateway, Google OAuth credentials and host-level security headers are not currently connected/configured.
+
+
+## Institutional brand system and current branch status — 14 December 2026
+
+- **Brand tokens:** the shared stylesheet now maps the requested ZERO LABS palette into reusable global and V2 design variables. The favicon, PWA background/theme colors and account modal accents have been aligned; the service-worker shell is v47.
+- **Homepage identity:** the hero/supporting copy and Founder & Project Lead title match the current project directive. Existing organization divisions, verified statistics, course previews, research notes, trust, founder and contact sections remain intact.
+- **Navigation/footer:** all seven primary routes remain. The footer provides direct Privacy Policy, Terms of Use and Responsible Disclosure links to the Trust Center's existing policy anchors.
+- **SEO:** the homepage canonical and Open Graph URL now resolve to the project root. Existing page-level metadata, social preview, robots, sitemap and structured data remain.
+- **Regression:** PR run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) passed all 25 workflow steps. This is repository CI, not a new live authenticated or all-viewports browser run.
+- **Release status:** implementation is on the unmerged review branch. The production branch and Supabase backend remain unchanged.
+
+
+## Academy subject-category filter — added in V2.0 branch
+
+- **Course discovery:** three combined controls now exist: text search, competency level and subject area.
+- **Nine subject areas:** Foundations & Systems; Identity & Access; Detection & Response; Network & Connectivity; Cloud & Platform; Application & Software; Governance, Risk & Privacy; Hardware & Emerging Technology; Architecture & Assurance.
+- **Course cards:** each card exposes and displays its derived subject category. One helper derives the category from existing stable course IDs; no metadata has been guessed or inserted into the database.
+- **Interaction:** changing any filter recomputes the visible card set and section visibility; Clear Filters resets search, level and category.
+- **Coverage:** CI confirms 116 unique course IDs, nine unique categories and zero unclassified tracks in run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) (26/26 steps passed).
+- **Release boundary:** no live browser screenshot/interaction sweep after this change is claimed. Production remains untouched.

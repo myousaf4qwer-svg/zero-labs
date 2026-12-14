@@ -676,3 +676,73 @@ jobs:
               raise SystemExit('\\n'.join(errors))
           print(f'Validated {len(references)} social image metadata references and the 1200x630 SVG asset.')
           PY
+
+      - name: Validate canonical stylesheet version across app and service worker
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          js = Path('premium.js').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          pages = [Path('index.html'), Path('academy.html')]
+          js_match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
+          sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
+          if not js_match or not sw_match:
+              raise SystemExit('Application or service worker stylesheet version is missing.')
+          if js_match.group(1) != sw_match.group(1):
+              raise SystemExit(f"Stylesheet version mismatch: premium.js={js_match.group(1)}, service-worker.js={sw_match.group(1)}.")
+          for page in pages:
+              source = page.read_text(encoding='utf-8')
+              match = re.search(r"platform\.css\?v=(\d+)", source)
+              if not match or match.group(1) != js_match.group(1):
+                  raise SystemExit(f'{page}: canonical stylesheet version is stale.')
+          if not re.search(r"const CACHE_NAME = 'zero-labs-shell-v\d+'", sw):
+              raise SystemExit('Service-worker cache version is missing.')
+          print(f"Validated canonical platform.css?v={js_match.group(1)} across app, service worker, homepage and Academy.")
+          PY
+
+      - name: Validate Academy subject taxonomy and combined filters
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path('premium.js').read_text(encoding='utf-8')
+          required = [
+              'const academyCategoryFilters = [',
+              'function academyCategoryFor(course)',
+              'data-course-category=',
+              "category=$('#academy-category-filter')",
+              'const matchesCategory=',
+              "category.addEventListener('change',filter)",
+              "category.value='ALL'",
+          ]
+          missing = [item for item in required if item not in source]
+          if missing:
+              raise SystemExit('Academy category filter is incomplete: ' + ', '.join(missing))
+
+          block_start = source.find('const academyCategoryFilters = [')
+          block_end = source.find('];', block_start)
+          block = source[block_start:block_end]
+          options = re.findall("value:'([a-z0-9-]+)',label:", block)
+          patterns = re.findall("pattern:/([^/]+)/", block)
+          if len(options) != 9 or len(set(options)) != 9 or len(patterns) != 9:
+              raise SystemExit(f'Expected 9 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
+
+          course_start = source.find('const courses = [')
+          course_end = source.find('];', course_start)
+          course_block = source[course_start:course_end]
+          course_ids = re.findall("id:'([a-z0-9-]+)'", course_block)
+          if len(course_ids) != 116 or len(set(course_ids)) != 116:
+              raise SystemExit(f'Expected 116 unique course IDs, found {len(course_ids)}.')
+          unmapped = [course_id for course_id in course_ids if not any(re.search(pattern, course_id) for pattern in patterns)]
+          if unmapped:
+              raise SystemExit('Courses without a category: ' + ', '.join(unmapped))
+
+          card_start = source.find('function courseCard(c){')
+          academy_start = source.find('function academyPage(){', card_start)
+          if card_start < 0 or academy_start < 0 or 'data-course-category=' not in source[card_start:academy_start]:
+              raise SystemExit('Course cards do not expose the subject category used by the filter.')
+          print(f'Validated {len(options)} subject categories; all {len(course_ids)} courses are classified and filter reset is wired.')
+          PY

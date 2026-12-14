@@ -271,3 +271,60 @@ This is an automated repository check. It does not replace real account/email fl
 - Uncached live fetch status: Home 200; Academy 200; Research 200; Security 200; Trust Center 200; Contact 200; service-worker.js 200.
 - The live service worker contains cache `zero-labs-shell-v45` and stylesheet reference `platform.css?v=39`.
 - The new automated modal keyboard-focus test passed. This does not replace manual screen-reader testing or real QA-account testing for auth, email, lesson writes, quiz, admin and premium workflows.
+
+
+## 21. Current production and PR regression status — 14 December 2026
+
+### Source and database snapshot
+
+- Production `main` baseline inspected at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`; its latest production security/quality run #335 (`49313470717`) completed successfully.
+- Live read-only Supabase counts: 116 courses, 98 premium courses, 880 lessons, 1,106 assessment questions and zero questions missing private answer keys.
+- RLS/grants and privileged function configuration were inspected read-only. No database mutation or account activity was performed.
+
+### Existing development PR
+
+PR #4 (`v2.0/phase-02-security-hardening`) contains the stylesheet cache-key correction and `SECURITY_HARDENING_REVIEW.md`; it does not change production `main`. Its new CI run #336 (`49317781543`) passed steps 1–21 and failed step 22 because the just-added Python regular expressions were double-escaped and one expression raised `re.PatternError`. This is a test-script defect, not evidence of an application stylesheet-version mismatch. The test must be corrected and the complete workflow rerun before marking the branch green.
+
+### Not run in this pass
+
+- Real email signup/confirmation, password-reset email, Google OAuth, sign-in/session persistence and logout with a QA account.
+- Authenticated lesson loading, real progress writes, quiz grading/history, certificate issue/verification or founder-admin boundaries with controlled test identities.
+- Payment processing (the platform still uses manual verification), server-side contact submission (current form opens an email draft), or production HTTP response-header inspection.
+- New screenshot review at all requested viewport widths and manual screen-reader/assistive-technology testing.
+
+A successful repository workflow does not substitute for these real-world integration and accessibility tests. The production branch and Supabase data remain unchanged.
+
+
+## 22. Institutional palette regression — 14 December 2026
+
+The branch refreshed the shared institutional color system, favicon and PWA theme colors and updated the homepage canonical URL. The service-worker cache is now `zero-labs-shell-v47`. The footer gained direct links to the Trust Center privacy, terms and disclosure sections.
+
+| Validation | Result |
+|---|---|
+| GitHub Actions run | [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) — success |
+| Workflow steps | 25/25 passed, including JS syntax, course routes, policy metadata, Academy controls, assets and cache consistency |
+| Primary blue on off-white | 12.79:1 calculated contrast |
+| Deep navy on off-white | 15.59:1 calculated contrast |
+| Muted grey on off-white | 5.38:1 calculated contrast |
+| Lime on deep navy | 13.38:1 calculated contrast |
+| White on primary blue | 14.21:1 calculated contrast |
+| Supabase schema/data/Auth | Not changed; live queries in the audit were read-only |
+| Production deploy | Not performed; PR remains open and `main` is unchanged |
+
+The contrast values cover representative foreground/background pairs only. No fresh screenshot comparison at the target viewport widths, manual assistive-technology test, or real authenticated end-to-end QA was run after this styling change. Those remain release gates.
+
+
+## 23. Academy subject taxonomy and filtering — 14 December 2026
+
+| Check | Result |
+|---|---|
+| Subject categories | 9 unique labels and ID patterns |
+| Course coverage | 116 unique course IDs; 116 classified; zero unmapped |
+| Course cards | Subject category is exposed as a data attribute and displayed as a label |
+| Combined filters | Text, competency level and subject area all participate in visibility filtering |
+| Clear Filters | Resets search, level and category together |
+| CI | Run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) — 26/26 steps passed |
+| Backend | No schema, course data, entitlement or Supabase records changed |
+| Production | No deployment; PR #4 remains open |
+
+This is source-level test coverage, not a live browser interaction or screenshot review. Mobile layout and accessible select behavior should still be exercised in a real browser before merge.

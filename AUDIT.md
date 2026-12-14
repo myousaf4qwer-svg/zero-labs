@@ -274,3 +274,61 @@ The incremental accessibility/cache follow-up on `redesign-v2` passed GitHub Act
 - Live uncached page fetches after deployment returned HTTP 200 for Home, Academy, Research, Security, Trust Center and Contact.
 - Live service-worker source returned HTTP 200 and contains `zero-labs-shell-v45` and canonical stylesheet `platform.css?v=39`.
 - This verifies source promotion, Pages deployment and public route availability. It does not assert real account/email journeys or assistive-technology testing as complete.
+
+
+## Current-source reconciliation — 14 December 2026
+
+This appendix supersedes any older repository counts, branch labels or statements in the historical notes above. It records a fresh read-only inspection against production `main` at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9` and the live Supabase project on the same date.
+
+### Repository inventory and architecture
+
+- Production source is a static GitHub Pages site using HTML5, one shared 217 KB `platform.css`, one 273 KB `premium.js`, and one service worker. No React/Next.js migration is present or proposed.
+- The current repository tree contains 176 tracked file blobs: 136 HTML pages (including 116 course routes), one CSS file, two JavaScript files, nine SQL files, 11 Markdown documents and other static assets/configuration. A recursive tree also includes directory nodes, so tree-entry counts are not file counts.
+- The shared renderer contains dedicated routes for Home, Academy, Research, Security, About, Trust, Contact, Certificate verification, Checkup, Labs, Tools and Services. The legacy `courses.html` alias redirects to Academy. The footer retains links to the utility and legacy routes.
+- The service worker precaches the public shell and course route files. The PWA manifest, favicon, robots.txt, sitemap.xml and branded 1200×630 SVG social image are present.
+- All 136 HTML shells are covered by the repository's automated checks for CSP/referrer/permissions metadata and safe external new-tab links. This is a static repository-wide check, not a manual reading or screenshot audit of every route.
+
+### Existing features confirmed in source
+
+- Primary seven-section navigation for Home, Academy, Research, Security, About, Trust Center and Contact; responsive navigation, active-route state, accessible skip link and keyboard focus styling.
+- Academy discovery across 116 tracks, search and level filtering; course access checks; member-only lessons/questions; progress; notes; bookmarks; graded assessment submission through server-side RPC; member dashboard/history; certificate issue and public verification code flow; founder/admin console and manual premium-enrolment review.
+- Email/password sign-up and sign-in, confirmation-resend, password-reset request and update, session persistence/refresh, sign-out and a Google OAuth entry point. Google is not verified as operational until owner-controlled Google credentials and Supabase provider settings are configured and tested.
+- Five searchable educational research field notes with reference links; Security hub, local checkup, browser-only labs and utilities; English/Urdu interface toggle; contact form validation and mailto draft behavior.
+
+### Live Academy counts and data integrity
+
+A read-only query on 14 December 2026 confirmed 116 courses, 98 premium courses, 880 lessons and 1,106 quiz questions. All 1,106 quiz questions have matching private answer-key rows. These are current database counts, not estimates. Premium payment verification remains manual; no card checkout is connected. The public course catalogue does not mean all protected material is available without an authenticated entitlement.
+
+### Current security review
+
+- RLS is enabled on all 14 inspected public and private Academy/profile/activity tables.
+- Member profile, progress, notes, bookmarks, quiz attempts and activity rows use owner/admin scoping. Protected lesson/question reads use the existing course-access check.
+- The four inspected `app_private` record tables (certificates, entitlements, purchase requests and answer keys), plus the public course catalogue and legacy quiz table, have no direct browser-role grants. Their six Security Advisor “RLS enabled, no policy” notices are consistent with default-deny/private access; adding broad policies would reduce security and is not recommended.
+- Inspected private `SECURITY DEFINER` functions use an empty `search_path`; no database schema, data, grants, policies or Auth settings were changed during this audit.
+- Supabase still reports leaked-password protection disabled. The project is on the Free plan and this setting remains a documented limitation; it is not represented as enabled.
+- Fourteen unused-index notices are advisory only. No index was removed without workload/query-plan evidence.
+
+### Honest verification boundary
+
+The repository's static checks and current database inventory were inspected. This pass did not create or mutate accounts, test real email delivery, complete OAuth, read protected lessons as a test student, submit a real quiz, write progress, issue a certificate or verify a real premium payment. Nor does a source scan prove the deployed HTTP headers or a complete assistive-technology experience. These remain explicit release gates.
+
+**Production safety:** this audit did not change `main`, deploy a release, modify Supabase, or touch user records. Follow-up code and documentation are isolated in `v2.0/phase-02-security-hardening` and PR #4 for review.
+
+
+## Institutional brand refresh and current CI — 14 December 2026
+
+The current V2.0 working branch now includes a controlled institutional palette pass and navigation/footer cleanup. Commit: `db665bfa7eb007391d56d525884d01845ec7d42f`; branch: `v2.0/phase-02-security-hardening`.
+
+- Shared CSS now uses the directive palette through the existing global and V2 tokens: deep navy `#101B2A`, primary blue `#172B49`, off-white `#F4F3EE`, lime `#D8ED65`, muted grey `#53657A`, and white.
+- The brand favicon, PWA theme/background colors, account-panel accents and shared CSS colors were aligned with the institutional palette. The PWA shell cache was advanced to `zero-labs-shell-v47`.
+- The homepage canonical and Open Graph URL now use the canonical project root `https://myousaf4qwer-svg.github.io/zero-labs/` (not the redundant `index.html` path).
+- Homepage wording now uses the requested educational/research positioning and identifies the founder as Founder & Project Lead. Footer includes direct links to Privacy Policy, Terms of Use and Responsible Disclosure anchors in the Trust Center.
+- Contrast calculations for representative theme pairs: primary blue/off-white 12.79:1, deep navy/off-white 15.59:1, muted grey/off-white 5.38:1, lime/deep navy 13.38:1, white/primary blue 14.21:1. These are color-pair calculations, not a complete automated or manual WCAG audit of every state.
+- PR branch CI run [49319279384](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49319279384) completed successfully: 25/25 workflow steps passed, including the repaired cache-version regression assertion.
+
+The PR remains unmerged and is not deployed. Production `main` remains at `9eb844db0bdf0ac3a3f5a047d340c2f111c052e9`. No Supabase schema, data, policy, grant, user, payment or Auth setting was modified. A fresh visual screenshot sweep and real authenticated QA have not been run after this styling commit.
+
+
+## Academy catalogue refinement — subject taxonomy
+
+The current candidate includes a Subject Area control in the Academy course finder. Its nine categories are a deterministic display facet derived from stable course IDs, covering all 116 tracks. Course card category badges and the category dropdown are linked to the same helper; search, competency level and subject category combine, and Clear Filters resets all controls. No course data, access decisions or Supabase records are changed. PR CI run [49321474216](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49321474216) passed 26/26 steps, including full 116-ID category coverage. Browser-level viewport and interaction QA remains pending.
