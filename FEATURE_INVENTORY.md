@@ -109,3 +109,21 @@ No console/page errors were observed during this interaction run.
 ## Explicitly not claimed as working
 
 Real account registration, email delivery, password recovery, session persistence across separate browsers, member lesson loading, cross-device progress, graded assessment submission, certificate issuance, admin approvals, Google OAuth, payment collection, and server-side contact submission were not tested end-to-end during this audit.
+
+
+## V2.0 candidate inventory update — 14 December 2026
+
+| Area | Existing capability retained | V2 candidate changes | Verification status |
+|---|---|---|---|
+| Global shell | Shared renderer, search, Urdu/English switch, mobile menu, footer, scroll progress | Institutional seven-destination navigation; consistent division links and brand signature | Browser preview; mobile menu exercised |
+| Homepage | Academy CTA, checkup CTA, course metadata, service and ethical-use copy | Organization, Academy/Research/Security divisions, curated featured courses, audited statistics, five-note highlights, founder, trust and contact sections | Browser preview at six widths; no horizontal overflow |
+| Academy | 116 course routes, filters/search, member gates, lessons, quizzes and progress | All-catalogue 880 lesson figure corrected; catalogue/access distinction explained | 116 course cards and filters tested; authenticated user flow pending |
+| Research | Five existing educational notes and primary references | Single source list, one principles section, note anchors, evidence/limitations wording | Five note cards rendered in branch preview |
+| Security | Checkup, browser-only Labs, local Toolbench, service-scope information | New centralized Security hub | Four resource destinations rendered |
+| About | Founder and values | Explicit mission and vision; no fabricated qualifications | Branch preview content checked |
+| Trust | Privacy, authorization and security boundaries | Account/Academy/activity/enrolment data-flow disclosure; certificate status corrected; retention-schedule gap disclosed | Content/source check; live user data not modified |
+| Contact | Email-draft contact form | Native type/description validation and clearer draft-only messaging | Required/min-length attributes checked; no email sent |
+| SEO | Existing titles/descriptions, sitemap, robots and security.txt | Canonicals, social sharing metadata and branded SVG preview; route canonical for legacy course-catalogue alias | Source metadata added; crawler compatibility still needs external validation |
+| Offline/PWA | Manifest and service worker | Cache version increment and Security hub precache | Static syntax/source check; offline real-browser test pending |
+| Account | Supabase email auth, member records, Google OAuth UI | Password-reset request and recovery-password UI | Code/source check only; real email flow pending |
+| Database | Existing Supabase schema/RLS | No schema or data changes | Read-only review only |

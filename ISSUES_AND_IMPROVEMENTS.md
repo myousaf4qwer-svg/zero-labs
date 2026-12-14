@@ -61,3 +61,29 @@ No critical exploitable vulnerability was confirmed in this pass. That is not a 
 **SEO/accessibility/performance:** all 130 wrappers, `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `platform.css`, `premium.js`.
 
 **Backend:** no Supabase schema changes planned. Existing SQL files and policies should remain unchanged unless a later verified defect makes a specific, reviewed change necessary.
+
+
+## V2.0 implementation status update — 14 December 2026
+
+### Resolved or improved in `redesign-v2`
+- **HIGH — Homepage hierarchy and institutional positioning:** replaced the catalogue-first homepage with the requested institution/divisions/learning/research/founder/trust/contact sequence.
+- **HIGH — Navigation sprawl:** consolidated primary navigation to the seven requested destinations while retaining legacy routes and search/footer access.
+- **HIGH — Missing defensive resources hub:** added `security.html` and linked Checkup, Labs, Tools and Research.
+- **MEDIUM — Research duplication and overstatement risk:** five current notes now share one data source; one research-principles section remains; no peer-review or formal-publication claims.
+- **MEDIUM — Academy total ambiguity:** distinguishes 880 total catalogue lessons from account-accessible progress; course catalogue and core access model retained.
+- **MEDIUM — Trust copy inaccuracies:** certificate issue/verification capability is described accurately, with zero issued live records at the audit date; educational completion records are not called accredited qualifications.
+- **MEDIUM — Contact validation ambiguity:** required enquiry type and 20-character brief validation added; success copy still says an email draft opens rather than claiming submission.
+- **MEDIUM — Public transparency:** Trust Center now explains the actual categories of account, progress, notes/bookmarks, quiz, activity and manual-enrolment data; retention schedule is honestly identified as not yet specified.
+- **MEDIUM — Password reset gap:** request/reset UI and Supabase auth API calls added. Real email delivery, callback routing and password-update completion remain unverified.
+- **MEDIUM — SEO/social metadata:** canonical URLs and Open Graph/Twitter image metadata added; 404/offline shells are noindex; social card is SVG, so raster compatibility may still be required.
+
+### Open high-priority items
+1. **HIGH — Authentication end-to-end:** verify sign-in, registration confirmation, password recovery, session persistence and logout on a dedicated QA account. Google OAuth still needs owner-created Google Cloud credentials and Supabase provider configuration.
+2. **HIGH — Academy authenticated regression:** verify protected lesson loading, member progress persistence, quiz grading/history, premium entitlement access and admin controls using least-privilege test accounts.
+3. **HIGH — Contact delivery:** no server-side form submission, spam control or delivery audit exists; maintain the honest email-draft experience until a provider is configured.
+4. **MEDIUM — Complete student workspace:** current candidate does not deliver a full redesigned dashboard, assessment-history view or all requested lesson-interface enhancements.
+5. **MEDIUM — Research publishing workflow:** publication dates, author profiles, references and article detail pages must be built only for real research material.
+6. **MEDIUM — Social crawler compatibility:** test the new SVG preview on target platforms and provide a raster image fallback if required.
+7. **MEDIUM — Full route/accessibility/performance sweep:** browser-tested representative pages and breakpoints do not constitute a manual screenshot and assistive-technology review of every route.
+
+No destructive database operations were performed and production remains the baseline branch.

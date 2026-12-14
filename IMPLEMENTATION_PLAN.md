@@ -88,3 +88,26 @@ Use an explicitly approved disposable test account, never a real user's account 
 - If a real server-side contact ticket system is desired, select and configure a legitimate backend/email delivery service; current contact is a mailto draft.
 - Supabase leaked-password protection is disabled in the audited project. Review plan availability in Supabase Dashboard; V2 source code cannot enable a plan-level control.
 - A dedicated social preview image must be created/hosted before adding `og:image` URLs.
+
+
+## Candidate execution status — 14 December 2026
+
+| Phase | Status | Evidence / remaining work |
+|---|---|---|
+| 1. Complete repository audit | **Complete for source inventory and sampled live routes** | Audit docs, route inventory, static bundle/CSP/Supabase/RLS review. Deep visual/manual review of every route remains outstanding. |
+| 2. Backup and development branch | **Complete** | Recovery branch `backup/production-v1-2026-12-14` and isolated `redesign-v2`; `main` remains unchanged. |
+| 3. Brand/design system | **Initial implementation complete** | V2 color/spacing/radius tokens and institutional component styles; no framework/library replacement. |
+| 4. Navigation and homepage | **Implemented** | Seven primary destinations and institutional homepage. |
+| 5. Academy | **Partial** | Catalogue count/access distinction corrected, search/filter and existing access logic retained; full student dashboard/lesson/assessment redesign and authenticated QA remain. |
+| 6. Research | **Initial implementation complete** | Five actual current field notes, primary-reference shelf and single principles section; publication management/article pages remain. |
+| 7. Security | **Initial implementation complete** | Dedicated hub linking existing defensive resources; no external target scanner added. |
+| 8. About and Founder | **Initial implementation complete** | Mission/vision and factual founder presentation; credentials intentionally not invented. |
+| 9. Trust Center and Contact | **Partial** | Data-flow disclosure, certificate accuracy, contact validation. Retention schedule, provider-backed submission/spam controls remain. |
+| 10. Responsive/accessibility | **Representative responsive pass complete** | Home/Security/Research/Academy checked at 320/375/425/768/1024/1440; keyboard menu/search exercised. Full assistive-tech and every-route review remains. |
+| 11. Security/backend verification | **Read-only audit complete; functional auth tests pending** | RLS/grants/functions checked without database writes; password reset implemented in code, provider email and OAuth setup unverified. |
+| 12. SEO/performance | **Partial** | Route-level canonical/Open Graph/Twitter metadata and SVG social preview; raster social card/crawler verification and deeper performance measurements pending. |
+| 13. Regression testing | **Partial** | Static source checks and isolated branch browser tests; protected member flows still require approved QA accounts. |
+| 14. Deployment preparation | **Release candidate only** | Changes remain on `redesign-v2`; no merge or production deployment. Final draft-PR CI must pass. |
+
+### Release gate
+Do not merge the draft PR until all critical security/quality checks pass, authenticated member flows have been tested, remaining high-priority limitations are accepted, and the production owner explicitly approves release.

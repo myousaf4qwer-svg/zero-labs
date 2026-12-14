@@ -132,3 +132,46 @@ The public client contains a Supabase publishable key. This is designed to be de
 ## Audit conclusion
 
 The existing project has substantive functionality worth preserving. V2 should prioritize the institutional information architecture, truthful content and feature descriptions, metadata/accessibility, and component consistency. Deep backend changes are not justified by this audit; the observed RLS and privilege design should be preserved and retested after UI work.
+
+
+## ZERO LABS V2.0 candidate update — 14 December 2026
+
+### Production preservation
+- Recovery point: `backup/production-v1-2026-12-14`, anchored to the production baseline commit `0557ef1fa8528ae66b6f84c1b3ee066b68df4d14`.
+- Candidate work remains isolated on `redesign-v2`. The production `main` branch was not updated and no Supabase schema or data mutation was performed.
+- The candidate retains the existing vanilla HTML/CSS/JS architecture and Supabase project.
+
+### Implemented in the candidate
+- Institutional homepage with organization overview, three divisions, featured existing courses, checked Academy totals, existing research-note highlights, factual founder introduction, trust/authorization and contact sections.
+- Primary navigation: Home, Academy, Research, Security, About, Trust Center and Contact. Existing legacy pages remain available through the site search/footer and their original URLs.
+- New `security.html` hub connects the existing private checkup, browser-only practice labs, local browser utilities and authorization-led services.
+- Research page now draws from one five-entry field-note source and has one research-principles section plus the retained primary-reference shelf. The content is explicitly not represented as peer-reviewed research.
+- Academy overview now distinguishes all 880 catalogue lessons from the subset available to a particular signed-in member. Existing course routes, lesson gating, quiz logic and progress writes were retained.
+- About page now states mission and vision without adding unverified founder credentials. Trust content describes account, Academy, activity and enrolment data flows and discloses that a public retention schedule is not yet specified.
+- Contact form uses native required/minimum-length validation. It still opens an email draft; it does not send a server-side submission.
+- Account modal now includes a password-reset request and recovery-password update path. The code path is present, but outbound reset email delivery and redirect allow-list configuration have not been end-to-end verified.
+- Shared design tokens, new institutional component styling and reduced-motion rules were added. Service-worker shell cache was incremented and the Security hub is precached.
+- Route-level canonical, Open Graph image/url and Twitter-card metadata were added to the primary routes and course wrappers. A 1200×630 branded SVG social preview is included. Some third-party social crawlers may not accept SVG images; a raster social-card fallback remains a compatibility improvement.
+
+### Verified source and backend facts
+- The audited Academy catalogue contains 116 courses, 880 lessons, 1,106 assessment questions and matching private answer keys (18 standard courses; 98 premium masterclasses).
+- Read-only Supabase review found Row Level Security enabled on the relevant Academy tables, account ownership checks on member records, private answer keys in the non-exposed schema, and restricted admin operations. No database schema or data writes were made during this V2 pass.
+- The existing Supabase leaked-password protection setting remains disabled; it is not represented as enabled in the candidate.
+- Premium access continues to use manual payment verification. No online card checkout was added.
+
+### Candidate test evidence
+- The branch-rendered Home, Security, Research and Academy views were tested in an isolated browser preview at 320, 375, 425, 768, 1024 and 1440 CSS pixels. No document-level horizontal overflow was observed at those widths.
+- Mobile navigation open/close and quick search were exercised. Academy search for Kubernetes, Beginner level filter and Clear Filters were exercised; the catalogue returned to 116 results after clearing.
+- The candidate Research view rendered five note cards and one principles section. Security rendered links to Checkup, Labs, Tools and Research. Academy overview showed 880 catalogue lessons and 116 course cards.
+- JavaScript syntax and CSS brace-balance checks passed in the candidate workflow scripts prior to the final documentation update. A new draft-PR CI run is still required for the final assembled branch.
+- Login, registration email delivery, real password reset email, Google OAuth, authenticated lesson retrieval, quiz submission, cross-device progress, logout, purchase approval and certificate issuance have not been end-to-end tested with a designated QA account. No test account credentials were requested or added.
+- Browser visual checks were performed in an isolated branch preview; this report does not claim that every one of the 131 page templates was manually screenshot-reviewed at every viewport.
+
+### Still open before release
+- Complete authenticated regression using a dedicated QA account and confirmed mail/OAuth settings.
+- Verify password recovery with a real test inbox and the Supabase redirect URL allow-list.
+- Complete the student dashboard/assessment-history and lesson-interface redesign; the candidate preserves current study functionality but does not replace the entire learning workspace.
+- Build a fuller research publication model with real publication dates, authors, source references and article-detail pages. Current five field notes are concise educational content only.
+- Add a server-side contact endpoint and spam protection only after choosing and configuring a suitable provider; until then the UI correctly remains email-draft-only.
+- Confirm an SVG social-preview image is accepted by target sharing crawlers or provide a 1200×630 PNG/JPEG fallback.
+- Run the final repository security workflow on the draft PR and review the result before considering merge.

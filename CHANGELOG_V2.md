@@ -1,0 +1,34 @@
+# ZERO LABS V2.0 Candidate Changelog
+
+**Date:** 14 December 2026  
+**Branch:** `redesign-v2`  
+**Production:** unchanged; this is not a production release.
+
+## Added
+- Institutional homepage content structure for the organization, three divisions, selected courses, verified Academy metrics, existing research notes, founder, trust and contact.
+- Primary navigation for Home, Academy, Research, Security, About, Trust Center and Contact.
+- Dedicated `security.html` defensive resources hub.
+- Branded `social-preview.svg` share-card asset.
+- Canonical URL, Open Graph and Twitter card metadata across the indexable page routes; 404 and offline routes are noindex.
+- Supabase password-reset request and recovery-password UI path.
+
+## Improved
+- Academy overview separates full catalogue size (880 lessons) from account-accessible learning progress.
+- Research notes use one source list and avoid describing educational notes as formal peer-reviewed publications.
+- About page now includes mission and vision without invented founder credentials.
+- Trust Center better explains actual account, learning, activity and manual-enrolment data flows; certificate status now matches the current database state.
+- Contact form has required/minimum-length validation and explains that it opens an email draft, not a direct submission.
+- Service-worker shell cache incremented and Security hub added to precache.
+- V2 institutional palette, reusable design tokens, responsive homepage components and reduced-motion treatment added.
+
+## Preserved
+- Existing course routes, protected lesson/quiz access, progress tracking and Supabase architecture.
+- Existing email sign-in/sign-up, Google OAuth UI and premium manual-verification workflow.
+- Existing Checkup, Labs, Toolbench, Services, Trust and Contact destinations.
+- Existing Android application source and database structures.
+
+## Not yet verified
+- Real account registration/confirmation, Google OAuth, password-reset email delivery, signed-in lesson/quiz/progress, admin workflows and certificate issuance.
+- Server-side contact submissions and spam controls.
+- Social-platform support for SVG Open Graph images; use a raster fallback where a crawler rejects SVG.
+- Full accessibility, performance and manual screenshot review across all 131 HTML routes.
