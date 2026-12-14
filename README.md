@@ -72,3 +72,15 @@ Programming coverage includes HTML/CSS, Python, JavaScript/TypeScript, Java, C/C
 Professional tracks include digital marketing foundations, SEO strategy, social media/community management, freelance client delivery, UI/UX design and video production. Premium offerings add growth experimentation, technical SEO operations, paid-media measurement and freelance studio operations.
 
 All new material is original ZERO LABS instruction supported by official documentation. Market relevance was informed by developer and workforce skills reports; those sources are signals, not employment or income guarantees. Premium access and manual payment verification remain unchanged. Quiz keys stay in `app_private`; no premium lesson body or answer key is shipped in frontend JavaScript.
+
+## Department-first Academy redesign — 14 December 2026
+
+The course database now contains **195 courses across nine academic departments**: **68 standard tracks**, **127 premium masterclasses**, **1,412 protected lessons**, **1,796 graded questions** and **1,796 private answer keys**. Database checks report zero missing answer keys, zero lesson-count mismatches and zero premium invariant failures.
+
+The 39 additions include Assembly, Nix, GDScript, Visual Basic .NET, VBA, Groovy, Zig, MicroPython, Lisp, Elixir, Objective-C, Haskell, Delphi, Fortran, Erlang, Julia, Clojure, Gleam, Ada, F#, OCaml, COBOL, Prolog, Solidity, Mojo, Odin and Elm, plus AI integration, agent workflows, data analytics, cloud DevOps, e-commerce, CRM, project management, documentation, remote collaboration, copywriting, brand design and freelance financial operations.
+
+The Academy has separate departments for Cybersecurity & Ethical Hacking; Software Engineering & Programming; AI, Data & Automation; Cloud, DevOps & Platform Engineering; Networks, Hardware & Emerging Systems; Digital Marketing & Growth; Freelancing & Business Operations; Design & Creative Media; and Professional Practice & Communication. Premium programmes are grouped inside their matching departments.
+
+A content-quality pass rewrote **356 existing lessons** across the earlier programming, business and selected cybersecurity tracks. Content includes course-specific concepts, specialist detail, tools, code or case examples, validation/failure modes and practical project briefs.
+
+No exact duplicate course titles were found. Similar subjects were retained as distinct levels or specialisms to protect existing progress, notes, bookmarks, purchase records and entitlements. No course records were destructively deleted.

@@ -538,3 +538,8 @@ This is a targeted source/contrast check, not a claim that every rendered state 
 ## 2026-12-14 Academy expansion verification
 
 Supabase verification: **156 courses**, **44 standard**, **112 premium**, **1,148 declared and actual lessons**, **1,454 assessment questions**, **1,454 private answer keys**, **0 missing keys**, **0 course lesson-count mismatches** and **0 premium metadata/assessment invariant failures**. This verifies database integrity, not a complete authenticated learner journey or full manual screen-reader review. Repository CI and deployment are the final release gates.
+
+
+## Department-first Academy release — 14 December 2026
+
+Final database integrity query: **195 courses (68 standard / 127 premium), 1,412 declared and actual lessons, 1,796 questions, 1,796 private answer keys, 0 missing keys, 0 lesson-count mismatches and 0 premium invariants failing**. A separate content refresh rewrote 356 earlier lessons. CI is updated for 195 routes, 15 subject categories, nine departments, 127 premium courses and stylesheet/cache v49/v57. These database checks do not replace an authenticated end-to-end test or a complete manual visual/accessibility audit.

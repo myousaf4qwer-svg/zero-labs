@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v56';
+const CACHE_NAME = 'zero-labs-shell-v57';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -175,9 +175,48 @@ const CORE_ASSETS = [
   './course-technical-seo-content-operations.html',
   './course-paid-media-attribution.html',
   './course-freelance-studio-agency-operations.html',
+  './course-ada-safety-critical-software.html',
+  './course-ai-agent-workflows-evaluation.html',
+  './course-ai-integration-engineering.html',
+  './course-assembly-systems-programming.html',
+  './course-business-communication-remote-work.html',
+  './course-clojure-functional-data.html',
+  './course-cloud-devops-infrastructure-as-code.html',
+  './course-cobol-enterprise-modernization.html',
+  './course-content-strategy-copywriting.html',
+  './course-crm-sales-automation.html',
+  './course-data-analytics-business-intelligence.html',
+  './course-delphi-rad-programming.html',
+  './course-ecommerce-store-operations.html',
+  './course-elixir-distributed-systems.html',
+  './course-elm-functional-frontend.html',
+  './course-erlang-reliable-systems.html',
+  './course-fortran-hpc.html',
+  './course-freelance-finance-pricing.html',
+  './course-fsharp-dotnet-functional.html',
+  './course-gdscript-game-development.html',
+  './course-gleam-functional-services.html',
+  './course-graphic-design-brand-systems.html',
+  './course-groovy-jvm-development.html',
+  './course-haskell-functional-engineering.html',
+  './course-julia-scientific-computing.html',
+  './course-lisp-programming.html',
+  './course-micropython-embedded.html',
+  './course-mojo-ai-performance-engineering.html',
+  './course-nix-reproducible-infrastructure.html',
+  './course-objective-c-legacy-ios.html',
+  './course-ocaml-type-driven-systems.html',
+  './course-odin-systems-language.html',
+  './course-project-management-delivery.html',
+  './course-prolog-logic-programming.html',
+  './course-solidity-smart-contract-engineering.html',
+  './course-technical-writing-documentation.html',
+  './course-vba-office-automation.html',
+  './course-visual-basic-dotnet.html',
+  './course-zig-systems-programming.html',
   './courses.html',
   './offline.html',
-  './platform.css?v=48',
+  './platform.css?v=49',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -189,7 +228,7 @@ self.addEventListener('install', event => {
       .then(async cache => {
         await cache.addAll(CORE_ASSETS);
         /* Force-refresh the shared stylesheet so every route receives the current design. */
-        const styleUrl = new URL('./platform.css?v=48', self.registration.scope);
+        const styleUrl = new URL('./platform.css?v=49', self.registration.scope);
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
@@ -223,7 +262,7 @@ self.addEventListener('fetch', event => {
 
   /* Normalize every page's legacy stylesheet URL to the current shared stylesheet. */
   if (url.pathname.endsWith('/platform.css')) {
-    const canonicalStyleUrl = new URL('./platform.css?v=48', self.registration.scope);
+    const canonicalStyleUrl = new URL('./platform.css?v=49', self.registration.scope);
     event.respondWith(
       fetch(new Request(canonicalStyleUrl, { cache: 'reload' }))
         .then(async response => {
