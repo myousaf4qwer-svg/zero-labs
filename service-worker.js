@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v40';
+const CACHE_NAME = 'zero-labs-shell-v41';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,11 @@ const CORE_ASSETS = [
   './labs.html',
   './tools.html',
   './research.html',
+  './research-note-001.html',
+  './research-note-002.html',
+  './research-note-003.html',
+  './research-note-004.html',
+  './research-note-005.html',
   './services.html',
   './about.html',
   './trust.html',
@@ -132,7 +137,7 @@ const CORE_ASSETS = [
   './course-identity-governance-pam-engineering.html',
   './courses.html',
   './offline.html',
-  './platform.css?v=36',
+  './platform.css?v=37',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -144,7 +149,7 @@ self.addEventListener('install', event => {
       .then(async cache => {
         await cache.addAll(CORE_ASSETS);
         /* Force-refresh the shared stylesheet so every route receives the current design. */
-        const styleUrl = new URL('./platform.css?v=36', self.registration.scope);
+        const styleUrl = new URL('./platform.css?v=37', self.registration.scope);
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
@@ -178,7 +183,7 @@ self.addEventListener('fetch', event => {
 
   /* Normalize every page's legacy stylesheet URL to the current shared stylesheet. */
   if (url.pathname.endsWith('/platform.css')) {
-    const canonicalStyleUrl = new URL('./platform.css?v=36', self.registration.scope);
+    const canonicalStyleUrl = new URL('./platform.css?v=37', self.registration.scope);
     event.respondWith(
       fetch(new Request(canonicalStyleUrl, { cache: 'reload' }))
         .then(async response => {
