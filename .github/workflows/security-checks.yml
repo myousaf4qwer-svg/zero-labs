@@ -801,9 +801,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v49" in sw and sw.count('platform.css?v=41') == 3,
-              'homepage stylesheet version': 'platform.css?v=41' in home,
-              'academy stylesheet version': 'platform.css?v=41' in academy,
+              'cache versions advanced': "zero-labs-shell-v50" in sw and sw.count('platform.css?v=42') == 3,
+              'homepage stylesheet version': 'platform.css?v=42' in home,
+              'academy stylesheet version': 'platform.css?v=42' in academy,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
