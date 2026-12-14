@@ -686,7 +686,7 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           pages = [Path('index.html'), Path('academy.html')]
-          js_match = re.search(r"const current_platform_css_version = '(\d+)'", js)
+          js_match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
           if not js_match or not sw_match:
               raise SystemExit('Application or service worker stylesheet version is missing.')
