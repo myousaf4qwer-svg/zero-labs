@@ -106,8 +106,8 @@ Use an explicitly approved disposable test account, never a real user's account 
 | 10. Responsive/accessibility | **Representative responsive pass complete** | Home/Security/Research/Academy checked at 320/375/425/768/1024/1440; keyboard menu/search exercised. Full assistive-tech and every-route review remains. |
 | 11. Security/backend verification | **Read-only audit complete; functional auth tests pending** | RLS/grants/functions checked without database writes; password reset implemented in code, provider email and OAuth setup unverified. |
 | 12. SEO/performance | **Metadata source audit complete; performance partial** | 136 HTML shells checked; indexable route metadata is complete, 133 sitemap URLs are unique, Organization structured data is present, and the local SVG social asset is now CI-validated. Crawler compatibility, raster fallback and measured performance remain. |
-| 13. Regression testing | **Partial** | Static source checks and isolated branch browser tests; protected member flows still require approved QA accounts. |
-| 14. Deployment preparation | **Release candidate only** | Changes remain on `redesign-v2`; no merge or production deployment. Final draft-PR CI must pass. |
+| 13. Regression testing | **Partial; candidate CI green** | Security/quality workflow passed all 22 steps on `862cb92`; isolated browser/unit tests passed for responsive templates, search/filter, research details and synthetic dashboard metrics. Protected member flows still require approved QA accounts. |
+| 14. Deployment preparation | **Release candidate only** | Changes remain on `redesign-v2`; no merge or production deployment. Draft PR #1 remains open. The latest candidate commit `862cb92ec6ae1649fbfdb2583641e49a9f66bd4e` passed all 22 security/quality workflow steps (run `49298502781`). |
 
 ### Release gate
 Do not merge the draft PR until all critical security/quality checks pass, authenticated member flows have been tested, remaining high-priority limitations are accepted, and the production owner explicitly approves release.

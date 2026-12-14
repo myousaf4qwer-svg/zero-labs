@@ -58,3 +58,11 @@
 - Audited all 136 HTML shells for metadata/security-policy/CSS-version consistency; sitemap has 133 unique URLs.
 - Added the referenced 1200×630 social-preview SVG and a CI guard that checks every local Open Graph/Twitter image target.
 - Added deployment and rollback guidance in `DEPLOYMENT_V2.md`.
+
+
+## Final candidate verification snapshot
+- Final source/asset guard commit: `862cb92ec6ae1649fbfdb2583641e49a9f66bd4e`.
+- Security and quality workflow run `49298502781`: all 22 job steps passed.
+- Final tested UI versions at that commit: `platform.css?v=38`, service-worker shell `zero-labs-shell-v42`.
+- All 136 HTML route shells were checked for page metadata and browser-policy consistency; sitemap contains 133 unique URLs.
+- Candidate remains in draft PR #1. Production `main` and the recovery branch remain unchanged.

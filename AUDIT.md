@@ -151,7 +151,7 @@ The existing project has substantive functionality worth preserving. V2 should p
 - Contact form uses native required/minimum-length validation. It still opens an email draft; it does not send a server-side submission.
 - Account modal now includes a password-reset request and recovery-password update path. The code path is present, but outbound reset email delivery and redirect allow-list configuration have not been end-to-end verified.
 - Shared design tokens, new institutional component styling and reduced-motion rules were added. Service-worker shell cache was incremented and the Security hub is precached.
-- Route-level canonical URLs, Open Graph title/description/type/url/image and Twitter large-card metadata were added across the 131 HTML route shells. The 404 and offline routes are noindex, and the legacy courses alias canonicalizes to Academy. A 1200×630 branded SVG social preview is included. Some third-party social crawlers may not accept SVG images; a raster social-card fallback remains a compatibility improvement.
+- Route-level canonical URLs, Open Graph title/description/type/url/image and Twitter large-card metadata were added across the 136 HTML route shells. The 404 and offline routes are noindex, and the legacy courses alias canonicalizes to Academy. A 1200×630 branded SVG social preview is included. Some third-party social crawlers may not accept SVG images; a raster social-card fallback remains a compatibility improvement.
 
 ### Verified source and backend facts
 - The audited Academy catalogue contains 116 courses, 880 lessons, 1,106 assessment questions and matching private answer keys (18 standard courses; 98 premium masterclasses).
@@ -165,7 +165,7 @@ The existing project has substantive functionality worth preserving. V2 should p
 - The candidate Research view rendered five note cards and one principles section. Security rendered links to Checkup, Labs, Tools and Research. Academy overview showed 880 catalogue lessons and 116 course cards.
 - JavaScript syntax and CSS brace-balance checks passed in the candidate workflow scripts prior to the final documentation update. A new draft-PR CI run is still required for the final assembled branch.
 - Login, registration email delivery, real password reset email, Google OAuth, authenticated lesson retrieval, quiz submission, cross-device progress, logout, purchase approval and certificate issuance have not been end-to-end tested with a designated QA account. No test account credentials were requested or added.
-- Browser visual checks were performed in an isolated branch preview; this report does not claim that every one of the 131 page templates was manually screenshot-reviewed at every viewport.
+- Browser visual checks were performed in an isolated branch preview; this report does not claim that every one of the 136 page templates was manually screenshot-reviewed at every viewport.
 
 ### Still open before release
 - Complete authenticated regression using a dedicated QA account and confirmed mail/OAuth settings.
@@ -188,7 +188,7 @@ A synthetic browser test verified 2/4 lessons in Cybersecurity Foundations and t
 
 The V2 candidate now has five individual educational field-note routes, plus a searchable/category-filtered Research index. The entries cover account security, browser security headers, backup and restore readiness, privacy handling and server-side input validation. Each entry contains explanatory sections, a practical checklist and links to primary or official reference material. Publisher is stated as ZERO LABS; individual author is explicitly marked not assigned; the review date is shown separately from a publication date. The pages are labelled as educational notes and not peer-reviewed papers or formal audit reports.
 
-The five detail routes are linked from the Research library and the global quick-search index, included in the sitemap and precached by the service worker. Stylesheet cache-bust was advanced to v37 and the service-worker shell to v41. No database or account records were changed.
+The five detail routes are linked from the Research library and the global quick-search index, included in the sitemap and precached by the service worker. The initial Research expansion advanced the shared stylesheet to v37 and the service-worker shell to v41; the subsequent Academy dashboard update advanced the current versions to `platform.css?v=38` and `zero-labs-shell-v42`. No database or account records were changed.
 
 
 ### Research article-level implementation note

@@ -36,7 +36,7 @@
 - Service-worker source syntax check passed during implementation.
 - CSS brace-balance check passed after the design-system additions.
 - The existing production security workflow previously passed on the production baseline; a new final candidate workflow result must be reviewed before merge.
-- SEO source metadata has been added to the 131 HTML route shells: canonical URL, Open Graph title/description/type/url/image, Twitter large-card metadata; `404.html` and `offline.html` are noindex. `courses.html` points its canonical URL to `academy.html`.
+- SEO source metadata has been added to the 136 HTML route shells: canonical URL, Open Graph title/description/type/url/image, Twitter large-card metadata; `404.html` and `offline.html` are noindex. `courses.html` points its canonical URL to `academy.html`.
 - `social-preview.svg` is included at 1200×630. Social-crawler compatibility for SVG must be verified on target services; use a PNG/JPEG fallback if a crawler rejects SVG.
 
 ## 4. Backend and security verification
@@ -137,4 +137,4 @@ The member-only section rendered visibly with no JavaScript/page errors. A separ
 
 ## 12. Candidate CI
 
-The security and quality workflow completed successfully for candidate commit `891867d834517e63ecb27aa3ba5397bb4b6c2ec0` (run `49295508977`). All workflow steps in the checks job passed. CI will run again after this documentation and asset-guard commit.
+The security and quality workflow completed successfully for commit `862cb92ec6ae1649fbfdb2583641e49a9f66bd4e` (run `49298502781`). All 22 job steps passed, including the newly added social image asset check. The current stylesheet is `v38` and service-worker shell cache is `v42`.
