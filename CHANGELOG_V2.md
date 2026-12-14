@@ -228,3 +228,5 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Added `DESIGN_SYSTEM.md` documenting the brand palette, typography, layout, dark mode, logo governance and accessibility approach.
 - Advanced stylesheet/cache to `platform.css?v=44` / `zero-labs-shell-v52`.
 - No Supabase schema, data, account, Auth, policy, grants or payment configuration changed.
+
+- Added a low-distance, reduced-motion-aware reveal to the homepage hero while preserving an entirely static experience for users who request reduced motion.
