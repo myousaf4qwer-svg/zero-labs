@@ -6355,3 +6355,36 @@ body[data-theme="dark"] select:focus-visible,body[data-theme="dark"] summary:foc
 .academy-premium-card .more:after{content:"";display:inline-block;width:18px;height:1px;background:currentColor;transform:scaleX(.6);transform-origin:left;transition:transform .22s ease}
 .academy-premium-card:hover .more:after,.academy-premium-card:focus-visible .more:after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.academy-course-card,.academy-premium-card .more:after{transition:none!important}.academy-course-card:hover,.academy-course-card:focus-visible{transform:none!important}}
+
+
+/* ZERO LABS / Department-first Academy */
+.academy-department-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 42px}
+.academy-department-card{display:flex;flex-direction:column;min-height:220px;padding:25px;border:1px solid var(--line,rgba(23,43,73,.18));border-radius:16px;background:var(--surface,rgba(255,255,255,.72));color:var(--ink,#172B49);text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.academy-department-card:hover,.academy-department-card:focus-visible{transform:translateY(-4px);border-color:var(--zl-editorial-blue,#2649D8);box-shadow:0 18px 38px rgba(16,27,43,.10)}
+.academy-department-number{font-size:11px;letter-spacing:.15em;font-weight:800;color:var(--zl-editorial-blue,#2649D8)}
+.academy-department-card h3{font-size:clamp(18px,2vw,23px);line-height:1.2;margin:18px 0 10px;color:inherit}
+.academy-department-card p{font-size:14px;line-height:1.7;margin:0;color:var(--muted,#53657A)}
+.academy-department-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px;font-size:10px;letter-spacing:.08em}
+.academy-department-meta strong{font-size:12px;color:var(--ink,#172B49)}
+.academy-department-meta span{color:var(--muted,#53657A);text-align:right}
+.academy-department-section{padding-top:55px;margin-top:10px;border-top:1px solid var(--line,rgba(23,43,73,.16))}
+.academy-department-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.65fr);align-items:end;gap:24px;margin-bottom:25px}
+.academy-department-heading h2{margin:9px 0 0}
+.academy-department-heading p{margin:0;color:var(--muted,#53657A);line-height:1.75}
+.course-department-label{display:block;margin-top:8px;font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1.5;text-transform:uppercase;color:var(--zl-editorial-blue,#2649D8)}
+body[data-theme="dark"] .academy-department-card{background:#111F32;border-color:rgba(188,207,231,.24);color:#F4F7FB}
+body[data-theme="dark"] .academy-department-card h3,body[data-theme="dark"] .academy-department-meta strong{color:#F4F7FB}
+body[data-theme="dark"] .academy-department-card p,body[data-theme="dark"] .academy-department-meta span,body[data-theme="dark"] .academy-department-heading p{color:#D0D9E6}
+body[data-theme="dark"] .course-department-label{color:#C5D7FF}
+body[data-theme="dark"] .academy-department-section{border-color:rgba(188,207,231,.20)}
+.zl-premium-department{padding-top:32px;margin-top:30px;border-top:1px solid rgba(216,237,101,.22)}
+.zl-premium-department-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.55fr);align-items:end;gap:18px;margin-bottom:18px}
+.zl-premium-department-head h3{margin:8px 0 0;color:#F4F7FB;font-size:clamp(20px,2vw,26px)}
+.zl-premium-department-head p{margin:0;color:#C7D3E2;line-height:1.65;text-align:right}
+.academy-filter-bar{grid-template-columns:minmax(210px,1.4fr) repeat(3,minmax(145px,.7fr)) auto}
+body[data-theme="dark"] .academy-filter-bar label span,body[data-theme="dark"] .academy-filter-bar label{color:#E0E8F3}
+body[data-theme="dark"] .academy-filter-bar input,body[data-theme="dark"] .academy-filter-bar select{background:#111F32;color:#F4F7FB;border-color:rgba(191,207,229,.4)}
+body[data-theme="dark"] .academy-filter-bar input::placeholder{color:#B9C8DC;opacity:1}
+@media(max-width:1050px){.academy-department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.academy-department-grid{grid-template-columns:1fr;gap:12px}.academy-department-card{min-height:0;padding:20px}.academy-department-heading,.zl-premium-department-head{grid-template-columns:1fr;gap:10px}.zl-premium-department-head p{text-align:left}.academy-filter-bar{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.academy-department-card{transition:none}.academy-department-card:hover,.academy-department-card:focus-visible{transform:none}}
