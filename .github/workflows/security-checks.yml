@@ -189,7 +189,7 @@ jobs:
               raise SystemExit('Missing or duplicate Trust Center policy IDs: ' + ', '.join(missing))
           if 'const policyLinks=policies.map' not in trust or 'const policyCards=policies.map' not in trust:
               raise SystemExit('Trust Center policy navigation/cards are not generated from the same policy list.')
-          if "href=\\"#'+item[0]+'\\">" not in trust or "id=\\"'+item[0]+'\\">" not in trust:
+          if r'''href="#'+item[0]+'">''' not in trust or r'''id="'+item[0]+'">''' not in trust:
               raise SystemExit('Trust Center navigation and policy card anchors are not linked.')
           print('Validated all nine Trust Center policy sections and their shared anchor mapping.')
           PY
