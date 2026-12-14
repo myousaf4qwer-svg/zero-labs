@@ -197,12 +197,34 @@ function hero(label,title,lead,aside,actions){
 }
 function pageHero(label,title,lead,aside){return '<section class="page-hero"><div><div class="eyebrow">'+label+'</div><h1>'+title.replace(/\n/g,'<br>')+'</h1><p>'+lead+'</p></div><aside class="page-hero-aside">'+aside+'</aside></section>';}
 function sectionHead(kicker,title,desc){return '<div class="section-head"><div><div class="eyebrow">'+kicker+'</div><h2>'+title.replace(/\n/g,'<br>')+'</h2></div><p>'+desc+'</p></div>';}
+
+
+/* Academy subject facets derive from stable course IDs, not invented database metadata. */
+const academyCategoryFilters = [
+ {value:'foundations-systems',label:'Foundations & Systems',pattern:/^(foundations|linux|networking|windows-endpoint-defense|macos-enterprise-security)$/},
+ {value:'network-connectivity',label:'Network & Connectivity',pattern:/(network|wireless|bgp|sdwan|bluetooth|nfc-rfid|software-defined-radio|5g-telecom|vpn|dns|firewall|telecom)/},
+ {value:'cloud-platform',label:'Cloud & Platform',pattern:/(cloud|aws|azure|gcp|container|kubernetes|microservices|serverless|saas|hypervisor|cdn-cache|postgres|database|linux-kernel|windows-kernel|linux-server)/},
+ {value:'application-software',label:'Application & Software',pattern:/(web|appsec|api|graphql|browser|mobile|android|ios|blockchain|defi|secure-code|cicd|software-supply|binary-program|exploit|vulnerability-research|reverse-engineering|security-testing|fuzzing|bug-bounty)/},
+ {value:'identity-access',label:'Identity & Access',pattern:/(zero-trust|identity|active-directory|oauth|saml|pki|cryptographic-key|secrets-workload|phishing-resistant|network-access-control|physical-security)/},
+ {value:'detection-response',label:'Detection & Response',pattern:/(forensics|dfir|incident|detection|threat|malware|adversary|red-team|ransomware|edr|siem|soar|soc|honeypot|deception|security-data-science)/},
+ {value:'governance-privacy',label:'Governance, Risk & Privacy',pattern:/(osint|grc|risk|privacy|data-loss|insider-risk|payment|executive-security|enterprise-backup|vulnerability-management|attack-surface)/},
+ {value:'hardware-emerging',label:'Hardware & Emerging Technology',pattern:/(ai|quantum|firmware|uefi|hardware|side-channel|iot|ics-ot|automotive|satellite|space)/},
+ {value:'architecture-assurance',label:'Architecture & Assurance',pattern:/(security-architecture|threat-modeling)/}
+];
+function academyCategoryFor(course){
+ const id=String(course?.id||'').toLowerCase();
+ return academyCategoryFilters.find(category=>category.pattern.test(id))?.value||'architecture-assurance';
+}
+function academyCategoryLabel(value){
+ return academyCategoryFilters.find(category=>category.value===value)?.label||'Architecture & Assurance';
+}
 function courseCard(c){
+ const category=academyCategoryFor(c);
  const unlocked=!c.isPremium||academyUnlockedCourses.includes(c.id);
  const n=Math.min(countCourseProgress(c.id),c.lessonCount),pct=Math.round(n/c.lessonCount*100);
  const progressHTML='<div class="course-progress-area" data-course-progress-area="'+c.id+'"'+(c.isPremium&&!unlocked?' hidden':'')+'><div class="progress-track" role="progressbar" aria-label="'+c.name+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div></div>';
  const priceHTML=c.isPremium?'<div class="premium-price-row" data-premium-meta="'+c.id+'"'+(unlocked?' hidden':'')+'><span>PREMIUM MASTERCLASS</span><strong>$'+Number(c.priceUsd).toLocaleString('en-US',{maximumFractionDigits:0})+' USD</strong></div><div class="premium-price-row premium-admin-free" data-premium-admin="'+c.id+'" hidden><span>ADMIN ACCESS</span><strong>FREE</strong></div>':'';
- return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-premium="'+(c.isPremium?'true':'false')+'"><span class="tag">TRACK '+c.n+' / '+c.level+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
+ return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-course-category="'+category+'" data-premium="'+(c.isPremium?'true':'false')+'"><span class="tag">TRACK '+c.n+' / '+c.level+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+c.name+'</h3><p>'+c.desc+'</p><span class="course-category-label">'+academyCategoryLabel(category)+'</span>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
 }
 function homePage(){
  const featured=courses.filter(c=>['foundations','cloud-security','secure-ai-product-assurance'].includes(c.id)).map(courseCard).join('');
@@ -237,26 +259,28 @@ function academyPage(){
   return '<section class="section academy-tier" data-academy-tier="'+level+'">'+sectionHead(meta[0],meta[1],meta[2])+'<div class="grid academy-course-grid">'+list.map(courseCard).join('')+'</div></section>';
  }).join('');
  const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
+ const categoryOptions=academyCategoryFilters.map(item=>'<option value="'+item.value+'">'+item.label+'</option>').join('');
  const premiumTier='<section class="section academy-premium-tier" data-premium-tier>'+sectionHead('05 / PREMIUM / EXPERT MASTERCLASSES','SPECIALIST KNOWLEDGE.<br>MEMBER-VERIFIED ACCESS.','Ninety-eight expert masterclasses, each with eight in-depth lessons and a ten-question graded assessment. Standard members complete the purchase-verification process; administrator accounts receive free access automatically.')+'<div class="grid academy-course-grid">'+courses.filter(c=>c.isPremium).map(courseCard).join('')+'</div><div class="premium-enrolment-note"><strong>HOW PREMIUM ACCESS WORKS</strong><span>Standard members request enrolment, arrange payment separately and wait for verification. Administrator accounts can open every masterclass at no charge.</span></div></section>';
  return pageHero('THE ACADEMY / MEMBER LEARNING','BUILD YOUR<br>SECURITY THINKING.','A 116-track cybersecurity curriculum, from first principles to advanced engineering and expert architecture. Member accounts unlock protected lessons, graded assessments and cross-device progress.','116 LEARNING TRACKS<br>4 COMPETENCY LEVELS<br>'+totalLessons+' STRUCTURED LESSONS<br>MEMBER ACCESS REQUIRED')+
- '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / COURSE FINDER</div><h2>FIND YOUR<br>NEXT DISCIPLINE.</h2></div><p>Search by subject or filter by level. Track structure varies by level: foundation courses include four lessons and five-question assessments; specialist tracks include six lessons and eight-question assessments.</p></div><div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH THE CATALOGUE</span><input type="search" id="academy-course-search" placeholder="Try identity, mobile, AI, cloud…" autocomplete="off"></label><label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label><button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div><div class="academy-filter-status"><span id="academy-results-count" aria-live="polite">'+courses.length+' TRACKS AVAILABLE</span><span>MIXED TRACK LENGTHS · GRADED ASSESSMENTS · 70% PASS MARK</span></div></section>'+
+ '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / COURSE FINDER</div><h2>FIND YOUR<br>NEXT DISCIPLINE.</h2></div><p>Search by subject or filter by level. Track structure varies by level: foundation courses include four lessons and five-question assessments; specialist tracks include six lessons and eight-question assessments.</p></div><div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH THE CATALOGUE</span><input type="search" id="academy-course-search" placeholder="Try identity, mobile, AI, cloud…" autocomplete="off"></label><label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label><label class="academy-category-field"><span>SUBJECT AREA</span><select id="academy-category-filter"><option value="ALL">ALL CATEGORIES</option>'+categoryOptions+'</select></label><button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div><div class="academy-filter-status"><span id="academy-results-count" aria-live="polite">'+courses.length+' TRACKS AVAILABLE</span><span>MIXED TRACK LENGTHS · GRADED ASSESSMENTS · 70% PASS MARK</span></div></section>'+
  academyOverview()+tiers+premiumTier+
  '<section class="section academy-pathways"><div class="eyebrow">ZERO LABS / RECOMMENDED PROGRESSION</div><h2>LEARN IN THE<br>RIGHT SEQUENCE.</h2><div class="academy-pathway-grid"><article><span>01</span><h3>FOUNDATION</h3><p>Cybersecurity Foundations → Linux → Networking.</p></article><article><span>02</span><h3>APPLICATION</h3><p>Web Security → Secure Software Engineering → Mobile Security.</p></article><article><span>03</span><h3>OPERATIONS</h3><p>Forensics → Incident Response → Detection Engineering.</p></article><article><span>04</span><h3>ARCHITECTURE</h3><p>Identity → Cloud → Kubernetes → Zero Trust → AI Security → GRC.</p></article></div></section>'+
  '<div class="notice"><strong>ASSESSMENT STANDARD:</strong> Every track includes a graded assessment with explanations and a 70% pass mark. Foundation and intermediate tracks have five questions; advanced and expert tracks have eight. Results and lesson progress are saved to your member account. Completion is educational progress, not a professional certification or job guarantee.</div>';
 }
 function initAcademyCatalogue(){
- const search=$('#academy-course-search'),level=$('#academy-level-filter'),clear=$('#academy-clear-filter'),count=$('#academy-results-count');
- if(!search||!level||!count)return;
- const cards=$$('[data-course-card]');
- const tiers=$$('[data-academy-tier]');
+ const search=$('#academy-course-search'),level=$('#academy-level-filter'),category=$('#academy-category-filter'),clear=$('#academy-clear-filter'),count=$('#academy-results-count');
+ if(!search||!level||!category||!count)return;
+ const cards=$('[data-course-card]');
+ const tiers=$('[data-academy-tier]');
  const premiumTier=$('[data-premium-tier]');
  function filter(){
-  const query=search.value.trim().toLowerCase(),selected=level.value;
+  const query=search.value.trim().toLowerCase(),selected=level.value,selectedCategory=category.value;
   let visible=0;
   cards.forEach(card=>{
    const matchesText=!query||card.textContent.toLowerCase().includes(query);
    const matchesLevel=selected==='ALL'||card.dataset.courseLevel===selected;
-   const show=matchesText&&matchesLevel;
+   const matchesCategory=selectedCategory==='ALL'||card.dataset.courseCategory===selectedCategory;
+   const show=matchesText&&matchesLevel&&matchesCategory;
    card.hidden=!show;
    if(show)visible++;
   });
@@ -266,7 +290,8 @@ function initAcademyCatalogue(){
  }
  search.addEventListener('input',filter);
  level.addEventListener('change',filter);
- clear?.addEventListener('click',()=>{search.value='';level.value='ALL';filter();search.focus();});
+ category.addEventListener('change',filter);
+ clear?.addEventListener('click',()=>{search.value='';level.value='ALL';category.value='ALL';filter();search.focus();});
  filter();
 }
 function renderAcademyMemberDashboard(){
