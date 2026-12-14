@@ -6279,3 +6279,49 @@ body[data-page="academy"] .academy-premium-tier .zl-premium-access-panel:after{
   max-width:52%!important;
   max-height:52%!important;
 }
+
+
+/* ZERO LABS / Dark Academy readability correction v27
+   Keep standard Academy copy readable on dark-theme course surfaces.
+   Contrast checked against #111F32, #17263B and #0B1220; all selected
+   text pairs exceed WCAG AA's 4.5:1 normal-text threshold. */
+body[data-theme="dark"][data-page="academy"] .academy-tier .section-head p,
+body[data-theme="dark"][data-page="academy"] .academy-catalogue-intro p,
+body[data-theme="dark"][data-page="academy"] .academy-pathway-grid p,
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) p{
+  color:#D0D9E6!important;
+  font-size:16px!important;
+  line-height:1.78!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card){
+  color:#D0D9E6!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) h3,
+body[data-theme="dark"][data-page="academy"] .academy-pathway-grid h3{
+  color:#F4F7FB!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) .tag{
+  color:#DCE7F5!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) .more{
+  color:#C5D7FF!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) .progress-meta,
+body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) .course-category-label{
+  color:#C7D3E2!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-filter-status{
+  color:#B9C8DC!important;
+}
+body[data-theme="dark"][data-page="academy"] .academy-search-field span,
+body[data-theme="dark"][data-page="academy"] .academy-level-field span{
+  color:#DCE7F5!important;
+}
+@media(max-width:760px){
+  body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) p,
+  body[data-theme="dark"][data-page="academy"] .academy-catalogue-intro p,
+  body[data-theme="dark"][data-page="academy"] .academy-tier .section-head p{
+    font-size:15.5px!important;
+    line-height:1.75!important;
+  }
+}

@@ -801,9 +801,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v54" in sw and sw.count('platform.css?v=46') == 3,
-              'homepage stylesheet version': 'platform.css?v=46' in home,
-              'academy stylesheet version': 'platform.css?v=46' in academy,
+              'cache versions advanced': "zero-labs-shell-v55" in sw and sw.count('platform.css?v=47') == 3,
+              'homepage stylesheet version': 'platform.css?v=47' in home,
+              'academy stylesheet version': 'platform.css?v=47' in academy,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
@@ -833,11 +833,11 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
-          if not match or match.group(1) != '46':
-              raise SystemExit('Mobile header CSS version must be 44.')
-          if sw.count('platform.css?v=46') != 3 or 'zero-labs-shell-v54' not in sw:
+          if not match or match.group(1) != '47':
+              raise SystemExit('Mobile header CSS version must be 47.')
+          if sw.count('platform.css?v=47') != 3 or 'zero-labs-shell-v55' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 46/53.')
+          print('Validated compact 320px header controls and CSS/cache version 47/55.')
           PY
 
 
@@ -895,8 +895,8 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Institutional design tokens or responsive rules are missing: ' + ', '.join(missing))
-          if 'platform.css?v=46' not in home or 'platform.css?v=46' not in about:
-              raise SystemExit('Homepage and About page must use canonical stylesheet version 46.')
+          if 'platform.css?v=47' not in home or 'platform.css?v=47' not in about:
+              raise SystemExit('Homepage and About page must use canonical stylesheet version 47.')
           if 'About ZERO LABS — Independent Security Office' not in about:
               raise SystemExit('About page title metadata was not updated.')
           print('Validated institutional homepage, About narrative, founder identity treatment, design tokens, dark mode and responsive breakpoints.')
@@ -984,9 +984,56 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Premium typography, contrast or responsive rules are missing: ' + ', '.join(missing))
-          if 'platform.css?v=46' not in academy:
+          if 'platform.css?v=47' not in academy:
               raise SystemExit('Academy must request the current premium stylesheet.')
-          if "zero-labs-shell-v54" not in sw or sw.count('platform.css?v=46') != 3:
+          if "zero-labs-shell-v55" not in sw or sw.count('platform.css?v=47') != 3:
               raise SystemExit('Service-worker premium stylesheet/cache references are not aligned.')
           print('Validated premium collection structure, readable type scale, responsive layout and existing access/filter hooks.')
+          PY
+
+
+      - name: Validate dark-theme Academy text contrast and stylesheet cache
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          css = Path('platform.css').read_text(encoding='utf-8')
+          js = Path('premium.js').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          academy = Path('academy.html').read_text(encoding='utf-8')
+          required = [
+              'body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) p',
+              'body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) h3',
+              'body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) .tag',
+              'body[data-theme="dark"][data-page="academy"] .academy-course-card:not(.academy-premium-card) .more',
+              'body[data-theme="dark"][data-page="academy"] .academy-filter-status',
+              'color:#D0D9E6!important',
+              'color:#F4F7FB!important',
+              'color:#C5D7FF!important',
+          ]
+          missing = [item for item in required if item not in css]
+          if missing:
+              raise SystemExit('Dark Academy readability rules are missing: ' + ', '.join(missing))
+
+          def luminance(hex_color):
+              values = [int(hex_color[i:i+2], 16) / 255 for i in (0, 2, 4)]
+              values = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in values]
+              return .2126 * values[0] + .7152 * values[1] + .0722 * values[2]
+
+          for foreground in ('D0D9E6', 'F4F7FB', 'DCE7F5', 'C5D7FF', 'C7D3E2', 'B9C8DC'):
+              for background in ('111F32', '17263B', '0B1220'):
+                  a, b = luminance(foreground), luminance(background)
+                  ratio = (max(a, b) + .05) / (min(a, b) + .05)
+                  if ratio < 4.5:
+                      raise SystemExit(f'Contrast failure: #{foreground} on #{background} = {ratio:.2f}:1')
+          js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
+          sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
+          if not js_match or not sw_match or js_match.group(1) != '47' or sw_match.group(1) != '47':
+              raise SystemExit('Application and service-worker CSS versions must both be 47.')
+          if 'zero-labs-shell-v55' not in sw or sw.count('platform.css?v=47') != 3:
+              raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
+          if 'platform.css?v=47' not in academy:
+              raise SystemExit('Academy HTML must request the latest shared stylesheet.')
+          print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 47 is aligned.')
           PY
