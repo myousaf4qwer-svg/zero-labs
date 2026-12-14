@@ -801,9 +801,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v50" in sw and sw.count('platform.css?v=42') == 3,
-              'homepage stylesheet version': 'platform.css?v=42' in home,
-              'academy stylesheet version': 'platform.css?v=42' in academy,
+              'cache versions advanced': "zero-labs-shell-v51" in sw and sw.count('platform.css?v=43') == 3,
+              'homepage stylesheet version': 'platform.css?v=43' in home,
+              'academy stylesheet version': 'platform.css?v=43' in academy,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
@@ -818,18 +818,24 @@ jobs:
           from pathlib import Path
           import re
           css = Path('platform.css').read_text(encoding='utf-8')
-          rule = re.search(r'@media\s*\(max-width:\s*430px\)\s*\{[^}]*\.menu-toggle\s*\{([^}]*)\}', css, re.S)
-          if not rule:
-              raise SystemExit('Compact mobile menu button rule is missing.')
-          block = rule.group(1)
-          if 'padding:8px 9px' not in block or 'font-size:9px' not in block:
-              raise SystemExit('320px menu button spacing is not compact enough.')
+          required_rules = [
+              '.site-header>.header-actions{',
+              'width:100%;flex:0 0 100%;min-width:0;margin:0!important;',
+              '.header-actions #zl-theme-toggle{width:36px;min-width:36px',
+              '.header-actions #zl-search-open{width:38px;min-width:38px',
+              '.header-actions #zl-language-select{width:66px;min-width:66px;max-width:66px',
+              '.header-actions #zl-account-open{width:54px;max-width:54px!important;min-width:54px',
+              '.header-actions .menu-toggle{width:52px;min-width:52px',
+          ]
+          missing = [rule for rule in required_rules if rule not in css]
+          if missing:
+              raise SystemExit('Compact mobile header layout is incomplete: ' + ', '.join(missing))
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
           if not match or match.group(1) != '42':
               raise SystemExit('Mobile header CSS version must be 42.')
-          if sw.count('platform.css?v=42') != 3 or 'zero-labs-shell-v50' not in sw:
+          if sw.count('platform.css?v=43') != 3 or 'zero-labs-shell-v51' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
           print('Validated compact 320px menu control and CSS/cache version 42/50.')
           PY
