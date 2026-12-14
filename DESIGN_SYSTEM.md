@@ -72,3 +72,6 @@ Readable defaults are intentional: course descriptions use a 15.5px body size wi
 The collection introduction reports the premium programme count from the course catalogue, the eight-lesson structure and the ten-question graded assessment. Its adjacent access panel explains the existing standard-member enrolment and manual-verification process alongside the administrator entitlement. It does not imply card checkout, accreditation or guaranteed outcomes.
 
 The premium design is also applied to the premium masterclass featured on the homepage. Course URLs, member entitlements, search/filter controls, progress tracking and existing authentication/payment configuration remain application behavior and are not changed by this visual system. Desktop uses three columns, tablet uses two and narrow screens use one; keyboard focus and reduced-motion preferences remain supported.
+
+
+The specialist collection's decorative orbital geometry is constrained to its parent surfaces. The geometry must never enlarge the premium panel's internal scroll area or obscure text at mobile widths.
