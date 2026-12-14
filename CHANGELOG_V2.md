@@ -209,3 +209,11 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Preserved the theme toggle, search, language picker and account control.
 - Advanced stylesheet version to `platform.css?v=42` and service-worker cache to `zero-labs-shell-v50`.
 - Added CI validation for the compact mobile menu rule and cache consistency.
+
+
+## 14 December 2026 — Full-width mobile header controls
+
+- Reworked the compact header into a separate full-width control row at 430px and below.
+- Assigned explicit mobile widths to theme toggle, search, language selector, account and menu controls to prevent their combined minimum widths from overflowing narrow screens.
+- Advanced stylesheet/cache to `platform.css?v=43` and `zero-labs-shell-v51`.
+- Updated CI coverage for the complete mobile control row.

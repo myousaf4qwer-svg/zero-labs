@@ -442,3 +442,10 @@ The shared stylesheet/cache are `platform.css?v=41` and `zero-labs-shell-v49`. G
 A live browser measurement at a 320px viewport showed that the right edge of the menu control extended 2.53px beyond the viewport. The header controls remained separate and the light/dark switch was usable, but this minor horizontal overflow was corrected by reducing the menu button's horizontal padding under the 430px breakpoint.
 
 The correction advances the stylesheet to `platform.css?v=42` and the service-worker shell cache to `zero-labs-shell-v50`. A CI assertion protects the compact menu rule and its cache versions. A repeat live-browser measurement is recorded after the corrected release is deployed.
+
+
+## 29. Full-width 320px mobile header layout — 14 December 2026
+
+The first live 320px recheck showed that reducing the menu button alone did not constrain the total width of all header controls. The follow-up now gives the header a dedicated full-width control row at 430px and below, with explicit compact widths for the theme, search, language, account and menu controls. The brand remains on its own row.
+
+This CSS-only refinement advances the shared stylesheet to `platform.css?v=43` and the service-worker shell to `zero-labs-shell-v51`. CI checks the complete compact row and cache alignment. Final acceptance requires a repeat live-browser measurement after deployment; no manual all-device or screen-reader certification is claimed.
