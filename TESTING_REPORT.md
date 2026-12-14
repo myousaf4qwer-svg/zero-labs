@@ -458,3 +458,5 @@ The homepage now uses a restrained editorial hero with the requested institution
 The About page has been restructured into purpose, mission, vision, five core values, three divisions, operating approach, founder profile and closing statement. The existing Z-mark and favicon are retained. Existing home Academy courses/progress, verified catalogue totals, research previews, Trust Center route, contact routes and Security Baseline entry point are still rendered by the existing vanilla-JavaScript page system.
 
 Stylesheet/cache versions: `platform.css?v=44` / `zero-labs-shell-v52`. The system-level test suite and multi-viewport live checks are recorded below after release verification.
+
+The homepage hero uses a brief opacity/translation entrance that is disabled for `prefers-reduced-motion: reduce`. The geometric founder identity artwork is vector-only and does not imitate a photograph.
