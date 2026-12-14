@@ -417,3 +417,10 @@ A mobile screenshot was captured at 375×812 but was not manually reviewed in th
 ### Authenticated and external-provider boundaries
 
 No real registration, confirmation email, password reset email, sign-in, Google OAuth, protected lesson access, progress write, quiz submission, certificate issuance or admin action was attempted. Those require an approved QA identity and, for email/OAuth, owner-controlled provider settings. Contact and payment behavior remain unchanged: email draft only and manual premium verification.
+
+
+## 26. Logo identity restoration — 14 December 2026
+
+The original ZERO LABS logo colors were restored from the pre-V2.0 source history: vivid blue `#2649D8`, off-white `#F4F2EC` and lime `#D7F16A`. The correction covers the SVG favicon/PWA icon, shared navigation/account/course marks, course watermark border/shadows and the branded watermark in generated course material. The V2.0 institutional palette, layout and application-shell theme colors remain unchanged.
+
+The canonical stylesheet is now `platform.css?v=40`; the service-worker shell cache is `zero-labs-shell-v48`. A new CI step verifies the restored logo colors and related asset-version references. Automated checks run before the change is promoted. This section records source changes; it does not claim a fresh visual review at every viewport or an authenticated user-journey test.
