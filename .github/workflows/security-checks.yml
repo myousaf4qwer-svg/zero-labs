@@ -1027,8 +1027,8 @@ jobs:
                   ratio = (max(a, b) + .05) / (min(a, b) + .05)
                   if ratio < 4.5:
                       raise SystemExit(f'Contrast failure: #{foreground} on #{background} = {ratio:.2f}:1')
-          js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\\d+)'", js)
-          sw_match = re.search(r"new URL\\('./platform\\.css\\?v=(\\d+)'", sw)
+          js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
+          sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
           if not js_match or not sw_match or js_match.group(1) != '47' or sw_match.group(1) != '47':
               raise SystemExit('Application and service-worker CSS versions must both be 47.')
           if 'zero-labs-shell-v55' not in sw or sw.count('platform.css?v=47') != 3:
