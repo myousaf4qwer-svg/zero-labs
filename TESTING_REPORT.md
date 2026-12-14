@@ -160,3 +160,37 @@ No document-level horizontal overflow and no console/page errors were observed. 
 - A 5-character message was rejected by native validity checks.
 - A valid 78-character enquiry draft passed native validity checks.
 - No form was submitted and no email application was opened.
+
+## 14. Academy member account summary — isolated UI regression
+
+The candidate now shows a member-only account summary within the Academy workspace. It uses the authenticated Supabase session email and account creation timestamp, plus the existing profile display_name field. No new table, RPC, database write or privileged credential was introduced.
+
+| Check | Result |
+|---|---|
+| Account summary visible for authenticated-shaped session | Pass |
+| Display name rendered | Pass |
+| Signed-in email rendered | Pass |
+| Account creation date rendered when available | Pass |
+| HTML-sensitive display-name characters escaped | Pass — `QA Learner <Test>` was emitted as escaped text |
+| Existing learning metrics and history | Pass — 1 track started, 0 completed, 80% recent score average, 100% recent pass rate, 1 continue-learning row and 1 attempt row in the synthetic fixture |
+| Signed-out state | Pass — member dashboard is hidden |
+| Data source | Synthetic browser fixture; no real account, Supabase request or write |
+
+This verifies UI/data-shape behavior only. It does not verify real profile RLS, authentication or cross-device persistence; those remain release gates.
+
+## 15. Live production site comparison
+
+The published homepage was inspected separately from the unpublished candidate on 14 December 2026. The live site still displays the pre-V2 homepage heading “SECURITY WITHOUT THE NOISE.” and its legacy primary navigation: Home, Academy, Checkup, Labs, Tools, Research, Services and About. Trust and Contact are present as secondary/footer destinations. This is expected while PR #1 remains a draft and main is untouched; it is not evidence that V2 candidate navigation failed.
+
+Live production responsive smoke check:
+
+| Viewport | Horizontal overflow | Navigation observation |
+|---:|---|---|
+| 320px | None observed | Mobile menu control available |
+| 375px | None observed | Mobile menu opens; all eight legacy primary links are visible; closes successfully |
+| 425px | None observed | Mobile menu control available |
+| 768px | None observed | Collapsed navigation with menu control |
+| 1024px | None observed | Collapsed navigation with menu control |
+| 1440px | None observed | Desktop primary navigation visible |
+
+The candidate branch has its own separate responsive/interactions matrix above. The public site is still the production baseline; no candidate deployment or Pages configuration change was made.

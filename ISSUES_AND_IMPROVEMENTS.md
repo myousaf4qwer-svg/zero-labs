@@ -121,3 +121,8 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 
 - **MEDIUM — Missing Academy at-a-glance performance summary:** added accessible member-only indicators for tracks started/completed and up to the latest five assessment attempts. Verified with synthetic renderer data; live RLS/member regression is still pending.
 - **MEDIUM — Social image metadata pointed to a missing asset:** created the referenced 1200×630 SVG and added a CI check for local social image targets. This was caught and corrected before production deployment.
+
+## Latest Academy workspace update — member account summary
+
+- **MEDIUM — Personal account context in the student workspace:** added a member-only identity panel showing the existing profile display name, current Auth email and account creation date when available. It reuses the existing profile query and session object; it does not add schema, data writes or new external dependencies.
+- **Verification:** isolated synthetic browser regression confirmed authenticated rendering, escaping of HTML-sensitive display-name content, populated account fields and signed-out hiding. Real account/RLS behavior remains unverified pending an approved QA account.

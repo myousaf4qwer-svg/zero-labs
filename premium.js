@@ -186,6 +186,7 @@ let academySupabaseClient=null;
 let academyLoadVersion=0;
 let academyMemberActive=false;
 let academyRecentAttempts=[];
+let academyMemberInfo=null;
 function readCourseProgress(){return academyProgressCache;}
 function countCourseProgress(id){const state=readCourseProgress();return Array.isArray(state[id])?state[id].length:0;}
 function brand(){return '<a class="brand" href="index.html" aria-label="ZERO LABS home"><span class="brand-mark">Z</span><span class="brand-word">ZERO LABS<small>INDEPENDENT SECURITY OFFICE</small></span></a>';}
@@ -220,7 +221,7 @@ function homePage(){
 }
 function academyOverview(){
  const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
- return '<section class="academy-overview" aria-label="Your Academy progress"><div class="academy-overview-heading"><div><div class="eyebrow">MEMBER WORKSPACE / YOUR LEARNING</div><h2>YOUR PROGRESS.<br>YOUR NEXT MOVE.</h2></div><p id="academy-overview-message" aria-live="polite">Sign in to see your saved learning activity and progress across all tracks.</p></div><div class="academy-overview-metrics"><div><strong id="academy-overview-completed">0</strong><span>LESSONS COMPLETED</span></div><div><strong id="academy-overview-active">0</strong><span>TRACKS IN PROGRESS</span></div><div><strong id="academy-overview-finished">0</strong><span>TRACKS COMPLETED</span></div><div><strong id="academy-overview-total">'+totalLessons+'</strong><span>LESSONS IN CATALOGUE</span></div></div><p class="academy-overview-note">The catalogue contains 880 lessons across all 116 tracks. Your progress figures reflect the courses currently available to your member account.</p><div class="academy-overview-track" role="progressbar" aria-label="Overall Academy lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="academy-overview-fill"></span></div><div class="academy-overview-foot"><span>OVERALL LEARNING COMPLETION</span><strong id="academy-overview-percent">0%</strong></div><section class="academy-member-dashboard" id="academy-member-dashboard" hidden aria-label="Your member learning dashboard"><div class="academy-member-dashboard-heading"><div><div class="eyebrow">MEMBER WORKSPACE / PERSONAL RECORD</div><h3>YOUR NEXT STEPS.</h3></div><p>Continue a course you have started and review the latest assessment results saved to your account.</p></div><div class="academy-dashboard-metrics" id="academy-dashboard-metrics"><article><span>TRACKS STARTED</span><strong id="academy-dashboard-started">—</strong></article><article><span>TRACKS COMPLETED</span><strong id="academy-dashboard-completed">—</strong></article><article><span>RECENT ASSESSMENT AVG.</span><strong id="academy-dashboard-average">—</strong></article><article><span>RECENT PASS RATE</span><strong id="academy-dashboard-pass-rate">—</strong></article></div><p class="academy-dashboard-metric-note">Assessment indicators use up to the latest five submitted attempts, not an all-time score.</p><div class="academy-dashboard-grid"><article class="academy-dashboard-panel"><div class="academy-dashboard-panel-top"><div><span class="tag">LEARNING / CONTINUE</span><h4>Pick up where you left off.</h4></div><a href="#featured-learning">COURSE CATALOGUE ↗</a></div><div class="academy-dashboard-list" id="academy-continue-list"><p class="academy-dashboard-empty">Loading your learning progress…</p></div></article><article class="academy-dashboard-panel"><div class="academy-dashboard-panel-top"><div><span class="tag">ASSESSMENTS / RECENT</span><h4>Your latest results.</h4></div><span class="academy-dashboard-caption">LATEST 5 ATTEMPTS</span></div><div class="academy-dashboard-list" id="academy-assessment-history"><p class="academy-dashboard-empty">Loading assessment history…</p></div></article></div></section></section>';
+ return '<section class="academy-overview" aria-label="Your Academy progress"><div class="academy-overview-heading"><div><div class="eyebrow">MEMBER WORKSPACE / YOUR LEARNING</div><h2>YOUR PROGRESS.<br>YOUR NEXT MOVE.</h2></div><p id="academy-overview-message" aria-live="polite">Sign in to see your saved learning activity and progress across all tracks.</p></div><div class="academy-overview-metrics"><div><strong id="academy-overview-completed">0</strong><span>LESSONS COMPLETED</span></div><div><strong id="academy-overview-active">0</strong><span>TRACKS IN PROGRESS</span></div><div><strong id="academy-overview-finished">0</strong><span>TRACKS COMPLETED</span></div><div><strong id="academy-overview-total">'+totalLessons+'</strong><span>LESSONS IN CATALOGUE</span></div></div><p class="academy-overview-note">The catalogue contains 880 lessons across all 116 tracks. Your progress figures reflect the courses currently available to your member account.</p><div class="academy-overview-track" role="progressbar" aria-label="Overall Academy lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="academy-overview-fill"></span></div><div class="academy-overview-foot"><span>OVERALL LEARNING COMPLETION</span><strong id="academy-overview-percent">0%</strong></div><section class="academy-member-dashboard" id="academy-member-dashboard" hidden aria-label="Your member learning dashboard"><div class="academy-member-dashboard-heading"><div><div class="eyebrow">MEMBER WORKSPACE / PERSONAL RECORD</div><h3>YOUR NEXT STEPS.</h3></div><p>Continue a course you have started and review the latest assessment results saved to your account.</p></div><div class="academy-dashboard-metrics" id="academy-dashboard-metrics"><article><span>TRACKS STARTED</span><strong id="academy-dashboard-started">—</strong></article><article><span>TRACKS COMPLETED</span><strong id="academy-dashboard-completed">—</strong></article><article><span>RECENT ASSESSMENT AVG.</span><strong id="academy-dashboard-average">—</strong></article><article><span>RECENT PASS RATE</span><strong id="academy-dashboard-pass-rate">—</strong></article></div><p class="academy-dashboard-metric-note">Assessment indicators use up to the latest five submitted attempts, not an all-time score.</p><div class="academy-dashboard-grid"><article class="academy-dashboard-panel"><div class="academy-dashboard-panel-top"><div><span class="tag">LEARNING / CONTINUE</span><h4>Pick up where you left off.</h4></div><a href="#featured-learning">COURSE CATALOGUE ↗</a></div><div class="academy-dashboard-list" id="academy-continue-list"><p class="academy-dashboard-empty">Loading your learning progress…</p></div></article><article class="academy-dashboard-panel"><div class="academy-dashboard-panel-top"><div><span class="tag">ASSESSMENTS / RECENT</span><h4>Your latest results.</h4></div><span class="academy-dashboard-caption">LATEST 5 ATTEMPTS</span></div><div class="academy-dashboard-list" id="academy-assessment-history"><p class="academy-dashboard-empty">Loading assessment history…</p></div></article></div><article class="academy-dashboard-panel academy-dashboard-account" aria-label="Member account details"><div class="academy-dashboard-panel-top"><div><span class="tag">ACCOUNT / IDENTITY</span><h4>Your member details.</h4></div><span class="academy-dashboard-caption">PRIVATE SESSION DETAILS</span></div><div class="academy-dashboard-list" id="academy-account-details"><p class="academy-dashboard-empty">Loading your account details…</p></div></article></section></section>';
 }
 function academyPage(){
  const levels=['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT'];
@@ -320,6 +321,17 @@ function renderAcademyMemberDashboard(){
     return '<div class="academy-dashboard-row academy-dashboard-attempt"><span class="academy-dashboard-course"><strong>'+escapeHTML(title)+'</strong><small>'+escapeHTML(date)+' · '+(validScore?score+'/'+total+' CORRECT':'SCORE UNAVAILABLE')+'</small></span><span class="academy-dashboard-result '+(attempt.passed===true?'is-pass':'is-review')+'">'+outcome+'</span></div>';
    }).join('');
   }
+ }
+ const accountDetails=$('#academy-account-details');
+ if(accountDetails){
+  const member=academyMemberInfo||{};
+  const createdAt=member.createdAt&&Number.isFinite(Date.parse(member.createdAt))?new Date(member.createdAt).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Date unavailable';
+  const details=[
+   ['DISPLAY NAME',member.displayName||'Not set'],
+   ['EMAIL ADDRESS',member.email||'Not available'],
+   ['MEMBER SINCE',createdAt]
+  ];
+  accountDetails.innerHTML=details.map(([label,value])=>'<div class="academy-dashboard-row"><span class="academy-dashboard-course"><strong>'+escapeHTML(value)+'</strong><small>'+label+'</small></span></div>').join('');
  }
 }
 function updateAcademyOverview(){
@@ -1250,12 +1262,12 @@ function applyAcademyProgressToCards(){
  updateAcademyOverview();
 }
 async function refreshAcademyProgress(session,requestVersion){
- academyProgressCache={};academyUnlockedCourses=[];academyIsAdmin=false;academyMemberActive=false;academyRecentAttempts=[];
+ academyProgressCache={};academyUnlockedCourses=[];academyIsAdmin=false;academyMemberActive=false;academyRecentAttempts=[];academyMemberInfo=null;
  applyAcademyProgressToCards();
  const [progressResult,entitlementResult,profileResult,attemptResult]=await Promise.all([
   academySupabaseClient.from('academy_progress').select('course_id,completed_lessons').eq('user_id',session.user.id),
   academySupabaseClient.rpc('list_my_academy_entitlements'),
-  academySupabaseClient.from('profiles').select('role').eq('id',session.user.id).maybeSingle(),
+  academySupabaseClient.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle(),
   page==='academy'?academySupabaseClient.from('academy_quiz_attempts').select('course_id,score,total_questions,passed,submitted_at').eq('user_id',session.user.id).order('submitted_at',{ascending:false}).limit(5):Promise.resolve({data:[],error:null})
  ]);
  if(progressResult.error||entitlementResult.error||requestVersion!==academyLoadVersion){
@@ -1267,6 +1279,11 @@ async function refreshAcademyProgress(session,requestVersion){
  (progressResult.data||[]).forEach(row=>{next[row.course_id]=Array.isArray(row.completed_lessons)?row.completed_lessons:[];});
  if(requestVersion!==academyLoadVersion)return;
  academyProgressCache=next;
+ academyMemberInfo={
+  displayName:typeof profileResult?.data?.display_name==='string'?profileResult.data.display_name.trim():'',
+  email:typeof session.user.email==='string'?session.user.email:'',
+  createdAt:typeof session.user.created_at==='string'?session.user.created_at:''
+ };
  academyIsAdmin=profileResult?.data?.role==='admin';
  academyUnlockedCourses=academyIsAdmin?courses.filter(c=>c.isPremium).map(c=>c.id):(Array.isArray(entitlementResult.data)?entitlementResult.data:[]);
  academyMemberActive=page==='academy';
@@ -1661,6 +1678,7 @@ function initZeroLabsAccounts(){
    academyIsAdmin=false;
    academyMemberActive=false;
    academyRecentAttempts=[];
+   academyMemberInfo=null;
    if(page==='course'){
     const main=$('#main-content');
     if(main){main.innerHTML=courseAccessGate();bindCourseGate();}

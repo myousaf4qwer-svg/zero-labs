@@ -66,3 +66,6 @@
 - Final tested UI versions at that commit: `platform.css?v=38`, service-worker shell `zero-labs-shell-v42`.
 - All 136 HTML route shells were checked for page metadata and browser-policy consistency; sitemap contains 133 unique URLs.
 - Candidate remains in draft PR #1. Production `main` and the recovery branch remain unchanged.
+
+## Academy workspace update
+- Added a member-only account summary to the Academy dashboard with the profile display name, signed-in email address and account creation date when available. Values are sourced from the existing authenticated session and existing profiles row; no new tables, RPCs or credentials are introduced.
