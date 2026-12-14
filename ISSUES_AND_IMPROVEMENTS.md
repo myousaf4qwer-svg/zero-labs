@@ -126,3 +126,7 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 
 - **MEDIUM — Personal account context in the student workspace:** added a member-only identity panel showing the existing profile display name, current Auth email and account creation date when available. It reuses the existing profile query and session object; it does not add schema, data writes or new external dependencies.
 - **Verification:** isolated synthetic browser regression confirmed authenticated rendering, escaping of HTML-sensitive display-name content, populated account fields and signed-out hiding. Real account/RLS behavior remains unverified pending an approved QA account.
+
+## Latest Academy dashboard update — completed tracks
+- **MEDIUM — Completed learning was only visible as a total:** the dashboard now shows actual completed track rows separately from in-progress learning. It only displays tracks available to the current account, and it derives completion from existing account-scoped lesson-progress data.
+- **Verification:** isolated synthetic browser test rendered one in-progress track and one completed track; signed-out dashboard remained hidden. Real account/RLS checks remain outstanding.

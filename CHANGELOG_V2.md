@@ -69,3 +69,6 @@
 
 ## Academy workspace update
 - Added a member-only account summary to the Academy dashboard with the profile display name, signed-in email address and account creation date when available. Values are sourced from the existing authenticated session and existing profiles row; no new tables, RPCs or credentials are introduced.
+
+## Academy dashboard update
+- Added a Completed Tracks list for tracks with all lessons completed in the signed-in member's already-accessible course set. No new enrolment concept, table or database write was added.

@@ -194,3 +194,18 @@ Live production responsive smoke check:
 | 1440px | None observed | Desktop primary navigation visible |
 
 The candidate branch has its own separate responsive/interactions matrix above. The public site is still the production baseline; no candidate deployment or Pages configuration change was made.
+## 16. Academy completed-course list — isolated UI regression
+
+The member workspace now lists fully completed tracks separately from in-progress tracks. Completed rows are derived from the same accessible-course progress records already loaded for the signed-in member; premium tracks appear only when the existing entitlement check grants access. The UI does not infer paid enrolment or create any new backend record.
+
+| Check | Result |
+|---|---|
+| In-progress course list | Pass — one partially completed track rendered |
+| Completed course list | Pass — one fully completed track rendered with a 100% state |
+| Access boundary | Pass — list derives from courses currently accessible to the account |
+| Existing metrics and assessment history | Pass — 2 tracks started, 1 completed; one recent assessment rendered |
+| Member identity escaping and fields | Pass |
+| Signed-out dashboard | Pass — hidden |
+| Data source | Synthetic browser fixture; no real account or Supabase write |
+
+This confirms the rendering path only; authenticated course-access/RLS verification remains a release gate.
