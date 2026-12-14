@@ -1520,7 +1520,7 @@ function initGlobal(){
  $$('.reveal').forEach(x=>x.classList.add('in-view'));
 
 }
-shell();initTheme();initLanguage();initGlobal();initSearch();
+shell();initLanguage();initGlobal();initSearch();initTheme();
 if(page==='academy')initAcademyCatalogue();
 if(page==='research')initResearchLibrary();
 if(page==='checkup')initCheckup();
