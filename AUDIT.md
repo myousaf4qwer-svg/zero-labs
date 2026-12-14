@@ -215,3 +215,52 @@ The V2 Trust Center was further organized into nine distinct, directly navigable
 The V2 candidate was deployed to GitHub Pages after explicit owner authorization. PR #1 merged to `main` as `01599be87520c70163ad43190c036bb9048cd63c`. Pages run [49306195263](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306195263) succeeded, and production security/quality run [49306198421](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49306198421) passed 23/23 steps. Live HTTP-200 fetches confirmed the V2 homepage, Academy, Research, Security and Trust Center. This updates the earlier audit snapshot that described the pre-V2 production homepage.
 
 No Supabase schema, data, RLS policies, grants or Auth provider configuration were changed. Real account/member journeys and external email/OAuth integrations remain unverified, as documented in `TESTING_REPORT.md`.
+
+
+## Production source and backend audit — 14 December 2026
+
+### Repository and production baseline
+- Production baseline for this follow-up: `main` commit `b9bda41a5d85a95219bc4756d2e52a244fbcbada`.
+- Recursive repository tree: 190 entries; 136 HTML route files; 116 Academy course route files; five individual Research field-note routes; Android WebView wrapper; shared `premium.js`, `platform.css`, service worker, web manifest, robots and sitemap.
+- A live URL map found 129 published URLs. Live fetches returned HTTP 200 for Home, Academy, Research, Security and Trust Center.
+- Shared application code is vanilla JavaScript (about 262 KB); shared CSS is about 218 KB. Existing styling includes responsive breakpoints, focus-visible styles and reduced-motion preferences. The CSS has accumulated multiple feature layers and repeated token overrides; a future cleanup should remain incremental.
+- The current language picker supports English and Urdu. A complete selectable dark theme and a wider language catalogue are not yet present.
+- Android wrapper code uses WebView with JavaScript enabled, DOM/file access restricted, mixed-content blocked, Safe Browsing enabled, third-party cookies disabled and HTTPS-only navigation. No APK build was run during this audit.
+- Contact is a prefilled email-draft workflow, not a server-side intake endpoint.
+
+### Database counts verified read-only
+| Catalogue item | Live count |
+|---|---:|
+| Courses | 116 |
+| Premium courses | 98 |
+| Standard courses | 18 |
+| Lessons | 880 |
+| Assessment questions | 1,106 |
+
+### Supabase security review (read-only)
+- The connected Supabase project is active. The organization is on the Free plan. Eight app migrations are recorded.
+- RLS is enabled on the inspected public member/Academy tables and private Academy tables.
+- Direct browser SELECT grants are absent on private certificates, entitlements, purchase requests and quiz-key tables; the public course metadata and quiz catalog tables are also not directly selectable through browser roles.
+- Profile, activity, progress, notes, bookmarks and quiz-history policies scope member records to the authenticated user; admin access to protected member data is gated by the database admin predicate.
+- All inspected `app_private` SECURITY DEFINER functions have `search_path = ''`. Admin approval/rejection/list and founder-dashboard routines check both `auth.uid()` and the admin predicate.
+- The quiz grader rejects anonymous sessions, checks course access, validates every answer and choice, reads private answer keys, calculates the score in SQL and stores the attempt. The public certificate verifier exposes only the fields needed to verify a completion record, not the member email or Auth user ID.
+- No database schema, row, account, policy, grant, provider setting or migration was changed during this audit.
+
+### Confirmed limitations and risks
+- Supabase Security Advisor reports **Leaked Password Protection Disabled**. Supabase's password-security documentation states this feature is available on Pro and above; the connected organization is currently Free. No paid upgrade or auth setting change was made.
+- Google OAuth still needs owner-created Google Cloud credentials and Supabase provider/redirect configuration.
+- Confirmation/reset email delivery, real member sessions, protected lesson retrieval, progress writes, quiz submission/history, logout, admin access and premium access still need end-to-end QA using a designated test account and inbox.
+- The contact form prepares an email draft; it does not submit to a server and has no server-side spam protection.
+- GitHub metadata reports that the production `main` branch is not protected by required PR/status checks. Repository branch-protection administration is outside the available write tools; the owner should enable it in GitHub Settings.
+- GitHub Pages meta policies do not supply host-level HSTS, `X-Content-Type-Options` or CSP `frame-ancestors`. This limitation is documented in `SECURITY.md`.
+
+### Follow-up fixes on the development branch
+- Fixed the account dialog focus trap to include visible links, buttons, inputs, selects, textareas and explicit tabindex controls; hidden and `aria-hidden` controls are excluded.
+- Added a dedicated CI assertion for the keyboard-focus selector and Escape/Tab behavior.
+- Bumped the service-worker cache to `zero-labs-shell-v45` and its canonical stylesheet to `platform.css?v=39`; homepage and Academy links now use v39.
+- These follow-up fixes are committed to `redesign-v2` and await its new CI result. They are not claimed as deployed.
+
+
+## Follow-up branch CI result — 14 December 2026
+
+The incremental accessibility/cache follow-up on `redesign-v2` passed GitHub Actions run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) on commit `d40a558107484c37e48935d9c9421b34808e34f3`: **24/24 steps passed**, including the new account dialog keyboard focus assertion. Production `main` remains unchanged by this follow-up.

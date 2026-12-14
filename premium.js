@@ -1551,11 +1551,12 @@ function initZeroLabsAccounts(){
   if(!panel.classList.contains('open'))return;
   if(e.key==='Escape'){close();return;}
   if(e.key==='Tab'){
-   const focusables=Array.from(panel.querySelectorAll('button:not([disabled]),input:not([disabled])')).filter(el=>el.offsetParent!==null);
+   const focusables=Array.from(panel.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden&&el.getAttribute('aria-hidden')!=='true'&&el.getClientRects().length>0);
    if(!focusables.length)return;
    const first=focusables[0],last=focusables[focusables.length-1];
-   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+   const focusIndex=focusables.indexOf(document.activeElement);
+   if(e.shiftKey&&focusIndex<=0){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&(focusIndex===focusables.length-1||focusIndex<0)){e.preventDefault();first.focus();}
   }
  });
  function setMode(next){

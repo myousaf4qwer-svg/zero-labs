@@ -89,3 +89,19 @@
 - Live fetches returned HTTP 200 for Home, Academy, Research, Security and Trust Center. The Home response showed the new institutional hero, three divisions, featured learning, verified catalogue counters, research highlights and founder/trust/contact sections.
 - The deployed Trust Center language now describes the current published website rather than a release candidate. The service-worker shell cache advances to `zero-labs-shell-v44` for this final wording update.
 - No Supabase schema, user rows, RLS policies or authentication provider settings were changed. Real member and email-provider regression remains a follow-up; Google OAuth and card checkout are not represented as enabled.
+
+
+## Production baseline audit and accessibility follow-up — 14 December 2026
+- Re-enumerated the production repository: 190 tree entries, 136 HTML routes, 116 Academy course routes, five Research note detail pages and the Android WebView source.
+- Verified catalogue values directly from Supabase: 116 courses (98 premium, 18 standard), 880 lessons and 1,106 assessment questions.
+- Inspected RLS policies, browser table privileges, and private SECURITY DEFINER routine settings without changing the database.
+- Identified and fixed the account modal's keyboard focus trap so it includes visible links and all normal form controls.
+- Added a GitHub Actions regression check for the dialog's focusable elements and Escape/Tab behavior.
+- Bumped the service-worker shell to `zero-labs-shell-v45` and canonical stylesheet to `platform.css?v=39`; the Home and Academy entry pages now use v39.
+- These changes remain on `redesign-v2` pending new branch CI; no production deployment or Supabase mutation is claimed.
+
+
+## Follow-up regression result — 14 December 2026
+- The account-dialog keyboard focus trap and stylesheet/cache update passed GitHub Actions [run 49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838), **24/24 steps**, on `redesign-v2` commit `d40a558107484c37e48935d9c9421b34808e34f3`.
+- This result covers static repository and CI assertions; real authenticated account journeys and email delivery remain pending.
+- No production deployment or Supabase mutation occurred as part of the follow-up branch work.

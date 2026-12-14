@@ -136,3 +136,27 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 - **MEDIUM — Policy information was grouped without direct section navigation:** added a Trust Center policy index with nine stable anchor sections covering privacy, terms, disclosure, account security, data handling and architecture.
 - **Remaining controls are explicit rather than implied:** jurisdiction-specific legal review, published retention schedule, real password-reset delivery, Google OAuth provider setup, MFA verification, security-response SLA and server-side contact/spam protection remain open configuration or operational tasks.
 - **Verification:** source-level anchor mapping and a dedicated CI assertion were added; the resulting workflow run must pass before this update is considered validated.
+
+
+## Follow-up audit findings — 14 December 2026
+
+| Priority | Finding | Verified evidence | Recommended action |
+|---|---|---|---|
+| HIGH | Real account journeys remain untested | No dedicated QA member/inbox was used for confirmation, reset, sessions, lessons, progress, quiz, logout, admin or premium flows | Run controlled end-to-end QA before making public reliability claims |
+| MEDIUM | Leaked Password Protection is disabled | Supabase Security Advisor warning; organization is Free; Supabase docs list this feature as Pro and above | Owner decision required; no paid upgrade or configuration change was made |
+| MEDIUM | Google OAuth needs external setup | Website flow exists; Google Client ID/Secret and Supabase provider/redirects are not verified | Owner configures credentials, then test real OAuth |
+| MEDIUM | Contact is only an email draft | Form opens email app; no server-side submission or server-side spam control | Keep copy honest or plan a hosted submission endpoint with rate limits/anti-abuse controls |
+| MEDIUM | Production branch is not protected | GitHub branch metadata reports `main` unprotected | Owner should configure PR review and required checks in GitHub Settings |
+| LOW | Language coverage is limited | Current selector supports English and Urdu | Add further languages with reviewed translations and RTL/fallback testing |
+| LOW | Complete dark theme is missing | No dark-theme tokens/selector were found in current stylesheet/runtime | Design and test a complete theme before advertising dual-theme support |
+| LOW | CSS has accumulated layered overrides | Shared stylesheet is large and contains repeated variable overrides | Refactor in isolated layers with screenshot/regression coverage |
+
+### Fixed on the follow-up development branch
+- **MEDIUM — Account modal keyboard trap omitted links and select/textarea controls:** fixed by extending the visible focusable selector and wrapping navigation correctly. CI regression was added; result pending on the current branch.
+- **LOW — Legacy CSS references differed from current canonical cache:** service-worker cache bumped to v45 and canonical stylesheet to v39; homepage and Academy links now match. Existing service worker already normalizes remaining route requests.
+
+
+## Follow-up verification update — 14 December 2026
+- **Resolved in source and CI:** the account dialog now includes all visible standard keyboard-focusable elements in its focus trap; dedicated GitHub Actions regression passed in run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838), 24/24 steps.
+- **Resolved in source and CI:** homepage/Academy stylesheet references and service-worker canonical URL now use `platform.css?v=39`; service-worker shell cache uses `zero-labs-shell-v45`; Academy route/cache and stylesheet alignment checks passed.
+- **Still open:** real member/email flows, Google OAuth provider setup, leaked-password protection on the Free plan, server-side contact intake/spam controls, branch protection, dark theme and broader language coverage.
