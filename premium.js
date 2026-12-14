@@ -202,13 +202,13 @@ function sectionHead(kicker,title,desc){return '<div class="section-head"><div><
 /* Academy subject facets derive from stable course IDs, not invented database metadata. */
 const academyCategoryFilters = [
  {value:'foundations-systems',label:'Foundations & Systems',pattern:/^(foundations|linux|networking|windows-endpoint-defense|macos-enterprise-security)$/},
+ {value:'identity-access',label:'Identity & Access',pattern:/(zero-trust|identity|active-directory|oauth|saml|pki|cryptographic-key|secrets-workload|phishing-resistant|network-access-control|physical-security|email-authentication)/},
+ {value:'detection-response',label:'Detection & Response',pattern:/(forensics|dfir|incident|detection|threat-hunting|threat-intelligence|mitre-attack|malware|adversary|red-team|ransomware|edr|siem|soar|soc|honeypot|deception|security-data-science|email-security-bec)/},
  {value:'network-connectivity',label:'Network & Connectivity',pattern:/(network|wireless|bgp|sdwan|bluetooth|nfc-rfid|software-defined-radio|5g-telecom|vpn|dns|firewall|telecom)/},
  {value:'cloud-platform',label:'Cloud & Platform',pattern:/(cloud|aws|azure|gcp|container|kubernetes|microservices|serverless|saas|hypervisor|cdn-cache|postgres|database|linux-kernel|windows-kernel|linux-server)/},
  {value:'application-software',label:'Application & Software',pattern:/(web|appsec|api|graphql|browser|mobile|android|ios|blockchain|defi|secure-code|cicd|software-supply|binary-program|exploit|vulnerability-research|reverse-engineering|security-testing|fuzzing|bug-bounty)/},
- {value:'identity-access',label:'Identity & Access',pattern:/(zero-trust|identity|active-directory|oauth|saml|pki|cryptographic-key|secrets-workload|phishing-resistant|network-access-control|physical-security)/},
- {value:'detection-response',label:'Detection & Response',pattern:/(forensics|dfir|incident|detection|threat|malware|adversary|red-team|ransomware|edr|siem|soar|soc|honeypot|deception|security-data-science)/},
  {value:'governance-privacy',label:'Governance, Risk & Privacy',pattern:/(osint|grc|risk|privacy|data-loss|insider-risk|payment|executive-security|enterprise-backup|vulnerability-management|attack-surface)/},
- {value:'hardware-emerging',label:'Hardware & Emerging Technology',pattern:/(ai|quantum|firmware|uefi|hardware|side-channel|iot|ics-ot|automotive|satellite|space)/},
+ {value:'hardware-emerging',label:'Hardware & Emerging Technology',pattern:/(^|-)ai(-|$)|secure-ai|quantum|firmware|uefi|hardware|side-channel|iot|ics-ot|automotive|satellite|space/},
  {value:'architecture-assurance',label:'Architecture & Assurance',pattern:/(security-architecture|threat-modeling)/}
 ];
 function academyCategoryFor(course){

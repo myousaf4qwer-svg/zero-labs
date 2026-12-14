@@ -707,12 +707,13 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re
+
           source = Path('premium.js').read_text(encoding='utf-8')
           required = [
               'const academyCategoryFilters = [',
               'function academyCategoryFor(course)',
               'data-course-category=',
-              "const category=$('#academy-category-filter')",
+              "category=$('#academy-category-filter')",
               'const matchesCategory=',
               "category.addEventListener('change',filter)",
               "category.value='ALL'",
@@ -720,13 +721,28 @@ jobs:
           missing = [item for item in required if item not in source]
           if missing:
               raise SystemExit('Academy category filter is incomplete: ' + ', '.join(missing))
+
           block_start = source.find('const academyCategoryFilters = [')
           block_end = source.find('];', block_start)
           block = source[block_start:block_end]
-          options = re.findall(r"\\{value:'([a-z0-9-]+)',label:'[^']+',pattern:", block)
-          if len(options) != 9 or len(set(options)) != 9:
-              raise SystemExit(f'Expected 9 unique Academy subject categories, found {len(options)}.')
-          if 'data-course-category=' not in source[source.find('function courseCard(c){'):source.find('\\n}', source.find('function courseCard(c){'))]:
+          options = re.findall("value:'([a-z0-9-]+)',label:", block)
+          patterns = re.findall("pattern:/([^/]+)/", block)
+          if len(options) != 9 or len(set(options)) != 9 or len(patterns) != 9:
+              raise SystemExit(f'Expected 9 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
+
+          course_start = source.find('const courses = [')
+          course_end = source.find('\\n];', course_start)
+          course_block = source[course_start:course_end]
+          course_ids = re.findall("id:'([a-z0-9-]+)'", course_block)
+          if len(course_ids) != 116 or len(set(course_ids)) != 116:
+              raise SystemExit(f'Expected 116 unique course IDs, found {len(course_ids)}.')
+          unmapped = [course_id for course_id in course_ids if not any(re.search(pattern, course_id) for pattern in patterns)]
+          if unmapped:
+              raise SystemExit('Courses without a category: ' + ', '.join(unmapped))
+
+          card_start = source.find('function courseCard(c){')
+          academy_start = source.find('function academyPage(){', card_start)
+          if card_start < 0 or academy_start < 0 or 'data-course-category=' not in source[card_start:academy_start]:
               raise SystemExit('Course cards do not expose the subject category used by the filter.')
-          print(f'Validated {len(options)} subject categories and combined search/level/category filter reset.')
+          print(f'Validated {len(options)} subject categories; all {len(course_ids)} courses are classified and filter reset is wired.')
           PY
