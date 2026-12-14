@@ -297,3 +297,14 @@ The Academy has separate departments for Cybersecurity & Ethical Hacking; Softwa
 A content-quality pass rewrote **356 existing lessons** across the earlier programming, business and selected cybersecurity tracks. Content includes course-specific concepts, specialist detail, tools, code or case examples, validation/failure modes and practical project briefs.
 
 No exact duplicate course titles were found. Similar subjects were retained as distinct levels or specialisms to protect existing progress, notes, bookmarks, purchase records and entitlements. No course records were destructively deleted.
+
+
+## International interface and motion system — 2026-12-14
+
+- Language picker: English, Urdu, Arabic, Simplified Chinese and Japanese.
+- Local dictionary-based translation for navigation and common interface text; advanced lesson content may remain English until specialist review is complete.
+- RTL direction and Arabic font fallbacks for Arabic and Urdu; system font stacks for Simplified Chinese and Japanese.
+- Global reading progress indicator, scroll-triggered section reveals and refined Academy card hover motion.
+- Reduced-motion preference is respected.
+- Latest catalogue facts: 195 courses, 68 standard, 127 premium, nine departments, 1,412 lessons and 1,796 questions.
+- CSS version 50; service-worker cache v58.

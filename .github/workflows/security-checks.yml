@@ -94,7 +94,7 @@ jobs:
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
           academy = Path('academy.html').read_text(encoding='utf-8')
-          if 'Explore 195 courses across nine academic departments' not in academy:
+          if 'Explore 195 learning tracks across nine academic departments' not in academy:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
@@ -820,9 +820,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v57" in sw and sw.count('platform.css?v=49') == 3,
-              'homepage stylesheet version': 'platform.css?v=49' in home,
-              'academy stylesheet version': 'platform.css?v=49' in academy,
+              'cache versions advanced': "zero-labs-shell-v58" in sw and sw.count('platform.css?v=50') == 3,
+              'homepage stylesheet version': 'platform.css?v=50' in home,
+              'academy stylesheet version': 'platform.css?v=50' in academy,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
@@ -852,11 +852,11 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
-          if not match or match.group(1) != '49':
-              raise SystemExit('Mobile header CSS version must be 49.')
-          if sw.count('platform.css?v=49') != 3 or 'zero-labs-shell-v57' not in sw:
+          if not match or match.group(1) != '50':
+              raise SystemExit('Mobile header CSS version must be 50.')
+          if sw.count('platform.css?v=50') != 3 or 'zero-labs-shell-v58' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 49/57.')
+          print('Validated compact 320px header controls and CSS/cache version 50/58.')
           PY
 
 
@@ -914,7 +914,7 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Institutional design tokens or responsive rules are missing: ' + ', '.join(missing))
-          if 'platform.css?v=49' not in home or 'platform.css?v=49' not in about:
+          if 'platform.css?v=50' not in home or 'platform.css?v=50' not in about:
               raise SystemExit('Homepage and About page must use canonical stylesheet version 47.')
           if 'About ZERO LABS — Independent Security Office' not in about:
               raise SystemExit('About page title metadata was not updated.')
@@ -1003,9 +1003,9 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Premium typography, contrast or responsive rules are missing: ' + ', '.join(missing))
-          if 'platform.css?v=49' not in academy:
+          if 'platform.css?v=50' not in academy:
               raise SystemExit('Academy must request the current premium stylesheet.')
-          if "zero-labs-shell-v57" not in sw or sw.count('platform.css?v=49') != 3:
+          if "zero-labs-shell-v58" not in sw or sw.count('platform.css?v=50') != 3:
               raise SystemExit('Service-worker premium stylesheet/cache references are not aligned.')
           print('Validated premium collection structure, readable type scale, responsive layout and existing access/filter hooks.')
           PY
@@ -1048,11 +1048,52 @@ jobs:
                       raise SystemExit(f'Contrast failure: #{foreground} on #{background} = {ratio:.2f}:1')
           js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
-          if not js_match or not sw_match or js_match.group(1) != '49' or sw_match.group(1) != '49':
+          if not js_match or not sw_match or js_match.group(1) != '50' or sw_match.group(1) != '50':
               raise SystemExit('Application and service-worker CSS versions must both be 47.')
-          if 'zero-labs-shell-v57' not in sw or sw.count('platform.css?v=49') != 3:
+          if 'zero-labs-shell-v58' not in sw or sw.count('platform.css?v=50') != 3:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
-          if 'platform.css?v=49' not in academy:
+          if 'platform.css?v=50' not in academy:
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
           print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 47 is aligned.')
+          PY
+
+
+      - name: Validate international language support and motion accessibility
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          js = Path('premium.js').read_text(encoding='utf-8')
+          css = Path('platform.css').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          home = Path('index.html').read_text(encoding='utf-8')
+          academy = Path('academy.html').read_text(encoding='utf-8')
+          required_options = [
+              '<option value="en">English</option>',
+              '<option value="ur">اردو</option>',
+              '<option value="ar">العربية</option>',
+              '<option value="zh-CN">中文（简体）</option>',
+              '<option value="ja">日本語</option>',
+          ]
+          missing = [item for item in required_options if item not in js]
+          if missing:
+              raise SystemExit('Language selector is missing: ' + ', '.join(missing))
+          for token in ("ZL_LANGUAGE_TRANSLATIONS", "ZL_LANGUAGE_TRANSLATIONS.ar",
+                        "ZL_LANGUAGE_TRANSLATIONS.ja", "ZL_LANGUAGE_TRANSLATIONS['zh-CN']",
+                        "zl-site-language-v2", "document.documentElement.dir=rtl?'rtl':'ltr'",
+                        "zl-language-note", "function initCinematicEffects()",
+                        "id='zl-scroll-progress'", "initCinematicEffects()"):
+              if token not in js:
+                  raise SystemExit('Language or motion implementation is missing: ' + token)
+          for token in ('html[lang="zh-CN"]', 'html[lang="ja"]', 'html[lang="ar"]',
+                        'html[dir="rtl"]', '#zl-scroll-progress', '.zl-motion-pending',
+                        '@media(prefers-reduced-motion:reduce)'):
+              if token not in css:
+                  raise SystemExit('International type or accessible motion rule is missing: ' + token)
+          if "zero-labs-shell-v58" not in sw or sw.count('platform.css?v=50') != 3:
+              raise SystemExit('Service worker does not reference CSS v50 and shell v58.')
+          if 'platform.css?v=50' not in home or 'platform.css?v=50' not in academy:
+              raise SystemExit('Primary pages are not requesting CSS v50.')
+          if '195' not in home or '195 learning tracks across nine academic departments' not in academy:
+              raise SystemExit('Current 195-course site metadata is missing.')
+          print('Validated 5 language options, RTL/LTR handling, local translation dictionaries, reduced-motion support, effects and current Academy metadata.')
           PY

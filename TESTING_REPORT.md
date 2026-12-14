@@ -543,3 +543,14 @@ Supabase verification: **156 courses**, **44 standard**, **112 premium**, **1,14
 ## Department-first Academy release — 14 December 2026
 
 Final database integrity query: **195 courses (68 standard / 127 premium), 1,412 declared and actual lessons, 1,796 questions, 1,796 private answer keys, 0 missing keys, 0 lesson-count mismatches and 0 premium invariants failing**. A separate content refresh rewrote 356 earlier lessons. CI is updated for 195 routes, 15 subject categories, nine departments, 127 premium courses and stylesheet/cache v49/v57. These database checks do not replace an authenticated end-to-end test or a complete manual visual/accessibility audit.
+
+
+## 34. International language and motion update — 14 December 2026
+
+The site language selector offers English, Urdu, Arabic, Simplified Chinese and Japanese. Common navigation, page headings and interface labels use local dictionaries in the frontend; specialist lesson bodies and some course-specific terminology may remain in English. No external translation service is called. Urdu and Arabic set right-to-left document direction; Japanese and Chinese remain left-to-right.
+
+The shared design now includes a scroll progress line, intersection-observed section entrances, refined course/departement card hover depth and language-specific system-font fallbacks. The visual effects respect `prefers-reduced-motion`; reduced-motion users receive static page content and a non-animated progress indicator.
+
+Version alignment: `platform.css?v=50`, application stylesheet normalizer `50`, service-worker shell `zero-labs-shell-v58`. The CI regression suite checks the locale options, dictionary wiring, direction support, reduced-motion rules and asset cache versions.
+
+Source-level validation is included in CI. A full manual localization review by native-language editors, screen-reader audit and post-deployment physical-device review remain separate QA tasks. The release does not change database schema, RLS, authentication, account roles, private assessment keys, entitlements, learner progress or payment handling.

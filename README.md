@@ -6,9 +6,9 @@ ZERO LABS is an independent cybersecurity education and research initiative foun
 
 ## Experience
 
-- **Academy:** one hundred sixteen structured learning tracks: eighteen standard member tracks and ninety-eight premium expert masterclasses. Every track contains protected, expanded lessons with practical examples, a hands-on brief and graded assessments. Signed-in members can track progress across devices.
+- **Academy:** 195 learning tracks across nine academic departments: 68 standard courses and 127 protected premium masterclasses, with 1,412 lessons and 1,796 graded assessment questions. Signed-in members can track progress across devices.
 - **Assessment integrity:** question prompts and options are available only to authenticated members. Correct answers and grading logic are stored in a private database schema; the database calculates scores and saves each member's attempts. The pass mark is 70%.
-- **Premium masterclasses:** ninety-eight expert programmes spanning adversary emulation, cloud incident command, AI assurance, executive leadership, ethical web and API testing, network segmentation, enterprise directory security, cloud assessment, red-team operations, wireless defense and reverse engineering. Each has eight lessons and ten assessment questions, with practical examples and authorized lab exercises. Standard-member purchases are manually verified; administrator accounts receive complimentary access.
+- **Premium masterclasses:** 127 expert programmes spanning adversary emulation, cloud incident command, AI assurance, executive leadership, ethical web and API testing, network segmentation, enterprise directory security, cloud assessment, red-team operations, wireless defense and reverse engineering. Each has eight lessons and ten assessment questions, with practical examples and authorized lab exercises. Standard-member purchases are manually verified; administrator accounts receive complimentary access.
 - **ZERO Signal Checkup:** an eight-point personal security checklist. Selections remain in local browser storage; it is not a verified security rating.
 - **Practice Labs:** safe decision-making scenarios that run entirely in the browser.
 - **Offline-ready public experience:** a web app manifest and service worker cache public learning pages and assets after the first successful visit. Protected Academy content still requires an active online member session.
@@ -55,7 +55,7 @@ The site is designed for GitHub Pages. In the repository, open **Settings → Pa
 Open `index.html` in a browser for basic public-page review. For browser APIs that require a secure context (such as Web Crypto), test via GitHub Pages or a local HTTPS-capable development server.
 
 
-## Expanded specialist curriculum
+## Earlier specialist curriculum milestone (historical — superseded by the current catalogue below)
 
 The Academy now contains **156 tracks**, including **112 premium specialist masterclasses**, **1,148 protected lessons** and **1,454 graded assessment questions**. Every lesson includes technical foundations, reference material, tool explanations, locally scoped or read-only CLI examples, a professional workflow, two worked examples and an applied practice brief.
 
@@ -63,7 +63,7 @@ The 28 newest premium specializations add binary and kernel security, UEFI and h
 
 Command examples are restricted to local systems, synthetic artifacts or explicitly authorized training environments. No lesson or answer key is embedded in the public JavaScript bundle.
 
-## Academy expansion — 14 December 2026
+## Earlier course expansion milestone — 14 December 2026 (historical)
 
 The verified catalogue contains **156 courses**: **44 standard tracks** and **112 premium masterclasses**, with **1,148 protected lessons**, **1,454 graded questions** and **1,454 private answer keys**. Forty programmes were added across programming languages, digital marketing, SEO, social media, freelancing, product design and video production.
 
@@ -84,3 +84,12 @@ The Academy has separate departments for Cybersecurity & Ethical Hacking; Softwa
 A content-quality pass rewrote **356 existing lessons** across the earlier programming, business and selected cybersecurity tracks. Content includes course-specific concepts, specialist detail, tools, code or case examples, validation/failure modes and practical project briefs.
 
 No exact duplicate course titles were found. Similar subjects were retained as distinct levels or specialisms to protect existing progress, notes, bookmarks, purchase records and entitlements. No course records were destructively deleted.
+
+
+## International interface and motion system — 14 December 2026
+
+The public site language selector now includes English, Urdu, Arabic, Simplified Chinese and Japanese. The interface translates navigation and common page controls locally in the browser. Technical lesson material may remain in English while specialist translations are prepared; no third-party translation service receives page content. Arabic and Urdu use right-to-left document direction, while Chinese and Japanese use their native writing direction and system-font fallbacks.
+
+The shared visual system adds a slim page-reading progress indicator, restrained section entrance motion, refined Academy card hover depth and locale-aware typography. Motion follows the visitor's reduced-motion preference. The shared stylesheet is version 50 and the service-worker shell is version 58.
+
+Current Academy data remains **195 courses (68 standard / 127 premium), nine academic departments, 1,412 protected lessons and 1,796 graded questions**. Authentication, private quiz keys, Row Level Security, entitlements, learner progress and manual payment verification are unchanged.

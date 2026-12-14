@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '49';
+const CURRENT_PLATFORM_CSS_VERSION = '50';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -824,7 +824,7 @@ const ZL_URDU_TRANSLATIONS=Object.freeze({
  'START YOUR CHECKUP ↗':'اپنا جائزہ شروع کریں ↗',
  'THE ACADEMY / MEMBER LEARNING':'اکیڈمی / اراکین کی تعلیم',
  'BUILD YOUR':'اپنی صلاحیت','SECURITY THINKING.':'سیکیورٹی کی سمجھ مضبوط بنائیں۔',
- 'A 156-track cross-disciplinary learning curriculum across programming, cybersecurity, digital growth, creative work and professional practice. Member accounts unlock protected lessons, graded assessments and cross-device progress.':'پروگرامنگ، سائبر سیکیورٹی، ڈیجیٹل مارکیٹنگ، تخلیقی کام اور پیشہ ورانہ مہارتوں پر مشتمل 156 تعلیمی کورسز۔ رکن اکاؤنٹ سے محفوظ اسباق اور جانچ دستیاب ہے۔',
+ 'A 195-course cross-disciplinary learning curriculum across nine academic departments, including programming, cybersecurity, AI, cloud, digital marketing, business operations and design. Member accounts unlock protected lessons, graded assessments and cross-device progress.':'نو تعلیمی شعبوں میں 195 کورسز، جن میں پروگرامنگ، سائبر سیکیورٹی، مصنوعی ذہانت، کلاؤڈ، ڈیجیٹل مارکیٹنگ، کاروباری کارروائیاں اور ڈیزائن شامل ہیں۔ رکن اکاؤنٹ سے محفوظ اسباق، جانچ اور مختلف آلات پر پیش رفت دستیاب ہے۔',
  '195 LEARNING TRACKS':'195 تعلیمی کورسز','4 COMPETENCY LEVELS':'مہارت کے 4 درجے',
  'MEMBER ACCESS REQUIRED':'رکن اکاؤنٹ ضروری ہے','ACADEMY / COURSE FINDER':'اکیڈمی / کورس تلاش کریں',
  'FIND YOUR':'اپنا اگلا','NEXT DISCIPLINE.':'سیکھنے کا موضوع منتخب کریں۔',
@@ -1076,18 +1076,71 @@ const ZL_URDU_TRANSLATIONS=Object.freeze({
  'APPLIED PRACTICE':'عملی مشق','OPEN LESSON':'سبق کھولیں','DONE':'مکمل'
 
 });
+
+const ZL_LANGUAGE_TRANSLATIONS=Object.freeze({"zh-CN":{"HOME":"首页","ACADEMY":"学院","CHECKUP":"安全检查","LABS":"实践实验室","TOOLS":"工具","RESEARCH":"研究","SERVICES":"服务","ABOUT":"关于","SEARCH ⌕":"搜索 ⌕","SEARCH":"搜索","LET’S TALK ↗":"联系我们 ↗","MENU +":"菜单 +","CLOSE −":"关闭 −","SKIP TO CONTENT":"跳转到正文","LANGUAGE":"语言","Choose language":"选择语言","Back to top":"返回顶部","↑ TOP":"↑ 顶部","THINK IN SYSTEMS. DEFEND WITH INTENTION.":"系统化思考，有意识地防御。","SCROLL TO EXPLORE ↓":"向下滚动以探索 ↓","EXPLORE THE ACADEMY ↗":"探索学院 ↗","RUN A SECURITY CHECKUP":"开始安全检查","LESS NOISE.":"减少噪声。","MORE SIGNAL.":"提升信号。","Build real understanding.":"建立真正的理解。","Learn by doing — safely.":"在安全环境中实践学习。","See what to strengthen.":"了解需要加强的方面。","EXPLORE ACADEMY ↗":"探索学院 ↗","ENTER THE LABS ↗":"进入实践实验室 ↗","START YOUR CHECKUP ↗":"开始安全检查 ↗","THE ACADEMY / MEMBER LEARNING":"学院 / 会员学习","BUILD YOUR":"构建你的","SECURITY THINKING.":"安全思维。","A 195-course cross-disciplinary learning curriculum across nine academic departments, including programming, cybersecurity, AI, cloud, digital marketing, business operations and design. Member accounts unlock protected lessons, graded assessments and cross-device progress.":"涵盖九大学术部门的 195 门跨学科学习课程，包括编程、网络安全、人工智能、云计算、数字营销、商业运营和设计。会员账户可访问受保护课程、评分测验，并跨设备同步学习进度。","195 LEARNING TRACKS":"195 门学习课程","4 COMPETENCY LEVELS":"4 个能力等级","9 ACADEMIC DEPARTMENTS":"9 个学术部门","195 COURSES · 9 DEPARTMENTS · 1,412 LESSONS":"195 门课程 · 9 个部门 · 1,412 节课","MEMBER ACCESS REQUIRED":"需要会员访问权限","ACADEMY / COURSE FINDER":"学院 / 课程查找","FIND YOUR":"找到你的","NEXT DISCIPLINE.":"下一个学习领域。","SEARCH THE CATALOGUE":"搜索课程目录","COMPETENCY LEVEL":"能力等级","ALL LEVELS":"所有等级","BEGINNER":"初级","INTERMEDIATE":"中级","ADVANCED":"高级","EXPERT":"专家","CLEAR FILTERS":"清除筛选","YOUR PROGRESS.":"你的学习进度。","YOUR NEXT MOVE.":"你的下一步。","LESSONS COMPLETED":"已完成课程","TRACKS IN PROGRESS":"进行中的课程","TRACKS COMPLETED":"已完成课程","LESSONS AVAILABLE":"可用课程","OVERALL LEARNING COMPLETION":"总体学习完成度","HOW PREMIUM ACCESS WORKS":"高级课程访问方式","ASSESSMENT STANDARD:":"测评标准：","FOUNDATION":"基础","APPLICATION":"应用","OPERATIONS":"运营","ARCHITECTURE":"架构","ACCOUNT":"账户","YOUR ACCOUNT.":"你的账户。","JOIN ZERO LABS.":"加入 ZERO LABS。","EMAIL":"电子邮件","PASSWORD":"密码","SIGN IN":"登录","CREATE ACCOUNT":"创建账户","SIGN OUT":"退出登录","CLOSE ×":"关闭 ×","SHOW":"显示","HIDE":"隐藏","MARK LESSON COMPLETE":"标记课程完成","MARK AS NOT DONE":"标记为未完成","OPEN LESSON":"打开课程","DONE":"完成","SAVE PRIVATE NOTE":"保存私人笔记","☆ BOOKMARK LESSON":"☆ 收藏课程","★ BOOKMARKED":"★ 已收藏","Search ZERO LABS pages and learning tracks":"搜索 ZERO LABS 页面和学习课程","Search learning, checkup, tools, services…":"搜索课程、检查、工具或服务…","Press ESC to close · Ctrl / ⌘ + K to open":"按 ESC 关闭 · 按 Ctrl / ⌘ + K 打开","No match found. Try “Linux”, “privacy”, “checkup” or “web security”.":"未找到结果。试试“Linux”“隐私”“安全检查”或“Web 安全”。","SMALL CONTROLS.":"小小的防护措施。","YOUR PERSONAL CHECKLIST":"你的个人检查清单","RESET MY CHECKLIST":"重置我的检查清单","IMPORTANT:":"重要提示：","THE TOOLBENCH / BROWSER-BASED UTILITIES":"工具台 / 浏览器实用工具","SMALL TOOLS.":"实用小工具。","THE RESEARCH DESK / FIELD NOTES":"研究中心 / 研究札记","CURIOSITY WITH":"保持好奇，","RESPONSIBILITY.":"承担责任。","SERVICES / PROFESSIONAL ENQUIRIES":"服务 / 专业咨询","CLARITY BEFORE":"先明确问题，","COMPLEXITY.":"再处理复杂性。","ABOUT ZERO LABS / INDEPENDENT BY DESIGN":"关于 ZERO LABS / 独立设计","TRUST & TRANSPARENCY / THE ZERO STANDARD":"信任与透明 / ZERO 标准","SECURITY STARTS":"安全始于","WITH TRUST.":"信任。","CONTACT / START WITH A CLEAR QUESTION":"联系 / 从清晰的问题开始","LET’S TALK":"联系我们","PREPARE EMAIL ↗":"准备电子邮件 ↗","Interface translations cover navigation and common page text; specialist course lessons may remain in English.":"界面翻译覆盖导航和常用页面文字；专业课程内容可能仍以英文提供。"},"ja":{"HOME":"ホーム","ACADEMY":"アカデミー","CHECKUP":"セキュリティチェック","LABS":"実践ラボ","TOOLS":"ツール","RESEARCH":"リサーチ","SERVICES":"サービス","ABOUT":"概要","SEARCH ⌕":"検索 ⌕","SEARCH":"検索","LET’S TALK ↗":"お問い合わせ ↗","MENU +":"メニュー +","CLOSE −":"閉じる −","SKIP TO CONTENT":"本文へスキップ","LANGUAGE":"言語","Choose language":"言語を選択","Back to top":"ページ上部へ","↑ TOP":"↑ トップ","THINK IN SYSTEMS. DEFEND WITH INTENTION.":"システムで考え、意図を持って守る。","SCROLL TO EXPLORE ↓":"スクロールして詳細を見る ↓","EXPLORE THE ACADEMY ↗":"アカデミーを見る ↗","RUN A SECURITY CHECKUP":"セキュリティチェックを始める","LESS NOISE.":"ノイズを減らす。","MORE SIGNAL.":"重要な情報を増やす。","Build real understanding.":"本質的な理解を築く。","Learn by doing — safely.":"安全な環境で実践的に学ぶ。","See what to strengthen.":"強化すべき点を確認する。","EXPLORE ACADEMY ↗":"アカデミーを見る ↗","ENTER THE LABS ↗":"実践ラボへ ↗","START YOUR CHECKUP ↗":"チェックを始める ↗","THE ACADEMY / MEMBER LEARNING":"アカデミー / メンバー学習","BUILD YOUR":"育てる","SECURITY THINKING.":"セキュリティ思考。","A 195-course cross-disciplinary learning curriculum across nine academic departments, including programming, cybersecurity, AI, cloud, digital marketing, business operations and design. Member accounts unlock protected lessons, graded assessments and cross-device progress.":"プログラミング、サイバーセキュリティ、AI、クラウド、デジタルマーケティング、業務運営、デザインを含む、9つの学術部門にわたる195講座の横断的なカリキュラムです。メンバーアカウントでは保護されたレッスン、採点付き評価、デバイス間の学習進捗同期を利用できます。","195 LEARNING TRACKS":"195の学習コース","4 COMPETENCY LEVELS":"4つの習熟レベル","9 ACADEMIC DEPARTMENTS":"9つの学術部門","195 COURSES · 9 DEPARTMENTS · 1,412 LESSONS":"195講座 · 9部門 · 1,412レッスン","MEMBER ACCESS REQUIRED":"メンバーアクセスが必要です","ACADEMY / COURSE FINDER":"アカデミー / コース検索","FIND YOUR":"見つけよう","NEXT DISCIPLINE.":"次の学習分野。","SEARCH THE CATALOGUE":"コース一覧を検索","COMPETENCY LEVEL":"習熟レベル","ALL LEVELS":"すべてのレベル","BEGINNER":"初級","INTERMEDIATE":"中級","ADVANCED":"上級","EXPERT":"エキスパート","CLEAR FILTERS":"フィルターをクリア","YOUR PROGRESS.":"学習の進捗。","YOUR NEXT MOVE.":"次のステップ。","LESSONS COMPLETED":"完了したレッスン","TRACKS IN PROGRESS":"進行中のコース","TRACKS COMPLETED":"完了したコース","LESSONS AVAILABLE":"利用可能なレッスン","OVERALL LEARNING COMPLETION":"学習全体の達成率","HOW PREMIUM ACCESS WORKS":"プレミアムアクセスの仕組み","ASSESSMENT STANDARD:":"評価基準：","FOUNDATION":"基礎","APPLICATION":"応用","OPERATIONS":"運用","ARCHITECTURE":"アーキテクチャ","ACCOUNT":"アカウント","YOUR ACCOUNT.":"あなたのアカウント。","JOIN ZERO LABS.":"ZERO LABSに参加する。","EMAIL":"メールアドレス","PASSWORD":"パスワード","SIGN IN":"ログイン","CREATE ACCOUNT":"アカウントを作成","SIGN OUT":"ログアウト","CLOSE ×":"閉じる ×","SHOW":"表示","HIDE":"非表示","MARK LESSON COMPLETE":"レッスンを完了にする","MARK AS NOT DONE":"未完了に戻す","OPEN LESSON":"レッスンを開く","DONE":"完了","SAVE PRIVATE NOTE":"個人メモを保存","☆ BOOKMARK LESSON":"☆ レッスンをブックマーク","★ BOOKMARKED":"★ ブックマーク済み","Search ZERO LABS pages and learning tracks":"ZERO LABSのページと学習コースを検索","Search learning, checkup, tools, services…":"学習、チェック、ツール、サービスを検索…","Press ESC to close · Ctrl / ⌘ + K to open":"ESCで閉じる · Ctrl / ⌘ + Kで開く","No match found. Try “Linux”, “privacy”, “checkup” or “web security”.":"一致する項目がありません。「Linux」「privacy」「checkup」「web security」をお試しください。","SMALL CONTROLS.":"小さな対策。","YOUR PERSONAL CHECKLIST":"あなたの個人チェックリスト","RESET MY CHECKLIST":"チェックリストをリセット","IMPORTANT:":"重要：","THE TOOLBENCH / BROWSER-BASED UTILITIES":"ツールベンチ / ブラウザー内ユーティリティ","SMALL TOOLS.":"小さなツール。","THE RESEARCH DESK / FIELD NOTES":"リサーチデスク / フィールドノート","CURIOSITY WITH":"好奇心と","RESPONSIBILITY.":"責任を。","SERVICES / PROFESSIONAL ENQUIRIES":"サービス / 専門的なお問い合わせ","CLARITY BEFORE":"複雑さの前に","COMPLEXITY.":"明確さを。","ABOUT ZERO LABS / INDEPENDENT BY DESIGN":"ZERO LABSについて / 独立した設計","TRUST & TRANSPARENCY / THE ZERO STANDARD":"信頼と透明性 / ZERO基準","SECURITY STARTS":"セキュリティは","WITH TRUST.":"信頼から始まる。","CONTACT / START WITH A CLEAR QUESTION":"お問い合わせ / 明確な質問から始める","LET’S TALK":"お問い合わせ","PREPARE EMAIL ↗":"メールを作成 ↗","Interface translations cover navigation and common page text; specialist course lessons may remain in English.":"翻訳はナビゲーションと一般的なページ文言を対象としています。専門コースのレッスンは英語の場合があります。"},"ar":{"HOME":"الرئيسية","ACADEMY":"الأكاديمية","CHECKUP":"فحص الأمان","LABS":"المختبرات العملية","TOOLS":"الأدوات","RESEARCH":"الأبحاث","SERVICES":"الخدمات","ABOUT":"من نحن","SEARCH ⌕":"بحث ⌕","SEARCH":"بحث","LET’S TALK ↗":"تواصل معنا ↗","MENU +":"القائمة +","CLOSE −":"إغلاق −","SKIP TO CONTENT":"انتقل إلى المحتوى","LANGUAGE":"اللغة","Choose language":"اختر اللغة","Back to top":"العودة إلى الأعلى","↑ TOP":"↑ الأعلى","THINK IN SYSTEMS. DEFEND WITH INTENTION.":"فكّر بمنهجية، واحمِ بوعي.","SCROLL TO EXPLORE ↓":"مرّر لاستكشاف المزيد ↓","EXPLORE THE ACADEMY ↗":"استكشف الأكاديمية ↗","RUN A SECURITY CHECKUP":"ابدأ فحص الأمان","LESS NOISE.":"ضوضاء أقل.","MORE SIGNAL.":"معلومات أوضح.","Build real understanding.":"ابنِ فهماً حقيقياً.","Learn by doing — safely.":"تعلّم بالتطبيق في بيئة آمنة.","See what to strengthen.":"اكتشف ما يحتاج إلى تعزيز.","EXPLORE ACADEMY ↗":"استكشف الأكاديمية ↗","ENTER THE LABS ↗":"ادخل المختبرات ↗","START YOUR CHECKUP ↗":"ابدأ الفحص ↗","THE ACADEMY / MEMBER LEARNING":"الأكاديمية / تعلّم الأعضاء","BUILD YOUR":"طوّر","SECURITY THINKING.":"تفكيرك الأمني.","A 195-course cross-disciplinary learning curriculum across nine academic departments, including programming, cybersecurity, AI, cloud, digital marketing, business operations and design. Member accounts unlock protected lessons, graded assessments and cross-device progress.":"منهج تعلّم متعدد التخصصات يضم 195 دورة ضمن تسعة أقسام أكاديمية، تشمل البرمجة والأمن السيبراني والذكاء الاصطناعي والحوسبة السحابية والتسويق الرقمي وعمليات الأعمال والتصميم. تتيح حسابات الأعضاء الدروس المحمية والتقييمات المصححة ومزامنة التقدم بين الأجهزة.","195 LEARNING TRACKS":"195 مساراً تعليمياً","4 COMPETENCY LEVELS":"4 مستويات للكفاءة","9 ACADEMIC DEPARTMENTS":"9 أقسام أكاديمية","195 COURSES · 9 DEPARTMENTS · 1,412 LESSONS":"195 دورة · 9 أقسام · 1,412 درساً","MEMBER ACCESS REQUIRED":"يتطلب الوصول عضوية","ACADEMY / COURSE FINDER":"الأكاديمية / البحث عن الدورات","FIND YOUR":"اكتشف","NEXT DISCIPLINE.":"مجالك التالي.","SEARCH THE CATALOGUE":"ابحث في فهرس الدورات","COMPETENCY LEVEL":"مستوى المهارة","ALL LEVELS":"كل المستويات","BEGINNER":"مبتدئ","INTERMEDIATE":"متوسط","ADVANCED":"متقدم","EXPERT":"خبير","CLEAR FILTERS":"مسح عوامل التصفية","YOUR PROGRESS.":"تقدمك.","YOUR NEXT MOVE.":"خطوتك التالية.","LESSONS COMPLETED":"الدروس المكتملة","TRACKS IN PROGRESS":"المسارات قيد التقدم","TRACKS COMPLETED":"المسارات المكتملة","LESSONS AVAILABLE":"الدروس المتاحة","OVERALL LEARNING COMPLETION":"إجمالي إنجاز التعلم","HOW PREMIUM ACCESS WORKS":"آلية الوصول المميز","ASSESSMENT STANDARD:":"معيار التقييم:","FOUNDATION":"الأساسيات","APPLICATION":"التطبيق","OPERATIONS":"العمليات","ARCHITECTURE":"الهندسة المعمارية","ACCOUNT":"الحساب","YOUR ACCOUNT.":"حسابك.","JOIN ZERO LABS.":"انضم إلى ZERO LABS.","EMAIL":"البريد الإلكتروني","PASSWORD":"كلمة المرور","SIGN IN":"تسجيل الدخول","CREATE ACCOUNT":"إنشاء حساب","SIGN OUT":"تسجيل الخروج","CLOSE ×":"إغلاق ×","SHOW":"إظهار","HIDE":"إخفاء","MARK LESSON COMPLETE":"تحديد الدرس كمكتمل","MARK AS NOT DONE":"إعادة الدرس إلى غير مكتمل","OPEN LESSON":"فتح الدرس","DONE":"مكتمل","SAVE PRIVATE NOTE":"حفظ ملاحظة خاصة","☆ BOOKMARK LESSON":"☆ حفظ الدرس في المفضلة","★ BOOKMARKED":"★ محفوظ في المفضلة","Search ZERO LABS pages and learning tracks":"ابحث في صفحات ZERO LABS والمسارات التعليمية","Search learning, checkup, tools, services…":"ابحث عن التعلم أو الفحص أو الأدوات أو الخدمات…","Press ESC to close · Ctrl / ⌘ + K to open":"اضغط ESC للإغلاق · Ctrl / ⌘ + K للفتح","No match found. Try “Linux”, “privacy”, “checkup” or “web security”.":"لم يتم العثور على نتائج. جرّب Linux أو privacy أو checkup أو web security.","SMALL CONTROLS.":"إجراءات بسيطة.","YOUR PERSONAL CHECKLIST":"قائمة التحقق الشخصية","RESET MY CHECKLIST":"إعادة ضبط القائمة","IMPORTANT:":"مهم:","THE TOOLBENCH / BROWSER-BASED UTILITIES":"منصة الأدوات / أدوات داخل المتصفح","SMALL TOOLS.":"أدوات بسيطة.","THE RESEARCH DESK / FIELD NOTES":"مكتب الأبحاث / ملاحظات ميدانية","CURIOSITY WITH":"فضول","RESPONSIBILITY.":"ومسؤولية.","SERVICES / PROFESSIONAL ENQUIRIES":"الخدمات / الاستفسارات المهنية","CLARITY BEFORE":"الوضوح قبل","COMPLEXITY.":"التعقيد.","ABOUT ZERO LABS / INDEPENDENT BY DESIGN":"حول ZERO LABS / مؤسسة مستقلة","TRUST & TRANSPARENCY / THE ZERO STANDARD":"الثقة والشفافية / معيار ZERO","SECURITY STARTS":"يبدأ الأمن","WITH TRUST.":"بالثقة.","CONTACT / START WITH A CLEAR QUESTION":"التواصل / ابدأ بسؤال واضح","LET’S TALK":"لنتحدث","PREPARE EMAIL ↗":"إعداد البريد الإلكتروني ↗","Interface translations cover navigation and common page text; specialist course lessons may remain in English.":"تشمل الترجمات عناصر التنقل والنصوص الشائعة في الموقع؛ وقد تظل دروس التخصص المتقدمة باللغة الإنجليزية."}} );
+/* ZERO LABS / signature motion system: progress, calm reveal and accessible motion. */
+function initCinematicEffects(){
+ const progress=document.createElement('div');
+ progress.id='zl-scroll-progress';
+ progress.setAttribute('aria-hidden','true');
+ progress.innerHTML='<span></span>';
+ document.body.appendChild(progress);
+ const fill=progress.firstElementChild;
+ let frame=0;
+ const updateProgress=()=>{
+  frame=0;
+  const root=document.documentElement;
+  const range=Math.max(1,root.scrollHeight-window.innerHeight);
+  const ratio=Math.max(0,Math.min(1,window.scrollY/range));
+  if(fill)fill.style.transform='scaleX('+ratio.toFixed(4)+')';
+ };
+ const scheduleProgress=()=>{
+  if(frame)return;
+  frame=window.requestAnimationFrame(updateProgress);
+ };
+ window.addEventListener('scroll',scheduleProgress,{passive:true});
+ window.addEventListener('resize',scheduleProgress,{passive:true});
+ scheduleProgress();
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce||!('IntersectionObserver' in window))return;
+ const targets=document.querySelectorAll('.section,.zl-home-section,.zl-about-section,.academy-tier,.page-hero,.academy-department-section');
+ if(!targets.length)return;
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   entry.target.classList.remove('zl-motion-pending');
+   entry.target.classList.add('zl-motion-visible');
+   observer.unobserve(entry.target);
+  });
+ },{threshold:0.06,rootMargin:'0px 0px -5% 0px'});
+ targets.forEach(element=>{
+  element.classList.add('zl-motion-pending');
+  observer.observe(element);
+ });
+}
 function initLanguage(){
  const picker=$('#zl-language-select');
  if(!picker)return;
- const storageKey='zl-site-language-v1';
+ const storageKey='zl-site-language-v2',legacyStorageKey='zl-site-language-v1';
+ const supported=['en','ur','ar','zh-CN','ja'];
  const textSources=new WeakMap(),attributeSources=new WeakMap();
  const skipped='SCRIPT,STYLE,TEXTAREA,CODE,PRE,KBD,SAMP,[data-no-translate]';
  let locale='en';
- try{locale=localStorage.getItem(storageKey)==='ur'?'ur':'en';}catch(error){}
+ try{
+  const saved=localStorage.getItem(storageKey)||localStorage.getItem(legacyStorageKey)||'en';
+  if(supported.includes(saved))locale=saved;
+ }catch(error){}
+ const translations={
+  ur:ZL_URDU_TRANSLATIONS,
+  ar:ZL_LANGUAGE_TRANSLATIONS.ar,
+  'zh-CN':ZL_LANGUAGE_TRANSLATIONS['zh-CN'],
+  ja:ZL_LANGUAGE_TRANSLATIONS.ja
+ };
  const translated=value=>{
-  if(locale!=='ur')return value;
+  if(locale==='en')return value;
   const key=String(value??'').trim().replace(/\s+/g,' ');
-  return ZL_URDU_TRANSLATIONS[key]||value;
+  const dictionary=translations[locale]||{};
+  return dictionary[key]||value;
  };
  const translateText=node=>{
   if(!textSources.has(node))textSources.set(node,node.nodeValue);
@@ -1119,14 +1172,17 @@ function initLanguage(){
   root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(translateAttributes);
  };
  const apply=()=>{
-  document.documentElement.lang=locale==='ur'?'ur':'en';
-  document.documentElement.dir=locale==='ur'?'rtl':'ltr';
+  const rtl=locale==='ur'||locale==='ar';
+  document.documentElement.lang=locale;
+  document.documentElement.dir=rtl?'rtl':'ltr';
   document.body.dataset.locale=locale;
   picker.value=locale;
+  const note=$('#zl-language-note');
+  if(note)note.hidden=locale==='en';
   scan(document.body);
  };
  picker.addEventListener('change',()=>{
-  locale=picker.value==='ur'?'ur':'en';
+  locale=supported.includes(picker.value)?picker.value:'en';
   try{localStorage.setItem(storageKey,locale);}catch(error){}
   apply();
  });
@@ -1157,7 +1213,7 @@ function contentForPage(){
  return homePage();
 }
 function footer(){
- return '<footer class="footer"><div class="footer-grid"><div>'+brand()+'<p style="max-width:260px;margin-top:20px">Think in systems. Defend with intention.<br>Independent cybersecurity education and research.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="academy.html">Academy</a><a href="checkup.html">Security Checkup</a><a href="labs.html">Practice Labs</a><a href="tools.html">Tools</a><a href="research.html">Research Desk</a><a href="security.html">Zero Security</a></div></div><div><h4>ZERO LABS</h4><div class="footer-links"><a href="certificate.html">Certificate verification</a><a href="services.html">Services</a><a href="about.html">About the initiative</a><a href="trust.html">Trust Center</a><a href="trust.html#privacy-policy">Privacy Policy</a><a href="trust.html#terms-of-use">Terms of Use</a><a href="trust.html#responsible-disclosure">Responsible Disclosure</a><a href="contact.html">Contact</a></div></div><div><h4>DIRECT CONTACT</h4><div class="footer-contact"><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></div><p>FOUNDED BY<br><strong>M. YOUSAF ZIA</strong></p></div></div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' ZERO LABS</span><span>SECURE. RESEARCH. INNOVATE.</span><span>BUILT WITH INTENTION.</span></div></footer>';
+ return '<footer class="footer"><div class="footer-grid"><div>'+brand()+'<p style="max-width:260px;margin-top:20px">Think in systems. Defend with intention.<br>Independent cybersecurity education and research.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="academy.html">Academy</a><a href="checkup.html">Security Checkup</a><a href="labs.html">Practice Labs</a><a href="tools.html">Tools</a><a href="research.html">Research Desk</a><a href="security.html">Zero Security</a></div></div><div><h4>ZERO LABS</h4><div class="footer-links"><a href="certificate.html">Certificate verification</a><a href="services.html">Services</a><a href="about.html">About the initiative</a><a href="trust.html">Trust Center</a><a href="trust.html#privacy-policy">Privacy Policy</a><a href="trust.html#terms-of-use">Terms of Use</a><a href="trust.html#responsible-disclosure">Responsible Disclosure</a><a href="contact.html">Contact</a></div></div><div><h4>DIRECT CONTACT</h4><div class="footer-contact"><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></div><p>FOUNDED BY<br><strong>M. YOUSAF ZIA</strong></p></div></div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' ZERO LABS</span><span>195 COURSES · 9 DEPARTMENTS · 1,412 LESSONS</span><span>SECURE. RESEARCH. INNOVATE.</span><span>BUILT WITH INTENTION.</span></div></footer>';
 }
 function initTheme(){
  const toggle=$('#zl-theme-toggle');
@@ -1193,7 +1249,7 @@ function initTheme(){
 }
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<div class="zl-atmosphere" aria-hidden="true"><span class="zl-atmo-glow zl-atmo-blue"></span><span class="zl-atmo-glow zl-atmo-lime"></span><span class="zl-atmo-ring zl-atmo-ring-one"></span><span class="zl-atmo-ring zl-atmo-ring-two"></span><span class="zl-atmo-sweep"></span></div><a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option></select></label><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<div class="zl-atmosphere" aria-hidden="true"><span class="zl-atmo-glow zl-atmo-blue"></span><span class="zl-atmo-glow zl-atmo-lime"></span><span class="zl-atmo-ring zl-atmo-ring-one"></span><span class="zl-atmo-ring zl-atmo-ring-two"></span><span class="zl-atmo-sweep"></span></div><a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option></select></label><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><p id="zl-language-note" class="zl-language-note" hidden>Interface translations cover navigation and common page text; specialist course lessons may remain in English.</p><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
@@ -1632,7 +1688,7 @@ function initGlobal(){
  $$('.reveal').forEach(x=>x.classList.add('in-view'));
 
 }
-shell();initLanguage();initGlobal();initSearch();initTheme();
+shell();initLanguage();initGlobal();initSearch();initTheme();initCinematicEffects();
 if(page==='academy')initAcademyCatalogue();
 if(page==='research')initResearchLibrary();
 if(page==='checkup')initCheckup();
@@ -2120,7 +2176,7 @@ function initSignalSpotlight(){
   const finePointer=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!finePointer||reducedMotion)return;
-  const selector='.card,.tool,.assessment-question';
+  const selector='.card,.tool,.assessment-question,.academy-course-card,.academy-department-card,.academy-premium-card,.assessment-panel';
   const findTarget=target=>{
     if(typeof Element==='undefined'||!(target instanceof Element))return null;
     return target.closest(selector);
