@@ -833,11 +833,11 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
-          if not match or match.group(1) != '46':
-              raise SystemExit('Mobile header CSS version must be 44.')
+          if not match or match.group(1) != '47':
+              raise SystemExit('Mobile header CSS version must be 47.')
           if sw.count('platform.css?v=47') != 3 or 'zero-labs-shell-v55' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 46/53.')
+          print('Validated compact 320px header controls and CSS/cache version 47/55.')
           PY
 
 
