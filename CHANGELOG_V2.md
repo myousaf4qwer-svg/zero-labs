@@ -201,3 +201,11 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Advanced the shared stylesheet to `platform.css?v=41` and service-worker shell cache to `zero-labs-shell-v49`.
 - Added CI assertions for the design tokens, theme switch, persisted preference, dark-surface selectors and cache versions.
 - No Supabase schema, data, accounts, policies, grants, authentication provider or payment configuration was changed.
+
+
+## 14 December 2026 — 320px mobile header refinement
+
+- Reduced the compact menu button padding and type size below 430px to keep the full header control row within a 320px viewport.
+- Preserved the theme toggle, search, language picker and account control.
+- Advanced stylesheet version to `platform.css?v=42` and service-worker cache to `zero-labs-shell-v50`.
+- Added CI validation for the compact mobile menu rule and cache consistency.
