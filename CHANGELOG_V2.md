@@ -99,3 +99,9 @@
 - Added a GitHub Actions regression check for the dialog's focusable elements and Escape/Tab behavior.
 - Bumped the service-worker shell to `zero-labs-shell-v45` and canonical stylesheet to `platform.css?v=39`; the Home and Academy entry pages now use v39.
 - These changes remain on `redesign-v2` pending new branch CI; no production deployment or Supabase mutation is claimed.
+
+
+## Follow-up regression result — 14 December 2026
+- The account-dialog keyboard focus trap and stylesheet/cache update passed GitHub Actions [run 49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838), **24/24 steps**, on `redesign-v2` commit `d40a558107484c37e48935d9c9421b34808e34f3`.
+- This result covers static repository and CI assertions; real authenticated account journeys and email delivery remain pending.
+- No production deployment or Supabase mutation occurred as part of the follow-up branch work.
