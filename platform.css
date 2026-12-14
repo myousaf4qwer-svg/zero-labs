@@ -5362,8 +5362,8 @@ body[data-theme="dark"] .academy-member-layout>div:first-child{
   box-shadow:var(--zl-shadow-soft);
 }
 body[data-theme="dark"] .card:hover,body[data-theme="dark"] .home-division:hover,body[data-theme="dark"] .home-research-item:hover{background:#17283F!important;border-color:#3B587A!important;box-shadow:var(--zl-shadow-raised)}
-body[data-theme="dark"] .path-list,.body[data-theme="dark"] .faq-list{border-color:var(--line)}
-body[data-theme="dark"] .path,.body[data-theme="dark"] .stat,.body[data-theme="dark"] .section{border-color:var(--line)}
+body[data-theme="dark"] .path-list,body[data-theme="dark"] .faq-list{border-color:var(--line)}
+body[data-theme="dark"] .path,body[data-theme="dark"] .stat,body[data-theme="dark"] .section{border-color:var(--line)}
 body[data-theme="dark"] .pill{border-color:var(--line);color:var(--muted);background:var(--zl-surface-soft)}
 body[data-theme="dark"] .notice{color:#D8E1EE;background:#17283F;border-left-color:var(--lime)}
 body[data-theme="dark"] .tool input,
