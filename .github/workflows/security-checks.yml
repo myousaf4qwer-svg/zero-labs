@@ -555,8 +555,8 @@ jobs:
 
           if '@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js' not in js:
               raise SystemExit('Supabase browser SDK must be pinned to an exact release.')
-          if 'class="orbital-core"' not in js or 'zero-signal-band' not in js:
-              raise SystemExit('ZERO LABS homepage orbital visual or ZERO SIGNAL section is missing.')
+          if 'zl-home-hero' not in js or 'zl-home-closing' not in js:
+              raise SystemExit('ZERO LABS institutional homepage hero or closing statement is missing.')
           if 'const requestId=escapeHTML(row.request_id)' not in js:
               raise SystemExit('Dynamic purchase request IDs must be escaped before HTML attribute insertion.')
           import re
@@ -801,9 +801,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v51" in sw and sw.count('platform.css?v=43') == 3,
-              'homepage stylesheet version': 'platform.css?v=43' in home,
-              'academy stylesheet version': 'platform.css?v=43' in academy,
+              'cache versions advanced': "zero-labs-shell-v52" in sw and sw.count('platform.css?v=44') == 3,
+              'homepage stylesheet version': 'platform.css?v=44' in home,
+              'academy stylesheet version': 'platform.css?v=44' in academy,
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
@@ -833,9 +833,68 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
-          if not match or match.group(1) != '43':
-              raise SystemExit('Mobile header CSS version must be 43.')
-          if sw.count('platform.css?v=43') != 3 or 'zero-labs-shell-v51' not in sw:
+          if not match or match.group(1) != '44':
+              raise SystemExit('Mobile header CSS version must be 44.')
+          if sw.count('platform.css?v=44') != 3 or 'zero-labs-shell-v52' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
           print('Validated compact 320px header controls and CSS/cache version 43/51.')
+          PY
+
+
+      - name: Validate institutional homepage and About content
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          js = Path('premium.js').read_text(encoding='utf-8')
+          css = Path('platform.css').read_text(encoding='utf-8').lower()
+          home = Path('index.html').read_text(encoding='utf-8')
+          about = Path('about.html').read_text(encoding='utf-8')
+
+          required_js = [
+              'zl-home-hero',
+              'THINK IN SYSTEMS.',
+              'DEFEND WITH',
+              'INDEPENDENT SECURITY OFFICE',
+              'DISCOVER OUR MISSION',
+              'zl-home-founder-grid',
+              'M. Yousaf Zia',
+              'FOUNDER & PROJECT LEAD',
+              'zl-about-page',
+              '01 / OUR PURPOSE',
+              '02 / OUR MISSION',
+              'OUR VISION',
+              'INTEGRITY',
+              'KNOWLEDGE',
+              'RESPONSIBILITY',
+              'INNOVATION',
+              'ACCESSIBILITY',
+              'ZERO ACADEMY',
+              'ZERO RESEARCH',
+              'ZERO SECURITY',
+              '05 / OUR APPROACH',
+              '06 / FOUNDER & PROJECT LEAD',
+              'BUILDING KNOWLEDGE.',
+              'not a photographic portrait',
+          ]
+          missing = [item for item in required_js if item not in js]
+          if missing:
+              raise SystemExit('Institutional homepage or About content is missing: ' + ', '.join(missing))
+          required_css = [
+              '--zl-editorial-bg:#f4f3ee',
+              '--zl-editorial-midnight:#142238',
+              '--zl-editorial-blue:#203653',
+              '--zl-editorial-accent:#d8ed65',
+              'html[data-theme="dark"]',
+              '@media(max-width:760px)',
+              '@media(max-width:480px)',
+              '@media(prefers-reduced-motion:reduce)',
+          ]
+          missing = [item for item in required_css if item not in css]
+          if missing:
+              raise SystemExit('Institutional design tokens or responsive rules are missing: ' + ', '.join(missing))
+          if 'platform.css?v=44' not in home or 'platform.css?v=44' not in about:
+              raise SystemExit('Homepage and About page must use canonical stylesheet version 44.')
+          if 'About ZERO LABS — Independent Security Office' not in about:
+              raise SystemExit('About page title metadata was not updated.')
+          print('Validated institutional homepage, About narrative, founder identity treatment, design tokens, dark mode and responsive breakpoints.')
           PY
