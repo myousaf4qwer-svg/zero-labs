@@ -818,12 +818,18 @@ jobs:
           from pathlib import Path
           import re
           css = Path('platform.css').read_text(encoding='utf-8')
-          rule = re.search(r'@media\s*\(max-width:\s*430px\)\s*\{[^}]*\.menu-toggle\s*\{([^}]*)\}', css, re.S)
-          if not rule:
-              raise SystemExit('Compact mobile menu button rule is missing.')
-          block = rule.group(1)
-          if 'padding:8px 9px' not in block or 'font-size:9px' not in block:
-              raise SystemExit('320px menu button spacing is not compact enough.')
+          required_rules = [
+              '.site-header>.header-actions{',
+              'width:100%;flex:0 0 100%;min-width:0;margin:0!important;',
+              '.header-actions #zl-theme-toggle{width:36px;min-width:36px',
+              '.header-actions #zl-search-open{width:38px;min-width:38px',
+              '.header-actions #zl-language-select{width:66px;min-width:66px;max-width:66px',
+              '.header-actions #zl-account-open{width:54px;max-width:54px!important;min-width:54px',
+              '.header-actions .menu-toggle{width:52px;min-width:52px',
+          ]
+          missing = [rule for rule in required_rules if rule not in css]
+          if missing:
+              raise SystemExit('Compact mobile header layout is incomplete: ' + ', '.join(missing))
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
