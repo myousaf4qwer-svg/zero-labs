@@ -898,3 +898,39 @@ jobs:
               raise SystemExit('About page title metadata was not updated.')
           print('Validated institutional homepage, About narrative, founder identity treatment, design tokens, dark mode and responsive breakpoints.')
           PY
+
+
+      - name: Validate institutional wordmark assets and social metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          light_path = Path('brand/zero-labs-lockup-light.svg')
+          dark_path = Path('brand/zero-labs-lockup-dark.svg')
+          about = Path('about.html').read_text(encoding='utf-8')
+          report = Path('TESTING_REPORT.md').read_text(encoding='utf-8')
+
+          for path in (light_path, dark_path):
+              if not path.is_file():
+                  raise SystemExit(f'Missing brand asset: {path}')
+              root = ET.fromstring(path.read_text(encoding='utf-8'))
+              if root.tag.split('}')[-1] != 'svg':
+                  raise SystemExit(f'{path} is not an SVG document.')
+              source = path.read_text(encoding='utf-8')
+              for token in ('#2649D8', 'ZERO LABS', 'INDEPENDENT SECURITY OFFICE'):
+                  if token not in source:
+                      raise SystemExit(f'{path} is missing brand token {token}.')
+          light = light_path.read_text(encoding='utf-8')
+          dark = dark_path.read_text(encoding='utf-8')
+          if '#101B2A' not in light or '#718096' not in light:
+              raise SystemExit('Light lockup colors are incomplete.')
+          if '#F4F3EE' not in dark or '#A8B4C3' not in dark:
+              raise SystemExit('Dark lockup colors are incomplete.')
+          for token in ('About ZERO LABS — Independent Security Office','twitter:title','twitter:description'):
+              if token not in about:
+                  raise SystemExit('About page social metadata is missing or stale.')
+          if '320px' not in report or '1440px' not in report or 'No horizontal overflow' not in report:
+              raise SystemExit('Post-deployment responsive QA results are missing from TESTING_REPORT.md.')
+          print('Validated both SVG wordmark variants, About social metadata and six-width responsive QA record.')
+          PY
