@@ -6388,3 +6388,59 @@ body[data-theme="dark"] .academy-filter-bar input::placeholder{color:#B9C8DC;opa
 @media(max-width:1050px){.academy-department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-filter-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.academy-department-grid{grid-template-columns:1fr;gap:12px}.academy-department-card{min-height:0;padding:20px}.academy-department-heading,.zl-premium-department-head{grid-template-columns:1fr;gap:10px}.zl-premium-department-head p{text-align:left}.academy-filter-bar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.academy-department-card{transition:none}.academy-department-card:hover,.academy-department-card:focus-visible{transform:none}}
+
+
+/* ZERO LABS / global motion, interaction and international typography v50 */
+#zl-scroll-progress{
+ position:fixed;inset:0 0 auto;z-index:4000;height:3px;pointer-events:none;
+ background:transparent;contain:layout paint;
+}
+#zl-scroll-progress>span{
+ display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;
+ background:linear-gradient(90deg,#2649D8 0%,#43A8D8 52%,#D8ED65 100%);
+ box-shadow:0 0 14px rgba(61,139,220,.5);will-change:transform;
+}
+html[dir="rtl"] #zl-scroll-progress>span{transform-origin:right center}
+.zl-language-note{
+ width:min(92vw,var(--content));margin:0 auto;padding:8px 0 0;
+ color:var(--muted);font:10px/1.6 var(--mono);letter-spacing:.01em;
+}
+.zl-language-note[hidden]{display:none}
+html[lang="zh-CN"] body,html[lang="zh-CN"] button,html[lang="zh-CN"] input,
+html[lang="zh-CN"] select,html[lang="zh-CN"] textarea{
+ font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
+html[lang="ja"] body,html[lang="ja"] button,html[lang="ja"] input,
+html[lang="ja"] select,html[lang="ja"] textarea{
+ font-family:"Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;
+}
+html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,
+html[lang="ar"] select,html[lang="ar"] textarea{
+ font-family:"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+}
+html[dir="rtl"] .hero-aside{border-left:0;border-right:1px solid var(--blue);padding-left:0;padding-right:24px}
+html[dir="rtl"] .zl-language-note{text-align:right}
+html[dir="rtl"] .footer-bottom{direction:rtl}
+.zl-motion-pending{
+ opacity:0;transform:translate3d(0,16px,0);
+ transition:opacity .62s var(--zl-ease, cubic-bezier(.2,.75,.25,1)),transform .62s var(--zl-ease, cubic-bezier(.2,.75,.25,1));
+}
+.zl-motion-visible{opacity:1;transform:translate3d(0,0,0)}
+.academy-course-card,.academy-department-card,.academy-premium-card{
+ transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,border-color .32s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ .academy-course-card:hover,.academy-department-card:hover,.academy-premium-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 22px 48px rgba(12,26,48,.16),0 0 0 1px rgba(72,112,220,.16);
+ }
+}
+body[data-theme="dark"] .zl-language-note{color:#C4D0DF}
+body[data-theme="dark"] #zl-scroll-progress>span{box-shadow:0 0 16px rgba(99,153,255,.45)}
+@media(max-width:430px){.zl-language-note{font-size:9px;padding-top:5px}}
+@media(prefers-reduced-motion:reduce){
+ #zl-scroll-progress>span{transition:none!important;will-change:auto}
+ .zl-motion-pending,.zl-motion-visible{opacity:1!important;transform:none!important;transition:none!important}
+ .academy-course-card,.academy-department-card,.academy-premium-card{transition:none!important}
+ .academy-course-card:hover,.academy-department-card:hover,.academy-premium-card:hover{transform:none!important}
+}
