@@ -258,9 +258,19 @@ No Supabase schema, data, RLS policies, grants or Auth provider configuration we
 - Fixed the account dialog focus trap to include visible links, buttons, inputs, selects, textareas and explicit tabindex controls; hidden and `aria-hidden` controls are excluded.
 - Added a dedicated CI assertion for the keyboard-focus selector and Escape/Tab behavior.
 - Bumped the service-worker cache to `zero-labs-shell-v45` and its canonical stylesheet to `platform.css?v=39`; homepage and Academy links now use v39.
-- These follow-up fixes are committed to `redesign-v2` and await its new CI result. They are not claimed as deployed.
+- These follow-up fixes were subsequently merged and deployed to production `main` in commit `0babaa475d167ed4aeb667b97176b591d651fee7`; both release workflows passed, and the live pages were checked.
 
 
 ## Follow-up branch CI result — 14 December 2026
 
-The incremental accessibility/cache follow-up on `redesign-v2` passed GitHub Actions run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) on commit `d40a558107484c37e48935d9c9421b34808e34f3`: **24/24 steps passed**, including the new account dialog keyboard focus assertion. Production `main` remains unchanged by this follow-up.
+The incremental accessibility/cache follow-up on `redesign-v2` passed GitHub Actions run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) on commit `d40a558107484c37e48935d9c9421b34808e34f3`: **24/24 steps passed**, including the new account dialog keyboard focus assertion. This was the pre-release branch result; the follow-up was later merged and deployed as recorded below.
+
+
+## Final production release verification — 14 December 2026
+
+- PR #2 merged to `main` as `0babaa475d167ed4aeb667b97176b591d651fee7`.
+- GitHub Pages deployment [49312787537](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312787537) completed successfully.
+- Production security/quality run [49312790104](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312790104) completed successfully on the same commit.
+- Live uncached page fetches after deployment returned HTTP 200 for Home, Academy, Research, Security, Trust Center and Contact.
+- Live service-worker source returned HTTP 200 and contains `zero-labs-shell-v45` and canonical stylesheet `platform.css?v=39`.
+- This verifies source promotion, Pages deployment and public route availability. It does not assert real account/email journeys or assistive-technology testing as complete.

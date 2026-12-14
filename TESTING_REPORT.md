@@ -259,4 +259,15 @@ A designated test member and inbox are still needed for registration/confirmatio
 
 GitHub Actions run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) completed successfully on `redesign-v2` commit `d40a558107484c37e48935d9c9421b34808e34f3`: **24/24 workflow steps passed**. The dedicated account-dialog keyboard test passed, as did JavaScript syntax, selector audit, Academy course/cache checks, sitemap/assets, HTML security metadata, Trust Center anchors, certificate/study tools, protected lesson/answer controls, entitlement boundaries, authentication hardening, registration/index checks, service-worker assets, private-key scan, database grants/browser dependencies/homepage links and social metadata assets.
 
-This is an automated repository check. It does not replace real account/email flows, cross-device session tests, admin boundary testing with a QA identity, or deployed screenshot/assistive-technology review. The follow-up PR remains draft and production `main` has not been modified by this branch.
+This is an automated repository check. It does not replace real account/email flows, cross-device session tests, admin boundary testing with a QA identity, or deployed screenshot/assistive-technology review. The follow-up PR was subsequently merged and the deployment was verified as recorded below.
+
+
+## 20. Final production deployment verification — 14 December 2026
+
+- Production commit: `0babaa475d167ed4aeb667b97176b591d651fee7` (PR #2).
+- Release-head CI [49310756520](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310756520): success, 24/24 steps on `144cec4e2d74e860d709805933ce75d3727d75b6`.
+- Post-merge production security/quality workflow [49312790104](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312790104): success.
+- GitHub Pages deployment [49312787537](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312787537): success.
+- Uncached live fetch status: Home 200; Academy 200; Research 200; Security 200; Trust Center 200; Contact 200; service-worker.js 200.
+- The live service worker contains cache `zero-labs-shell-v45` and stylesheet reference `platform.css?v=39`.
+- The new automated modal keyboard-focus test passed. This does not replace manual screen-reader testing or real QA-account testing for auth, email, lesson writes, quiz, admin and premium workflows.

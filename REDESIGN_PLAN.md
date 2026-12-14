@@ -121,3 +121,10 @@ A later release proceeds only when:
 - The owner approves unresolved operational limits, including OAuth, email delivery, contact intake and Supabase plan requirements.
 
 **ZERO LABS · Independent Security Office · SECURE. RESEARCH. INNOVATE.**
+
+
+## 9. Release outcome — 14 December 2026
+
+The incremental follow-up was merged through PR #2 and deployed as production commit `0babaa475d167ed4aeb667b97176b591d651fee7`. Release-head CI passed 24/24 checks; post-merge production security/quality and GitHub Pages deployment workflows both succeeded. Post-deployment HTTP 200 checks passed for Home, Academy, Research, Security, Trust Center and Contact. The public service worker reports cache `zero-labs-shell-v45` and stylesheet `platform.css?v=39`.
+
+The remaining end-to-end Auth/email flows, OAuth provider setup, paid checkout, server-side contact intake, legal/retention review, broader localization and full dark theme remain explicit backlog items; the deployment does not claim these are completed.

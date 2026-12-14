@@ -98,10 +98,18 @@
 - Identified and fixed the account modal's keyboard focus trap so it includes visible links and all normal form controls.
 - Added a GitHub Actions regression check for the dialog's focusable elements and Escape/Tab behavior.
 - Bumped the service-worker shell to `zero-labs-shell-v45` and canonical stylesheet to `platform.css?v=39`; the Home and Academy entry pages now use v39.
-- These changes remain on `redesign-v2` pending new branch CI; no production deployment or Supabase mutation is claimed.
+- These changes were later merged to production and deployed as documented in the final release record.
 
 
 ## Follow-up regression result — 14 December 2026
 - The account-dialog keyboard focus trap and stylesheet/cache update passed GitHub Actions [run 49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838), **24/24 steps**, on `redesign-v2` commit `d40a558107484c37e48935d9c9421b34808e34f3`.
 - This result covers static repository and CI assertions; real authenticated account journeys and email delivery remain pending.
-- No production deployment or Supabase mutation occurred as part of the follow-up branch work.
+- No Supabase mutation occurred as part of the follow-up branch work.
+
+
+## Production release — 14 December 2026
+- PR #2 merged to `main` as `0babaa475d167ed4aeb667b97176b591d651fee7`.
+- GitHub Pages run [49312787537](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312787537) succeeded; production security/quality run [49312790104](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49312790104) succeeded.
+- Post-deploy public HTTP 200 checks passed for Home, Academy, Research, Security, Trust Center and Contact, as well as the service-worker source.
+- Published service-worker cache is `zero-labs-shell-v45`; canonical stylesheet is `platform.css?v=39`.
+- No Supabase schema, data, accounts, policies, grants or provider configuration was changed.
