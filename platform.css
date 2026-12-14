@@ -5427,3 +5427,8 @@ body[data-theme="dark"] .feature-band .button:hover{background:#E5F58D;border-co
 @media(prefers-reduced-motion:reduce){
   .zl-theme-toggle,.card,.button,.button-outline,.nav-cta{transition:none!important}
 }
+
+/* 320px viewport correction: keep the menu control inside the compact header row. */
+@media(max-width:430px){
+  .menu-toggle{padding:8px 9px;font-size:9px}
+}
