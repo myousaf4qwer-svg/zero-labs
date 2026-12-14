@@ -1,0 +1,63 @@
+# ZERO LABS — issues and improvements register
+
+**Baseline:** `0557ef1fa8528ae66b6f84c1b3ee066b68df4d14`  
+**Date:** 2026-12-14  
+**Scope:** findings from live route review, source inspection, public browser tests and read-only Supabase audit.
+
+Severity definitions:
+- **CRITICAL:** immediate exploitable access/data-loss issue proven by evidence.
+- **HIGH:** blocks a core journey, significantly misleads visitors, or materially weakens trust/discoverability.
+- **MEDIUM:** substantial UX, accessibility, content or maintainability debt.
+- **LOW:** polish, minor metadata/cache issue or optimization to schedule after core journeys.
+
+No critical exploitable vulnerability was confirmed in this pass. That is not a certification or guarantee that no vulnerabilities exist.
+
+## Prioritized findings
+
+| Priority | Finding | Evidence / impact | Main files / systems | Proposed action |
+|---|---|---|---|---|
+| HIGH | Navigation reflects the old product shape | Current eight-item nav is Home, Academy, Checkup, Labs, Tools, Research, Services, About. There is no dedicated Security hub; Trust and Contact are only secondary links/CTA/footer. | `premium.js`, `platform.css`, new `security.html`, `service-worker.js`, `sitemap.xml` | Introduce the requested institutional navigation (Home, Academy, Research, Security, About, Trust Center, Contact); retain all existing routes via hubs/footer and deep links. |
+| HIGH | Homepage lacks a clear institutional architecture | Current homepage has learning/practice/improve cards and course features, but not the requested three divisions, dedicated founder/trust/research/contact sections. | `premium.js:homePage()`, `platform.css` | Reorganize around ZERO ACADEMY, ZERO RESEARCH, ZERO SECURITY and actual current content. Add founder and trust sections using verified facts only. |
+| HIGH | Research Desk is not yet a publication library | Five field notes exist; they have no displayed publication dates/author metadata or detail pages, and are not formal research reports. “Evidence over assumption” is repeated twice in the same page output. | `premium.js:researchPage()`, new research detail routes only when real authored content exists | Remove duplicate section. Present field notes accurately as short notes; provide category/search structure and real article details before calling anything a publication/report. Do not invent papers. |
+| HIGH | Password recovery is absent from the visible auth modal | Inspected modal contains sign-in, registration, resend-confirmation and Google OAuth UI, but no forgot/reset password action. | `premium.js:initZeroLabsAccounts()` | Add a secure reset-request flow with exact Supabase redirect configuration guidance; test with an approved account before declaring complete. |
+| HIGH | Trust Center certificate statement conflicts with implementation | Trust FAQ says certificates are not offered. Source/database contain issue/verify functions, but live certificate table has zero rows. This creates confusion about feature availability. | `premium.js:trustPage()`, `certificate.html`, Academy issue flow | Explain completion-record support, current zero issuance, verification behavior and non-accredited nature precisely. |
+| HIGH | Academy total lessons metric is ambiguous | `academyOverview()` computes only standard-course total (96) but labels it “LESSONS AVAILABLE”; whole catalogue is 880. | `premium.js:academyOverview()`, `premium.js:updateAcademyOverview()` | Label 96 as standard lessons or display standard/premium/total counts distinctly without suggesting locked lessons are open. |
+| HIGH | SEO/social metadata incomplete in sampled route shells | First 20 sampled wrappers had unique title/description and CSP/referrer tags, but no canonical URL or `og:image`; the 404 page also has no description or OG preview. | 130 HTML wrappers, `index.html`, `404.html`, shared assets | Add consistent canonical and OG metadata for every indexable route; use a real branded preview image; set correct noindex/canonical treatment for non-index routes. Verify all routes with CI. |
+| HIGH | End-to-end auth and course regression remains unknown | Public features were tested, but sign-in, registration, email confirmation, session persistence, protected lessons, quiz submit, progress sync, admin approval and certificate issuance require an authorized test account. | `premium.js`, Supabase Auth/RPC/RLS | Create a controlled test-account procedure and repeat tests on the release candidate; do not use live founder/member accounts or change production data during visual work. |
+| MEDIUM | Contact form is email-draft only and validation is minimal | It uses a `mailto:` redirect; no server submission or spam controls exist. Only the description is checked in JavaScript, with no visible success guarantee beyond opening a draft. | `premium.js:contactPage()`, `initContact()`, `contact.html` | Make required fields/length rules explicit, keep honest “draft prepared” wording, and do not describe it as a submitted ticket. Add server endpoint only if a real delivery service is chosen. |
+| MEDIUM | Trust content does not yet fully document data flows | It explains local checkup and account progress, and mentions authenticated page views, but does not provide a field-level data inventory, retention/recipient details or distinct privacy/terms sections. | `premium.js:trustPage()`, new policy pages if justified | Document only confirmed collection: account/profile, progress/notes/bookmarks/quiz attempts, premium request records, and authenticated page events. Confirm operational retention before specifying a duration. |
+| MEDIUM | CSS is a large accumulated override file | `platform.css` is about 203KB / 5,150 lines, with 111 media queries, 737 `!important` occurrences, many repeated selector definitions and a duplicate keyframe name. | `platform.css` | Add tokenized design layers and progressively consolidate sections; avoid a full CSS rewrite that risks 130 routes. |
+| MEDIUM | Shared JS is a single large application bundle | `premium.js` is about 221KB / 1,766 lines and owns all pages, search, language, course logic, account modal, admin UI and activity tracking. | `premium.js`, route wrappers | Refactor in safe, testable modules only if build workflow can preserve GitHub Pages compatibility; otherwise use clearly delimited sections and tests first. |
+| MEDIUM | Research/search/navigation taxonomy is fragmented | Tools, checkup and labs are top-level nav links; these are parts of a broader security division. Contact/Trust are not first-class nav destinations. | `premium.js:nav`, `allPages`, page routing | Add the Security hub and use it to group retained defensive sub-pages. |
+| MEDIUM | Course prerequisites and public learning details are uneven | Premium detail pages have deeper learning outcomes/toolkit/capstone details; basic track pages mainly show level, time, lesson count and access gate. Explicit prerequisites are not consistently present. | `premium.js:courseAccessGate()`, `premiumLearningPack()`, course metadata | Add explicit prerequisites only where curriculum data supports them; otherwise say “No formal prerequisite listed” or omit. |
+| MEDIUM | Auth provider readiness needs clear status | Google OAuth UI call exists, but provider credentials are not configured. New signups and confirmation emails depend on Supabase Auth/SMTP settings that were not verified in the browser. | Supabase Auth settings, `premium.js` | Keep Google sign-in visibly marked as unavailable until provider setup is completed; add a tested provider configuration checklist outside source code. |
+| MEDIUM | Privacy copy should make event logging specific | Authenticated page visits can be inserted into `public.activity_events` once per route per browser session; Trust page mentions this but does not enumerate exactly what is stored. | `premium.js:recordEvent()`, `activity_events`, `trustPage()` | Document event name, route path, timestamp and account association; avoid claiming anonymous analytics or keystroke tracking. |
+| MEDIUM | Mobile hero is tall | Measured heights were around 880–978px at widths 320–425px. No horizontal overflow observed. | `platform.css`, `premium.js:hero()` | Tighten phone-first hero spacing and visual scale without removing the identity graphic or CTAs. |
+| MEDIUM | Accessibility needs broader route-by-route test | Public keyboard basics, focus management, labels, skip link and reduced-motion declarations exist. No automated WCAG scanner or complete keyboard audit across all pages was run. | Shared CSS/JS and all rendered templates | Run axe/WCAG checks on the release candidate and keyboard test course, modal, filters and all forms. |
+| LOW | 404 uses an older CSS query version and lacks search/social metadata | `404.html` points to v34; current shared stylesheet/service-worker target is v35. It does not load the shared JS normalizer. | `404.html`, `platform.css` | Align CSS URL and add title/description/robots policy as appropriate. |
+| LOW | Inter is in the font stack but is not loaded | Font stack falls back to system fonts; no explicit Inter font import or self-hosted font file found. | `platform.css` | Decide deliberately between system UI font for performance or a properly licensed/pinned font asset; do not add unnecessary external font dependencies. |
+| LOW | Unused-index advisor alerts | Supabase performance advisor lists 14 indexes as unused, on a very new project with few rows/queries. | Database indexes | Observe real workload first; do not remove foreign-key or access-control supporting indexes just to silence the advisor. |
+
+## Security observations and constraints
+
+- Relevant Academy tables inspected have RLS enabled.
+- Private `app_private` data tables have no direct anon/authenticated table privileges; no-policy lints are intentional default-deny controls in this model.
+- Lesson/question reads are gated by `app_private.has_academy_course_access`.
+- User progress/notes/bookmarks use owner and course-access checks.
+- Admin and assessment operations use database RPCs; do not move grading answers into public JavaScript.
+- Private answer keys are not shipped in the frontend bundle.
+- The frontend Supabase key is publishable by design; never replace it with service-role or secret credentials.
+- Supabase security advisor warns leaked-password protection is disabled. Do not claim it is enabled; no configuration change was made.
+- No database DDL, deletion, table reset or data migration is proposed by the initial V2 phases.
+
+## Files likely to change
+
+**Phase 1 docs:** `AUDIT.md`, `FEATURE_INVENTORY.md`, `ISSUES_AND_IMPROVEMENTS.md`, `IMPLEMENTATION_PLAN.md`.
+
+**Design/navigation/home:** `premium.js`, `platform.css`, `index.html`, `security.html`, `service-worker.js`, `sitemap.xml`, possibly all page wrappers for metadata.
+
+**Academy/trust:** `premium.js`, `academy.html`, `trust.html`, possibly `certificate.html` only when the messaging changes (not database behavior).
+
+**SEO/accessibility/performance:** all 130 wrappers, `404.html`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `platform.css`, `premium.js`.
+
+**Backend:** no Supabase schema changes planned. Existing SQL files and policies should remain unchanged unless a later verified defect makes a specific, reviewed change necessary.

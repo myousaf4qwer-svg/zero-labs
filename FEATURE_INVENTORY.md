@@ -1,0 +1,111 @@
+# ZERO LABS — existing feature inventory
+
+**Baseline:** `0557ef1fa8528ae66b6f84c1b3ee066b68df4d14` on 2026-12-14  
+**Production:** https://myousaf4qwer-svg.github.io/zero-labs/  
+**Source of truth:** repository implementation, live site observations and read-only database inspection.
+
+Status meanings:
+- **Present · live-tested:** feature was interacted with in the public browser.
+- **Present · source/database verified:** code and/or live database evidence exists, but full member journey was not exercised.
+- **Present · not end-to-end tested:** visible feature exists, but safe end-to-end verification needs a real member, an admin account, external provider configuration or an actual email application.
+- **Missing / incomplete:** not found or materially incomplete in the current implementation.
+- **Not applicable:** deliberately no backend behavior is provided.
+
+## Public route inventory
+
+| Area | Existing route(s) | Actual purpose / implementation | Status |
+|---|---|---|---|
+| Home | `index.html` | Platform introduction, Academy previews, catalogue stats, manual premium note, checkup and services CTAs | Present · live-tested |
+| Academy catalogue | `academy.html`, legacy `courses.html` | 116 courses; search, level filter, progression and premium catalogue | Present · live-tested |
+| Course detail pages | 116 `course-*.html` routes | Course metadata and sign-in gate; premium pages show learning blueprint/outcomes/toolkit/capstone | Present · source/live sample verified |
+| Member learning | Rendered by `premium.js` on course routes | Protected lessons, questions, progress, notes, bookmarks, attempts, certificate issue flow | Present · not end-to-end tested |
+| Research | `research.html` | Five defensive field notes and external primary-source reference shelf | Present · live-tested; publication archive incomplete |
+| Security baseline | `checkup.html` | Eight-item personal checklist stored in local browser storage | Present · live-tested |
+| Practice labs | `labs.html` | Four browser-only defensive decision scenarios | Present · live-tested |
+| Toolbench | `tools.html` | URL anatomy parser, SHA-256 sample text digest and security-header explainer | Present · live-tested |
+| Services | `services.html` | Six possible scoped service categories and authorization-first process | Present · live inspected; not evidence that engagements are active |
+| About/founder | `about.html` | Founder introduction and clarity/responsibility/progress values | Present · live inspected |
+| Trust | `trust.html` | Authorization, privacy/minimization, data handling, limitations, FAQs | Present · live inspected; needs correction and expansion |
+| Contact | `contact.html` | Brief form creates an email draft using `mailto:`; direct email and WhatsApp links | Present · live inspected; no server-side submission |
+| Certificate verification | `certificate.html` | Public verification input calls a verification RPC | Present · source verified; live DB has zero issued records |
+| Error/offline | `404.html`, `offline.html` | Standalone not-found and offline experiences | Present · source verified |
+| Android wrapper | `android/` | WebView container for the live website; HTTPS-only and restricted host configuration | Present · source verified; not built/tested in this audit |
+
+## Member identity and account controls
+
+| Feature | Where implemented | Status / qualification |
+|---|---|---|
+| Email/password sign-in | `premium.js` / Supabase Auth | Present · not tested against a real account |
+| Email registration | `premium.js` / Supabase Auth | Present · SMTP/signup project configuration not independently verified in this pass |
+| Confirmation email resend | Auth modal | Present · not tested end-to-end |
+| Session persistence and PKCE flow | Supabase client initialization | Present · source verified; session refresh not tested with an account |
+| Sign-out | Auth modal | Present · not tested with an account |
+| Google OAuth UI call | Auth modal | Present · not operational until Google provider credentials/configuration are set in Supabase |
+| Password recovery / forgot password | Auth modal | **Missing** in inspected current UI |
+| Founder console | Auth modal | Present · not tested; dashboard, activity and manual premium review calls exist |
+| Activity events | `activity_events` table and browser insert | Present · source/database verified; signed-in page activity is recorded |
+| Admin purchase review | Auth modal + RPC functions | Present · manual payment verification only; not exercised |
+
+## Academy and database inventory
+
+Live database counts:
+
+| Dataset | Rows / verified count |
+|---|---:|
+| `public.academy_courses` | 116 |
+| Standard / premium courses | 18 / 98 |
+| `public.academy_lessons` | 880 |
+| Standard / premium lessons | 96 / 784 |
+| `public.academy_quiz_questions` | 1,106 |
+| `app_private.academy_quiz_keys` | 1,106 |
+| Lesson count mismatches | 0 |
+| Missing / orphan answer keys | 0 / 0 |
+| Invalid answer indexes | 0 |
+| `public.academy_progress` | 1 record |
+| `public.academy_quiz_attempts` | 0 records |
+| `public.academy_notes` / `academy_bookmarks` | 0 / 0 |
+| `app_private.academy_purchase_requests` | 1 request |
+| `app_private.academy_entitlements` | 4 records |
+| `app_private.academy_certificates` | 0 records |
+
+Existing Academy controls verified from source/database:
+- Lesson and quiz content fetched after member session and course-access verification.
+- Progress stored by user and course.
+- Quiz answers sent for server-side grading through `submit_academy_quiz`; the pass mark shown in the platform is 70%.
+- Notes and bookmarks are user-owned records.
+- Recent assessment attempts are read for the signed-in user.
+- Certificate issuance and verification routines exist; a completion record is not the same as an accredited qualification.
+- Premium entitlement is course-specific and reviewed manually by the founder after external payment verification.
+
+## Live-tested public interactions
+
+- Responsive document width: no horizontal overflow observed at 320, 375, 425, 768, 1024, 1440px.
+- Mobile menu open/close.
+- Quick search and Escape close.
+- English/Urdu language switch, including RTL.
+- Checkup toggle and reset.
+- Practice-scenario response feedback.
+- URL anatomy utility.
+- SHA-256 digest generation (64 hex characters).
+- Academy search, Beginner filter and clear filter.
+
+No console/page errors were observed during this interaction run.
+
+## Integrations and delivery
+
+| Integration | Current use | Status |
+|---|---|---|
+| GitHub Pages | Static production hosting | Deployment workflow on baseline passed |
+| GitHub Actions | Security/quality and Pages deployment; Android APK workflow | Workflow source and latest baseline checks inspected |
+| Supabase Auth | Member authentication | Configured client-side; end-to-end auth not tested |
+| Supabase Postgres/Data API | Academy data, progress, private keys, purchases, events | Read-only project audit completed |
+| jsDelivr | Pinned Supabase JS UMD library | Source verified; no browser dependency failure observed |
+| Browser local storage | Checkup and language preference/session-scoped page event deduplication | Checkup and language tested |
+| Email client | Contact form creates a draft only | No server submission endpoint |
+| Google OAuth | Provider-specific sign-in request | Supabase Google provider still requires configuration |
+| Payment gateway | None connected to the website | Manual external payment and founder verification; no card checkout |
+| Service worker / web manifest | Public shell caching and installability metadata | Present; offline protected learning remains unavailable without a session/network |
+
+## Explicitly not claimed as working
+
+Real account registration, email delivery, password recovery, session persistence across separate browsers, member lesson loading, cross-device progress, graded assessment submission, certificate issuance, admin approvals, Google OAuth, payment collection, and server-side contact submission were not tested end-to-end during this audit.
