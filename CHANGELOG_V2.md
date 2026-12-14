@@ -180,3 +180,12 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Production security/quality workflow [49322292895](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49322292895) passed all 26 steps.
 - V2.0 includes the institutional brand refresh, Academy subject filtering and documentation updates.
 - Supabase was unchanged; real browser screenshots, assistive-technology and authenticated QA remain follow-up verification work.
+
+
+## 14 December 2026 — Original ZERO LABS logo colors restored
+
+- Restored the original vivid-blue, off-white and lime treatment in the favicon and the in-page, account and course/PDF logo marks.
+- Restored the logo-specific blue shadows and course watermark border without reverting the V2.0 institutional site palette, component styling or layout.
+- Preserved the V2.0 browser/PWA theme colors; those describe the application shell, not the logo artwork.
+- Advanced the canonical stylesheet to `platform.css?v=40` and the service-worker shell cache to `zero-labs-shell-v48` so installed and returning clients can refresh the corrected assets.
+- Added a dedicated GitHub Actions validation step for the original logo colors and cache/version consistency.
