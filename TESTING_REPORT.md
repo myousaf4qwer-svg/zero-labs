@@ -500,3 +500,25 @@ The CI workflow now contains a dedicated regression step for premium markup, acc
 ### Premium collection responsive refinement
 
 The first post-release viewport pass confirmed that the page document itself had no horizontal overflow, but identified two decorative pseudo-elements extending beyond the internal premium collection and enrolment panel scroll areas. The elements were not course text or card content. Their geometry has been constrained to the parent surfaces in stylesheet version 46, with a CI regression check. A second post-deployment viewport pass will confirm that the nested scroll widths are aligned with their client widths.
+
+
+## 32. Premium Academy production responsive and readability QA — 14 December 2026
+
+The premium collection was tested on the live GitHub Pages production route after the responsive geometry correction. The browser viewport was resized to each of the six listed widths. Both the full document and the two nested premium surfaces were measured.
+
+| Viewport | Document width (client / scroll) | Premium section (client / scroll) | Access panel (client / scroll) | Course columns |
+|---:|---:|---:|---:|---:|
+| 320px | 305 / 305px | 269 / 269px | 235 / 235px | 1 |
+| 375px | 360 / 360px | 320 / 320px | 286 / 286px | 1 |
+| 425px | 410 / 410px | 366 / 366px | 332 / 332px | 1 |
+| 768px | 753 / 753px | 654 / 654px | 258 / 258px | 2 |
+| 1024px | 1009 / 1009px | 889 / 889px | 288 / 288px | 2 |
+| 1440px | 1425 / 1425px | 1167 / 1167px | 375 / 375px | 3 |
+
+At all tested widths, document, premium section and access panel scroll widths matched their respective client widths. No horizontal overflow remained in the page or in the two nested premium surfaces. The 15px difference between the 320px emulated viewport and document content width reflects the browser's vertical scrollbar reservation; document scroll width still matched client width.
+
+The exact first premium card in the specialist collection was inspected by selector. Its course title rendered in Manrope at 25px, warm-white (rgb(247, 248, 250)) with a 30.5px line height. Its description rendered in pale blue (rgb(220, 230, 242)) at 15.5px with a 27.9px line height. The listed price rendered in lime (rgb(228, 245, 138)) at 19px. The production page loaded platform.css?v=46.
+
+The first viewport-level QA pass found decorative pseudo-elements extending the internal scroll areas; these were bounded to their parent surfaces, deployed as stylesheet v46, and rechecked successfully. Browser viewport emulation is not physical-device testing, a formal screen-reader audit or a full WCAG contrast certification.
+
+Production commit for the visual and responsive changes: 88bc85eb4911dfc35ca2b4b8d69debe153b982fc.
