@@ -157,6 +157,6 @@ The V2 responsive/browser/source test matrix and explicit unverified flows are r
 
 
 ## Follow-up verification update — 14 December 2026
-- **Resolved in source and CI:** the account dialog now includes all visible standard keyboard-focusable elements in its focus trap; dedicated GitHub Actions regression passed in run [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838), 24/24 steps.
+- **Resolved in source and CI:** the account dialog now includes all visible standard keyboard-focusable elements in its focus trap; dedicated GitHub Actions regression passed in runs [49310574838](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310574838) and [49310756520](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49310756520), 24/24 steps on the final release head; PR #2 has been merged and deployed.
 - **Resolved in source and CI:** homepage/Academy stylesheet references and service-worker canonical URL now use `platform.css?v=39`; service-worker shell cache uses `zero-labs-shell-v45`; Academy route/cache and stylesheet alignment checks passed.
 - **Still open:** real member/email flows, Google OAuth provider setup, leaked-password protection on the Free plan, server-side contact intake/spam controls, branch protection, dark theme and broader language coverage.
