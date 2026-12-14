@@ -209,3 +209,5 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Preserved the theme toggle, search, language picker and account control.
 - Advanced stylesheet version to `platform.css?v=42` and service-worker cache to `zero-labs-shell-v50`.
 - Added CI validation for the compact mobile menu rule and cache consistency.
+
+- Follow-up: use a full-width compact mobile header-control row at 430px and below, with explicit widths for all controls after live measurement identified remaining group overflow.
