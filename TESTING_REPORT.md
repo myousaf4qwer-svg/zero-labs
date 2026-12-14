@@ -209,3 +209,14 @@ The member workspace now lists fully completed tracks separately from in-progres
 | Data source | Synthetic browser fixture; no real account or Supabase write |
 
 This confirms the rendering path only; authenticated course-access/RLS verification remains a release gate.
+
+## 17. Trust Center policy-index regression
+
+The V2 Trust Center now renders nine named sections with direct in-page navigation: authorization and scope; privacy and local processing; terms and acceptable use; responsible disclosure; security contact; data handling and retention; account security; security architecture; and current limitations.
+
+- Source-level check confirms each policy ID is defined exactly once and that the index and cards are generated from the same policy list.
+- The navigation `href` fragments and card `id` anchors are checked by the dedicated `Validate Trust Center policy sections` workflow step.
+- Candidate CI run [49305102762](https://github.com/myousaf4qwer-svg/zero-labs/actions/runs/49305102762), commit `4920077f8a358abc90754214b5accc81f88b337f`: **all 23 workflow steps passed**.
+- The service-worker shell cache is `zero-labs-shell-v43`, so an installed client is instructed to refresh the updated application shell on deployment.
+
+**Scope limitation:** this is source/CI validation of the policy renderer and anchor mapping. The updated Trust Center has not yet received a new post-edit manual screenshot/assistive-technology review. This does not verify legal sufficiency, email delivery, Google OAuth, MFA, retention operations or real authenticated Academy journeys. No Supabase schema or data was changed.
