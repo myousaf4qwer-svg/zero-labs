@@ -61,3 +61,14 @@ The existing recognized blue Z-mark remains in the shared navigation and favicon
 - [Dark-surface lockup](brand/zero-labs-lockup-dark.svg): the same vivid-blue Z mark with warm-white wordmark and muted light-grey descriptor.
 
 These files are presentation variants of the retained ZERO LABS identity, not a replacement logo design. The abstract YZ graphic in the founder section remains a clearly labelled identity motif, not a portrait.
+
+
+## Premium Academy collection
+
+The specialist masterclass catalogue uses a deliberate dark-surface identity rather than relying on a small gold badge or low-contrast decorative effects. The outer collection uses deep navy, a restrained signal-lime rule and a quiet technical grid. Programme cards use a slightly raised midnight-blue surface, a clear expert-series index, large course titles, comfortable body copy, distinct subject labels and a dedicated price/access row.
+
+Readable defaults are intentional: course descriptions use a 15.5px body size with generous line height; course titles scale from approximately 21px to 25px; prices are prominent; secondary labels remain legible against the dark surface. Primary copy uses warm ivory, supporting copy uses pale blue-grey, and lime is reserved for the expert-series marker, key metadata and progress accent.
+
+The collection introduction reports the premium programme count from the course catalogue, the eight-lesson structure and the ten-question graded assessment. Its adjacent access panel explains the existing standard-member enrolment and manual-verification process alongside the administrator entitlement. It does not imply card checkout, accreditation or guaranteed outcomes.
+
+The premium design is also applied to the premium masterclass featured on the homepage. Course URLs, member entitlements, search/filter controls, progress tracking and existing authentication/payment configuration remain application behavior and are not changed by this visual system. Desktop uses three columns, tablet uses two and narrow screens use one; keyboard focus and reduced-motion preferences remain supported.

@@ -482,3 +482,16 @@ The About-page theme control was also exercised live. Light mode used a warm-ivo
 The home and About pages both returned HTTP 200 after deployment. Homepage and About social metadata titles/descriptions were checked. Browser viewport emulation is not a substitute for testing on physical devices, a formal screen-reader audit or a complete WCAG contrast audit.
 
 Production assets: `platform.css?v=44`, service-worker cache `zero-labs-shell-v52`. Production commit: `9bc41bb41335930df4d4d208f2813136f3084896`.
+
+
+## 31. Premium Academy collection implementation checks — 14 December 2026
+
+The premium catalogue now has a distinct specialist-programme introduction, a curriculum fact rail, a clearly explained member/administrator access panel, a structured course index and a readable course-card system. Its displayed catalogue count is derived from the existing course data rather than hard-coded.
+
+The card design increases the prominence and contrast of the course title, explanatory copy, subject category, USD price, progress label and course-entry action. A premium course featured on the homepage receives the same visual language without changing the standard course cards.
+
+The following existing behaviors remain wired to their original data attributes and entitlement state: course URLs, catalogue search and category/level filtering, locked/unlocked premium state, administrator-free access, course progress and the enrolment verification flow. The page explicitly explains that payment is arranged separately and that card details are not collected on the catalogue page.
+
+The new premium styling uses ivory and pale-blue type on deep-navy surfaces with a restrained lime accent. Responsive rules cover the desktop three-column catalogue, tablet two-column catalogue and narrow-screen single-column layout. Reduced-motion preferences disable the card motion transitions.
+
+The CI workflow now contains a dedicated regression step for premium markup, access hooks, type sizes, palette tokens, responsive breakpoints and stylesheet/service-worker versions. Post-deployment live viewport and interaction results are recorded after the production release.
