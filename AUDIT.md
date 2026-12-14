@@ -380,3 +380,10 @@ A focused brand-asset correction restores the original logo colors from the pre-
 ## Institutional design-system update — 14 December 2026
 
 The shared CSS adds reusable type, spacing, radius, shadow and surface tokens; a persistent light/dark mode control; system-preference detection; and a runtime browser theme-color update. Dark mode is scoped to the presentation layer and does not change user data or backend access. The original ZERO LABS vivid-blue logo colors are preserved. Decorative automatic motion is reduced in selected ambient and Academy elements. CI validates the core design/theme implementation and cache consistency. No Supabase data, schema, policy, grant, Auth or payment configuration was changed.
+
+
+## Institutional homepage, founder and About structure — 14 December 2026
+
+The V3 editorial presentation adds a mission-led homepage hero, a two-column founder/project-lead overview and a structured About page with purpose, mission, vision, values, divisions, approach, founder profile and closing signature. Biography copy is grounded in the publicly stated purpose and direction of the project; no qualifications, certifications, employment, awards or years of experience are claimed.
+
+Repository inspection found no approved founder portrait asset. The new founder panels therefore use abstract ZERO LABS geometry and a YZ monogram, labelled as an identity mark rather than a photographic likeness. The existing Z-mark header logo and favicon remain unchanged. The implementation stays on HTML, CSS and vanilla JavaScript and does not alter Supabase schema, data, authentication, entitlements or access policies. See `DESIGN_SYSTEM.md` for the design and brand specification.
