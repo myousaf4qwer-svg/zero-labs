@@ -158,3 +158,12 @@ Real account registration, email delivery, password recovery, session persistenc
 - The Trust Center now has direct section anchors for authorization/scope, privacy/local processing, terms/acceptable use, responsible disclosure, security contact, data handling/retention, account security, security architecture and service limitations.
 - Claims are intentionally bounded: no retention period, safe-harbor or response-time promise, verified MFA, working Google OAuth, 24/7 incident response, server-side form submission or card checkout is claimed.
 - This is a front-end transparency update only; no Supabase schema, policy, user row, account or provider configuration was changed.
+
+
+## Follow-up source and backend verification — 14 December 2026
+- Repository inventory: 190 Git tree entries; 136 HTML route files; 116 Academy course routes; five Research field-note routes; Android WebView wrapper; static Pages/PWA files.
+- Live database-backed statistics: 116 total courses, 98 premium masterclasses, 18 standard tracks, 880 lessons and 1,106 assessment questions.
+- Existing capabilities preserved: Supabase Auth integration, protected lesson and question access, server-side grading/private answer keys, member progress, bookmarks/notes, manual premium purchase review, admin entitlement management, certificate issuance/verification, browser-only checkup/labs/tools, English/Urdu translation, PWA and Android wrapper source.
+- RLS and private routine grants were reviewed read-only. Member data is owner-scoped, private Academy tables are not browser-selectable, and the inspected private SECURITY DEFINER functions use empty search paths. No DB mutation took place.
+- Limitations remain: email/provider journeys need test-member QA; Google OAuth needs owner credentials; leaked-password protection is disabled on the current Free plan; checkout is manual; Contact opens an email draft; current languages are English and Urdu.
+- Accessibility follow-up: account dialog focus containment expanded to visible anchors, buttons, inputs, selects, textareas and explicit tabindex elements; CI assertion added. Pending branch workflow result.
