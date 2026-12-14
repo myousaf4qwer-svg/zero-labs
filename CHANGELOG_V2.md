@@ -238,3 +238,14 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Updated the About page Twitter title and description to match its new Independent Security Office presentation.
 - Recorded live responsive browser results at 320px, 375px, 425px, 768px, 1024px and 1440px for both homepage and About page.
 - Recorded light/dark theme colors and reload persistence verified on the deployed About page.
+
+
+## 14 December 2026 — Premium Academy collection and readability redesign
+
+- Rebuilt the Academy premium catalogue introduction into a dedicated specialist collection with clear curriculum facts, a visible enrolment/access explanation and a structured programme index.
+- Elevated premium course cards with a consistent expert-series label, stronger title and body typography, high-contrast subject labels, clearer USD pricing and more visible progress/entry states.
+- Gave the premium masterclass featured on the homepage a matching dark, high-contrast treatment so it is visually distinct from standard tracks.
+- Preserved course URLs, catalogue filtering, entitlement checks, administrator access, manual payment verification, saved progress and existing account behavior.
+- Advanced the canonical stylesheet to `platform.css?v=45` and the service-worker shell cache to `zero-labs-shell-v53`.
+- Added CI checks for premium structure, contrast palette, typography, responsive breakpoints, and the existing course access/filter hooks.
+- No Supabase schema, data, accounts, authentication providers, policies, grants or payment configuration changed.
