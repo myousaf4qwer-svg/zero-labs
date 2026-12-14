@@ -175,7 +175,7 @@ jobs:
 
           source = Path('premium.js').read_text(encoding='utf-8')
           start = source.find('function trustPage(){')
-          end = source.find('\\nfunction contactPage(){', start)
+          end = source.find('\nfunction contactPage(){', start)
           if start < 0 or end < 0:
               raise SystemExit('Trust Center renderer is missing or malformed.')
           trust = source[start:end]
