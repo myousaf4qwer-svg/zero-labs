@@ -878,7 +878,7 @@ jobs:
               'zl-method-grid',
               'zl-founder-register',
               'M. Yousaf Zia',
-              'FOUNDER & PROJECT LEAD',
+              'FOUNDER &amp; PROJECT LEAD',
               'zl-about-page',
               '01 / PURPOSE &amp; MANDATE',
               '02 / MISSION',
@@ -890,8 +890,8 @@ jobs:
               'ACADEMIC STRUCTURE',
               'NINE DISCIPLINES.',
               '05 / METHOD',
-              '06 / FOUNDER & PROJECT LEAD',
-              'BUILDING KNOWLEDGE.',
+              '06 / FOUNDER &amp; PROJECT LEAD',
+              'Clear scope. Sound evidence. Responsible practice.',
           ]
           missing = [item for item in required_js if item not in js]
           if missing:
