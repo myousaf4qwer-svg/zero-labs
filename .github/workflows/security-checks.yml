@@ -77,8 +77,8 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           routes = re.findall(r"url:'(course-[a-z0-9-]+\.html)'", js)
-          if len(routes) != 195:
-              raise SystemExit(f'Expected 195 Academy routes, found {len(routes)}.')
+          if len(routes) != 205:
+              raise SystemExit(f'Expected 205 Academy routes, found {len(routes)}.')
           missing = [route for route in routes if not Path(route).is_file()]
           if missing:
               raise SystemExit('Missing Academy route files: ' + ', '.join(missing))
@@ -94,7 +94,7 @@ jobs:
           if missing_cached:
               raise SystemExit('New Academy routes missing from service-worker cache: ' + ', '.join(missing_cached))
           academy = Path('academy.html').read_text(encoding='utf-8')
-          if 'Explore 195 structured learning tracks across nine academic departments' not in academy:
+          if 'Explore 205 structured learning tracks across nine academic departments' not in academy:
               raise SystemExit('Academy social preview metadata is stale.')
           print(f'Validated {len(routes)} Academy routes, cache version and share metadata.')
           PY
@@ -727,15 +727,15 @@ jobs:
           block = source[block_start:block_end]
           options = re.findall("value:'([a-z0-9-]+)',label:", block)
           patterns = re.findall("pattern:/([^/]+)/", block)
-          if len(options) != 15 or len(set(options)) != 15 or len(patterns) != 15:
-              raise SystemExit(f'Expected 15 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
+          if len(options) != 25 or len(set(options)) != 25 or len(patterns) != 25:
+              raise SystemExit(f'Expected 25 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
 
           course_start = source.find('const courses = [')
           course_end = source.find('];', course_start)
           course_block = source[course_start:course_end]
           course_ids = re.findall("id:'([a-z0-9-]+)'", course_block)
-          if len(course_ids) != 195 or len(set(course_ids)) != 195:
-              raise SystemExit(f'Expected 195 unique course IDs, found {len(course_ids)}.')
+          if len(course_ids) != 205 or len(set(course_ids)) != 205:
+              raise SystemExit(f'Expected 205 unique course IDs, found {len(course_ids)}.')
           department_values = re.findall("value:'([a-z-]+)',number:", source)
           if len(department_values) != 9 or len(set(department_values)) != 9:
               raise SystemExit(f'Expected 9 unique academic departments, found {len(department_values)}.')
@@ -1165,8 +1165,8 @@ jobs:
               raise SystemExit('Service worker does not reference CSS v50 and shell v58.')
           if 'platform.css?v=53' not in home or 'platform.css?v=53' not in academy:
               raise SystemExit('Primary pages are not requesting CSS v50.')
-          if '195' not in js or '195 structured learning tracks across nine academic departments' not in academy:
-              raise SystemExit('Current 195-course site metadata is missing.')
+          if '205' not in js or '205 structured learning tracks across nine academic departments' not in academy:
+              raise SystemExit('Current 205-course site metadata is missing.')
           print('Validated 5 language options, RTL/LTR handling, local translation dictionaries, reduced-motion support, effects and current Academy metadata.')
           PY
 
