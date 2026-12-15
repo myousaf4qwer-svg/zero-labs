@@ -378,7 +378,7 @@ function academyCategoryLabel(value){
 function courseCard(c){
  const category=academyCategoryFor(c),department=academyDepartmentFor(c);
  const unlocked=!c.isPremium||academyUnlockedCourses.includes(c.id);
- const n=Math.min(countCourseProgress(c.id),c.lessonCount),pct=Math.round(n/c.lessonCount*100),timeRange=c.time.match(/(\\d+)\\s*[–-]\\s*(\\d+)/),hours=timeRange?Number(timeRange[2]):parseInt(c.time,10)||0;
+ const n=Math.min(countCourseProgress(c.id),c.lessonCount),pct=Math.round(n/c.lessonCount*100),timeRange=c.time.match(/(\d+)\s*[–-]\s*(\d+)/),hours=timeRange?Number(timeRange[2]):parseInt(c.time,10)||0;
  const progressHTML='<div class="course-progress-area" data-course-progress-area="'+c.id+'"'+(c.isPremium&&!unlocked?' hidden':'')+'><div class="progress-track" role="progressbar" aria-label="'+escapeHTML(c.name)+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div></div>';
  const premiumStamp=c.isPremium?'<span class="zl-premium-card-overline"><span>ZERO LABS / SPECIALIST SERIES</span><span>NO. '+escapeHTML(c.n)+'</span></span>':'';
  const priceHTML=c.isPremium?'<div class="premium-price-row" data-premium-meta="'+c.id+'"'+(unlocked?' hidden':'')+'><span>PREMIUM MASTERCLASS</span><strong>$'+Number(c.priceUsd).toLocaleString('en-US',{maximumFractionDigits:0})+' USD</strong></div><div class="premium-price-row premium-admin-free" data-premium-admin="'+c.id+'" hidden><span>ADMIN ACCESS</span><strong>FREE</strong></div>':'';
