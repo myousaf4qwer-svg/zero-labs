@@ -1122,7 +1122,7 @@ jobs:
                         'POSSIBLE OUTPUTS', 'NO TESTING'):
               if token not in js:
                   raise SystemExit('Specialist institutional content is missing: ' + token)
-          for token in ('application security', 'cloud and infrastructure',
+          for token in ('application security', 'cloud infrastructure',
                         'technical research', 'defensive engineering'):
               if token not in home.lower():
                   raise SystemExit('Homepage metadata is missing: ' + token)
