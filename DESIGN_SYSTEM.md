@@ -1,77 +1,60 @@
-# ZERO LABS — Institutional Brand & Design System
+# ZERO LABS — Institutional Brand & Design System V4
 
 **Identity:** ZERO LABS / Independent Security Office  
 **Founder:** M. Yousaf Zia  
-**Positioning:** Independent cybersecurity education, responsible security research and defensive technology resources.
+**Positioning:** Independent cybersecurity education, responsible technical research and defensive engineering.
 
-## Art direction
+## Design objective
 
-The V3 editorial presentation combines Swiss editorial structure, institutional technology branding and restrained geometric security motifs. Layout relies on strong type hierarchy, a consistent grid, carefully controlled whitespace, precise dividers and minimal accent color. It avoids gaming motifs, excessive glow, glassmorphism and decorative clutter.
+The V4 interface is a coherent institutional system for the public website, Academy, research library, service information and member learning surfaces. It should feel like a carefully maintained specialist institute: precise, calm, legible and accountable.
 
-## Brand palette
+The interface avoids generic template styling, decorative science-fiction effects, simulated telemetry, glowing orbs, excessive glass effects and animation that competes with the content. Functional motion is limited to small focus, hover and navigation transitions. All content remains available without animation.
 
-| Token | Value | Usage |
-|---|---|---|
-| Deep Navy | `#101B2A` | Primary dark identity |
-| Midnight Blue | `#142238` | Editorial dark surfaces |
-| Institutional Blue | `#203653` | Primary action and emphasis |
-| Warm Ivory | `#F4F3EE` | Light page background |
-| Pure White | `#FFFFFF` | Light content surfaces |
-| Lime Accent | `#D8ED65` | Small signal accents and focus details |
-| Muted Grey | `#718096` | Secondary copy |
-| Border | `#DCE1E6` | Dividers and boundaries |
+## Visual language
 
-Dark mode uses `#101722` page backgrounds, `#172333` surfaces, `#F4F3EE` primary text, `#A8B4C3` secondary text and the restrained lime accent.
+- Warm technical paper: `#F6F7F9`
+- Secondary surface: `#E9EEF3`
+- Institutional ink: `#142238`
+- Primary navy: `#172A42`
+- Technical blue: `#294766`
+- Muted steel: `#566A80`
+- Boundary and divider: `#D7DFE8`
+- Signal accent: `#9FB4CA`
+- Premium treatment: dark navy surface with steel-blue rules and high-contrast text
 
-## Typography
+Dark appearance uses `#0F1824` page surfaces and `#162334` content surfaces, with pale text and subdued steel-blue boundaries.
 
-The editorial interface uses an Inter-first stack with Manrope as the display/fallback choice. Large headings are set with compact tracking and restrained weights; body copy uses comfortable line-height and controlled line length. No new external font dependency was introduced.
+## Typography and readability
 
-## Layout and components
+Use the native system stack with Inter/Manrope as optional preferred families and a robust system fallback. Body copy should remain around 14–16 px with generous line height; smaller mono labels are reserved for metadata, route labels and section numbering. Headings use compact tracking and balanced wrapping, never condensed body text.
 
-- Shared editorial container: maximum width 1240px, with responsive side gutters.
-- Page sections use consistent vertical rhythm and thin borders instead of repeated rounded cards.
-- Primary, secondary and lime actions use square-cornered, high-contrast button treatments.
-- Divisions, values and approach steps use numbered editorial layouts.
-- Founder profiles use a two-column layout with the abstract identity panel first; mobile stacks the graphic above the profile.
-- The home hero and About page use a secondary geometric zero motif as a decorative/brand-supporting mark.
+## Layout and navigation
 
-## Logo governance
+- A consistent sticky masthead provides the primary routes, theme, language, search and enquiry action.
+- Primary navigation includes Home, Academy, Research, Services, Security, About and Trust.
+- The footer provides secondary routes for Labs, Tools, Security Checkup, certificate verification, policies and contact.
+- Standard content uses a maximum reading width of approximately 1280 px with responsive side gutters.
+- Homepage and About editorial sections use full-width bands with an aligned inner grid.
+- Page heroes, section headings, grids, filters, forms and footer columns share a consistent vertical rhythm.
 
-The existing recognizable ZERO LABS Z-mark, wordmark and favicon were inspected and retained unchanged. The geometric zero motif in the hero and editorial founder panel is a secondary visual device, not a replacement official logo. The repository did not contain an approved founder portrait; the founder panel therefore uses an abstract monogram/technical composition and does not depict a person. Replace it only with a portrait supplied or explicitly approved by the founder.
+## Academy information architecture
 
-## Theme behavior
+The Academy remains divided into nine distinct academic departments. Each department is a separate entry point; courses are not combined into a single unstructured list. Category and level filters remain available within the catalogue. Standard learning and premium masterclasses are visually distinguishable, while course data, lesson access, quiz scoring, entitlements and progress remain governed by existing application and database rules.
 
-The current persistent system-aware theme switch is preserved. The editorial components consume shared light and dark tokens, and all new sections use the existing theme state rather than creating a second theme mechanism.
+## Interaction and accessibility
 
-## Accessibility and motion
+- The mobile navigation remains keyboard operable and retains the existing menu behavior.
+- Active navigation and focus states remain visible.
+- Controls have clear boundaries and readable labels.
+- Dark appearance maintains contrast for cards, filters, lessons and forms.
+- Arabic and Urdu remain right-to-left; Simplified Chinese and Japanese remain supported by the language selector.
+- Reduced-motion preferences remove transitions; no content depends on animation.
+- Semantic headings, landmarks, skip navigation and native form controls are retained.
 
-New sections use semantic headings, descriptive labels, real links and visible keyboard focus. Decorative SVG elements are hidden from assistive technology. Hover transitions are brief and `prefers-reduced-motion: reduce` disables them.
+## Content governance
 
-## Preserved application architecture
+Use only substantiated organizational claims. Do not imply accreditation, licensing, guaranteed service availability or certification beyond published evidence. Distinguish educational material from contracted services. Practical testing must remain subject to ownership, written authorization, agreed scope and responsible disclosure.
 
-HTML, CSS and vanilla JavaScript remain in place. The current page renderer, global shell, service worker, Academy course cards, member progress, account dialog, Supabase client and existing route behavior remain in the shared application script. No backend schema, access policy, authentication setting or payment setting is changed.
+## Implementation note
 
-
-## Reusable wordmark lockups
-
-The existing recognized blue Z-mark remains in the shared navigation and favicon. Two standalone, scalable SVG wordmark lockups are supplied for documents, research covers, presentations and future brand materials:
-
-- [Light-surface lockup](brand/zero-labs-lockup-light.svg): vivid-blue Z mark, deep-navy wordmark and muted-grey descriptor.
-- [Dark-surface lockup](brand/zero-labs-lockup-dark.svg): the same vivid-blue Z mark with warm-white wordmark and muted light-grey descriptor.
-
-These files are presentation variants of the retained ZERO LABS identity, not a replacement logo design. The abstract YZ graphic in the founder section remains a clearly labelled identity motif, not a portrait.
-
-
-## Premium Academy collection
-
-The specialist masterclass catalogue uses a deliberate dark-surface identity rather than relying on a small gold badge or low-contrast decorative effects. The outer collection uses deep navy, a restrained signal-lime rule and a quiet technical grid. Programme cards use a slightly raised midnight-blue surface, a clear expert-series index, large course titles, comfortable body copy, distinct subject labels and a dedicated price/access row.
-
-Readable defaults are intentional: course descriptions use a 15.5px body size with generous line height; course titles scale from approximately 21px to 25px; prices are prominent; secondary labels remain legible against the dark surface. Primary copy uses warm ivory, supporting copy uses pale blue-grey, and lime is reserved for the expert-series marker, key metadata and progress accent.
-
-The collection introduction reports the premium programme count from the course catalogue, the eight-lesson structure and the ten-question graded assessment. Its adjacent access panel explains the existing standard-member enrolment and manual-verification process alongside the administrator entitlement. It does not imply card checkout, accreditation or guaranteed outcomes.
-
-The premium design is also applied to the premium masterclass featured on the homepage. Course URLs, member entitlements, search/filter controls, progress tracking and existing authentication/payment configuration remain application behavior and are not changed by this visual system. Desktop uses three columns, tablet uses two and narrow screens use one; keyboard focus and reduced-motion preferences remain supported.
-
-
-The specialist collection's decorative orbital geometry is constrained to its parent surfaces. The geometry must never enlarge the premium panel's internal scroll area or obscure text at mobile widths.
+The design system is implemented in `platform.css` and shared through `premium.js`. The service worker normalizes older static route shells to the current stylesheet version. Existing Supabase authentication, member records, protected lessons, course catalogue and payment-verification flow are not modified by visual changes.
