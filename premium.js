@@ -486,7 +486,7 @@ function homePage(){
      <span>APPLICATION SECURITY</span><span>CLOUD &amp; IDENTITY</span><span>DETECTION &amp; RESPONSE</span><span>SECURE ENGINEERING</span>
     </div>
    </div>
-   <aside class="zl-home-hero__visual" aria-label="Cybersecurity operations and technology imagery">
+   <aside class="zl-home-hero__visual" aria-label="TECHNICAL CAPABILITY REGISTER — cybersecurity operations and technology imagery">
     <figure class="zl-home-hero-photo">
      <img src="https://www.publicdomainpictures.net/pictures/780000/velka/cybersecurity-operations-1776762020yfU.jpg" alt="A blue-lit security operations centre with workstations displaying defensive monitoring dashboards" width="1000" height="512" loading="eager" fetchpriority="high" decoding="async">
      <figcaption><span class="zl-home-hero-photo__kicker">DEFENSIVE OPERATIONS / ZERO LABS</span><strong>Observe. Detect. Respond.</strong><small>Illustrative security operations environment</small></figcaption>
