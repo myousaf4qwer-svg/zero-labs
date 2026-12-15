@@ -187,3 +187,11 @@ Do not run destructive tests against real user data.
 The live catalogue contains 116 courses, including 98 premium courses, 880 lessons and 1,106 assessment questions with 1,106 matching private answer keys. All lesson bodies are stored in Supabase and fetched only after the authenticated session and course entitlement checks succeed. Private answer keys remain in `app_private.academy_quiz_keys`; correct choices are never shipped in the public bundle.
 
 Each lesson includes tool explanations, reference frameworks, local or read-only command examples, two worked cases, a professional method and a practice brief. Command examples are designed for localhost, synthetic artifacts or an explicitly authorized isolated lab.
+
+## Consent-based site traffic analytics
+
+The 15 December 2026 migration site_traffic_analytics_20261215 adds public.site_visits for the founder's daily website-traffic report. Browser tracking is off until the visitor opts in to Analytics. The browser supplies only a random first-party UUID and the current page path; a database trigger stamps the time and Pakistan-local date and derives the authenticated member ID from the Supabase request context. The browser cannot set or spoof the member ID or event timestamp.
+
+RLS is enabled. The anon and authenticated roles receive column-level INSERT permission only for visitor_id and page_path; direct SELECT, UPDATE and DELETE are not granted. A private app_private reporting function verifies the existing admin role before returning today's counts and the latest 50 consented route visits through the authenticated-only public.get_admin_site_traffic() RPC. Guest rows are labelled with short random browser identifiers, not treated as real-world identities. Analytics does not store IP addresses, full referrers, device fingerprints or location data.
+
+Daily counts use the Asia/Karachi calendar day. Each browser is counted once per route per day, so reloads do not inflate the page-entry total. Existing traffic before this migration is not backfilled.
