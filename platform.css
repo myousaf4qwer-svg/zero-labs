@@ -7648,3 +7648,103 @@ html[data-theme="dark"] .button-outline:hover{background:#1c3552}
  .hero:before,.hero:after,.hero-visual{animation:none!important}
  .card,.academy-course-card,.academy-pathway-grid article,.lesson,.path-card,.outcome-grid article{transition:none!important}
 }
+
+
+
+/* ZERO LABS / high-clarity institution-wide finish */
+html{scroll-padding-top:112px}
+body{
+ color:var(--ink);font-size:16px;line-height:1.72;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+p,li{line-height:1.78}
+p{max-width:76ch}
+small{font-size:11px}
+.eyebrow,.tag,.mono{font-size:10px;line-height:1.55}
+.nav a{font-size:10px}
+label,.form-note,.pill{font-size:11px}
+input,select,textarea{font-size:16px;line-height:1.5}
+button,.button,.button-outline,.nav-cta{font-size:11px}
+.site-header{min-height:78px}
+.section-head p,.page-hero p,.hero-lead{max-width:68ch}
+.card p,.tool p,.lesson p,.prose p,.faq-list details p{max-width:70ch}
+.footer{padding-top:60px}
+.footer-links{font-size:12px;line-height:1.7}
+.footer-contact{font-size:12px;line-height:2}
+.footer-bottom{font-size:10px;line-height:1.7}
+.zl-footer-cookie-button{
+ width:max-content;max-width:100%;padding:0;border:0;background:transparent;color:#c8d8ea;
+ font:700 10px/1.6 var(--mono);letter-spacing:.08em;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:4px;
+}
+.zl-footer-cookie-button:hover{color:#b5e6de}
+.zl-cookie-layer[hidden],.zl-cookie-preferences[hidden]{display:none!important}
+.zl-cookie-layer{
+ position:fixed;z-index:1800;left:16px;right:16px;bottom:16px;
+ display:flex;justify-content:center;pointer-events:none;
+}
+.zl-cookie-card{
+ pointer-events:auto;width:min(1040px,100%);max-height:min(82vh,780px);overflow:auto;
+ border:1px solid rgba(170,205,226,.28);border-radius:16px;
+ background:linear-gradient(145deg,rgba(12,29,49,.985),rgba(17,45,69,.985));
+ color:#F5F8FC;padding:clamp(18px,3vw,28px);
+ box-shadow:0 25px 85px rgba(4,14,25,.38),inset 0 1px rgba(255,255,255,.09);
+ backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);
+}
+.zl-cookie-intro{max-width:660px}
+.zl-cookie-kicker{display:block;color:#8fd5cc;font:700 10px/1.5 var(--mono);letter-spacing:.16em}
+.zl-cookie-intro h2{margin:9px 0 8px;color:#fff;font-size:clamp(23px,3.5vw,34px);line-height:1.04;letter-spacing:-.055em}
+.zl-cookie-intro p{max-width:68ch;margin:0 0 8px;color:#d4dfeb;font-size:13px;line-height:1.65}
+.zl-cookie-intro a{display:inline-flex;margin-top:4px;color:#a5e5dc;font-size:12px;font-weight:650;text-underline-offset:4px}
+.zl-cookie-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+.zl-cookie-actions button,.zl-cookie-preference-actions button{
+ min-height:44px;padding:11px 16px;border:1px solid #3b6684;border-radius:7px;
+ background:linear-gradient(135deg,#2a6383,#17425f);color:#fff;
+ font:700 10px/1.4 var(--mono);letter-spacing:.08em;cursor:pointer;
+ transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.zl-cookie-actions button:hover,.zl-cookie-preference-actions button:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(0,0,0,.22)}
+.zl-cookie-actions button.secondary,.zl-cookie-preference-actions button.secondary{
+ background:rgba(255,255,255,.06);color:#f1f6fb;border-color:rgba(201,221,237,.35);box-shadow:none;
+}
+.zl-cookie-actions button.text-button{border-color:transparent;background:transparent;color:#b8d7e5;text-decoration:underline;text-underline-offset:4px;box-shadow:none}
+.zl-cookie-preferences{margin-top:18px;padding-top:12px;border-top:1px solid rgba(206,225,240,.18)}
+.zl-cookie-preference-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(206,225,240,.12)}
+.zl-cookie-preference-row strong{display:block;color:#fff;font:700 10px/1.5 var(--mono);letter-spacing:.1em}
+.zl-cookie-preference-row p{max-width:68ch;margin:3px 0 0;color:#c2d1df;font-size:12px;line-height:1.6}
+.zl-toggle{display:flex;flex:0 0 auto;align-items:center;gap:8px;color:#a5e5dc;font:700 9px/1.5 var(--mono);letter-spacing:.06em;white-space:nowrap}
+.zl-toggle input{width:18px;height:18px;accent-color:#7dd0c3}
+.zl-toggle input:disabled{opacity:.85}
+.zl-cookie-preference-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.zl-cookie-status{min-height:0;margin:8px 0 0;color:#f4d6a0;font-size:11px}
+.zl-cookie-card a:focus-visible,.zl-cookie-card button:focus-visible,.zl-cookie-card input:focus-visible,.zl-footer-cookie-button:focus-visible{
+ outline:3px solid #a5e5dc;outline-offset:3px;
+}
+html[data-theme="dark"] .zl-cookie-card{background:linear-gradient(145deg,rgba(9,20,34,.99),rgba(15,37,57,.99))}
+html[data-theme="dark"] .zl-footer-cookie-button{color:#c4d8ed}
+@media(max-width:760px){
+ .zl-cookie-layer{left:8px;right:8px;bottom:8px}
+ .zl-cookie-card{max-height:86dvh;padding:18px 16px;border-radius:14px}
+ .zl-cookie-actions{display:grid;grid-template-columns:1fr 1fr}
+ .zl-cookie-actions button:first-child{grid-column:1/-1}
+ .zl-cookie-preference-row{align-items:flex-start;flex-direction:column;gap:9px}
+ .zl-cookie-preference-actions{display:grid;grid-template-columns:1fr 1fr}
+ .zl-cookie-preference-actions button:first-child{grid-column:1/-1}
+}
+@media(max-width:420px){
+ .zl-cookie-intro h2{font-size:25px}
+ .zl-cookie-intro p{font-size:12px}
+ .zl-cookie-actions,.zl-cookie-preference-actions{grid-template-columns:1fr}
+ .zl-cookie-actions button:first-child,.zl-cookie-preference-actions button:first-child{grid-column:auto}
+ .zl-cookie-actions button,.zl-cookie-preference-actions button{width:100%}
+ body{font-size:15px}
+ .nav a{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .zl-cookie-actions button,.zl-cookie-preference-actions button{transition:none}
+ .zl-cookie-actions button:hover,.zl-cookie-preference-actions button:hover{transform:none}
+}
+body[data-theme="dark"] .zl-cookie-layer{color-scheme:dark}
+body[data-theme="dark"] .form-field label,body[data-theme="dark"] .tool label,body[data-theme="dark"] .certificate-lookup label{color:#c4d4e6}
+body[data-theme="dark"] .nav-cta,body[data-theme="dark"] .button{color:#fff}
+body[data-theme="dark"] .footer a,body[data-theme="dark"] .footer p{color:#d0dbe8}
+body[data-theme="light"] .form-note,body[data-theme="light"] .muted{color:#52677b}
