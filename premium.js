@@ -1524,6 +1524,14 @@ function initLanguage(){
   if(hasZLCookieConsent('preferences')){try{localStorage.setItem(storageKey,locale);}catch(error){}}
   apply();
  });
+ window.ZL_RESTORE_LANGUAGE_PREFERENCE=()=>{
+  if(!hasZLCookieConsent('preferences'))return;
+  try{
+   const saved=localStorage.getItem(storageKey)||localStorage.getItem(legacyStorageKey)||'en';
+   if(supported.includes(saved))locale=saved;
+  }catch(_error){}
+  apply();
+ };
  const observer=new MutationObserver(records=>{
   records.forEach(record=>{
    if(record.type==='characterData')scan(record.target);
@@ -1556,7 +1564,7 @@ function cookieConsentMarkup(){
    <div class="zl-cookie-intro">
     <span class="zl-cookie-kicker">ZERO LABS / PRIVACY CONTROL</span>
     <h2 id="zl-cookie-title">YOUR PRIVACY.<br>YOUR CHOICE.</h2>
-    <p>Essential storage keeps sign-in and security features working. Optional preferences and anonymous-to-public, account-linked usage analytics stay off until you choose.</p>
+    <p>Essential storage keeps sign-in and security features working. Optional preferences and account-linked usage analytics stay off until you choose.</p>
     <a href="trust.html#cookie-controls">Read the cookie and storage policy ↗</a>
    </div>
    <div class="zl-cookie-actions" aria-label="Cookie actions">
@@ -1602,6 +1610,10 @@ function initCookieConsent(){
   preferences.hidden=true;
   manage.setAttribute('aria-expanded','false');
   window.ZL_COOKIE_CONSENT=saved;
+  if(saved.preferences){
+   window.ZL_RESTORE_THEME_PREFERENCE?.();
+   window.ZL_RESTORE_LANGUAGE_PREFERENCE?.();
+  }
  };
  const openSettings=()=>{
   const current=zlCookieConsentState||readZLCookieConsent();
@@ -1665,6 +1677,12 @@ function initTheme(){
   if(typeof media.addEventListener==='function')media.addEventListener('change',onSystemChange);
   else if(typeof media.addListener==='function')media.addListener(onSystemChange);
  }
+ window.ZL_RESTORE_THEME_PREFERENCE=()=>{
+  if(!hasZLCookieConsent('preferences'))return;
+  const saved=store.get('zl-theme-preference','system');
+  if(['system','light','dark'].includes(saved))mode=saved;
+  apply();
+ };
  apply();
 }
 function shell(){
