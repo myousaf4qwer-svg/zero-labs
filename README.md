@@ -93,3 +93,14 @@ The public site language selector now includes English, Urdu, Arabic, Simplified
 The shared visual system adds a slim page-reading progress indicator, restrained section entrance motion, refined Academy card hover depth and locale-aware typography. Motion follows the visitor's reduced-motion preference. The shared stylesheet is version 50 and the service-worker shell is version 58.
 
 Current Academy data remains **195 courses (68 standard / 127 premium), nine academic departments, 1,412 protected lessons and 1,796 graded questions**. Authentication, private quiz keys, Row Level Security, entitlements, learner progress and manual payment verification are unchanged.
+
+
+## Specialist institute presentation — 15 December 2026
+
+The public site has been repositioned around specialist cybersecurity education and research. The homepage now foregrounds application and API assurance, cloud and platform security, identity engineering, detection and incident response, digital forensics, secure software delivery, network architecture and security governance.
+
+The professional capability register describes potential scope-led areas for enquiry and learning. It does not represent guaranteed service availability, a staffed 24/7 security operations centre, a certification body or external accreditation. Any technical engagement remains subject to confirmed competence, capacity, ownership, written authorization and agreed scope.
+
+The visual system removes the full-page animated glow/grid layer, cursor-driven spotlights/tilt and decorative orbit graphics. Pages use a flat institutional palette, technical registers, clear discipline cards and evidence-focused methodology. English, Urdu, Arabic, Simplified Chinese and Japanese language options remain in place. Course records and the AI/data department remain part of the existing Academy catalogue; no learner-bearing course or member data is removed.
+
+Stylesheet version: 51. Service-worker shell: v59. Authentication, RLS, private assessment keys, entitlements, member progress and manual payment verification remain unchanged.
