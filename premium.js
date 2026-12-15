@@ -488,13 +488,13 @@ function homePage(){
    </div>
    <aside class="zl-home-hero__visual" aria-label="TECHNICAL CAPABILITY REGISTER — cybersecurity operations and technology imagery">
     <figure class="zl-home-hero-photo">
-     <img src="https://www.publicdomainpictures.net/pictures/780000/velka/cybersecurity-operations-1776762020yfU.jpg" alt="A blue-lit security operations centre with workstations displaying defensive monitoring dashboards" width="1000" height="512" loading="eager" fetchpriority="high" decoding="async">
-     <figcaption><span class="zl-home-hero-photo__kicker">DEFENSIVE OPERATIONS / ZERO LABS</span><strong>Observe. Detect. Respond.</strong><small>Illustrative security operations environment</small></figcaption>
+     <img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Cyberport_Network_Operations_Centre.jpg" alt="A blue-lit security operations centre with workstations displaying defensive monitoring dashboards" width="1000" height="512" loading="eager" fetchpriority="high" decoding="async">
+     <figcaption><span class="zl-home-hero-photo__kicker">DEFENSIVE OPERATIONS / ZERO LABS</span><strong>Observe. Detect. Respond.</strong><small>Illustrative operations-centre image · <a href="https://commons.wikimedia.org/wiki/File:Cyberport_Network_Operations_Centre.jpg" target="_blank" rel="noopener noreferrer">Sunnyhtho / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a></small></figcaption>
     </figure>
     <div class="zl-home-hero__visual-note"><span>TECHNICAL PRACTICE / SECURITY OPERATIONS</span><span>01 / 03</span></div>
     <div class="zl-home-hero-support">
-     <img src="https://www.publicdomainpictures.net/pictures/390000/velka/data-center-server-rack.jpg" alt="Illustration of a structured data-centre server rack" width="1000" height="640" loading="lazy" decoding="async">
-     <div><span>PLATFORM &amp; INFRASTRUCTURE</span><strong>Reliable systems. Clear controls.</strong></div>
+     <img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Wikimedia_Foundation_Servers_2015-63.jpg" alt="Illustration of a structured data-centre server rack" width="1000" height="640" loading="lazy" decoding="async">
+     <div><span>PLATFORM &amp; INFRASTRUCTURE</span><strong>Reliable systems. Clear controls.</strong><small class="zl-image-credit">Photo: Victor Grigas / Wikimedia Foundation · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></small></div>
     </div>
     <ul class="zl-visually-hidden" aria-label="Core practice areas">
      <li>Application &amp; API assurance — Architecture, authorization and secure code.</li>
@@ -527,7 +527,7 @@ function homePage(){
     <article><span>02 / INFRASTRUCTURE</span><h3>Cloud &amp; Platform Engineering</h3><p>Cloud identity, container security, Kubernetes controls, configuration assurance and recovery.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
     <article><span>03 / IDENTITY</span><h3>Identity &amp; Access Management</h3><p>Authentication, federation, privileged access, directory security and access governance.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
     <article><span>04 / OPERATIONS</span><h3>Detection &amp; Incident Response</h3><p>Telemetry design, SIEM engineering, threat hunting, case handling and response readiness.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
-    <article><span>05 / INVESTIGATION</span><figure class="zl-practice-photo"><img src="https://www.publicdomainpictures.net/pictures/110000/velka/server-network-cables-14148929034ZK.jpg" alt="Close-up of labelled network cables connected to a managed switch" width="750" height="1000" loading="lazy" decoding="async"></figure><h3>Digital Forensics</h3><p>Evidence preservation, system artefacts, timelines, forensic readiness and reporting discipline.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
+    <article><span>05 / INVESTIGATION</span><figure class="zl-practice-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Wikimedia_Foundation_Servers-8055_23.jpg" alt="Close-up of server rack network and power cabling" width="750" height="1000" loading="lazy" decoding="async"><figcaption>Photo: Victorgrigas / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></figcaption></figure><h3>Digital Forensics</h3><p>Evidence preservation, system artefacts, timelines, forensic readiness and reporting discipline.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
     <article><span>06 / GOVERNANCE</span><h3>Risk &amp; Security Assurance</h3><p>Security architecture, control assessment, third-party risk and executive reporting.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
    </div>
   </div>
