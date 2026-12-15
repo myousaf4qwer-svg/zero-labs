@@ -14,15 +14,61 @@ const canOpen=c=>!c.isPremium||state().isAdmin||(state().unlocked||[]).includes(
 const hero=(k,t,d,a)=>'<section class="page-hero learning-page-hero"><div><div class="eyebrow">'+k+'</div><h1>'+t+'</h1><p>'+d+'</p></div><aside class="page-hero-aside">'+a+'</aside></section>';
 const link=(href,label,cls)=>'<a class="'+(cls||'button')+'" href="'+href+'">'+label+'</a>';
 const menus=[
- {label:'CATALOG',active:['academy'],items:[['Browse all courses','academy.html','205 original courses across nine departments'],['Skill & career paths','paths.html','Guided course sequences'],['Premium masterclasses','academy.html#premium-collection','Protected specialist programmes']]},
- {label:'LEARNING PATHS',active:['paths','career-center','certifications'],items:[['Skill & career paths','paths.html','Guided course sequences'],['Career Center','career-center.html','Portfolio, interviews and role preparation'],['Certification maps','certifications.html','Independent study routes to external credentials'],['My Learning','learn.html','Return to your learning dashboard']]},
- {label:'PROJECTS',active:['projects','studio','challenges'],items:[['Project library','projects.html','Defensive project briefs'],['Code challenges','challenges.html','Original practice prompts and self-checks'],['Practice Studio','studio.html','Sandboxed HTML and CSS preview'],['My project board','learn.html#projects','Review your project checklist'],['Portfolio standard','projects.html#portfolio-standard','Scope, evidence and handover']]},
- {label:'RESOURCES',active:['resources','research','reference'],items:[['Resource Center','resources.html','Documentation, projects and research'],['Original quick references','reference.html','Concise study notes across technical subjects'],['Practice challenges','challenges.html','Original problems and answer guidance'],['Interview preparation','career-center.html#interview-prep','Technical and behavioural practice'],['Practice labs','labs.html','Safe simulated exercises'],['Research desk','research.html','Source-led defensive field notes'],['Security tools','tools.html','Utilities and personal checkup']]},
- {label:'PRICING',active:['pricing'],items:[['Plans & access','pricing.html','Standard and premium access'],['Premium enrolment','pricing.html#premium','Fees and verification']]},
- {label:'INSTITUTE',active:['about','services'],items:[['About ZERO LABS','about.html','Mission and academic structure'],['Authorized services','services.html','Scope-led enquiries'],['Security & conduct','security.html','Responsible practice'],['Trust & privacy','trust.html','Data handling and disclosure'],['Contact','contact.html','Academic and project enquiries']]}
+ {id:'catalog',label:'CATALOG',href:'academy.html',active:['academy'],items:[['All courses','academy.html','205 original courses across nine departments'],['Premium masterclasses','academy.html#premium-collection','Protected specialist programmes']]},
+ {id:'paths',label:'LEARNING PATHS',href:'paths.html',active:['paths','career-center','certifications'],items:[['Career Center','career-center.html','Portfolio, interviews and role preparation'],['Certification maps','certifications.html','Independent study routes to external credentials']]},
+ {id:'projects',label:'PROJECTS',href:'projects.html',active:['projects','studio','challenges'],items:[['Code challenges','challenges.html','Original practice prompts and self-checks'],['Practice Studio','studio.html','Sandboxed HTML and CSS workspace'],['My project board','learn.html#projects','Review your project checklist'],['Portfolio standard','projects.html#portfolio-standard','Scope, evidence and handover']]},
+ {id:'resources',label:'RESOURCES',href:'resources.html',active:['resources','research','reference','labs','tools','checkup'],items:[['Quick references','reference.html','Technical notes and documentation'],['Research Desk','research.html','Source-led defensive field notes'],['Practice labs','labs.html','Safe simulated exercises'],['Security tools','tools.html','Browser utilities and personal checkup'],['Security Checkup','checkup.html','Private personal security baseline']]},
+ {id:'pricing',label:'PRICING',href:'pricing.html',active:['pricing'],items:[['Premium enrolment','pricing.html#premium','Fees, access and verification']]},
+ {id:'institute',label:'INSTITUTE',href:'about.html',active:['about','services','security','trust','contact'],items:[['About ZERO LABS','about.html','Mission and academic structure'],['Authorized services','services.html','Scope-led enquiries'],['Security & conduct','security.html','Responsible practice'],['Trust & privacy','trust.html','Data handling and disclosure'],['Contact','contact.html','Academic and project enquiries']]}
 ];
 function navigation(){
- const nav=$('#primary-nav');if(nav)nav.innerHTML=menus.map(g=>'<details class="nav-group" '+(g.active.includes(page)?'data-active="true"':'')+'><summary><span>'+g.label+'</span><span class="nav-chevron" aria-hidden="true">⌄</span></summary><div class="nav-mega">'+g.items.map(i=>'<a href="'+i[1]+'"><strong>'+i[0]+'</strong><small>'+i[2]+'</small></a>').join('')+'</div></details>').join('');
+ const nav=$('#primary-nav');
+ if(nav){
+  nav.innerHTML=menus.map(g=>{
+   const panelId='zl-nav-panel-'+g.id,active=g.active.includes(page);
+   return '<div class="nav-group" data-nav-group="'+g.id+'" '+(active?'data-active="true"':'')+'>'+
+    '<div class="nav-group-top"><a class="nav-group-link" href="'+g.href+'" '+(active?'aria-current="page"':'')+'>'+g.label+'</a>'+
+    '<button class="nav-group-toggle" type="button" data-nav-toggle="'+g.id+'" aria-expanded="false" aria-controls="'+panelId+'" aria-label="Open '+g.label.toLowerCase()+' menu"><span class="nav-chevron" aria-hidden="true">⌄</span></button></div>'+
+    '<div class="nav-mega" id="'+panelId+'" hidden>'+g.items.map(i=>'<a href="'+i[1]+'"><strong>'+i[0]+'</strong><small>'+i[2]+'</small></a>').join('')+'</div></div>';
+  }).join('');
+  const groups=Array.from(nav.querySelectorAll('[data-nav-group]'));
+  const closeMenus=(restoreFocus=false)=>{
+   groups.forEach(group=>{
+    const toggle=group.querySelector('[data-nav-toggle]');
+    const panel=group.querySelector('.nav-mega');
+    group.classList.remove('is-open');
+    if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open '+group.dataset.navGroup+' menu');}
+    if(panel)panel.hidden=true;
+   });
+   if(restoreFocus){
+    const last=groups.find(group=>group.contains(document.activeElement));
+    if(last)last.querySelector('[data-nav-toggle]')?.focus();
+   }
+  };
+  nav.addEventListener('click',event=>{
+   const toggle=event.target.closest('[data-nav-toggle]');
+   if(toggle){
+    const group=toggle.closest('[data-nav-group]');
+    const wasOpen=group&&group.classList.contains('is-open');
+    closeMenus();
+    if(group&&!wasOpen){
+     const panel=group.querySelector('.nav-mega');
+     group.classList.add('is-open');
+     if(panel)panel.hidden=false;
+     toggle.setAttribute('aria-expanded','true');
+     toggle.setAttribute('aria-label','Close '+group.dataset.navGroup+' menu');
+    }
+    return;
+   }
+   if(event.target.closest('.nav-mega a'))closeMenus();
+  });
+  document.addEventListener('click',event=>{if(!nav.contains(event.target))closeMenus();});
+  document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&groups.some(group=>group.classList.contains('is-open'))){
+    event.preventDefault();closeMenus(true);
+   }
+  });
+ }
  const cta=$('.nav-cta');if(cta){cta.href='learn.html';cta.textContent='MY LEARNING ↗';}
 }
 const paths=[
