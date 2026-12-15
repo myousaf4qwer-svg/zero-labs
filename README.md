@@ -14,6 +14,15 @@ ZERO LABS is an independent cybersecurity education and technical research initi
 
 The subject directory uses public market-catalogue categories as a discovery benchmark. ZERO LABS course titles, descriptions, lessons, projects and assessments are independently authored. No Codecademy lesson text, exercises, assessment answers, branding or proprietary course material is reproduced. ZERO LABS is not affiliated with Codecademy.
 
+
+## Account access and email verification
+
+- Member sign-in and registration are passwordless. Members request a one-time email verification and can either enter the code or follow the secure Supabase email link.
+- Supabase Auth owns the session. The public site uses the project's publishable key only; protected course content, progress records, premium entitlements and founder operations remain subject to server-side database policies and authenticated RPC checks.
+- For six-digit codes on both new registrations and returning members, configure the Supabase **Confirm signup** and **Magic link / OTP** email templates to include `{{ .Token }}`. Supabase selects the confirmation template for new or unconfirmed addresses and the magic-link/OTP template for confirmed members.
+- Configure a production SMTP provider in Supabase Auth before allowing public email delivery. The built-in Supabase sender is restricted and rate-limited; it is for development/testing, not production delivery.
+- Add `https://myousaf4qwer-svg.github.io/zero-labs/` to the Supabase Auth Site URL and redirect allow-list. Keep email confirmation enabled.
+
 ## Learning experience
 
 - Department-first catalogue with course search, subject filters, competency level, access type and estimated study time.
