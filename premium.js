@@ -27,8 +27,8 @@ function readZLCookieConsent(){
   const item=document.cookie.split(';').map(value=>value.trim()).find(value=>value.startsWith(prefix));
   if(!item)return null;
   const parsed=JSON.parse(decodeURIComponent(item.slice(prefix.length)));
-  if(!parsed||parsed.version!==1)return null;
-  return {version:1,necessary:true,preferences:parsed.preferences===true,analytics:parsed.analytics===true,updatedAt:parsed.updatedAt||null};
+  if(!parsed||parsed.version!==2)return null;
+  return {version:2,necessary:true,preferences:parsed.preferences===true,analytics:parsed.analytics===true,updatedAt:parsed.updatedAt||null};
  }catch(_error){return null;}
 }
 function hasZLCookieConsent(category){
@@ -37,7 +37,7 @@ function hasZLCookieConsent(category){
  return consent?.[category]===true;
 }
 function writeZLCookieConsent(preferences,analytics){
- const value={version:1,necessary:true,preferences:preferences===true,analytics:analytics===true,updatedAt:new Date().toISOString()};
+ const value={version:2,necessary:true,preferences:preferences===true,analytics:analytics===true,updatedAt:new Date().toISOString()};
  zlCookieConsentState=value;
  try{
   const secure=location.protocol==='https:'?'; Secure':'';
