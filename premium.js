@@ -486,21 +486,15 @@ function homePage(){
      <span>APPLICATION SECURITY</span><span>CLOUD &amp; IDENTITY</span><span>DETECTION &amp; RESPONSE</span><span>SECURE ENGINEERING</span>
     </div>
    </div>
-   <aside class="zl-home-hero__visual" aria-label="ZERO LABS specialist capability register">
-    <div class="zl-capability-register">
-     <div class="zl-capability-register__head"><span>TECHNICAL CAPABILITY REGISTER</span><span>ZERO / 001</span></div>
-     <div class="zl-capability-register__title"><span>CORE PRACTICE AREAS</span><strong>08</strong></div>
-     <ol class="zl-capability-register__list">
-      <li><span>01</span><div><strong>Application &amp; API assurance</strong><small>Architecture · authorization · secure code</small></div></li>
-      <li><span>02</span><div><strong>Cloud &amp; platform security</strong><small>Configuration · containers · resilience</small></div></li>
-      <li><span>03</span><div><strong>Identity &amp; access engineering</strong><small>Federation · privilege · governance</small></div></li>
-      <li><span>04</span><div><strong>Detection &amp; incident response</strong><small>Telemetry · investigation · recovery</small></div></li>
-      <li><span>05</span><div><strong>Digital forensics</strong><small>Evidence · timelines · reporting</small></div></li>
-      <li><span>06</span><div><strong>Network &amp; infrastructure</strong><small>Segmentation · routing · access controls</small></div></li>
-      <li><span>07</span><div><strong>Secure software delivery</strong><small>DevSecOps · dependencies · release controls</small></div></li>
-      <li><span>08</span><div><strong>Governance &amp; risk</strong><small>Controls · assurance · remediation</small></div></li>
-     </ol>
-     <div class="zl-capability-register__foot"><span>EDUCATION / RESEARCH / DEFENSIVE PRACTICE</span><span>REGISTER 01—08</span></div>
+   <aside class="zl-home-hero__visual" aria-label="Cybersecurity operations and technology imagery">
+    <figure class="zl-home-hero-photo">
+     <img src="https://www.publicdomainpictures.net/pictures/780000/velka/cybersecurity-operations-1776762020yfU.jpg" alt="A blue-lit security operations centre with workstations displaying defensive monitoring dashboards" width="1000" height="512" loading="eager" fetchpriority="high" decoding="async">
+     <figcaption><span class="zl-home-hero-photo__kicker">DEFENSIVE OPERATIONS / ZERO LABS</span><strong>Observe. Detect. Respond.</strong><small>Illustrative security operations environment</small></figcaption>
+    </figure>
+    <div class="zl-home-hero__visual-note"><span>TECHNICAL PRACTICE / SECURITY OPERATIONS</span><span>01 / 03</span></div>
+    <div class="zl-home-hero-support">
+     <img src="https://www.publicdomainpictures.net/pictures/390000/velka/data-center-server-rack.jpg" alt="Illustration of a structured data-centre server rack" width="1000" height="640" loading="lazy" decoding="async">
+     <div><span>PLATFORM &amp; INFRASTRUCTURE</span><strong>Reliable systems. Clear controls.</strong></div>
     </div>
    </aside>
   </div>
@@ -523,7 +517,7 @@ function homePage(){
     <article><span>02 / INFRASTRUCTURE</span><h3>Cloud &amp; Platform Engineering</h3><p>Cloud identity, container security, Kubernetes controls, configuration assurance and recovery.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
     <article><span>03 / IDENTITY</span><h3>Identity &amp; Access Management</h3><p>Authentication, federation, privileged access, directory security and access governance.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
     <article><span>04 / OPERATIONS</span><h3>Detection &amp; Incident Response</h3><p>Telemetry design, SIEM engineering, threat hunting, case handling and response readiness.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
-    <article><span>05 / INVESTIGATION</span><h3>Digital Forensics</h3><p>Evidence preservation, system artefacts, timelines, forensic readiness and reporting discipline.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
+    <article><span>05 / INVESTIGATION</span><figure class="zl-practice-photo"><img src="https://www.publicdomainpictures.net/pictures/110000/velka/server-network-cables-14148929034ZK.jpg" alt="Close-up of labelled network cables connected to a managed switch" width="750" height="1000" loading="lazy" decoding="async"></figure><h3>Digital Forensics</h3><p>Evidence preservation, system artefacts, timelines, forensic readiness and reporting discipline.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
     <article><span>06 / GOVERNANCE</span><h3>Risk &amp; Security Assurance</h3><p>Security architecture, control assessment, third-party risk and executive reporting.</p><a href="academy.html">VIEW RELATED PROGRAMMES ↗</a></article>
    </div>
   </div>
@@ -2569,7 +2563,7 @@ window.ZL_PLATFORM_COURSES=courses.map(course=>({
 window.ZL_PLATFORM_DEPARTMENTS=academyDepartments.map(d=>({value:d.value,number:d.number,title:d.title,short:d.short,description:d.description}));
 window.ZL_GET_LEARNING_STATE=()=>({progress:academyProgressCache,unlocked:academyUnlockedCourses,isMember:academyMemberActive,isAdmin:academyIsAdmin,member:academyMemberInfo,recentAttempts:academyRecentAttempts});
 const zlLearningPlatformScript=document.createElement('script');
-zlLearningPlatformScript.src='./learning-platform.js?v=2';
+zlLearningPlatformScript.src='./learning-platform.js?v=3';
 zlLearningPlatformScript.async=false;
 document.body.appendChild(zlLearningPlatformScript);
 
