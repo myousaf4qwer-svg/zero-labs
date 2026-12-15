@@ -1081,10 +1081,13 @@ jobs:
           for token in ("ZL_LANGUAGE_TRANSLATIONS", "ZL_LANGUAGE_TRANSLATIONS.ar",
                         "ZL_LANGUAGE_TRANSLATIONS.ja", "ZL_LANGUAGE_TRANSLATIONS['zh-CN']",
                         "zl-site-language-v2", "document.documentElement.dir=rtl?'rtl':'ltr'",
-                        "zl-language-note", "function initCinematicEffects()",
-                        "id='zl-scroll-progress'", "initCinematicEffects()"):
+                        "zl-language-note"):
               if token not in js:
-                  raise SystemExit('Language or motion implementation is missing: ' + token)
+                  raise SystemExit('Language implementation is missing: ' + token)
+          if 'function initCinematicEffects()' in js or 'initCinematicEffects()' in js:
+              raise SystemExit('Decorative scroll animation code must remain removed.')
+          if 'function initSignalSpotlight()' in js:
+              raise SystemExit('Cursor spotlight and card-tilt scripting must remain removed.')
           for token in ('html[lang="zh-CN"]', 'html[lang="ja"]', 'html[lang="ar"]',
                         'html[dir="rtl"]', '#zl-scroll-progress', '.zl-motion-pending',
                         '@media(prefers-reduced-motion:reduce)'):
