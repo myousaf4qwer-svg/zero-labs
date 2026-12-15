@@ -643,7 +643,7 @@ function initAcademyCatalogue(){
  }
  [search].forEach(input=>input.addEventListener('input',filter));
  [level,department,subject,category,access,time].forEach(select=>select.addEventListener('change',filter));
- $('[data-academy-subject-select]').forEach(button=>button.addEventListener('click',()=>{subject.value=button.dataset.academySubjectSelect;filter();$('#academy-course-search')?.focus();}));
+ $$('[data-academy-subject-select]').forEach(button=>button.addEventListener('click',()=>{subject.value=button.dataset.academySubjectSelect;filter();$('#academy-course-search')?.focus();}));
  clear?.addEventListener('click',()=>{search.value='';level.value='ALL';department.value='ALL';subject.value='ALL';category.value='ALL';access.value='ALL';time.value='ALL';filter();search.focus();});
  filter();
 }
