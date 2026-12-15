@@ -7756,6 +7756,8 @@ body[data-theme="light"] .form-note,body[data-theme="light"] .muted{color:#52677
 
 
 /* ZERO LABS / editorial imagery and direct-link navigation */
+.zl-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
 .zl-home-hero-photo{
  position:relative;isolation:isolate;overflow:hidden;margin:0;aspect-ratio:1.55;
  border:1px solid rgba(135,172,211,.38);border-radius:9px;
