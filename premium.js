@@ -2076,6 +2076,7 @@ function initZeroLabsAccounts(){
  .zl-auth-brand{display:flex;align-items:center;gap:13px;margin:5px 0 18px}
  .zl-auth-label{margin-top:5px;color:#688094;font:9px var(--mono,monospace);letter-spacing:.16em}
  #zl-account-card .brand-mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(145deg,#1b466e,#10223b);box-shadow:0 8px 18px rgba(16,43,73,.18)}
+ #zl-account-panel [hidden]{display:none!important}
  #zl-auth-fields,#zl-auth-code-wrap{display:grid;gap:9px;margin-top:20px}
  #zl-auth-fields input,#zl-auth-code-wrap input{width:100%;font:15px var(--sans,system-ui)}
  #zl-auth-code-wrap input{font:700 28px var(--mono,monospace);letter-spacing:.42em;text-align:center;padding-left:calc(14px + .42em)}
@@ -2263,7 +2264,9 @@ function initZeroLabsAccounts(){
   $id('zl-auth-fields').hidden=true;$id('zl-auth-code-wrap').hidden=true;$id('zl-auth-tabs').hidden=true;$id('zl-auth-submit-wrap').hidden=true;
   $id('zl-auth-resend').hidden=true;$id('zl-auth-change-email').hidden=true;$id('zl-auth-email').readOnly=false;$id('zl-signed-in-actions').hidden=false;
   $id('zl-account-title').textContent='ACCESS ACTIVE.';$id('zl-auth-intro').textContent='Signed in as '+session.user.email+'.';
+  // A profile lookup failure must not undo a valid Auth session.
   let profile=null;
+  // Supabase may return user.identities.length===0 for an existing address during signup; keep feedback generic to avoid account enumeration.
   try{const response=await client.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();if(!response.error)profile=response.data;}catch(_error){}
   if(request!==academyLoadVersion)return;
   if(profile?.role==='admin'){ $id('zl-admin-area').hidden=false;try{await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases()]);}catch(_error){feedback('You are signed in. Some founder dashboard data could not be refreshed.','error');}}
@@ -2320,7 +2323,12 @@ function initZeroLabsAccounts(){
   if(code==='user_not_found'||/user.*not.*found/i.test(message))return 'No member account was found for this address. Choose CREATE ACCOUNT to register.';
   return message||'Email verification could not be completed. Please try again.';
  }
- async function sendEmailCode(email,action){
+ async function sendEmailCode(email,action,resend=false){
+  if(resend&&action==='signup'){
+   const {error}=await client.auth.resend({type:'signup',email,options:{emailRedirectTo:ZL_SITE_URL}});
+   if(error)throw error;
+   return;
+  }
   const options={shouldCreateUser:action==='signup',emailRedirectTo:ZL_SITE_URL};
   if(action==='signup'&&pendingDisplayName)options.data={display_name:pendingDisplayName};
   const {error}=await client.auth.signInWithOtp({email,options});
@@ -2361,7 +2369,7 @@ function initZeroLabsAccounts(){
  $id('zl-auth-resend').addEventListener('click',async()=>{
   if(busy||!client||!pendingEmail)return;
   const button=$id('zl-auth-resend');busy=true;button.disabled=true;button.textContent='SENDING…';
-  try{await sendEmailCode(pendingEmail,pendingAction);feedback('A new verification email has been requested. Use the newest code or open its secure sign-in link.','success');}
+  try{await sendEmailCode(pendingEmail,pendingAction,true);feedback('A new verification email has been requested. Use the newest code or open its secure sign-in link.','success');}
   catch(error){feedback(authErrorMessage(error),'error');}
   finally{busy=false;button.disabled=false;button.textContent='SEND A NEW CODE';}
  });
