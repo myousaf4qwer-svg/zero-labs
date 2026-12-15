@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '53';
+const CURRENT_PLATFORM_CSS_VERSION = '54';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -42,6 +42,7 @@ function writeZLCookieConsent(preferences,analytics){
  try{
   const secure=location.protocol==='https:'?'; Secure':'';
   document.cookie=ZL_COOKIE_CONSENT_NAME+'='+encodeURIComponent(JSON.stringify(value))+'; Max-Age=15552000; Path=/zero-labs/; SameSite=Lax'+secure;
+  if(!value.analytics)document.cookie='zl_analytics_visitor=; Max-Age=0; Path=/zero-labs/; SameSite=Lax'+secure;
  }catch(_error){}
  window.ZL_COOKIE_CONSENT=value;
  return value;
@@ -535,6 +536,10 @@ function homePage(){
  <section class="zl-home-section zl-home-learning" id="featured-learning">
   <div class="zl-container">
    <div class="zl-section-head"><div><span class="zl-editorial-kicker">03 / THE ACADEMY</span><h2>ADVANCED PATHWAYS.<br>APPLIED OUTCOMES.</h2></div><p>Selected specialist programmes from the current catalogue. Lessons, assessments and premium access continue to follow the existing member and entitlement rules.</p></div>
+   <figure class="zl-home-programme-photo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Computer_Laboratory.jpg/1280px-Computer_Laboratory.jpg" alt="Photograph of a real computer laboratory with desktop workstations used for technical learning" width="1280" height="960" loading="lazy" decoding="async">
+    <figcaption>REAL PHOTOGRAPH / COMPUTER LABORATORY · <a href="https://commons.wikimedia.org/wiki/File:Computer_Laboratory.jpg" target="_blank" rel="noopener noreferrer">Kiruthikapalani / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+   </figure>
    <div class="grid academy-course-grid">__FEATURED__</div>
    <p class="zl-section-action"><a class="zl-action zl-action--secondary" href="academy.html">BROWSE ALL 205 LEARNING TRACKS ↗</a></p>
   </div>
@@ -1134,8 +1139,8 @@ function trustPage(){
   ['terms-of-use','Terms of use & acceptable use','Use the site without disrupting its availability, attempting to bypass course access controls, accessing another member’s account or sharing protected lesson material without permission. Do not use educational examples against third-party systems. Course content is provided for learning and does not replace professional advice, a formal audit or an accredited qualification. A jurisdiction-specific legal review of these plain-language terms has not been completed.'],
   ['responsible-disclosure','Responsible disclosure policy','For a suspected vulnerability in a ZERO LABS-controlled property, send a concise report to <a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com</a>. Include the affected page, a safe reproduction summary, potential impact and contact details. Do not access, modify, download, retain or disclose another person’s data; do not degrade service, use social engineering or test outside an explicitly approved scope. No response-time or safe-harbor guarantee is currently published.'],
   ['security-contact','Security contact','Use <a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com</a> for security and responsible-disclosure reports. General enquiries can use the <a href="contact.html">Contact page</a>. Do not email passwords, private keys, one-time codes, customer records or exploit payloads containing real personal data. A monitored 24/7 incident-response service is not offered.'],
-  ['data-handling','Data handling & retention','The site uses Supabase for member authentication and Academy records. Account-linked records can include a profile display name, course progress, private study notes, bookmarks, assessment attempts and premium enrolment requests. Account-linked page-view and sign-in activity events are written to Supabase only when Analytics consent is enabled; otherwise these optional events are not sent. Premium payment verification is manual; the site does not collect card numbers or process card payments. A public record-by-record retention schedule and self-service deletion workflow are not currently specified.'],
-  ['cookie-controls','Cookie & browser storage controls','ZERO LABS uses one first-party cookie named zl_cookie_consent to remember your required/optional storage choices for up to 180 days. Essential storage supports the consent choice and secure member access. Preferences storage, which is off until you opt in, remembers your language, colour theme, saved course list, local workspace notes, project checklists, challenge practice marks and career-readiness checklist on this browser. Without this choice, those local tools work for the current visit but do not persist across visits. Analytics, also off until you opt in, allows authenticated page-view and sign-in event records in the ZERO LABS Supabase operations database. No advertising, marketing or cross-site tracking cookies are intentionally set by this website. You can change or withdraw optional choices at any time using COOKIE SETTINGS in the footer. Selecting Essential Only disables both optional categories.'],
+  ['data-handling','Data handling & retention','The site uses Supabase for member authentication, Academy records and consent-based traffic analytics. When Analytics is enabled, a random first-party browser UUID, page path and Pakistan-local visit date are recorded; the database adds a member account link only when a valid signed-in session exists. Founder reporting shows signed-in display names and otherwise only a pseudonymous guest browser ID. ZERO LABS traffic analytics does not store IP addresses, full referrers, device fingerprints or location data. Account-linked activity events can include sign-in and learning activity. Premium payment verification is manual; the site does not collect card numbers or process card payments. A public record-by-record retention schedule and self-service deletion workflow are not currently specified.'],
+  ['cookie-controls','Cookie & browser storage controls','ZERO LABS uses a first-party zl_cookie_consent cookie to remember required and optional storage choices for up to 180 days. If Analytics is enabled, a separate random zl_analytics_visitor browser ID is stored for up to 180 days and is removed when Analytics is disabled. It is used only to count consented visits across pages; it is not a verified identity. Essential storage supports the consent choice and secure member access. Preferences storage, which is off until you opt in, remembers your language, colour theme, saved course list, local workspace notes, project checklists, challenge practice marks and career-readiness checklist on this browser. Without this choice, those local tools work for the current visit but do not persist across visits. Analytics, also off until you opt in, allows page-path visit counts and account-linked sign-in activity in the ZERO LABS Supabase operations database. Guests are presented to the founder only as pseudonymous browser IDs. ZERO LABS analytics does not intentionally collect IP addresses, full referrers, device fingerprints or location data. No advertising or cross-site tracking cookies are intentionally set by this website. You can change or withdraw optional choices at any time using COOKIE SETTINGS in the footer. Selecting Essential Only disables both optional categories.'],
   ['account-security','Passwordless account security','Member registration and sign-in use a one-time email verification code or the secure link in the verification email; the website does not ask members to create or remember a password. Email delivery depends on the Supabase Auth email templates, redirect allow-list and a production SMTP provider. Six-digit codes require the Supabase Confirm signup and Magic link / OTP templates to include {{ .Token }}. Protect the email account that receives the code and sign out on shared devices. MFA beyond email verification is not claimed as enabled.'],
   ['security-architecture','Security architecture overview','Public pages are delivered as static HTML, CSS and JavaScript through GitHub Pages. The browser uses a Supabase publishable client key, which is intended for public clients and is not a service-role secret. Protected Academy reads and member records rely on Supabase authentication, database permissions and Row Level Security; private quiz answer keys are kept outside the public frontend bundle. The site’s content-security and referrer policies are declared in page metadata; host-level HTTP response headers are controlled by the hosting configuration and are not asserted here.'],
   ['limitations','Limitations & current status','ZERO LABS currently provides educational material, local browser utilities, practice scenarios and a member learning platform. It does not provide continuous monitoring, automated external-target scanning, card checkout, a server-side contact-ticket service, formal accreditation or a guarantee that any system is secure. Research entries are educational field notes, not peer-reviewed papers or formal assessment reports.']
@@ -1568,7 +1573,7 @@ function cookieConsentMarkup(){
    <div class="zl-cookie-intro">
     <span class="zl-cookie-kicker">ZERO LABS / PRIVACY CONTROL</span>
     <h2 id="zl-cookie-title">YOUR PRIVACY.<br>YOUR CHOICE.</h2>
-    <p>Essential storage keeps sign-in and security features working. Optional preferences and account-linked usage analytics stay off until you choose.</p>
+    <p>Essential storage keeps sign-in and security features working. Optional preferences and privacy-conscious visit analytics stay off until you choose.</p>
     <a href="trust.html#cookie-controls">Read the cookie and storage policy ↗</a>
    </div>
    <div class="zl-cookie-actions" aria-label="Cookie actions">
@@ -1586,7 +1591,7 @@ function cookieConsentMarkup(){
      <label class="zl-toggle"><input type="checkbox" id="zl-cookie-preferences-choice"><span>ALLOW</span></label>
     </div>
     <div class="zl-cookie-preference-row">
-     <div><strong>ANALYTICS</strong><p>Allow account-linked page-view and sign-in activity events in the ZERO LABS member operations dashboard. No advertising trackers are used.</p></div>
+     <div><strong>ANALYTICS</strong><p>Allow a random first-party browser ID and page path to count daily visits. Signed-in members may be shown by their account name; guests appear as anonymous browser IDs. ZERO LABS analytics does not store IP addresses, full referrers, device fingerprints or location data. No advertising trackers are used.</p></div>
      <label class="zl-toggle"><input type="checkbox" id="zl-cookie-analytics-choice"><span>ALLOW</span></label>
     </div>
     <div class="zl-cookie-preference-actions">
@@ -1614,6 +1619,7 @@ function initCookieConsent(){
   preferences.hidden=true;
   manage.setAttribute('aria-expanded','false');
   window.ZL_COOKIE_CONSENT=saved;
+  if(saved.analytics)void window.ZL_RECORD_SITE_VISIT?.();
   if(saved.preferences){
    window.ZL_RESTORE_THEME_PREFERENCE?.();
    window.ZL_RESTORE_LANGUAGE_PREFERENCE?.();
@@ -2261,7 +2267,8 @@ function initZeroLabsAccounts(){
   <div id="zl-auth-help" hidden><span id="zl-auth-help-text"></span><br><a id="zl-auth-help-link" href="https://supabase.com/dashboard/project/zzteqqeidiznjvjvpimy/auth/smtp" target="_blank" rel="noopener noreferrer">OPEN EMAIL DELIVERY SETTINGS ↗</a></div>
   <div id="zl-admin-area" hidden>
     <div id="zl-admin-dashboard"><div class="eyebrow">FOUNDER CONSOLE / PLATFORM OVERVIEW</div><h3>ACADEMY PERFORMANCE</h3><button type="button" class="secondary" id="zl-refresh-dashboard">REFRESH OVERVIEW</button><div id="zl-admin-metrics" class="zl-admin-metrics"><div class="zl-event">Loading aggregate platform metrics…</div></div></div>
-    <div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events and page visits recorded by ZERO LABS. It does not track anonymous visitors, keystrokes, or activity outside this website.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div>
+    <section id="zl-admin-site-traffic" aria-labelledby="zl-traffic-title"><div class="eyebrow">FOUNDER CONSOLE / LIVE WEB TRAFFIC</div><h3 id="zl-traffic-title">SITE VISITORS TODAY</h3><p>Counts reflect visitors who opted in to Analytics. Signed-in visitors can be shown by their account name; guests are shown only by a random browser ID. Repeat reloads of the same route do not inflate the daily page-entry count.</p><button type="button" class="secondary" id="zl-refresh-traffic">REFRESH TODAY TRAFFIC</button><div id="zl-traffic-metrics" aria-live="polite"><div class="zl-event">Loading today traffic…</div></div><div id="zl-traffic-visitors" aria-live="polite"></div><p class="zl-traffic-privacy">PRIVACY / NO IP ADDRESSES, FULL REFERRERS, DEVICE FINGERPRINTS OR LOCATION DATA ARE STORED BY ZERO LABS ANALYTICS.</p></section>
+    <div class="eyebrow">FOUNDER CONSOLE / OPERATIONS</div><h3>RECENT MEMBER ACTIVITY</h3><p>Shows authenticated account events recorded by ZERO LABS. Anonymous visitor counts are available separately in Site Visitors Today. No keystrokes or activity outside this website are collected.</p><button type="button" class="secondary" id="zl-refresh-events">REFRESH ACTIVITY</button><div id="zl-admin-events"></div>
     <div id="zl-admin-purchases"><div class="eyebrow">PREMIUM ACADEMY / ENROLMENT REVIEW</div><h3>PAYMENT VERIFICATION QUEUE</h3><p>Verify payment outside this website before granting access. The approval action records your verified reference and unlocks only that member and course.</p><button type="button" class="secondary" id="zl-refresh-purchases">REFRESH PURCHASE REQUESTS</button><div id="zl-admin-purchase-list"></div></div>
   </div>
   <div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div>
@@ -2330,6 +2337,42 @@ function initZeroLabsAccounts(){
    return false;
   }
  }
+ function getZLAnalyticsVisitorId(){
+  if(!hasZLCookieConsent('analytics'))return null;
+  const prefix='zl_analytics_visitor=';
+  let existing=null;
+  try{
+   const item=document.cookie.split(';').map(value=>value.trim()).find(value=>value.startsWith(prefix));
+   if(item)existing=decodeURIComponent(item.slice(prefix.length));
+  }catch(_error){}
+  if(existing&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(existing))return existing;
+  if(!window.crypto?.randomUUID)return null;
+  const visitorId=window.crypto.randomUUID();
+  try{
+   const secure=location.protocol==='https:'?'; Secure':'';
+   document.cookie=prefix+encodeURIComponent(visitorId)+'; Max-Age=15552000; Path=/zero-labs/; SameSite=Lax'+secure;
+  }catch(_error){}
+  return visitorId;
+ }
+ async function recordSiteVisit(){
+  try{
+   if(!hasZLCookieConsent('analytics')||!client)return false;
+   const pagePath=String(location.pathname||'').slice(0,240);
+   if(!(pagePath==='/zero-labs'||pagePath.startsWith('/zero-labs/')))return false;
+   const visitorId=getZLAnalyticsVisitorId();
+   if(!visitorId)return false;
+   const {error}=await client.from('site_visits').upsert(
+    {visitor_id:visitorId,page_path:pagePath},
+    {onConflict:'visitor_id,page_path,visit_day',ignoreDuplicates:true}
+   );
+   return !error;
+  }catch(_error){
+   // Optional analytics must never interrupt page rendering or account access.
+   return false;
+  }
+ }
+ window.ZL_RECORD_SITE_VISIT=recordSiteVisit;
+
  async function loadAdminDashboard(){
   const grid=$id('zl-admin-metrics');
   if(!grid)return;
@@ -2368,6 +2411,38 @@ function initZeroLabsAccounts(){
   }
   list.innerHTML=events?.length?events.map(ev=>'<div class="zl-event"><strong>'+escapeHTML(names[ev.user_id]||'Member')+' · '+escapeHTML(ev.event_name)+'</strong>'+escapeHTML(ev.page_path||'')+'<br>'+escapeHTML(new Date(ev.created_at).toLocaleString())+'</div>').join(''):'<div class="zl-event">No authenticated activity has been recorded yet.</div>';
  }
+ async function loadAdminSiteTraffic(){
+  const metrics=$id('zl-traffic-metrics');
+  const list=$id('zl-traffic-visitors');
+  if(!metrics||!list)return;
+  metrics.innerHTML='<div class="zl-event">Loading today traffic…</div>';
+  list.innerHTML='';
+  let response;
+  try{response=await client.rpc('get_admin_site_traffic');}
+  catch(error){response={error};}
+  if(response?.error){
+   metrics.textContent='Today traffic could not be loaded. Check founder permissions and Analytics consent.';
+   return;
+  }
+  const stats=Array.isArray(response.data)?response.data[0]:response.data;
+  if(!stats){
+   metrics.textContent='No traffic report was returned.';
+   return;
+  }
+  const cards=[
+   ['UNIQUE BROWSERS TODAY','unique_browsers_today'],
+   ['PAGE ROUTES TODAY','page_entries_today'],
+   ['SIGNED-IN MEMBERS','signed_in_members_today']
+  ];
+  metrics.innerHTML='<div class="zl-traffic-metrics-grid">'+cards.map(([label,key])=>'<article class="zl-traffic-metric"><span>'+label+'</span><strong>'+Math.round(Number(stats[key]||0)).toLocaleString()+'</strong></article>').join('')+'</div><p class="zl-traffic-date">REPORT DATE / '+escapeHTML(stats.report_date||'TODAY')+' · '+escapeHTML(stats.timezone||'Asia/Karachi')+'</p>';
+  const visits=Array.isArray(stats.recent_visits)?stats.recent_visits:[];
+  list.innerHTML=visits.length?'<div class="zl-traffic-list-head">LATEST CONSENTED VISITS / UP TO 50</div>'+visits.map(visit=>{
+   const when=visit.visited_at?new Date(visit.visited_at):null;
+   const displayTime=when&&!Number.isNaN(when.getTime())?when.toLocaleString('en-PK',{timeZone:'Asia/Karachi',dateStyle:'medium',timeStyle:'short'}):'';
+   return '<article class="zl-traffic-visitor"><div><strong>'+escapeHTML(visit.who||'Guest browser')+'</strong><small>'+escapeHTML(visit.visitor_type||'GUEST')+'</small></div><span class="zl-traffic-path">'+escapeHTML(visit.page_path||'')+'</span><time datetime="'+escapeHTML(visit.visited_at||'')+'">'+escapeHTML(displayTime)+'</time></article>';
+  }).join(''):'<div class="zl-event">No consented visits have been recorded today. Visitors must opt in to Analytics before they are counted.</div>';
+ }
+
  async function loadAdminPurchases(){
   const list=$id('zl-admin-purchase-list');
   if(!list)return;
@@ -2414,7 +2489,7 @@ function initZeroLabsAccounts(){
   // Supabase may return user.identities.length===0 for an existing address during signup; keep feedback generic to avoid account enumeration.
   try{const response=await client.from('profiles').select('display_name,role').eq('id',session.user.id).maybeSingle();if(!response.error)profile=response.data;}catch(_error){}
   if(request!==academyLoadVersion)return;
-  if(profile?.role==='admin'){ $id('zl-admin-area').hidden=false;try{await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases()]);}catch(_error){feedback('You are signed in. Some founder dashboard data could not be refreshed.','error');}}
+  if(profile?.role==='admin'){ $id('zl-admin-area').hidden=false;try{await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases(),loadAdminSiteTraffic()]);}catch(_error){feedback('You are signed in. Some founder dashboard data could not be refreshed.','error');}}
   else{$id('zl-admin-area').hidden=true;}
   if(hasZLCookieConsent('analytics')){
    let pageEventSeen=false;const pageEventKey='zl_page_event_'+location.pathname;
@@ -2436,6 +2511,8 @@ function initZeroLabsAccounts(){
    });
    const {data:{session}}=await client.auth.getSession();
    await refreshSession(session);
+   await recordSiteVisit();
+   if(!$id('zl-admin-area').hidden)await loadAdminSiteTraffic();
    if(page==='certificate')initCertificateVerify();
   }catch(error){
    authButton.disabled=false;
@@ -2536,6 +2613,7 @@ function initZeroLabsAccounts(){
  });
  $id('zl-refresh-dashboard').addEventListener('click',loadAdminDashboard);
  $id('zl-refresh-events').addEventListener('click',loadAdminEvents);
+ $id('zl-refresh-traffic').addEventListener('click',loadAdminSiteTraffic);
  $id('zl-refresh-purchases').addEventListener('click',loadAdminPurchases);
  $id('zl-admin-purchase-list').addEventListener('click',async event=>{
   const approve=event.target.closest('[data-approve-purchase]');
