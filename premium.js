@@ -942,12 +942,12 @@ function aboutPage(){return `<div class="zl-about-page">
     <a href="academy.html#department-cybersecurity-defence"><span>01 / SECURITY</span><h3>Cybersecurity &amp; Ethical Hacking</h3><p>Foundations, web and application security, authorized testing, security architecture and risk.</p><b>VIEW ACADEMY ↗</b></a>
     <a href="academy.html#department-software-programming"><span>02 / SOFTWARE</span><h3>Software Engineering &amp; Programming</h3><p>Programming languages, secure software, application development and systems engineering.</p><b>VIEW ACADEMY ↗</b></a>
     <a href="academy.html#department-ai-data-automation"><span>03 / DATA</span><h3>AI, Data &amp; Automation</h3><p>Data analysis, automation and applied AI engineering within defined technical use cases.</p><b>VIEW ACADEMY ↗</b></a>
-    <a href="academy.html#department-cloud-platform"><span>04 / PLATFORMS</span><h3>Cloud, DevOps &amp; Platform Engineering</h3><p>Cloud architecture, delivery pipelines, containers and infrastructure controls.</p><b>VIEW ACADEMY ↗</b></a>
+    <a href="academy.html#department-cloud-devops-platform"><span>04 / PLATFORMS</span><h3>Cloud, DevOps &amp; Platform Engineering</h3><p>Cloud architecture, delivery pipelines, containers and infrastructure controls.</p><b>VIEW ACADEMY ↗</b></a>
     <a href="academy.html#department-infrastructure-emerging"><span>05 / NETWORKS</span><h3>Networks, Hardware &amp; Emerging Systems</h3><p>Network engineering, device security, hardware assurance and connected systems.</p><b>VIEW ACADEMY ↗</b></a>
     <a href="academy.html#department-digital-marketing-growth"><span>06 / GROWTH</span><h3>Digital Marketing &amp; Growth</h3><p>Search, content, social platforms, campaign measurement and digital operations.</p><b>VIEW ACADEMY ↗</b></a>
     <a href="academy.html#department-freelance-business"><span>07 / BUSINESS</span><h3>Freelancing &amp; Business Operations</h3><p>Client delivery, pricing, business workflows and independent professional practice.</p><b>VIEW ACADEMY ↗</b></a>
-    <a href="academy.html#department-design-creative"><span>08 / DESIGN</span><h3>Design &amp; Creative Media</h3><p>Visual communication, brand systems, product design and media production.</p><b>VIEW ACADEMY ↗</b></a>
-    <a href="academy.html#department-professional-practice"><span>09 / PRACTICE</span><h3>Professional Practice &amp; Communication</h3><p>Technical writing, collaboration, project delivery and professional documentation.</p><b>VIEW ACADEMY ↗</b></a>
+    <a href="academy.html#department-design-creative-media"><span>08 / DESIGN</span><h3>Design &amp; Creative Media</h3><p>Visual communication, brand systems, product design and media production.</p><b>VIEW ACADEMY ↗</b></a>
+    <a href="academy.html#department-professional-delivery"><span>09 / PRACTICE</span><h3>Professional Practice &amp; Communication</h3><p>Technical writing, collaboration, project delivery and professional documentation.</p><b>VIEW ACADEMY ↗</b></a>
    </div>
   </div>
  </section>
