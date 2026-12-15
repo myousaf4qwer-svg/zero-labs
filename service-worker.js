@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v62';
+const CACHE_NAME = 'zero-labs-shell-v63';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,21 @@ const CORE_ASSETS = [
   './projects.html',
   './resources.html',
   './pricing.html',
+  './career-center.html',
+  './certifications.html',
+  './studio.html',
+  './challenges.html',
+  './reference.html',
+  './course-react-ui-engineering.html',
+  './course-data-visualization-storytelling.html',
+  './course-data-engineering-pipelines.html',
+  './course-math-statistics-for-computing.html',
+  './course-software-testing-qa-automation.html',
+  './course-algorithms-interview-foundations.html',
+  './course-node-backend-api-engineering.html',
+  './course-developer-tooling-open-source.html',
+  './course-it-operations-troubleshooting.html',
+  './course-creative-coding-game-design.html',
   './security.html',
   './checkup.html',
   './labs.html',
@@ -221,8 +236,8 @@ const CORE_ASSETS = [
   './course-zig-systems-programming.html',
   './courses.html',
   './offline.html',
-  './platform.css?v=52',
-  './learning-platform.js?v=1',
+  './platform.css?v=53',
+  './learning-platform.js?v=2',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -234,7 +249,7 @@ self.addEventListener('install', event => {
       .then(async cache => {
         await cache.addAll(CORE_ASSETS);
         /* Force-refresh the shared stylesheet so every route receives the current design. */
-        const styleUrl = new URL('./platform.css?v=52', self.registration.scope);
+        const styleUrl = new URL('./platform.css?v=53', self.registration.scope);
         const styleResponse = await fetch(new Request(styleUrl, { cache: 'reload' }));
         if (!styleResponse.ok) throw new Error('Could not refresh the shared site stylesheet.');
         await cache.put(styleUrl.toString(), styleResponse);
@@ -243,6 +258,10 @@ self.addEventListener('install', event => {
         const scriptResponse = await fetch(new Request(scriptUrl, { cache: 'reload' }));
         if (!scriptResponse.ok) throw new Error('Could not refresh the shared application script.');
         await cache.put(scriptUrl.toString(), scriptResponse);
+        const learningUrl = new URL('./learning-platform.js?v=2', self.registration.scope);
+        const learningResponse = await fetch(new Request(learningUrl, { cache: 'reload' }));
+        if (!learningResponse.ok) throw new Error('Could not refresh the learning-platform module.');
+        await cache.put(learningUrl.toString(), learningResponse);
       })
       .then(() => self.skipWaiting())
   );
@@ -268,7 +287,7 @@ self.addEventListener('fetch', event => {
 
   /* Normalize every page's legacy stylesheet URL to the current shared stylesheet. */
   if (url.pathname.endsWith('/platform.css')) {
-    const canonicalStyleUrl = new URL('./platform.css?v=52', self.registration.scope);
+    const canonicalStyleUrl = new URL('./platform.css?v=53', self.registration.scope);
     event.respondWith(
       fetch(new Request(canonicalStyleUrl, { cache: 'reload' }))
         .then(async response => {
