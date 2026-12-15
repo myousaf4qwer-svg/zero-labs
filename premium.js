@@ -19,10 +19,47 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => Array.from(root.querySelectorAll(s));
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const page = document.body.dataset.page || 'home';
+const ZL_COOKIE_CONSENT_NAME='zl_cookie_consent';
+let zlCookieConsentState=null;
+function readZLCookieConsent(){
+ try{
+  const prefix=ZL_COOKIE_CONSENT_NAME+'=';
+  const item=document.cookie.split(';').map(value=>value.trim()).find(value=>value.startsWith(prefix));
+  if(!item)return null;
+  const parsed=JSON.parse(decodeURIComponent(item.slice(prefix.length)));
+  if(!parsed||parsed.version!==1)return null;
+  return {version:1,necessary:true,preferences:parsed.preferences===true,analytics:parsed.analytics===true,updatedAt:parsed.updatedAt||null};
+ }catch(_error){return null;}
+}
+function hasZLCookieConsent(category){
+ if(category==='necessary')return true;
+ const consent=zlCookieConsentState||readZLCookieConsent();
+ return consent?.[category]===true;
+}
+function writeZLCookieConsent(preferences,analytics){
+ const value={version:1,necessary:true,preferences:preferences===true,analytics:analytics===true,updatedAt:new Date().toISOString()};
+ zlCookieConsentState=value;
+ try{
+  const secure=location.protocol==='https:'?'; Secure':'';
+  document.cookie=ZL_COOKIE_CONSENT_NAME+'='+encodeURIComponent(JSON.stringify(value))+'; Max-Age=15552000; Path=/zero-labs/; SameSite=Lax'+secure;
+ }catch(_error){}
+ window.ZL_COOKIE_CONSENT=value;
+ return value;
+}
+zlCookieConsentState=readZLCookieConsent();
+window.ZL_HAS_COOKIE_CONSENT=hasZLCookieConsent;
 const store = {
   memory: {},
-  get(key, fallback) { try { const v=localStorage.getItem(key); return v===null?fallback:JSON.parse(v); } catch(e) { return this.memory[key]===undefined?fallback:this.memory[key]; } },
-  set(key, value) { this.memory[key]=value; try { localStorage.setItem(key,JSON.stringify(value)); } catch(e) {} }
+  get(key, fallback) {
+   if(!hasZLCookieConsent('preferences'))return this.memory[key]===undefined?fallback:this.memory[key];
+   try { const v=localStorage.getItem(key); return v===null?(this.memory[key]===undefined?fallback:this.memory[key]):JSON.parse(v); }
+   catch(e) { return this.memory[key]===undefined?fallback:this.memory[key]; }
+  },
+  set(key, value) {
+   this.memory[key]=value;
+   if(!hasZLCookieConsent('preferences'))return;
+   try { localStorage.setItem(key,JSON.stringify(value)); } catch(e) {}
+  }
 };
 const courses = [
  {id:'foundations',n:'01',name:'Cybersecurity Foundations',level:'BEGINNER',time:'3–4 HOURS',desc:'Understand risk, threats, identity, privacy and the everyday habits that make security practical.',url:'course-foundations.html',lessonCount:4},
@@ -1089,12 +1126,13 @@ function aboutPage(){return `<div class="zl-about-page">
 function trustPage(){
  const policies=[
   ['authorization','Authorization & scope','Use ZERO LABS learning tools only for lawful education and systems you own or have explicit written permission to assess. Public accessibility is not permission. A real engagement needs a named owner, written scope, exclusions, timing, data-handling rules and an agreed reporting path.'],
-  ['privacy-policy','Privacy policy & local processing','The personal security checkup is saved in this browser. URL anatomy and SHA-256 demonstrations process sample input locally and do not visit external targets. The contact form opens an email draft in your own email application; it does not send or store the message on this website. Do not enter passwords, one-time codes, private records or customer data into public fields.'],
+  ['privacy-policy','Privacy policy & local processing','URL anatomy and SHA-256 demonstrations process the supplied sample locally and do not visit external targets. The personal security checkup runs in this browser; optional local convenience settings are saved only when Preferences storage is enabled. The contact form opens an email draft in your own email application; it does not send or store the message on this website. Do not enter passwords, one-time codes, private records or customer data into public fields.'],
   ['terms-of-use','Terms of use & acceptable use','Use the site without disrupting its availability, attempting to bypass course access controls, accessing another member’s account or sharing protected lesson material without permission. Do not use educational examples against third-party systems. Course content is provided for learning and does not replace professional advice, a formal audit or an accredited qualification. A jurisdiction-specific legal review of these plain-language terms has not been completed.'],
   ['responsible-disclosure','Responsible disclosure policy','For a suspected vulnerability in a ZERO LABS-controlled property, send a concise report to <a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com</a>. Include the affected page, a safe reproduction summary, potential impact and contact details. Do not access, modify, download, retain or disclose another person’s data; do not degrade service, use social engineering or test outside an explicitly approved scope. No response-time or safe-harbor guarantee is currently published.'],
   ['security-contact','Security contact','Use <a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com</a> for security and responsible-disclosure reports. General enquiries can use the <a href="contact.html">Contact page</a>. Do not email passwords, private keys, one-time codes, customer records or exploit payloads containing real personal data. A monitored 24/7 incident-response service is not offered.'],
-  ['data-handling','Data handling & retention','The site uses Supabase for member authentication and Academy records. Account-linked records can include a profile display name, course progress, private study notes, bookmarks, assessment attempts and premium enrolment requests. Authenticated page activity can record an event name, page path, timestamp and member association once per route per browser session. Premium payment verification is manual; the site does not collect card numbers or process card payments. A public record-by-record retention schedule and self-service deletion workflow are not currently specified.'],
-  ['account-security','Account security','Email/password sign-in, email confirmation and password-reset interface code are present. Actual confirmation and reset-email delivery depend on the Supabase Auth email and redirect configuration and have not been end-to-end verified. Google sign-in is shown in the interface but requires owner-configured Google OAuth credentials and Supabase provider settings before it can work. Do not reuse passwords; protect your email account and sign out on shared devices. MFA availability for ZERO LABS accounts has not been verified and is not claimed as enabled.'],
+  ['data-handling','Data handling & retention','The site uses Supabase for member authentication and Academy records. Account-linked records can include a profile display name, course progress, private study notes, bookmarks, assessment attempts and premium enrolment requests. Account-linked page-view and sign-in activity events are written to Supabase only when Analytics consent is enabled; otherwise these optional events are not sent. Premium payment verification is manual; the site does not collect card numbers or process card payments. A public record-by-record retention schedule and self-service deletion workflow are not currently specified.'],
+  ['cookie-controls','Cookie & browser storage controls','ZERO LABS uses one first-party cookie named zl_cookie_consent to remember your required/optional storage choices for up to 180 days. Essential storage supports the consent choice and secure member access. Preferences storage, which is off until you opt in, remembers your language, colour theme and local browser conveniences. Analytics, also off until you opt in, allows authenticated page-view and sign-in event records in the ZERO LABS Supabase operations database. No advertising, marketing or cross-site tracking cookies are intentionally set by this website. You can change or withdraw optional choices at any time using COOKIE SETTINGS in the footer. Selecting Essential Only disables both optional categories.'],
+  ['account-security','Passwordless account security','Member registration and sign-in use a one-time email verification code or the secure link in the verification email; the website does not ask members to create or remember a password. Email delivery depends on the Supabase Auth email templates, redirect allow-list and a production SMTP provider. Six-digit codes require the Supabase Confirm signup and Magic link / OTP templates to include {{ .Token }}. Protect the email account that receives the code and sign out on shared devices. MFA beyond email verification is not claimed as enabled.'],
   ['security-architecture','Security architecture overview','Public pages are delivered as static HTML, CSS and JavaScript through GitHub Pages. The browser uses a Supabase publishable client key, which is intended for public clients and is not a service-role secret. Protected Academy reads and member records rely on Supabase authentication, database permissions and Row Level Security; private quiz answer keys are kept outside the public frontend bundle. The site’s content-security and referrer policies are declared in page metadata; host-level HTTP response headers are controlled by the hosting configuration and are not asserted here.'],
   ['limitations','Limitations & current status','ZERO LABS currently provides educational material, local browser utilities, practice scenarios and a member learning platform. It does not provide continuous monitoring, automated external-target scanning, card checkout, a server-side contact-ticket service, formal accreditation or a guarantee that any system is secure. Research entries are educational field notes, not peer-reviewed papers or formal assessment reports.']
  ];
@@ -1102,7 +1140,7 @@ function trustPage(){
  const policyCards=policies.map((item,i)=>'<article class="card reveal trust-policy-card" style="scroll-margin-top:120px" id="'+item[0]+'"><span class="tag">POLICY / '+String(i+1).padStart(2,'0')+'</span><h3>'+item[1]+'</h3><p>'+item[2]+'</p></article>').join('');
  return pageHero('TRUST & TRANSPARENCY / THE ZERO STANDARD','SECURITY STARTS<br>WITH TRUST.','Clear operating boundaries, privacy-aware features and honest capability statements are part of the product — not fine print. This page describes the current website behavior and known configuration limits.','PRIVACY FIRST<br>AUTHORIZED WORK ONLY<br>TRANSPARENT LIMITATIONS')+
  '<section class="section">'+sectionHead('TRUST CENTER / POLICY INDEX','CLEAR RULES.<br>VISIBLE PRACTICES.','Jump directly to the current privacy, acceptable-use, disclosure, account and architecture information. These sections describe current public-site behavior and known limitations; they are not a legal opinion or a claim of legal certification.')+'<nav class="trust-policy-nav" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px" aria-label="Trust Center policy sections">'+policyLinks+'</nav><div class="grid two trust-policy-grid">'+policyCards+'</div></section>'+
- '<section class="section">'+sectionHead('QUESTIONS WE GET','STRAIGHT<br>ANSWERS.','A few practical details about the current website and what it does not provide.')+'<div class="faq-list"><details><summary>Does ZERO LABS scan websites or networks through this site?</summary><p>No. The website contains educational simulations and local browser utilities only. It does not scan external targets.</p></details><details><summary>What happens to my checkup and Academy progress?</summary><p>Your personal security checkup stays in this browser. Academy lesson completion is saved in Supabase under your signed-in account so it can follow you between devices. Authenticated page visits may also be recorded for the member activity console.</p></details><details><summary>Do I need an account for Academy lessons?</summary><p>Yes. You can browse the public course catalogue, but protected lessons and knowledge checks require a confirmed, signed-in member account. The application includes a course-completion record issue and public verification flow, but ZERO LABS records are educational completion records, not accredited qualifications. <a href="certificate.html">Open certificate verification ↗</a></p></details><details><summary>Does the website accept online payments?</summary><p>No card checkout is connected. Premium access currently follows a manual enrolment and payment-verification process. Do not send card numbers or banking credentials through the website.</p></details><details><summary>How do I report a security concern?</summary><p>Email <a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com</a> with a safe summary and affected page. Do not access or retain other people’s information, and do not test outside written authorization.</p></details></div></section>';
+ '<section class="section">'+sectionHead('QUESTIONS WE GET','STRAIGHT<br>ANSWERS.','A few practical details about the current website and what it does not provide.')+'<div class="faq-list"><details><summary>Does ZERO LABS scan websites or networks through this site?</summary><p>No. The website contains educational simulations and local browser utilities only. It does not scan external targets.</p></details><details><summary>What happens to my checkup and Academy progress?</summary><p>Your personal security checkup is processed in this browser; local convenience settings are saved only when Preferences storage is enabled. Academy lesson completion is saved in Supabase under your signed-in account so it can follow you between devices. Account-linked page visits are recorded only when you opt in to Analytics.</p></details><details><summary>Do I need an account for Academy lessons?</summary><p>Yes. You can browse the public course catalogue, but protected lessons and knowledge checks require a confirmed, signed-in member account. The application includes a course-completion record issue and public verification flow, but ZERO LABS records are educational completion records, not accredited qualifications. <a href="certificate.html">Open certificate verification ↗</a></p></details><details><summary>What cookies and browser storage does ZERO LABS use?</summary><p>Essential storage supports the member session and remembers your consent choice. Optional preference storage remembers display settings, while optional analytics allows account-linked page-view and sign-in events. Both optional categories are off until you opt in. Use COOKIE SETTINGS in the footer to review or withdraw permission.</p></details><details><summary>Does the website accept online payments?</summary><p>No card checkout is connected. Premium access currently follows a manual enrolment and payment-verification process. Do not send card numbers or banking credentials through the website.</p></details><details><summary>How do I report a security concern?</summary><p>Email <a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com</a> with a safe summary and affected page. Do not access or retain other people’s information, and do not test outside written authorization.</p></details></div></section>';
 }
 function contactPage(){
  return pageHero('CONTACT / START WITH A CLEAR QUESTION','LET’S TALK<br>ABOUT SECURITY.','For learning enquiries, research discussions or a possible authorized security review, send a short brief. Please do not include credentials or sensitive personal information.','GENERAL ENQUIRIES<br>zerolabs.sec@gmail.com<br><br>FOUNDER / DIRECT<br>myousaf4qwer@gmail.com<br><br>WHATSAPP<br>+92 342 655 8342')+
@@ -1424,10 +1462,12 @@ function initLanguage(){
  const textSources=new WeakMap(),attributeSources=new WeakMap();
  const skipped='SCRIPT,STYLE,TEXTAREA,CODE,PRE,KBD,SAMP,[data-no-translate]';
  let locale='en';
- try{
-  const saved=localStorage.getItem(storageKey)||localStorage.getItem(legacyStorageKey)||'en';
-  if(supported.includes(saved))locale=saved;
- }catch(error){}
+ if(hasZLCookieConsent('preferences')){
+  try{
+   const saved=localStorage.getItem(storageKey)||localStorage.getItem(legacyStorageKey)||'en';
+   if(supported.includes(saved))locale=saved;
+  }catch(error){}
+ }
  const translations={
   ur:ZL_URDU_TRANSLATIONS,
   ar:ZL_LANGUAGE_TRANSLATIONS.ar,
@@ -1481,7 +1521,7 @@ function initLanguage(){
  };
  picker.addEventListener('change',()=>{
   locale=supported.includes(picker.value)?picker.value:'en';
-  try{localStorage.setItem(storageKey,locale);}catch(error){}
+  if(hasZLCookieConsent('preferences')){try{localStorage.setItem(storageKey,locale);}catch(error){}}
   apply();
  });
  const observer=new MutationObserver(records=>{
@@ -1510,8 +1550,90 @@ function contentForPage(){
  if(page==='contact')return contactPage();
  return homePage();
 }
+function cookieConsentMarkup(){
+ return `<aside id="zl-cookie-layer" class="zl-cookie-layer" hidden aria-label="Privacy and cookie choices">
+  <section class="zl-cookie-card" aria-labelledby="zl-cookie-title">
+   <div class="zl-cookie-intro">
+    <span class="zl-cookie-kicker">ZERO LABS / PRIVACY CONTROL</span>
+    <h2 id="zl-cookie-title">YOUR PRIVACY.<br>YOUR CHOICE.</h2>
+    <p>Essential storage keeps sign-in and security features working. Optional preferences and anonymous-to-public, account-linked usage analytics stay off until you choose.</p>
+    <a href="trust.html#cookie-controls">Read the cookie and storage policy ↗</a>
+   </div>
+   <div class="zl-cookie-actions" aria-label="Cookie actions">
+    <button type="button" id="zl-cookie-accept-all">ACCEPT ALL</button>
+    <button type="button" class="secondary" id="zl-cookie-essential-only">ESSENTIAL ONLY</button>
+    <button type="button" class="text-button" id="zl-cookie-manage" aria-expanded="false" aria-controls="zl-cookie-preferences">MANAGE CHOICES</button>
+   </div>
+   <div id="zl-cookie-preferences" class="zl-cookie-preferences" hidden>
+    <div class="zl-cookie-preference-row">
+     <div><strong>ESSENTIAL STORAGE</strong><p>Required for secure member access, essential site operations and remembering this choice.</p></div>
+     <label class="zl-toggle"><input type="checkbox" checked disabled aria-label="Essential storage is always active"><span>ALWAYS ON</span></label>
+    </div>
+    <div class="zl-cookie-preference-row">
+     <div><strong>PREFERENCES</strong><p>Remember your selected language, colour theme and local browser convenience settings.</p></div>
+     <label class="zl-toggle"><input type="checkbox" id="zl-cookie-preferences-choice"><span>ALLOW</span></label>
+    </div>
+    <div class="zl-cookie-preference-row">
+     <div><strong>ANALYTICS</strong><p>Allow account-linked page-view and sign-in activity events in the ZERO LABS member operations dashboard. No advertising trackers are used.</p></div>
+     <label class="zl-toggle"><input type="checkbox" id="zl-cookie-analytics-choice"><span>ALLOW</span></label>
+    </div>
+    <div class="zl-cookie-preference-actions">
+     <button type="button" id="zl-cookie-save">SAVE MY CHOICES</button>
+     <button type="button" class="secondary" id="zl-cookie-cancel">CANCEL</button>
+    </div>
+   </div>
+   <p id="zl-cookie-status" class="zl-cookie-status" role="status" aria-live="polite"></p>
+  </section>
+ </aside>`;
+}
+function initCookieConsent(){
+ const layer=$('#zl-cookie-layer');
+ if(!layer)return;
+ const preferences=$('#zl-cookie-preferences');
+ const manage=$('#zl-cookie-manage');
+ const preferenceChoice=$('#zl-cookie-preferences-choice');
+ const analyticsChoice=$('#zl-cookie-analytics-choice');
+ const existing=zlCookieConsentState||readZLCookieConsent();
+ if(existing){layer.hidden=true;window.ZL_COOKIE_CONSENT=existing;}
+ else{layer.hidden=false;}
+ const setChoices=(allowPreferences,allowAnalytics)=>{
+  const saved=writeZLCookieConsent(allowPreferences,allowAnalytics);
+  layer.hidden=true;
+  preferences.hidden=true;
+  manage.setAttribute('aria-expanded','false');
+  window.ZL_COOKIE_CONSENT=saved;
+ };
+ const openSettings=()=>{
+  const current=zlCookieConsentState||readZLCookieConsent();
+  preferenceChoice.checked=current?.preferences===true;
+  analyticsChoice.checked=current?.analytics===true;
+  layer.hidden=false;
+  preferences.hidden=false;
+  manage.setAttribute('aria-expanded','true');
+  $('#zl-cookie-save').focus();
+ };
+ $('#zl-cookie-accept-all').addEventListener('click',()=>setChoices(true,true));
+ $('#zl-cookie-essential-only').addEventListener('click',()=>setChoices(false,false));
+ manage.addEventListener('click',()=>{
+  const opening=preferences.hidden;
+  const current=zlCookieConsentState||readZLCookieConsent();
+  preferenceChoice.checked=current?.preferences===true;
+  analyticsChoice.checked=current?.analytics===true;
+  preferences.hidden=!opening;
+  manage.setAttribute('aria-expanded',String(opening));
+  if(opening)preferenceChoice.focus();
+ });
+ $('#zl-cookie-save').addEventListener('click',()=>setChoices(preferenceChoice.checked,analyticsChoice.checked));
+ $('#zl-cookie-cancel').addEventListener('click',()=>{
+  if(zlCookieConsentState||readZLCookieConsent()){layer.hidden=true;preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
+  else{preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
+ });
+ const footerButton=$('#zl-cookie-settings-open');
+ footerButton?.addEventListener('click',openSettings);
+ window.ZL_OPEN_COOKIE_SETTINGS=openSettings;
+}
 function footer(){
- return '<footer class="footer"><div class="footer-grid"><div>'+brand()+'<p style="max-width:260px;margin-top:20px">Think in systems. Defend with intention.<br>Specialist security education, technical research and defensive engineering.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="academy.html">Course catalogue</a><a href="paths.html">Skill & career paths</a><a href="learn.html">My Learning</a><a href="projects.html">Projects</a><a href="resources.html">Resource Center</a><a href="checkup.html">Security Checkup</a><a href="labs.html">Practice Labs</a><a href="tools.html">Security tools</a><a href="research.html">Research Desk</a></div></div><div><h4>ZERO LABS</h4><div class="footer-links"><a href="pricing.html">Plans & access</a><a href="certificate.html">Certificate verification</a><a href="services.html">Services</a><a href="about.html">About the initiative</a><a href="trust.html">Trust Center</a><a href="trust.html#privacy-policy">Privacy Policy</a><a href="trust.html#terms-of-use">Terms of Use</a><a href="trust.html#responsible-disclosure">Responsible Disclosure</a><a href="contact.html">Contact</a></div></div><div><h4>DIRECT CONTACT</h4><div class="footer-contact"><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></div><p>FOUNDED BY<br><strong>M. YOUSAF ZIA</strong></p></div></div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' ZERO LABS</span><span>205 COURSES · 9 DEPARTMENTS · 1,472 LESSONS</span><span>SECURE. RESEARCH. INNOVATE.</span><span>BUILT WITH INTENTION.</span></div></footer>';
+ return '<footer class="footer"><div class="footer-grid"><div>'+brand()+'<p style="max-width:260px;margin-top:20px">Think in systems. Defend with intention.<br>Specialist security education, technical research and defensive engineering.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="academy.html">Course catalogue</a><a href="paths.html">Skill & career paths</a><a href="learn.html">My Learning</a><a href="projects.html">Projects</a><a href="resources.html">Resource Center</a><a href="checkup.html">Security Checkup</a><a href="labs.html">Practice Labs</a><a href="tools.html">Security tools</a><a href="research.html">Research Desk</a></div></div><div><h4>ZERO LABS</h4><div class="footer-links"><a href="pricing.html">Plans & access</a><a href="certificate.html">Certificate verification</a><a href="services.html">Services</a><a href="about.html">About the initiative</a><a href="trust.html">Trust Center</a><a href="trust.html#privacy-policy">Privacy Policy</a><a href="trust.html#terms-of-use">Terms of Use</a><a href="trust.html#responsible-disclosure">Responsible Disclosure</a><a href="trust.html#cookie-controls">Cookie Policy</a><button type="button" class="zl-footer-cookie-button" id="zl-cookie-settings-open">COOKIE SETTINGS</button><a href="contact.html">Contact</a></div></div><div><h4>DIRECT CONTACT</h4><div class="footer-contact"><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></div><p>FOUNDED BY<br><strong>M. YOUSAF ZIA</strong></p></div></div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' ZERO LABS</span><span>205 COURSES · 9 DEPARTMENTS · 1,472 LESSONS</span><span>SECURE. RESEARCH. INNOVATE.</span><span>BUILT WITH INTENTION.</span></div></footer>';
 }
 function initTheme(){
  const toggle=$('#zl-theme-toggle');
@@ -1547,7 +1669,7 @@ function initTheme(){
 }
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header site-header--institutional">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option></select></label><a class="nav-cta" href="contact.html">REQUEST AN ENQUIRY ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><p id="zl-language-note" class="zl-language-note" hidden>Interface translations cover navigation and common page text; specialist course lessons may remain in English.</p><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header site-header--institutional">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option></select></label><a class="nav-cta" href="contact.html">REQUEST AN ENQUIRY ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><p id="zl-language-note" class="zl-language-note" hidden>Interface translations cover navigation and common page text; specialist course lessons may remain in English.</p><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer()+cookieConsentMarkup();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
@@ -1987,7 +2109,7 @@ function initGlobal(){
  $$('.reveal').forEach(x=>x.classList.add('in-view'));
 
 }
-shell();initLanguage();initGlobal();initSearch();initTheme();
+shell();initLanguage();initGlobal();initSearch();initTheme();initCookieConsent();
 if(page==='academy')initAcademyCatalogue();
 if(page==='research')initResearchLibrary();
 if(page==='checkup')initCheckup();
@@ -2171,6 +2293,7 @@ function initZeroLabsAccounts(){
 
  async function recordEvent(eventName){
   try{
+   if(!hasZLCookieConsent('analytics'))return false;
    if(!client)return false;
    const {data,error:sessionError}=await client.auth.getSession();
    if(sessionError||!data?.session?.user)return false;
@@ -2271,9 +2394,11 @@ function initZeroLabsAccounts(){
   if(request!==academyLoadVersion)return;
   if(profile?.role==='admin'){ $id('zl-admin-area').hidden=false;try{await Promise.all([loadAdminDashboard(),loadAdminEvents(),loadAdminPurchases()]);}catch(_error){feedback('You are signed in. Some founder dashboard data could not be refreshed.','error');}}
   else{$id('zl-admin-area').hidden=true;}
-  let pageEventSeen=false;const pageEventKey='zl_page_event_'+location.pathname;
-  try{pageEventSeen=sessionStorage.getItem(pageEventKey)==='1';}catch(_error){}
-  if(!pageEventSeen){try{sessionStorage.setItem(pageEventKey,'1');}catch(_error){}await recordEvent('page_view');}
+  if(hasZLCookieConsent('analytics')){
+   let pageEventSeen=false;const pageEventKey='zl_page_event_'+location.pathname;
+   try{pageEventSeen=sessionStorage.getItem(pageEventKey)==='1';}catch(_error){}
+   if(!pageEventSeen){try{sessionStorage.setItem(pageEventKey,'1');}catch(_error){}await recordEvent('page_view');}
+  }
  }
  async function start(){
   try{
