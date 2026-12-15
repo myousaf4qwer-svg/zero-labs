@@ -34,6 +34,14 @@ The subject directory uses public market-catalogue categories as a discovery ben
 - Resource Center with primary documentation links and original quick-reference notes.
 - English, Urdu, Arabic, Simplified Chinese and Japanese interface options.
 
+## Cookie consent and browser storage
+
+- The shared site shell presents an opt-in consent panel with **Accept all**, **Essential only**, and **Manage choices** actions.
+- The only consent cookie is the first-party `zl_cookie_consent` choice record. It stores the visitor's necessary, preferences and analytics choices for up to 180 days; optional categories default to off.
+- Theme, language and local browser convenience storage are only persisted when the visitor enables Preferences.
+- Authenticated page-view and sign-in activity events are sent to Supabase only when Analytics is enabled. The site does not add advertising or cross-site marketing trackers.
+- The visitor can reopen the panel and withdraw optional consent from the shared footer's **Cookie Settings** control.
+
 ## Access, privacy and security
 
 Supabase Auth provides member sessions. The browser uses only the Supabase publishable key; privileged database keys must never be committed to this repository or exposed to the browser.
