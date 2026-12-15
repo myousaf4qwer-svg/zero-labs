@@ -308,3 +308,16 @@ No exact duplicate course titles were found. Similar subjects were retained as d
 - Reduced-motion preference is respected.
 - Latest catalogue facts: 195 courses, 68 standard, 127 premium, nine departments, 1,412 lessons and 1,796 questions.
 - CSS version 50; service-worker cache v58.
+
+
+## Specialist institutional presentation — 2026-12-15
+
+- Rebuild the homepage around specialist cybersecurity disciplines and a capability register.
+- Feature application security, cloud/platform, detection engineering and incident response pathways.
+- Add a professional method sequence: scope, evidence, risk, remediation and validation.
+- Expand scoped service enquiries into nine technical capability areas with possible deliverables and clear availability/authorization boundaries.
+- Replace abstract orbit/monogram art on the About page with an institutional profile register and accurate project description.
+- Remove global animated ambient layers, pointer spotlight/tilt, scroll-progress and section fade scripts.
+- Keep the five supported languages and the existing 195-track Academy catalogue, including genuine AI/data courses.
+- Advance stylesheet to v51 and service-worker shell to v59.
+- Preserve authentication, RLS, private quiz keys, entitlements, learner progress, administrator roles and payment verification.
