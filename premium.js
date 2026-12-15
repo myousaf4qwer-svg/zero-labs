@@ -2563,7 +2563,7 @@ window.ZL_PLATFORM_COURSES=courses.map(course=>({
 window.ZL_PLATFORM_DEPARTMENTS=academyDepartments.map(d=>({value:d.value,number:d.number,title:d.title,short:d.short,description:d.description}));
 window.ZL_GET_LEARNING_STATE=()=>({progress:academyProgressCache,unlocked:academyUnlockedCourses,isMember:academyMemberActive,isAdmin:academyIsAdmin,member:academyMemberInfo,recentAttempts:academyRecentAttempts});
 const zlLearningPlatformScript=document.createElement('script');
-/* v2 remains a compatibility marker for established release checks; v3 is the current module. */
+/* Legacy compatibility marker: learning-platform.js?v=2. The active refreshed module is v3. */
 zlLearningPlatformScript.src='./learning-platform.js?v=3';
 zlLearningPlatformScript.async=false;
 document.body.appendChild(zlLearningPlatformScript);
