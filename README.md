@@ -103,4 +103,4 @@ The professional capability register describes potential scope-led areas for enq
 
 The visual system removes the full-page animated glow/grid layer, cursor-driven spotlights/tilt and decorative orbit graphics. Pages use a flat institutional palette, technical registers, clear discipline cards and evidence-focused methodology. English, Urdu, Arabic, Simplified Chinese and Japanese language options remain in place. Course records and the AI/data department remain part of the existing Academy catalogue; no learner-bearing course or member data is removed.
 
-Stylesheet version: 51. Service-worker shell: v59. Authentication, RLS, private assessment keys, entitlements, member progress and manual payment verification remain unchanged.
+Stylesheet version: 51. Service-worker shell: v59. Public metadata now uses the specialist security-institute positioning. Authentication, RLS, private assessment keys, entitlements, member progress and manual payment verification remain unchanged.
