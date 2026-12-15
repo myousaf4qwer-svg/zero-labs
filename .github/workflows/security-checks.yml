@@ -1097,7 +1097,7 @@ jobs:
               raise SystemExit('Service worker does not reference CSS v50 and shell v58.')
           if 'platform.css?v=51' not in home or 'platform.css?v=51' not in academy:
               raise SystemExit('Primary pages are not requesting CSS v50.')
-          if '195' not in home or '195 learning tracks across nine academic departments' not in academy:
+          if '195' not in home or '195 structured learning tracks across nine academic departments' not in academy:
               raise SystemExit('Current 195-course site metadata is missing.')
           print('Validated 5 language options, RTL/LTR handling, local translation dictionaries, reduced-motion support, effects and current Academy metadata.')
           PY
