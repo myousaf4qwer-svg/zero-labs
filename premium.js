@@ -2121,7 +2121,6 @@ function initZeroLabsAccounts(){
   </div>
   <div class="zl-auth-actions" id="zl-signed-in-actions" hidden><button type="button" class="secondary" id="zl-auth-signout">SIGN OUT</button></div>
 </section>`;
- document.body.appendChild(panel);';
  document.body.appendChild(panel);
  const $id=id=>document.getElementById(id);
  const feedback=(msg,state='info')=>{$id('zl-auth-feedback').textContent=msg;$id('zl-auth-feedback').dataset.state=state;};
@@ -2158,7 +2157,7 @@ function initZeroLabsAccounts(){
   $id('zl-auth-help').hidden=true;$id('zl-signed-in-actions').hidden=true;feedback('');
   if(!verifying)$id('zl-auth-code').value='';
 }
- function bindCourseGate(){ function bindCourseGate(){
+ function bindCourseGate(){
   const signIn=$('#zl-course-signin'),signUp=$('#zl-course-signup');
   if(signIn)signIn.addEventListener('click',()=>{setMode('login');open();});
   if(signUp)signUp.addEventListener('click',()=>{setMode('signup');open();});
@@ -2169,7 +2168,7 @@ function initZeroLabsAccounts(){
  ['zl-auth-name','zl-auth-email'].forEach(id=>$id(id).addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitAuth();}}));
  $id('zl-auth-code').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submitAuth();}});
 
- async function recordEvent(eventName){ async function recordEvent(eventName){
+ async function recordEvent(eventName){
   try{
    if(!client)return false;
    const {data,error:sessionError}=await client.auth.getSession();
@@ -2273,7 +2272,7 @@ function initZeroLabsAccounts(){
   try{pageEventSeen=sessionStorage.getItem(pageEventKey)==='1';}catch(_error){}
   if(!pageEventSeen){try{sessionStorage.setItem(pageEventKey,'1');}catch(_error){}await recordEvent('page_view');}
  }
- async function start(){ async function start(){
+ async function start(){
   try{
    const sdk=await zlLoadSupabase();
    client=sdk.createClient(ZL_SUPABASE_URL,ZL_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
@@ -2370,7 +2369,7 @@ function initZeroLabsAccounts(){
   const next=pendingAction==='signup'?'signup':'login';setMode(next);$id('zl-auth-email').readOnly=false;$id('zl-auth-email').focus();
  });
 
- $id('zl-auth-signout').addEventListener $id('zl-auth-signout').addEventListener('click',async()=>{
+ $id('zl-auth-signout').addEventListener('click',async()=>{
   try {
    const {error}=await client.auth.signOut();
    if(error)throw error;
