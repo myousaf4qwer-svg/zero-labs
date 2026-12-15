@@ -6,8 +6,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const courses=Array.isArray(window.ZL_PLATFORM_COURSES)?window.ZL_PLATFORM_COURSES:[];
 const departments=Array.isArray(window.ZL_PLATFORM_DEPARTMENTS)?window.ZL_PLATFORM_DEPARTMENTS:[];
 const state=()=>window.ZL_GET_LEARNING_STATE?.()||({progress:{},unlocked:[],isMember:false,isAdmin:false,member:null});
-const get=(k,d)=>{try{const x=localStorage.getItem(k);return x===null?d:JSON.parse(x);}catch(_e){return d;}};
-const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(_e){return false;}};
+const preferencesAllowed=()=>typeof window.ZL_HAS_COOKIE_CONSENT==='function'&&window.ZL_HAS_COOKIE_CONSENT('preferences');
+const get=(k,d)=>{if(!preferencesAllowed())return d;try{const x=localStorage.getItem(k);return x===null?d:JSON.parse(x);}catch(_e){return d;}};
+const set=(k,v)=>{if(!preferencesAllowed())return false;try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(_e){return false;}};
 const done=c=>{const a=state().progress?.[c.id];return Array.isArray(a)?Math.min(new Set(a).size,c.lessonCount||0):0;};
 const canOpen=c=>!c.isPremium||state().isAdmin||(state().unlocked||[]).includes(c.id);
 const hero=(k,t,d,a)=>'<section class="page-hero learning-page-hero"><div><div class="eyebrow">'+k+'</div><h1>'+t+'</h1><p>'+d+'</p></div><aside class="page-hero-aside">'+a+'</aside></section>';
