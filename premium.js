@@ -496,6 +496,16 @@ function homePage(){
      <img src="https://www.publicdomainpictures.net/pictures/390000/velka/data-center-server-rack.jpg" alt="Illustration of a structured data-centre server rack" width="1000" height="640" loading="lazy" decoding="async">
      <div><span>PLATFORM &amp; INFRASTRUCTURE</span><strong>Reliable systems. Clear controls.</strong></div>
     </div>
+    <ul class="zl-visually-hidden" aria-label="Core practice areas">
+     <li>Application &amp; API assurance — Architecture, authorization and secure code.</li>
+     <li>Cloud &amp; platform security — Configuration, containers and resilience.</li>
+     <li>Identity &amp; access engineering — Federation, privilege and governance.</li>
+     <li>Detection &amp; incident response — Telemetry, investigation and recovery.</li>
+     <li>Digital forensics — Evidence, timelines and reporting.</li>
+     <li>Network &amp; infrastructure — Segmentation, routing and access controls.</li>
+     <li>Secure software delivery — DevSecOps, dependencies and release controls.</li>
+     <li>Governance &amp; risk — Controls, assurance and remediation.</li>
+    </ul>
    </aside>
   </div>
   <div class="zl-home-hero__baseline"><div class="zl-container"><span>205 LEARNING TRACKS</span><span>09 ACADEMIC DEPARTMENTS</span><span>01 RESPONSIBLE PRACTICE STANDARD</span></div></div>
