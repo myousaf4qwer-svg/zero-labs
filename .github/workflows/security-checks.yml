@@ -48,7 +48,7 @@ jobs:
 
           source = Path('premium.js').read_text(encoding='utf-8')
           start = source.find('function initZeroLabsAccounts(){')
-          end = source.find('/* ZERO LABS / Cursor-responsive Signal Lightfield.', start)
+          end = source.find('\ninitZeroLabsAccounts();', start)
           if start < 0 or end < 0:
               raise SystemExit('Account dialog initializer is missing or malformed.')
           dialog = source[start:end]
