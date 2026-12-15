@@ -820,7 +820,7 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v61" in sw and sw.count('platform.css?v=52') == 3,
+              'cache versions advanced': "zero-labs-shell-v62" in sw and sw.count('platform.css?v=52') == 3,
               'homepage stylesheet version': 'platform.css?v=52' in home,
               'academy stylesheet version': 'platform.css?v=52' in academy,
           }
@@ -832,30 +832,31 @@ jobs:
 
 
 
+
       - name: Validate ZERO LABS learning-platform routes and member workspace
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
           required = ['learn.html','paths.html','projects.html','resources.html','pricing.html']
           for path in required:
               html = Path(path).read_text(encoding='utf-8')
               if 'premium.js' not in html or 'platform.css?v=52' not in html:
-                  raise SystemExit(f'{path} is missing the shared learning-platform assets.')
+                  raise SystemExit(f'{path} is missing the shared application assets.')
           js = Path('premium.js').read_text(encoding='utf-8')
+          platform = Path('learning-platform.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           sitemap = Path('sitemap.xml').read_text(encoding='utf-8')
-          for token in ['function learnPage(){','function pathsPage(){','function projectsPage(){','function resourcesPage(){','function pricingPage(){','function initLearnHub(){','function renderLearnSkills(){']:
-              if token not in js:
+          for token in ['function pathsPage(){','function projectsPage(){','function resourcesPage(){','function pricingPage(){','function initLearnPage(){','function renderLearnerOverview(){','function renderLearnerSkills(){']:
+              if token not in platform:
                   raise SystemExit('Learning-platform implementation is missing: ' + token)
+          if 'learning-platform.js?v=1' not in js:
+              raise SystemExit('Core application does not load the learning-platform module.')
           for path in required:
               if f'./{path}' not in sw or f'/{path}</loc>' not in sitemap:
-                  raise SystemExit(f'{path} is not present in service-worker cache and sitemap.')
-          if not re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '52'", js):
-              raise SystemExit('Shared application stylesheet version is not 52.')
-          if "zero-labs-shell-v61" not in sw or sw.count('platform.css?v=52') != 3:
-              raise SystemExit('Service-worker cache and stylesheet version are not aligned.')
-          print('Validated five learning routes, shared assets, sitemap, service-worker cache and learner workspace.')
+                  raise SystemExit(f'{path} is not present in the service-worker cache and sitemap.')
+          if "zero-labs-shell-v62" not in sw or "./learning-platform.js?v=1" not in sw or sw.count('platform.css?v=52') != 3:
+              raise SystemExit('Service-worker cache and application asset versions are not aligned.')
+          print('Validated five learning routes, learner module, sitemap and service-worker cache.')
           PY
 
       - name: Validate 320px mobile header spacing
@@ -881,7 +882,7 @@ jobs:
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
           if not match or match.group(1) != '52':
               raise SystemExit('Mobile header CSS version must be 52.')
-          if sw.count('platform.css?v=52') != 3 or 'zero-labs-shell-v61' not in sw:
+          if sw.count('platform.css?v=52') != 3 or 'zero-labs-shell-v62' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
           print('Validated compact 320px header controls and CSS/cache version 52/59.')
           PY
@@ -1033,7 +1034,7 @@ jobs:
               raise SystemExit('Premium typography, contrast or responsive rules are missing: ' + ', '.join(missing))
           if 'platform.css?v=52' not in academy:
               raise SystemExit('Academy must request the current premium stylesheet.')
-          if "zero-labs-shell-v61" not in sw or sw.count('platform.css?v=52') != 3:
+          if "zero-labs-shell-v62" not in sw or sw.count('platform.css?v=52') != 3:
               raise SystemExit('Service-worker premium stylesheet/cache references are not aligned.')
           print('Validated premium collection structure, readable type scale, responsive layout and existing access/filter hooks.')
           PY
@@ -1078,7 +1079,7 @@ jobs:
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
           if not js_match or not sw_match or js_match.group(1) != '52' or sw_match.group(1) != '52':
               raise SystemExit('Application and service-worker CSS versions must both be 47.')
-          if 'zero-labs-shell-v61' not in sw or sw.count('platform.css?v=52') != 3:
+          if 'zero-labs-shell-v62' not in sw or sw.count('platform.css?v=52') != 3:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
           if 'platform.css?v=52' not in academy:
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
@@ -1120,7 +1121,7 @@ jobs:
                         '@media(prefers-reduced-motion:reduce)'):
               if token not in css:
                   raise SystemExit('International type or accessible motion rule is missing: ' + token)
-          if "zero-labs-shell-v61" not in sw or sw.count('platform.css?v=52') != 3:
+          if "zero-labs-shell-v62" not in sw or sw.count('platform.css?v=52') != 3:
               raise SystemExit('Service worker does not reference CSS v50 and shell v58.')
           if 'platform.css?v=52' not in home or 'platform.css?v=52' not in academy:
               raise SystemExit('Primary pages are not requesting CSS v50.')
@@ -1167,7 +1168,7 @@ jobs:
                         '.card:before,.tool:before{display:none!important'):
               if token not in css:
                   raise SystemExit('Professional layout or decorative-effect removal is missing: ' + token)
-          if 'zero-labs-shell-v61' not in sw or sw.count('platform.css?v=52') != 3:
+          if 'zero-labs-shell-v62' not in sw or sw.count('platform.css?v=52') != 3:
               raise SystemExit('Service-worker shell/cache must be v59 with stylesheet v52.')
           if "CURRENT_PLATFORM_CSS_VERSION = '52'" not in js:
               raise SystemExit('Application must normalize route shells to stylesheet v52.')

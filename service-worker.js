@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'zero-labs-shell-v61';
+const CACHE_NAME = 'zero-labs-shell-v62';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -222,6 +222,7 @@ const CORE_ASSETS = [
   './courses.html',
   './offline.html',
   './platform.css?v=52',
+  './learning-platform.js?v=1',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
