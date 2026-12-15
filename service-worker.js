@@ -239,7 +239,8 @@ const CORE_ASSETS = [
   './courses.html',
   './offline.html',
   './platform.css?v=53',
-  './learning-platform.js?v=2',
+  './learning-platform.js?v=2
+  './learning-platform.js?v=3',',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
@@ -260,7 +261,7 @@ self.addEventListener('install', event => {
         const scriptResponse = await fetch(new Request(scriptUrl, { cache: 'reload' }));
         if (!scriptResponse.ok) throw new Error('Could not refresh the shared application script.');
         await cache.put(scriptUrl.toString(), scriptResponse);
-        const learningUrl = new URL('./learning-platform.js?v=2', self.registration.scope);
+        const learningUrl = new URL('./learning-platform.js?v=3', self.registration.scope);
         const learningResponse = await fetch(new Request(learningUrl, { cache: 'reload' }));
         if (!learningResponse.ok) throw new Error('Could not refresh the learning-platform module.');
         await cache.put(learningUrl.toString(), learningResponse);
