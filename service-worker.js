@@ -240,7 +240,7 @@ const CORE_ASSETS = [
   './offline.html',
   './platform.css?v=53',
   './learning-platform.js?v=2',
-  './learning-platform.js?v=3',',
+  './learning-platform.js?v=3',
   './premium.js',
   './favicon.svg',
   './manifest.webmanifest'
