@@ -921,7 +921,7 @@ jobs:
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
           if not match or match.group(1) != '53':
-              raise SystemExit('Mobile header CSS version must be 52.')
+              raise SystemExit('Mobile header CSS version must be 53.')
           if sw.count('platform.css?v=53') != 3 or 'zero-labs-shell-v63' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
           print('Validated compact 320px header controls and CSS/cache version 53/63.')
@@ -984,7 +984,7 @@ jobs:
           if missing:
               raise SystemExit('Institutional design tokens or responsive rules are missing: ' + ', '.join(missing))
           if 'platform.css?v=53' not in home or 'platform.css?v=53' not in about:
-              raise SystemExit('Homepage and About page must use canonical stylesheet version 47.')
+              raise SystemExit('Homepage and About page must use canonical stylesheet version 53.')
           if 'About ZERO LABS — Independent Security Office' not in about:
               raise SystemExit('About page title metadata was not updated.')
           print('Validated institutional homepage, About narrative, founder identity treatment, design tokens, dark mode and responsive breakpoints.')
@@ -1118,12 +1118,12 @@ jobs:
           js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
           if not js_match or not sw_match or js_match.group(1) != '53' or sw_match.group(1) != '53':
-              raise SystemExit('Application and service-worker CSS versions must both be 47.')
+              raise SystemExit('Application and service-worker CSS versions must both be 53.')
           if 'zero-labs-shell-v63' not in sw or sw.count('platform.css?v=53') != 3:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
           if 'platform.css?v=53' not in academy:
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
-          print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 47 is aligned.')
+          print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 53 is aligned.')
           PY
 
 
@@ -1162,9 +1162,9 @@ jobs:
               if token not in css:
                   raise SystemExit('International type or accessible motion rule is missing: ' + token)
           if "zero-labs-shell-v63" not in sw or sw.count('platform.css?v=53') != 3:
-              raise SystemExit('Service worker does not reference CSS v50 and shell v58.')
+              raise SystemExit('Service worker does not reference CSS v53 and shell v63.')
           if 'platform.css?v=53' not in home or 'platform.css?v=53' not in academy:
-              raise SystemExit('Primary pages are not requesting CSS v50.')
+              raise SystemExit('Primary pages are not requesting CSS v53.')
           if '205' not in js or '205 structured learning tracks across nine academic departments' not in academy:
               raise SystemExit('Current 205-course site metadata is missing.')
           print('Validated 5 language options, RTL/LTR handling, local translation dictionaries, reduced-motion support, effects and current Academy metadata.')
@@ -1195,7 +1195,7 @@ jobs:
               if token not in home.lower():
                   raise SystemExit('Homepage metadata is missing: ' + token)
           if 'platform.css?v=53' not in home or 'platform.css?v=53' not in about:
-              raise SystemExit('Primary pages must request stylesheet v52.')
+              raise SystemExit('Primary pages must request stylesheet v53.')
           if 'SPECIALIST' not in services and 'security capability' not in services.lower():
               raise SystemExit('Services metadata is not aligned to specialist capability areas.')
           if 'function initCinematicEffects()' in js or 'function initSignalSpotlight()' in js:
@@ -1209,8 +1209,8 @@ jobs:
               if token not in css:
                   raise SystemExit('Professional layout or decorative-effect removal is missing: ' + token)
           if 'zero-labs-shell-v63' not in sw or sw.count('platform.css?v=53') != 3:
-              raise SystemExit('Service-worker shell/cache must be v59 with stylesheet v52.')
-          if "CURRENT_PLATFORM_CSS_VERSION = '52'" not in js:
-              raise SystemExit('Application must normalize route shells to stylesheet v52.')
-          print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 51/59.')
+              raise SystemExit('Service-worker shell/cache must be v63 with stylesheet v53.')
+          if "CURRENT_PLATFORM_CSS_VERSION = '53'" not in js:
+              raise SystemExit('Application must normalize route shells to stylesheet v53.')
+          print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 53/63.')
           PY
