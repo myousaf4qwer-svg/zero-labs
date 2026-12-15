@@ -727,8 +727,8 @@ jobs:
           block = source[block_start:block_end]
           options = re.findall("value:'([a-z0-9-]+)',label:", block)
           patterns = re.findall("pattern:/([^/]+)/", block)
-          if len(options) != 25 or len(set(options)) != 25 or len(patterns) != 25:
-              raise SystemExit(f'Expected 25 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
+          if len(options) != 24 or len(set(options)) != 24 or len(patterns) != 24:
+              raise SystemExit(f'Expected 24 unique subject categories and patterns, got {len(options)} categories and {len(patterns)} patterns.')
 
           course_start = source.find('const courses = [')
           course_end = source.find('];', course_start)
