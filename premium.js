@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '53';
+const CURRENT_PLATFORM_CSS_VERSION = '54';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -325,6 +325,54 @@ const academyCategoryFilters = [
  {value:'it-operations',label:'IT Operations',pattern:/(it-operations-troubleshooting)/},
  {value:'game-development',label:'Game Development & Creative Coding',pattern:/(creative-coding-game-design)/}
 ];
+
+const academySubjectDirectory = [
+ {value:'artificial-intelligence',label:'Artificial intelligence',pattern:/(ai-|artificial-intelligence|machine-learning|mojo-ai)/},
+ {value:'bash-shell',label:'Bash & Shell',pattern:/(bash-powershell|linux-server|linux-kernel|linux-dfir|^linux$)/},
+ {value:'c-language',label:'C',pattern:/(c-cpp-programming|binary-program-security)/},
+ {value:'csharp',label:'C#',pattern:/(csharp-dotnet|dotnet-cloud)/},
+ {value:'cpp',label:'C++',pattern:/(c-cpp-programming|cpp-systems|binary-program-security)/},
+ {value:'cloud-computing',label:'Cloud computing',pattern:/(cloud|aws-|azure-|gcp-|serverless|kubernetes|container|microservices|hypervisor|saas|cdn-cache)/},
+ {value:'code-foundations',label:'Code foundations',pattern:/(foundations|python-programming|html-css-frontend|javascript-typescript|sql-database|networking|^linux$)/},
+ {value:'computer-science',label:'Computer science',pattern:/(algorithms|math-statistics|c-cpp|java-programming|cpp-systems|data-structures)/},
+ {value:'cybersecurity',label:'Cybersecurity',pattern:/(security|cyber|threat|incident|forensics|identity|malware|penetration|ethical|risk|vulnerability|privacy|adversary|soc-|siem-|edr-|soar-|zero-trust|osint)/},
+ {value:'data-analytics',label:'Data analytics',pattern:/(data-analytics|advanced-python-data|r-data-analysis|sql-database|security-data-science|data-visualization)/},
+ {value:'data-engineering',label:'Data engineering',pattern:/(data-engineering|database-performance|postgres-supabase|sql-database)/},
+ {value:'data-science',label:'Data science',pattern:/(security-data-science|r-data-analysis|data-analytics|advanced-python-data|machine-learning)/},
+ {value:'data-visualization',label:'Data visualization',pattern:/(data-visualization|data-analytics)/},
+ {value:'devops',label:'DevOps',pattern:/(devops|cicd|infrastructure-as-code|container-kubernetes|cloud-devops|platform-engineering)/},
+ {value:'developer-tools',label:'Developer tools',pattern:/(developer-tooling|bash-powershell|nix-reproducible)/},
+ {value:'game-development',label:'Game development',pattern:/(game|gdscript|lua-game|creative-coding)/},
+ {value:'go',label:'Go',pattern:/(go-programming|go-cloud-platform)/},
+ {value:'html-css',label:'HTML & CSS',pattern:/(html-css-frontend)/},
+ {value:'it',label:'IT',pattern:/(it-operations|linux|networking|windows-endpoint|macos-enterprise|windows-dfir|linux-dfir)/},
+ {value:'interview-prep',label:'Interview preparation',pattern:/(algorithms-interview-foundations)/},
+ {value:'java',label:'Java',pattern:/(java-programming|java-enterprise)/},
+ {value:'javascript',label:'JavaScript',pattern:/(javascript-typescript|typescript|react-ui|node-backend|creative-coding)/},
+ {value:'kotlin',label:'Kotlin',pattern:/(kotlin-android)/},
+ {value:'machine-learning',label:'Machine learning',pattern:/(ai-ml-security|machine-learning|security-data-science|mojo-ai|advanced-python-data)/},
+ {value:'math',label:'Math',pattern:/(math-statistics|r-data-analysis|algorithms-interview-foundations)/},
+ {value:'mobile-development',label:'Mobile development',pattern:/(mobile|swift-ios|kotlin-android|dart-flutter|android|ios)/},
+ {value:'open-source',label:'Open source',pattern:/(developer-tooling-open-source|nix-reproducible)/},
+ {value:'php',label:'PHP',pattern:/(php-laravel|high-scale-php)/},
+ {value:'professional-skills',label:'Professional skills',pattern:/(project-management|technical-writing|business-communication|freelanc|digital-marketing|seo-content|crm-sales)/},
+ {value:'python',label:'Python',pattern:/(python-programming|advanced-python-data|micropython|security-data-science)/},
+ {value:'r',label:'R',pattern:/(r-data-analysis)/},
+ {value:'ruby',label:'Ruby',pattern:/(ruby-rails)/},
+ {value:'sql',label:'SQL',pattern:/(sql-database|database-performance|postgres-supabase)/},
+ {value:'swift',label:'Swift',pattern:/(swift-ios)/},
+ {value:'web-design',label:'Web design',pattern:/(ui-ux|graphic-design|html-css-frontend)/},
+ {value:'web-development',label:'Web development',pattern:/(html-css|javascript-typescript|typescript|react-ui|node-backend|php-laravel|ruby-rails|web-app)/},
+ {value:'rust',label:'Rust',pattern:/(rust-programming|rust-systems-security)/}
+];
+function academySubjectsFor(course){
+ const id=String(course?.id||'').toLowerCase();
+ const matches=academySubjectDirectory.filter(subject=>subject.pattern.test(id)).map(subject=>subject.value);
+ if(Number(course?.n||0)>0&&Number(course.n)<=116&&!matches.includes('cybersecurity'))matches.push('cybersecurity');
+ if(!matches.length)matches.push(academyDepartmentFor(course)==='cybersecurity-defence'?'cybersecurity':'professional-skills');
+ return [...new Set(matches)];
+}
+
 const academyDepartments = [
  {value:'cybersecurity-defence',number:'01',title:'Cybersecurity & Ethical Hacking',short:'DEFEND',description:'Security foundations, authorized offensive testing, detection, forensics, identity, governance and defensive research.'},
  {value:'software-programming',number:'02',title:'Software Engineering & Programming',short:'BUILD',description:'Programming languages, web and application engineering, mobile development, systems programming and production software.'},
@@ -382,7 +430,7 @@ function courseCard(c){
  const progressHTML='<div class="course-progress-area" data-course-progress-area="'+c.id+'"'+(c.isPremium&&!unlocked?' hidden':'')+'><div class="progress-track" role="progressbar" aria-label="'+escapeHTML(c.name)+' completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="progress-fill" data-course-progress-fill="'+c.id+'" style="width:'+pct+'%"></div></div><div class="progress-meta"><span data-course-progress-count="'+c.id+'">'+n+'/'+c.lessonCount+' LESSONS COMPLETE</span><span data-course-progress-pct="'+c.id+'">'+pct+'%</span></div></div>';
  const premiumStamp=c.isPremium?'<span class="zl-premium-card-overline"><span>ZERO LABS / SPECIALIST SERIES</span><span>NO. '+escapeHTML(c.n)+'</span></span>':'';
  const priceHTML=c.isPremium?'<div class="premium-price-row" data-premium-meta="'+c.id+'"'+(unlocked?' hidden':'')+'><span>PREMIUM MASTERCLASS</span><strong>$'+Number(c.priceUsd).toLocaleString('en-US',{maximumFractionDigits:0})+' USD</strong></div><div class="premium-price-row premium-admin-free" data-premium-admin="'+c.id+'" hidden><span>ADMIN ACCESS</span><strong>FREE</strong></div>':'';
- return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-course-category="'+category+'" data-course-department="'+department+'" data-premium="'+(c.isPremium?'true':'false')+'" data-course-access="'+(c.isPremium?'PREMIUM':'STANDARD')+'" data-study-hours="'+hours+'">'+premiumStamp+'<span class="tag">TRACK '+escapeHTML(c.n)+' / '+escapeHTML(c.level)+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+escapeHTML(c.name)+'</h3><p>'+escapeHTML(c.desc)+'</p><span class="course-department-label">'+escapeHTML(academyDepartmentLabel(department))+'</span><span class="course-category-label">'+escapeHTML(academyCategoryLabel(category))+'</span>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
+ return '<a class="card reveal academy-course-card '+(c.isPremium?'academy-premium-card':'')+'" href="'+c.url+'" data-course-card="'+c.id+'" data-course-level="'+c.level+'" data-course-category="'+category+'" data-course-subjects="'+academySubjectsFor(c).join('|')+'" data-course-department="'+department+'" data-premium="'+(c.isPremium?'true':'false')+'" data-course-access="'+(c.isPremium?'PREMIUM':'STANDARD')+'" data-study-hours="'+hours+'">'+premiumStamp+'<span class="tag">TRACK '+escapeHTML(c.n)+' / '+escapeHTML(c.level)+(c.isPremium?' / PREMIUM':'')+'</span><h3>'+escapeHTML(c.name)+'</h3><p>'+escapeHTML(c.desc)+'</p><span class="course-department-label">'+escapeHTML(academyDepartmentLabel(department))+'</span><span class="course-category-label">'+escapeHTML(academyCategoryLabel(category))+'</span>'+priceHTML+progressHTML+'<span class="more" data-course-cta="'+c.id+'">'+(c.isPremium&&!unlocked?'VIEW MASTERCLASS & ENROL ↗':pct===100?'REVISIT TRACK':'OPEN LEARNING PATH ↗')+'</span></a>';
 }
 function homePage(){
  const featured=courses.filter(c=>['appsec-engineering','cloud-security','detection-engineering','incident-response'].includes(c.id)).map(courseCard).join('');
@@ -528,6 +576,8 @@ function academyPage(){
  const totalLessons=courses.reduce((sum,c)=>sum+c.lessonCount,0);
  const categoryOptions=academyCategoryFilters.map(x=>'<option value="'+x.value+'">'+x.label+'</option>').join('');
  const departmentOptions=academyDepartments.map(x=>'<option value="'+x.value+'">'+x.title+'</option>').join('');
+ const subjectOptions=academySubjectDirectory.map(x=>'<option value="'+x.value+'">'+x.label+'</option>').join('');
+ const subjectCards=academySubjectDirectory.map(x=>{const count=courses.filter(c=>academySubjectsFor(c).includes(x.value)).length;return '<button type="button" class="academy-subject-tile" data-academy-subject-select="'+x.value+'"><strong>'+x.label+'</strong><span>'+count+' COURSES</span></button>';}).join('');
  const departmentCards=academyDepartments.map(d=>{
   const list=courses.filter(c=>academyDepartmentFor(c)===d.value),premium=list.filter(c=>c.isPremium).length;
   return '<a class="academy-department-card" href="#department-'+d.value+'"><span class="academy-department-number">'+d.number+' / '+d.short+'</span><h3>'+d.title+'</h3><p>'+d.description+'</p><div class="academy-department-meta"><strong>'+list.length+' TRACKS</strong><span>'+premium+' PREMIUM SPECIALISMS ↗</span></div></a>';
@@ -552,11 +602,13 @@ function academyPage(){
  '<div class="zl-premium-footnote"><span>LEARNING STANDARD / ORIGINAL MATERIAL</span><p>Premium masterclasses contain eight protected lessons and ten graded assessment questions. They include original project scenarios, applied workflows, decision records, validation methods and professional review criteria. They are educational programmes, not formal accreditation or a guarantee of employment.</p></div></div></section>';
  return pageHero('ZERO LABS / ACADEMIC DEPARTMENTS','CHOOSE YOUR<br>DISCIPLINE.','A structured learning institution with separate schools for cybersecurity, software engineering, AI and data, cloud platforms, digital growth, business operations and creative practice. Courses are grouped by discipline; specialist masterclasses remain protected.','205 LEARNING TRACKS<br>9 ACADEMIC DEPARTMENTS<br>'+totalLessons+' STRUCTURED LESSONS<br>MEMBER ACCESS REQUIRED')+
  '<section class="academy-catalogue-tools"><div class="academy-catalogue-intro"><div><div class="eyebrow">ACADEMY / DEPARTMENT DIRECTORY</div><h2>LEARN WITH<br>STRUCTURE.</h2></div><p>Choose a department first, then explore its standard learning paths or protected specialist masterclasses. Each course has its own syllabus, lessons, practical work and assessment.</p></div><nav class="academy-department-grid" aria-label="Academic departments">'+departmentCards+'</nav>'+
+ '<details class="academy-subject-directory"><summary><span>EXPLORE SUBJECTS &amp; TECHNOLOGIES</span><small>37 DISCIPLINES · FILTER THE ORIGINAL ZERO LABS CATALOGUE</small></summary><div class="academy-subject-grid">'+subjectCards+'<a class="academy-subject-tile academy-subject-tile-link" href="certifications.html"><strong>Certification preparation</strong><span>OFFICIAL STUDY MAPS ↗</span></a></div></details>'+
  '<div class="academy-learning-formats" aria-label="Learning formats"><a href="paths.html"><span>01 / GUIDED ROUTES</span><strong>Skill & career paths ↗</strong></a><a href="projects.html"><span>02 / APPLIED PRACTICE</span><strong>Portfolio projects ↗</strong></a><a href="challenges.html"><span>03 / SHORT PRACTICE</span><strong>Code challenges ↗</strong></a><a href="certifications.html"><span>04 / EXTERNAL CREDENTIALS</span><strong>Certification maps ↗</strong></a><a href="career-center.html"><span>05 / CAREER PREPARATION</span><strong>Career Center ↗</strong></a><a href="studio.html"><span>06 / WEB PRACTICE</span><strong>HTML & CSS Studio ↗</strong></a></div>'+
  '<div class="academy-filter-bar"><label class="academy-search-field"><span>SEARCH ALL DEPARTMENTS</span><input type="search" id="academy-course-search" placeholder="Try Python, Solidity, cloud, SEO, freelancing…" autocomplete="off"></label>'+
  '<label class="academy-level-field"><span>COMPETENCY LEVEL</span><select id="academy-level-filter"><option value="ALL">ALL LEVELS</option><option value="BEGINNER">BEGINNER</option><option value="INTERMEDIATE">INTERMEDIATE</option><option value="ADVANCED">ADVANCED</option><option value="EXPERT">EXPERT</option></select></label>'+
  '<label class="academy-category-field"><span>ACADEMIC DEPARTMENT</span><select id="academy-department-filter"><option value="ALL">ALL DEPARTMENTS</option>'+departmentOptions+'</select></label>'+
- '<label class="academy-category-field"><span>SUBJECT AREA</span><select id="academy-category-filter"><option value="ALL">ALL SUBJECT AREAS</option>'+categoryOptions+'</select></label>'+
+ '<label class="academy-category-field"><span>SUBJECT</span><select id="academy-subject-filter"><option value="ALL">ALL SUBJECTS</option>'+subjectOptions+'</select></label>'+
+ '<label class="academy-category-field"><span>CURRICULUM CATEGORY</span><select id="academy-category-filter"><option value="ALL">ALL SUBJECT AREAS</option>'+categoryOptions+'</select></label>'+
  '<label class="academy-category-field"><span>ACCESS</span><select id="academy-access-filter"><option value="ALL">ALL ACCESS TYPES</option><option value="STANDARD">STANDARD / FREE</option><option value="PREMIUM">PREMIUM / PAID</option></select></label>'+
  '<label class="academy-category-field"><span>ESTIMATED TIME</span><select id="academy-time-filter"><option value="ALL">ANY DURATION</option><option value="LT5">UNDER 5 HOURS</option><option value="5TO10">5–10 HOURS</option><option value="10TO20">10–20 HOURS</option><option value="GT20">20+ HOURS</option></select></label>'+
  '<button type="button" class="academy-clear-filter" id="academy-clear-filter">CLEAR FILTERS</button></div>'+
@@ -566,21 +618,22 @@ function academyPage(){
  '<div class="notice"><strong>ACADEMIC STANDARD:</strong> Standard tracks contain six lessons and eight assessment questions; premium masterclasses contain eight lessons and ten questions. Practical security exercises must remain within owned, synthetic or explicitly authorized environments. Completion is educational progress, not a professional certification or job guarantee.</div>';
 }
 function initAcademyCatalogue(){
- const search=$('#academy-course-search'),level=$('#academy-level-filter'),department=$('#academy-department-filter'),category=$('#academy-category-filter'),access=$('#academy-access-filter'),time=$('#academy-time-filter'),clear=$('#academy-clear-filter'),count=$('#academy-results-count');
- if(!search||!level||!department||!category||!access||!time||!count)return;
- const cards=$('[data-course-card]'),sections=$('[data-academy-department-section]'),premiumGroups=$('[data-premium-department]'),premiumTier=$('[data-premium-tier]');
+ const search=$('#academy-course-search'),level=$('#academy-level-filter'),department=$('#academy-department-filter'),subject=$('#academy-subject-filter'),category=$('#academy-category-filter'),access=$('#academy-access-filter'),time=$('#academy-time-filter'),clear=$('#academy-clear-filter'),count=$('#academy-results-count');
+ if(!search||!level||!department||!subject||!category||!access||!time||!count)return;
+ const cards=$$('[data-course-card]'),sections=$$('[data-academy-department-section]'),premiumGroups=$$('[data-premium-department]'),premiumTier=$('[data-premium-tier]');
  function filter(){
-  const query=search.value.trim().toLowerCase(),selected=level.value,selectedDepartment=department.value,selectedCategory=category.value,selectedAccess=access.value,selectedTime=time.value;
+  const query=search.value.trim().toLowerCase(),selected=level.value,selectedDepartment=department.value,selectedSubject=subject.value,selectedCategory=category.value,selectedAccess=access.value,selectedTime=time.value;
   let visible=0;
   cards.forEach(card=>{
    const hours=Number(card.dataset.studyHours||0);
    const matchesText=!query||card.textContent.toLowerCase().includes(query);
    const matchesLevel=selected==='ALL'||card.dataset.courseLevel===selected;
    const matchesDepartment=selectedDepartment==='ALL'||card.dataset.courseDepartment===selectedDepartment;
+   const matchesSubject=selectedSubject==='ALL'||(card.dataset.courseSubjects||'').split('|').includes(selectedSubject);
    const matchesCategory=selectedCategory==='ALL'||card.dataset.courseCategory===selectedCategory;
    const matchesAccess=selectedAccess==='ALL'||card.dataset.courseAccess===selectedAccess;
    const matchesTime=selectedTime==='ALL'||(selectedTime==='LT5'&&hours<5)||(selectedTime==='5TO10'&&hours>=5&&hours<=10)||(selectedTime==='10TO20'&&hours>10&&hours<=20)||(selectedTime==='GT20'&&hours>20);
-   const show=matchesText&&matchesLevel&&matchesDepartment&&matchesCategory&&matchesAccess&&matchesTime;
+   const show=matchesText&&matchesLevel&&matchesDepartment&&matchesSubject&&matchesCategory&&matchesAccess&&matchesTime;
    card.hidden=!show;if(show)visible++;
   });
   sections.forEach(section=>{section.hidden=!Array.from(section.querySelectorAll('[data-course-card]')).some(card=>!card.hidden);});
@@ -589,8 +642,9 @@ function initAcademyCatalogue(){
   count.textContent=visible+' OF '+cards.length+' TRACKS SHOWN';
  }
  [search].forEach(input=>input.addEventListener('input',filter));
- [level,department,category,access,time].forEach(select=>select.addEventListener('change',filter));
- clear?.addEventListener('click',()=>{search.value='';level.value='ALL';department.value='ALL';category.value='ALL';access.value='ALL';time.value='ALL';filter();search.focus();});
+ [level,department,subject,category,access,time].forEach(select=>select.addEventListener('change',filter));
+ $('[data-academy-subject-select]').forEach(button=>button.addEventListener('click',()=>{subject.value=button.dataset.academySubjectSelect;filter();$('#academy-course-search')?.focus();}));
+ clear?.addEventListener('click',()=>{search.value='';level.value='ALL';department.value='ALL';subject.value='ALL';category.value='ALL';access.value='ALL';time.value='ALL';filter();search.focus();});
  filter();
 }
 function renderAcademyMemberDashboard(){
@@ -2424,7 +2478,7 @@ window.ZL_PLATFORM_COURSES=courses.map(course=>({
 window.ZL_PLATFORM_DEPARTMENTS=academyDepartments.map(d=>({value:d.value,number:d.number,title:d.title,short:d.short,description:d.description}));
 window.ZL_GET_LEARNING_STATE=()=>({progress:academyProgressCache,unlocked:academyUnlockedCourses,isMember:academyMemberActive,isAdmin:academyIsAdmin,member:academyMemberInfo,recentAttempts:academyRecentAttempts});
 const zlLearningPlatformScript=document.createElement('script');
-zlLearningPlatformScript.src='./learning-platform.js?v=2';
+zlLearningPlatformScript.src='./learning-platform.js?v=3';
 zlLearningPlatformScript.async=false;
 document.body.appendChild(zlLearningPlatformScript);
 
