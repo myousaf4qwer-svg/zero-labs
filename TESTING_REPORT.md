@@ -554,3 +554,16 @@ The shared design now includes a scroll progress line, intersection-observed sec
 Version alignment: `platform.css?v=50`, application stylesheet normalizer `50`, service-worker shell `zero-labs-shell-v58`. The CI regression suite checks the locale options, dictionary wiring, direction support, reduced-motion rules and asset cache versions.
 
 Source-level validation is included in CI. A full manual localization review by native-language editors, screen-reader audit and post-deployment physical-device review remain separate QA tasks. The release does not change database schema, RLS, authentication, account roles, private assessment keys, entitlements, learner progress or payment handling.
+
+
+## 35. Specialist institute presentation and professional capability review — 15 December 2026
+
+The homepage and About page now use a capability-register and technical-institute layout. Public copy focuses on specialist cybersecurity disciplines, evidence-led practice and clear boundaries. Featured Academy paths focus on secure software, cloud architecture, detection engineering and incident response.
+
+The service enquiries page lists nine possible capability areas: application/API assurance; cloud/container assurance; identity/access engineering; network architecture/segmentation; detection/incident readiness; digital forensics readiness; secure development/supply chain; governance/risk assurance; and specialist education/workshops. The page explicitly states that listing an area does not guarantee availability. Any work requires competence and capacity review, ownership, written authorization and agreed scope. No accreditation, 24/7 SOC staffing or guaranteed incident-response coverage is claimed.
+
+Global ambient orbit/glow layers, cursor-driven card spotlights/tilt, scroll-progress scripting and section fade scripting have been removed from the shared shell. Card hover is now limited to restrained, accessible border/shadow treatment. Light/dark palette, responsive header, five locale options and reduced-motion behavior remain supported.
+
+Release asset versions: `platform.css?v=51`, application stylesheet normalizer `51`, service-worker shell `zero-labs-shell-v59`. CI adds regression checks for the specialist capability register, service boundaries, removed visual-effects scripts and current asset versions.
+
+No course rows, lessons, accounts, database policies, RLS, private quiz keys, roles, entitlements, learning progress or payment workflows are changed. The Academy's genuine AI/data subject area remains intact; this release changes presentation and institutional positioning, not the underlying syllabus.
