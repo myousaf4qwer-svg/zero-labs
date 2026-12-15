@@ -58,3 +58,10 @@ Use only substantiated organizational claims. Do not imply accreditation, licens
 ## Implementation note
 
 The design system is implemented in `platform.css` and shared through `premium.js`. The service worker normalizes older static route shells to the current stylesheet version. Existing Supabase authentication, member records, protected lessons, course catalogue and payment-verification flow are not modified by visual changes.
+
+
+## Shared visual and live-background update — 15 December 2026
+
+A single final shared stylesheet layer now standardizes the masthead, page heroes, cards, controls, image frames and spacing across the shared renderer. The background uses slow CSS-only cloud gradients and a low-contrast moving network mesh; it is a visual treatment inspired by cloud infrastructure, not a Cloudflare service integration. Reduced-motion preferences disable the animation.
+
+Photography must be a real, source-attributed photograph with a visible credit and a checked reuse licence. The added Academy image is a Wikimedia Commons photograph by Kiruthikapalani, licensed CC BY-SA 4.0. AI-generated imagery is not used.
