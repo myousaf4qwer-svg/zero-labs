@@ -38,7 +38,7 @@ The subject directory uses public market-catalogue categories as a discovery ben
 
 - The shared site shell presents an opt-in consent panel with **Accept all**, **Essential only**, and **Manage choices** actions.
 - The only consent cookie is the first-party `zl_cookie_consent` choice record. It stores the visitor's necessary, preferences and analytics choices for up to 180 days; optional categories default to off.
-- Theme, language and local browser convenience storage are only persisted when the visitor enables Preferences.
+- Theme, language, saved courses, local workspace notes, project checklists, challenge practice marks and career-readiness checklist are only persisted when the visitor enables Preferences; without it, these local tools work for the current visit but do not persist across visits.
 - Authenticated page-view and sign-in activity events are sent to Supabase only when Analytics is enabled. The site does not add advertising or cross-site marketing trackers.
 - The visitor can reopen the panel and withdraw optional consent from the shared footer's **Cookie Settings** control.
 
