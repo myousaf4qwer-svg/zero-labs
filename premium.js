@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '51';
+const CURRENT_PLATFORM_CSS_VERSION = '52';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -257,7 +257,7 @@ const allPages = [
  ['Contact','contact.html','Contact and project enquiries'],
 ];
 
-const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['RESEARCH','research.html','research'],['SECURITY','security.html','security'],['ABOUT','about.html','about'],['TRUST CENTER','trust.html','trust'],['CONTACT','contact.html','contact']];
+const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['RESEARCH','research.html','research'],['SERVICES','services.html','services'],['SECURITY','security.html','security'],['ABOUT','about.html','about'],['TRUST','trust.html','trust']];
 let academyProgressCache={};
 let academyUnlockedCourses=[];
 let academyIsAdmin=false;
@@ -1439,7 +1439,7 @@ function initTheme(){
 }
 function shell(){
  const navHTML=nav.map(x=>'<a href="'+x[1]+'" '+(page===x[2]?'class="active" aria-current="page"':'')+'>'+x[0]+'</a>').join('');
- $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option></select></label><a class="nav-cta" href="contact.html">LET’S TALK ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><p id="zl-language-note" class="zl-language-note" hidden>Interface translations cover navigation and common page text; specialist course lessons may remain in English.</p><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
+ $('#app').innerHTML='<a class="skip-link" href="#main-content">SKIP TO CONTENT</a><div class="topline"></div><header class="site-header site-header--institutional">'+brand()+'<nav class="nav" id="primary-nav" aria-label="Primary navigation">'+navHTML+'</nav><div class="header-actions"><div id="zl-controls"><button class="zl-control zl-theme-toggle" id="zl-theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span></button><button class="zl-control" id="zl-search-open" type="button" aria-label="Search ZERO LABS (Control or Command plus K)"><span class="zl-search-label">SEARCH</span><span aria-hidden="true">⌕</span></button></div><label class="zl-language-control" for="zl-language-select"><span>LANGUAGE</span><select id="zl-language-select" aria-label="Choose language"><option value="en">English</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option></select></label><a class="nav-cta" href="contact.html">REQUEST AN ENQUIRY ↗</a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">MENU +</button></div></header><p id="zl-language-note" class="zl-language-note" hidden>Interface translations cover navigation and common page text; specialist course lessons may remain in English.</p><main class="wrap" id="main-content">'+contentForPage()+'</main>'+footer();
 }
 function updateCheckup(){
  const selected=$$('[data-check]:checked').map(x=>x.dataset.check);
