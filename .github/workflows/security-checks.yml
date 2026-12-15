@@ -555,7 +555,7 @@ jobs:
 
           if '@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js' not in js:
               raise SystemExit('Supabase browser SDK must be pinned to an exact release.')
-          if 'zl-home-hero' not in js or 'zl-home-closing' not in js:
+          if 'zl-home-hero' not in js or 'zl-home-contact' not in js:
               raise SystemExit('ZERO LABS institutional homepage hero or closing statement is missing.')
           if 'const requestId=escapeHTML(row.request_id)' not in js:
               raise SystemExit('Dynamic purchase request IDs must be escaped before HTML attribute insertion.')
