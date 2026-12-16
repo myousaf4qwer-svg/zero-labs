@@ -8197,3 +8197,60 @@ html[data-theme="dark"] .zl-cookie-card{background:linear-gradient(155deg,#17191
 @media(prefers-reduced-motion:reduce){
  .zl-cookie-actions button,.zl-cookie-preference-actions button{transition:none}
 }
+
+
+/* ZERO LABS / Cloudflare-inspired live cloud mesh and cursor response.
+   Built with lightweight CSS layers and one pointer event loop; no external scripts. */
+body:before{
+ opacity:.3!important;
+ background-image:
+  radial-gradient(ellipse at 18% 24%,rgba(69,132,164,.15),transparent 54%),
+  repeating-radial-gradient(ellipse at 78% 42%,transparent 0 76px,rgba(39,91,133,.062) 77px 78px,transparent 79px 126px),
+  radial-gradient(circle at 17% 27%,rgba(91,201,220,.58) 0 1.1px,transparent 2.5px),
+  radial-gradient(circle at 49% 62%,rgba(91,201,220,.46) 0 1px,transparent 2.4px),
+  radial-gradient(circle at 82% 39%,rgba(216,239,120,.58) 0 1.1px,transparent 2.6px),
+  linear-gradient(rgba(28,48,76,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(28,48,76,.04) 1px,transparent 1px)!important;
+ background-size:160% 150%,100% 100%,100% 100%,100% 100%,100% 100%,76px 76px,76px 76px!important;
+ background-repeat:no-repeat,repeat,no-repeat,no-repeat,no-repeat,repeat,repeat!important;
+ background-position:0% 0%,0 0,0 0,0 0,0 0,0 0,0 0!important;
+ animation:zl-cloud-topology-drift 58s ease-in-out infinite alternate!important;
+}
+body:after{
+ opacity:.62!important;
+ background:
+  radial-gradient(ellipse 44% 31% at 23% 45%,rgba(84,150,177,.16),transparent 76%),
+  radial-gradient(ellipse 36% 27% at 78% 65%,rgba(53,111,154,.13),transparent 76%),
+  radial-gradient(ellipse 29% 23% at 68% 16%,rgba(190,215,89,.09),transparent 78%),
+  radial-gradient(ellipse 34% 29% at 44% 78%,rgba(83,171,192,.08),transparent 80%)!important;
+ filter:blur(30px)!important;
+ animation:zl-cloud-aura-flow 46s ease-in-out infinite alternate!important;
+}
+@keyframes zl-cloud-topology-drift{
+ from{background-position:0% 0%,0 0,0 0,0 0,0 0,0 0,0 0}
+ to{background-position:100% 34%,18px -14px,0 0,0 0,0 0,16px 10px,-16px 10px}
+}
+/* The pointer light sits behind page content, never intercepts input, and is
+   created only for mouse/pen pointers on devices that support hover. */
+#app>.zl-pointer-light{
+ position:fixed;
+ z-index:-1;
+ top:0;left:0;
+ width:560px;height:560px;
+ margin:-280px 0 0 -280px;
+ border-radius:50%;
+ pointer-events:none;
+ opacity:0;
+ background:radial-gradient(circle,rgba(75,177,202,.13) 0%,rgba(74,151,190,.075) 28%,rgba(74,151,190,0) 70%);
+ transform:translate3d(var(--zl-pointer-x,50vw),var(--zl-pointer-y,35vh),0);
+ transition:opacity .24s ease;
+ will-change:transform;
+}
+#app>.zl-pointer-light.is-visible{opacity:1}
+@media(max-width:760px){
+ #app>.zl-pointer-light{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after{animation:none!important;will-change:auto}
+ #app>.zl-pointer-light{display:none!important;transition:none!important}
+}
