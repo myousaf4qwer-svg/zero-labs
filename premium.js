@@ -2192,7 +2192,7 @@ function initPointerAtmosphere(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
 }
 
-shell();initPointerAtmosphere();initLanguage();initGlobal();initSearch();initTheme();initCookieConsent();
+shell();initLanguage();initGlobal();initSearch();initPointerAtmosphere();initTheme();initCookieConsent();
 if(page==='academy')initAcademyCatalogue();
 if(page==='research')initResearchLibrary();
 if(page==='checkup')initCheckup();
