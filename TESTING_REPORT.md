@@ -567,3 +567,9 @@ Global ambient orbit/glow layers, cursor-driven card spotlights/tilt, scroll-pro
 Release asset versions: `platform.css?v=51`, application stylesheet normalizer `51`, service-worker shell `zero-labs-shell-v59`. CI adds regression checks for the specialist capability register, service boundaries, removed visual-effects scripts and current asset versions.
 
 No course rows, lessons, accounts, database policies, RLS, private quiz keys, roles, entitlements, learning progress or payment workflows are changed. The Academy's genuine AI/data subject area remains intact; this release changes presentation and institutional positioning, not the underlying syllabus.
+
+## 36. Mobile homepage hero refinement — 16 December 2026
+
+The homepage hero now uses a tighter phone-first spacing scale at widths up to 760px: reduced top/bottom padding, smaller heading margins, a more compact action/topic rhythm, a slightly wider image crop, and a wrapped two-row institutional fact rail. At widths up to 480px, the secondary server thumbnail is hidden because it is supplemental; the primary real, attributed operations-centre photograph and its visible source/licence caption remain displayed.
+
+The change is limited to responsive presentation. It does not modify routes, the course catalogue, account/authentication logic, consent-based analytics, database tables or access controls. Source validation confirms the new media-query blocks are balanced and that the desktop rules are not overridden. This source-level check is not a physical-device or live-browser measurement; post-deployment viewport verification remains outstanding.
