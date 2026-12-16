@@ -257,3 +257,10 @@ The GitHub Actions source/security and Pages deployment workflows are verified s
 - Repositioned and constrained both decorative elements to stay within their parent surfaces at narrow and wide viewports.
 - Advanced stylesheet/cache to `platform.css?v=46` / `zero-labs-shell-v54`.
 - Added CI assertions for the bounded orbital geometry.
+
+## 16 December 2026 — Mobile homepage refinement
+
+- Reduced homepage hero spacing and typography on narrow screens.
+- Preserved the main attributed operations-centre photograph, credit and licence caption.
+- Removed only the secondary thumbnail on screens up to 480px to shorten the mobile first screen.
+- Compactly wrapped the institutional fact rail without changing its content or desktop presentation.
