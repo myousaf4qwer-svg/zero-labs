@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '54';
+const CURRENT_PLATFORM_CSS_VERSION = '55';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -1570,17 +1570,20 @@ function contentForPage(){
 }
 function cookieConsentMarkup(){
  return `<aside id="zl-cookie-layer" class="zl-cookie-layer" hidden aria-label="Privacy and cookie choices">
-  <section class="zl-cookie-card" aria-labelledby="zl-cookie-title">
-   <div class="zl-cookie-intro">
+  <section class="zl-cookie-card" role="dialog" aria-modal="true" aria-labelledby="zl-cookie-title" aria-describedby="zl-cookie-description">
+   <div class="zl-cookie-head">
     <span class="zl-cookie-kicker">ZERO LABS / PRIVACY CONTROL</span>
-    <h2 id="zl-cookie-title">YOUR PRIVACY.<br>YOUR CHOICE.</h2>
-    <p>Essential storage keeps sign-in and security features working. Optional preferences and privacy-conscious visit analytics stay off until you choose.</p>
+    <span class="zl-cookie-label">COOKIE PREFERENCES</span>
+   </div>
+   <div class="zl-cookie-intro">
+    <h2 id="zl-cookie-title">YOUR PRIVACY.<br>YOUR CALL.</h2>
+    <p id="zl-cookie-description">We use essential storage to keep ZERO LABS working. Choose whether to allow optional preferences and privacy-conscious visit analytics. Optional categories stay off until you decide.</p>
     <a href="trust.html#cookie-controls">Read the cookie and storage policy ↗</a>
    </div>
    <div class="zl-cookie-actions" aria-label="Cookie actions">
-    <button type="button" id="zl-cookie-accept-all">ACCEPT ALL</button>
+    <button type="button" id="zl-cookie-accept-all">ACCEPT ALL COOKIES</button>
     <button type="button" class="secondary" id="zl-cookie-essential-only">ESSENTIAL ONLY</button>
-    <button type="button" class="text-button" id="zl-cookie-manage" aria-expanded="false" aria-controls="zl-cookie-preferences">MANAGE CHOICES</button>
+    <button type="button" class="text-button" id="zl-cookie-manage" aria-expanded="false" aria-controls="zl-cookie-preferences">CUSTOMIZE SETTINGS</button>
    </div>
    <div id="zl-cookie-preferences" class="zl-cookie-preferences" hidden>
     <div class="zl-cookie-preference-row">
@@ -1611,6 +1614,7 @@ function initCookieConsent(){
  const manage=$('#zl-cookie-manage');
  const preferenceChoice=$('#zl-cookie-preferences-choice');
  const analyticsChoice=$('#zl-cookie-analytics-choice');
+ const footerButton=$('#zl-cookie-settings-open');
  const existing=zlCookieConsentState||readZLCookieConsent();
  if(existing){layer.hidden=true;window.ZL_COOKIE_CONSENT=existing;}
  else{layer.hidden=false;}
@@ -1625,6 +1629,7 @@ function initCookieConsent(){
    window.ZL_RESTORE_THEME_PREFERENCE?.();
    window.ZL_RESTORE_LANGUAGE_PREFERENCE?.();
   }
+  footerButton?.focus();
  };
  const openSettings=()=>{
   const current=zlCookieConsentState||readZLCookieConsent();
@@ -1651,9 +1656,25 @@ function initCookieConsent(){
   if(zlCookieConsentState||readZLCookieConsent()){layer.hidden=true;preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
   else{preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
  });
- const footerButton=$('#zl-cookie-settings-open');
+ layer.addEventListener('keydown',event=>{
+  if(event.key==='Tab'){
+   const focusable=Array.from(layer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled])'))
+    .filter(element=>!element.closest('[hidden]'));
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+  if(event.key==='Escape'&&(zlCookieConsentState||readZLCookieConsent())){
+   layer.hidden=true;
+   preferences.hidden=true;
+   manage.setAttribute('aria-expanded','false');
+   footerButton?.focus();
+  }
+ });
  footerButton?.addEventListener('click',openSettings);
  window.ZL_OPEN_COOKIE_SETTINGS=openSettings;
+ if(!existing)$('#zl-cookie-accept-all')?.focus();
 }
 function footer(){
  return '<footer class="footer"><div class="footer-grid"><div>'+brand()+'<p style="max-width:260px;margin-top:20px">Think in systems. Defend with intention.<br>Specialist security education, technical research and defensive engineering.</p></div><div><h4>EXPLORE</h4><div class="footer-links"><a href="academy.html">Course catalogue</a><a href="paths.html">Skill & career paths</a><a href="learn.html">My Learning</a><a href="projects.html">Projects</a><a href="resources.html">Resource Center</a><a href="checkup.html">Security Checkup</a><a href="labs.html">Practice Labs</a><a href="tools.html">Security tools</a><a href="research.html">Research Desk</a></div></div><div><h4>ZERO LABS</h4><div class="footer-links"><a href="pricing.html">Plans & access</a><a href="certificate.html">Certificate verification</a><a href="services.html">Services</a><a href="about.html">About the initiative</a><a href="trust.html">Trust Center</a><a href="trust.html#privacy-policy">Privacy Policy</a><a href="trust.html#terms-of-use">Terms of Use</a><a href="trust.html#intellectual-property">Content &amp; copyright</a><a href="trust.html#responsible-disclosure">Responsible Disclosure</a><a href="trust.html#cookie-controls">Cookie Policy</a><button type="button" class="zl-footer-cookie-button" id="zl-cookie-settings-open">COOKIE SETTINGS</button><a href="contact.html">Contact</a></div></div><div><h4>DIRECT CONTACT</h4><div class="footer-contact"><a href="mailto:zerolabs.sec@gmail.com">zerolabs.sec@gmail.com ↗</a><br><a href="mailto:myousaf4qwer@gmail.com">myousaf4qwer@gmail.com ↗</a><br><a href="https://wa.me/923426558342" target="_blank" rel="noopener noreferrer">+92 342 655 8342 ↗</a></div><p>FOUNDED BY<br><strong>M. YOUSAF ZIA</strong></p></div></div><div class="footer-bottom"><span>© '+new Date().getFullYear()+' ZERO LABS · All rights reserved</span><span>205 COURSES · 9 DEPARTMENTS · 1,472 LESSONS</span><span>SECURE. RESEARCH. INNOVATE.</span><span>BUILT WITH INTENTION.</span></div></footer>';
