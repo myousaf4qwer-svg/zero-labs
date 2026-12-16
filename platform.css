@@ -8024,3 +8024,57 @@ html[data-theme="dark"] .zl-home-programme-photo figcaption a{color:#9fcee7}
  .card,.tool,.academy-course-card,.zl-practice-grid article,
  .zl-method-grid article,.zl-trust-grid article,.zl-research-grid article{transition:none!important}
 }
+
+/* ZERO LABS / mobile-first homepage refinement — 16 December 2026.
+   Keep the primary credited photograph and essential routes prominent,
+   while reducing avoidable first-screen height on narrow devices. */
+@media(max-width:760px){
+  .zl-home-hero__layout{
+    gap:22px;
+    padding-top:44px;
+    padding-bottom:34px;
+  }
+  .zl-home-hero h1{
+    margin:16px 0;
+    font-size:clamp(40px,8.8vw,64px);
+    line-height:1.03;
+    letter-spacing:-.06em;
+  }
+  .zl-home-hero__lead{
+    font-size:15px;
+    line-height:1.68;
+  }
+  .zl-home-hero__actions{margin-top:22px;gap:8px}
+  .zl-home-hero__topics{margin-top:24px;padding-top:12px}
+  .zl-home-hero__visual-note{margin:8px 0;font-size:7px}
+  .zl-home-hero-photo{aspect-ratio:1.6}
+  .zl-home-hero-photo figcaption{padding:clamp(14px,4vw,20px);gap:5px}
+  .zl-home-hero-photo figcaption small{font-size:10px;line-height:1.45}
+  .zl-home-hero__baseline>.zl-container{
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px 16px;
+    padding-top:12px;
+    padding-bottom:12px;
+  }
+}
+@media(max-width:480px){
+  .zl-home-hero__layout{gap:18px;padding-top:34px;padding-bottom:28px}
+  .zl-home-hero h1{
+    margin:14px 0;
+    font-size:clamp(37px,11vw,52px);
+    line-height:1.04;
+  }
+  .zl-home-hero__lead{font-size:14px;line-height:1.65}
+  .zl-home-hero__actions{margin-top:18px}
+  .zl-home-hero__topics{margin-top:20px}
+  .zl-home-hero__topics span{padding-inline:7px}
+  .zl-home-hero__visual-note{margin:7px 0;font-size:7px}
+  .zl-home-hero-photo{aspect-ratio:1.55}
+  /* The main operations-centre photograph remains; the secondary server thumbnail
+     is supplemental and is omitted only where vertical space is most constrained. */
+  .zl-home-hero-support{display:none}
+  .zl-home-hero__baseline>.zl-container{gap:7px 13px}
+  .zl-home-hero__baseline span{font-size:7px}
+}
