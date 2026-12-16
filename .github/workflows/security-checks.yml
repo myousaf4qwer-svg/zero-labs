@@ -1248,3 +1248,28 @@ jobs:
               raise SystemExit('Live atmosphere assets are not covered by the current service-worker cache.')
           print('Validated cloud-network motion, mouse/pen-only cursor light, reduced-motion fallback and current cache.')
           PY
+
+      - name: Verify privacy-preserving anonymous traffic writes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          js = Path('premium.js').read_text(encoding='utf-8')
+          start = js.find('async function recordSiteVisit(){')
+          end = js.find('\\n }\\n window.ZL_RECORD_SITE_VISIT=recordSiteVisit;', start)
+          if start < 0 or end < 0:
+              raise SystemExit('Anonymous traffic recorder is missing or malformed.')
+          recorder = js[start:end]
+          if "client.from('site_visits').insert(" not in recorder:
+              raise SystemExit('Anonymous traffic must use INSERT-only access.')
+          if ".upsert(" in recorder or "error.code==='23505'" not in recorder:
+              raise SystemExit('Anonymous traffic must handle duplicates without granting SELECT access.')
+
+          migration = Path('supabase/site_traffic_analytics.sql').read_text(encoding='utf-8').lower()
+          if 'grant insert (visitor_id, page_path)' not in migration:
+              raise SystemExit('Anonymous traffic must only receive the two required INSERT column grants.')
+          if re.search(r'grant\\s+select\\s+(?:\\([^)]*\\)\\s+)?on\\s+(?:table\\s+)?public\\.site_visits\\s+to\\s+anon', migration):
+              raise SystemExit('Anonymous visitors must never receive SELECT access to traffic records.')
+          print('Validated insert-only guest analytics and no anonymous visitor-record read grant.')
+          PY

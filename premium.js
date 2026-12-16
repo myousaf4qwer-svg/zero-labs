@@ -2416,11 +2416,11 @@ function initZeroLabsAccounts(){
    if(!(pagePath==='/zero-labs'||pagePath.startsWith('/zero-labs/')))return false;
    const visitorId=getZLAnalyticsVisitorId();
    if(!visitorId)return false;
-   const {error}=await client.from('site_visits').upsert(
-    {visitor_id:visitorId,page_path:pagePath},
-    {onConflict:'visitor_id,page_path,visit_day',ignoreDuplicates:true}
+   const {error}=await client.from('site_visits').insert(
+    {visitor_id:visitorId,page_path:pagePath}
    );
-   return !error;
+   // A repeat visit to the same route that day is already counted.
+   return !error||error.code==='23505';
   }catch(_error){
    // Optional analytics must never interrupt page rendering or account access.
    return false;
