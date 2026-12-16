@@ -69,6 +69,12 @@ All practical security testing must be limited to systems the learner owns or ha
 
 Premium course bodies and answer keys are seeded privately in Supabase and are intentionally not committed to this public repository.
 
+## Copyright and content use
+
+Original ZERO LABS course lessons, assessment questions, answer explanations, project and lab instructions, research notes, original diagrams, interface design and brand materials are reserved to ZERO LABS to the extent ZERO LABS owns or controls those rights. Unless a separate licence is shown, the project does not offer those materials under an open-source or Creative Commons content licence. See [COPYRIGHT.md](COPYRIGHT.md) and the Trust Center's [Content & copyright notice](trust.html#intellectual-property).
+
+Third-party photographs, fonts, libraries, trademarks and quotations remain subject to their respective owners' licences. The public GitHub repository can be viewed and forked through GitHub under GitHub's platform terms; that platform permission is distinct from an unrestricted licence to republish, sell or reuse original educational content outside GitHub.
+
 ## Contact
 
 - Founder: **M. Yousaf Zia**
