@@ -2163,7 +2163,36 @@ function initGlobal(){
  $$('.reveal').forEach(x=>x.classList.add('in-view'));
 
 }
-shell();initLanguage();initGlobal();initSearch();initTheme();initCookieConsent();
+function initPointerAtmosphere(){
+ const app=$('#app');
+ if(!app)return;
+ const finePointer=window.matchMedia('(hover: hover) and (pointer: fine)');
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ if(!finePointer.matches||reducedMotion.matches)return;
+ const layer=document.createElement('div');
+ layer.className='zl-pointer-light';
+ layer.setAttribute('aria-hidden','true');
+ app.prepend(layer);
+ let frame=0;
+ const move=event=>{
+  if(event.pointerType&&event.pointerType!=='mouse'&&event.pointerType!=='pen')return;
+  const x=event.clientX,y=event.clientY;
+  if(frame)return;
+  frame=window.requestAnimationFrame(()=>{
+   frame=0;
+   layer.style.setProperty('--zl-pointer-x',x+'px');
+   layer.style.setProperty('--zl-pointer-y',y+'px');
+   layer.classList.add('is-visible');
+  });
+ };
+ const hide=()=>layer.classList.remove('is-visible');
+ window.addEventListener('pointermove',move,{passive:true});
+ window.addEventListener('pointerleave',hide,{passive:true});
+ window.addEventListener('blur',hide);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
+}
+
+shell();initPointerAtmosphere();initLanguage();initGlobal();initSearch();initTheme();initCookieConsent();
 if(page==='academy')initAcademyCatalogue();
 if(page==='research')initResearchLibrary();
 if(page==='checkup')initCheckup();
