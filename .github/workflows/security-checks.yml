@@ -820,7 +820,7 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v65" in sw and sw.count('platform.css?v=55') == 3,
+              'cache versions advanced': "zero-labs-shell-v66" in sw and sw.count('platform.css?v=55') == 3,
               'homepage stylesheet version': any(version in home for version in ('platform.css?v=54', 'platform.css?v=55')),
               'academy stylesheet version': any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')),
           }
@@ -854,7 +854,7 @@ jobs:
           for path in required:
               if f'./{path}' not in sw or f'/{path}</loc>' not in sitemap:
                   raise SystemExit(f'{path} is not present in the service-worker cache and sitemap.')
-          if "zero-labs-shell-v65" not in sw or "./learning-platform.js?v=2" not in sw or sw.count('platform.css?v=55') != 3:
+          if "zero-labs-shell-v66" not in sw or "./learning-platform.js?v=2" not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service-worker cache and application asset versions are not aligned.')
           print('Validated five learning routes, learner module, sitemap and service-worker cache.')
           PY
@@ -891,7 +891,7 @@ jobs:
           for path in route_pages + new_courses:
               if f'./{path}' not in sw or f'/{path}</loc>' not in sitemap:
                   raise SystemExit(path + ' is missing from service worker or sitemap.')
-          if 'zero-labs-shell-v65' not in sw or './learning-platform.js?v=2' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v66' not in sw or './learning-platform.js?v=2' not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service-worker cache and asset versions are inconsistent.')
           for rule in ['.academy-learning-formats','.zl-challenge-grid','.zl-reference-grid','.zl-readiness-panel']:
               if rule not in css:
@@ -922,9 +922,9 @@ jobs:
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
           if not match or match.group(1) != '55':
               raise SystemExit('Mobile header CSS version must be 53.')
-          if sw.count('platform.css?v=55') != 3 or 'zero-labs-shell-v65' not in sw:
+          if sw.count('platform.css?v=55') != 3 or 'zero-labs-shell-v66' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 55/65.')
+          print('Validated compact 320px header controls and CSS/cache version 55/66.')
           PY
 
 
@@ -1074,7 +1074,7 @@ jobs:
               raise SystemExit('Premium typography, contrast or responsive rules are missing: ' + ', '.join(missing))
           if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')):
               raise SystemExit('Academy must request the current premium stylesheet.')
-          if "zero-labs-shell-v65" not in sw or sw.count('platform.css?v=55') != 3:
+          if "zero-labs-shell-v66" not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service-worker premium stylesheet/cache references are not aligned.')
           print('Validated premium collection structure, readable type scale, responsive layout and existing access/filter hooks.')
           PY
@@ -1119,7 +1119,7 @@ jobs:
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
           if not js_match or not sw_match or js_match.group(1) != '55' or sw_match.group(1) != '55':
               raise SystemExit('Application and service-worker CSS versions must both be 53.')
-          if 'zero-labs-shell-v65' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v66' not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
           if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')):
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
@@ -1161,7 +1161,7 @@ jobs:
                         '@media(prefers-reduced-motion:reduce)'):
               if token not in css:
                   raise SystemExit('International type or accessible motion rule is missing: ' + token)
-          if "zero-labs-shell-v65" not in sw or sw.count('platform.css?v=55') != 3:
+          if "zero-labs-shell-v66" not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service worker does not reference CSS v55 and shell v65.')
           if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=55')) or not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')):
               raise SystemExit('Primary pages do not reference a supported shared stylesheet version.')
@@ -1208,9 +1208,43 @@ jobs:
                         '.card:before,.tool:before{display:none!important'):
               if token not in css:
                   raise SystemExit('Professional layout or decorative-effect removal is missing: ' + token)
-          if 'zero-labs-shell-v65' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v66' not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service-worker shell/cache must be v63 with stylesheet v53.')
           if "CURRENT_PLATFORM_CSS_VERSION = '55'" not in js:
               raise SystemExit('Application must normalize route shells to stylesheet v55.')
-          print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 55/65.')
+          print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 55/66.')
+          PY
+
+      - name: Validate live cloud atmosphere and pointer response
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          css = Path('platform.css').read_text(encoding='utf-8')
+          js = Path('premium.js').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+
+          required_css = [
+              '@keyframes zl-cloud-topology-drift',
+              '@keyframes zl-cloud-aura-flow',
+              '.zl-pointer-light',
+              '@media(prefers-reduced-motion:reduce)',
+              'pointer-events:none',
+          ]
+          missing = [item for item in required_css if item not in css]
+          if missing:
+              raise SystemExit('Live atmosphere is missing: ' + ', '.join(missing))
+          required_js = [
+              'function initPointerAtmosphere(){',
+              "(hover: hover) and (pointer: fine)",
+              "(prefers-reduced-motion: reduce)",
+              'requestAnimationFrame',
+              "window.addEventListener('pointermove'",
+          ]
+          missing = [item for item in required_js if item not in js]
+          if missing:
+              raise SystemExit('Pointer response is missing: ' + ', '.join(missing))
+          if 'zero-labs-shell-v66' not in sw or sw.count('platform.css?v=55') != 3:
+              raise SystemExit('Live atmosphere assets are not covered by the current service-worker cache.')
+          print('Validated cloud-network motion, mouse/pen-only cursor light, reduced-motion fallback and current cache.')
           PY
