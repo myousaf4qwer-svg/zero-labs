@@ -208,7 +208,7 @@ jobs:
               raise SystemExit('Trust Center renderer is missing or malformed.')
           trust = source[start:end]
           required = [
-              'authorization', 'privacy-policy', 'terms-of-use',
+              'authorization', 'privacy-policy', 'terms-of-use', 'intellectual-property',
               'responsible-disclosure', 'security-contact', 'data-handling',
               'account-security', 'security-architecture', 'limitations',
           ]
