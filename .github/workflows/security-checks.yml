@@ -1210,7 +1210,7 @@ jobs:
                   raise SystemExit('Professional layout or decorative-effect removal is missing: ' + token)
           if 'zero-labs-shell-v65' not in sw or sw.count('platform.css?v=55') != 3:
               raise SystemExit('Service-worker shell/cache must be v63 with stylesheet v53.')
-          if "CURRENT_PLATFORM_CSS_VERSION = '54'" not in js:
-              raise SystemExit('Application must normalize route shells to stylesheet v53.')
+          if "CURRENT_PLATFORM_CSS_VERSION = '55'" not in js:
+              raise SystemExit('Application must normalize route shells to stylesheet v55.')
           print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 55/65.')
           PY
