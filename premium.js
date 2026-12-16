@@ -1615,6 +1615,7 @@ function initCookieConsent(){
  const preferenceChoice=$('#zl-cookie-preferences-choice');
  const analyticsChoice=$('#zl-cookie-analytics-choice');
  const footerButton=$('#zl-cookie-settings-open');
+ let returnFocusToFooter=false;
  const existing=zlCookieConsentState||readZLCookieConsent();
  if(existing){layer.hidden=true;window.ZL_COOKIE_CONSENT=existing;}
  else{layer.hidden=false;}
@@ -1629,9 +1630,10 @@ function initCookieConsent(){
    window.ZL_RESTORE_THEME_PREFERENCE?.();
    window.ZL_RESTORE_LANGUAGE_PREFERENCE?.();
   }
-  footerButton?.focus();
+  if(returnFocusToFooter){footerButton?.focus();returnFocusToFooter=false;}
  };
  const openSettings=()=>{
+  returnFocusToFooter=true;
   const current=zlCookieConsentState||readZLCookieConsent();
   preferenceChoice.checked=current?.preferences===true;
   analyticsChoice.checked=current?.analytics===true;
@@ -1653,8 +1655,10 @@ function initCookieConsent(){
  });
  $('#zl-cookie-save').addEventListener('click',()=>setChoices(preferenceChoice.checked,analyticsChoice.checked));
  $('#zl-cookie-cancel').addEventListener('click',()=>{
-  if(zlCookieConsentState||readZLCookieConsent()){layer.hidden=true;preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
-  else{preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
+  if(zlCookieConsentState||readZLCookieConsent()){
+   layer.hidden=true;preferences.hidden=true;manage.setAttribute('aria-expanded','false');
+   if(returnFocusToFooter){footerButton?.focus();returnFocusToFooter=false;}
+  }else{preferences.hidden=true;manage.setAttribute('aria-expanded','false');}
  });
  layer.addEventListener('keydown',event=>{
   if(event.key==='Tab'){
@@ -1669,7 +1673,7 @@ function initCookieConsent(){
    layer.hidden=true;
    preferences.hidden=true;
    manage.setAttribute('aria-expanded','false');
-   footerButton?.focus();
+   if(returnFocusToFooter){footerButton?.focus();returnFocusToFooter=false;}
   }
  });
  footerButton?.addEventListener('click',openSettings);
