@@ -1695,7 +1695,7 @@ function initTheme(){
   document.documentElement.dataset.theme=active;
   document.body.dataset.theme=active;
   document.documentElement.style.colorScheme=active;
-  if(meta)meta.content=dark?'#0B1220':'#172B49';
+  if(meta)meta.content=dark?'#081321':'#172B49';
   if(toggle){
    toggle.innerHTML=dark?'<span aria-hidden="true">☀</span><span class="zl-theme-label">LIGHT</span>':'<span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span>';
    toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
