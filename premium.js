@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '55';
+const CURRENT_PLATFORM_CSS_VERSION = '56';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -1687,7 +1687,7 @@ function initTheme(){
  const toggle=$('#zl-theme-toggle');
  const meta=document.querySelector('meta[name="theme-color"]');
  const media=typeof window.matchMedia==='function'?window.matchMedia('(prefers-color-scheme: dark)'):null;
- let mode=store.get('zl-theme-preference','system');
+ let mode=store.get('zl-theme-preference','dark');
  if(!['system','light','dark'].includes(mode))mode='system';
  const activeTheme=()=>mode==='system'?(media&&media.matches?'dark':'light'):mode;
  function apply(){
@@ -1695,7 +1695,7 @@ function initTheme(){
   document.documentElement.dataset.theme=active;
   document.body.dataset.theme=active;
   document.documentElement.style.colorScheme=active;
-  if(meta)meta.content=dark?'#0B1220':'#172B49';
+  if(meta)meta.content=dark?'#081321':'#172B49';
   if(toggle){
    toggle.innerHTML=dark?'<span aria-hidden="true">☀</span><span class="zl-theme-label">LIGHT</span>':'<span aria-hidden="true">◐</span><span class="zl-theme-label">DARK</span>';
    toggle.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
@@ -1715,7 +1715,7 @@ function initTheme(){
  }
  window.ZL_RESTORE_THEME_PREFERENCE=()=>{
   if(!hasZLCookieConsent('preferences'))return;
-  const saved=store.get('zl-theme-preference','system');
+  const saved=store.get('zl-theme-preference','dark');
   if(['system','light','dark'].includes(saved))mode=saved;
   apply();
  };

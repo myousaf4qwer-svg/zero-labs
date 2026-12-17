@@ -1,67 +1,80 @@
-# ZERO LABS — Institutional Brand & Design System V4
+# ZERO LABS — Institutional Design System V5
 
-**Identity:** ZERO LABS / Independent Security Office  
+**Project identity:** ZERO LABS / Independent Security Office  
 **Founder:** M. Yousaf Zia  
 **Positioning:** Independent cybersecurity education, responsible technical research and defensive engineering.
 
 ## Design objective
 
-The V4 interface is a coherent institutional system for the public website, Academy, research library, service information and member learning surfaces. It should feel like a carefully maintained specialist institute: precise, calm, legible and accountable.
+ZERO LABS is presented as a specialist technical institution: precise, calm, evidence-led and credible. The shared visual system applies to the public website, Academy, course pages, research library, services, utilities and authenticated member surfaces.
 
-The interface avoids generic template styling, decorative science-fiction effects, simulated telemetry, glowing orbs, excessive glass effects and animation that competes with the content. Functional motion is limited to small focus, hover and navigation transitions. All content remains available without animation.
+The default presentation is a deep-navy institutional interface with steel-blue accents, high-contrast typography, fine structural rules and restrained ambient motion. A light appearance remains available through the existing theme control. The system prioritizes readable content and clear task flows over decoration.
 
 ## Visual language
 
-- Warm technical paper: `#F6F7F9`
-- Secondary surface: `#E9EEF3`
-- Institutional ink: `#142238`
-- Primary navy: `#172A42`
-- Technical blue: `#294766`
-- Muted steel: `#566A80`
-- Boundary and divider: `#D7DFE8`
-- Signal accent: `#9FB4CA`
-- Premium treatment: dark navy surface with steel-blue rules and high-contrast text
+### Default dark appearance
 
-Dark appearance uses `#0F1824` page surfaces and `#162334` content surfaces, with pale text and subdued steel-blue boundaries.
+- Page canvas: `#081321`
+- Alternate canvas: `#0D1C2D`
+- Content surface: `#122237`
+- Deep footer: `#050D17`
+- Primary text: `#EEF4FB`
+- Supporting text: `#A7B8CC`
+- Institutional blue: `#8DBDEB`
+- Dividers: translucent steel-blue
+- Focus state: visible, high-contrast blue outline
+
+The light appearance retains the established warm paper, navy and steel palette. Theme selection is preserved where a visitor has already made an explicit choice.
 
 ## Typography and readability
 
-Use the native system stack with Inter/Manrope as optional preferred families and a robust system fallback. Body copy should remain around 14–16 px with generous line height; smaller mono labels are reserved for metadata, route labels and section numbering. Headings use compact tracking and balanced wrapping, never condensed body text.
+Use the native system stack with Inter/Manrope as preferred optional families and robust system fallbacks. Body copy should remain legible at approximately 14–16 px with generous line height. Monospaced typography is reserved for metadata, section numbers, route labels and technical annotations. Headings use balanced wrapping and controlled tracking, not condensed body text.
 
 ## Layout and navigation
 
-- A consistent sticky masthead provides the primary routes, theme, language, search and enquiry action.
+- A consistent sticky masthead provides the primary routes, theme, language, search, account and enquiry actions.
 - Primary navigation includes Home, Academy, Research, Services, Security, About and Trust.
 - The footer provides secondary routes for Labs, Tools, Security Checkup, certificate verification, policies and contact.
 - Standard content uses a maximum reading width of approximately 1280 px with responsive side gutters.
-- Homepage and About editorial sections use full-width bands with an aligned inner grid.
-- Page heroes, section headings, grids, filters, forms and footer columns share a consistent vertical rhythm.
+- Homepage editorial sections use full-width bands with aligned inner grids.
+- Page heroes, section headings, cards, filters, forms and footer columns share a consistent vertical rhythm.
+- Mobile navigation remains keyboard operable and retains the established menu behavior.
+
+## Homepage direction
+
+The homepage retains its current information architecture and substantive content, but uses a deeper institutional canvas, blue-accented editorial headings, structured programme cards and more deliberate section contrast. Existing licensed, credited photographs remain in use; no AI-generated imagery is introduced. Image credits and reuse licence references must remain visible.
+
+Ambient movement is limited to low-contrast CSS atmosphere and fine-pointer light response. Motion is not a source of information or a required interaction. Reduced-motion preferences disable non-essential animation, and small-screen layouts reduce visual effects.
 
 ## Academy information architecture
 
-The Academy remains divided into nine distinct academic departments. Each department is a separate entry point; courses are not combined into a single unstructured list. Category and level filters remain available within the catalogue. Standard learning and premium masterclasses are visually distinguishable, while course data, lesson access, quiz scoring, entitlements and progress remain governed by existing application and database rules.
+The Academy remains divided into nine established academic departments and its current subject taxonomy. Course pages, lesson records, quizzes, progress, premium entitlements and manual payment-verification flows remain governed by the existing application and database rules. The redesign does not replace course content, expose lesson answers in the public bundle, change user records or alter Supabase policies.
 
-## Interaction and accessibility
+## Interaction, accessibility and privacy
 
-- The mobile navigation remains keyboard operable and retains the existing menu behavior.
-- Active navigation and focus states remain visible.
-- Controls have clear boundaries and readable labels.
-- Dark appearance maintains contrast for cards, filters, lessons and forms.
-- Arabic and Urdu remain right-to-left; Simplified Chinese and Japanese remain supported by the language selector.
-- Reduced-motion preferences remove transitions; no content depends on animation.
-- Semantic headings, landmarks, skip navigation and native form controls are retained.
+- Maintain visible keyboard focus and semantic page landmarks.
+- Use high-contrast text and control boundaries.
+- Keep forms, filters, dialogs and navigation keyboard accessible.
+- Preserve Arabic and Urdu right-to-left behavior and Simplified Chinese/Japanese language support.
+- Respect reduced-motion preferences.
+- Keep cookie consent choices and the existing privacy-first analytics behavior intact.
+- Do not expose administrator functions or visitor records to unauthenticated visitors.
 
 ## Content governance
 
-Use only substantiated organizational claims. Do not imply accreditation, licensing, guaranteed service availability or certification beyond published evidence. Distinguish educational material from contracted services. Practical testing must remain subject to ownership, written authorization, agreed scope and responsible disclosure.
+Use only substantiated organizational claims. Do not imply accreditation, licensing, guaranteed service availability or certification beyond published evidence. Distinguish educational material from separately agreed services. Practical testing must remain subject to ownership, written authorization, agreed scope and responsible disclosure.
 
-## Implementation note
+## Implementation
 
-The design system is implemented in `platform.css` and shared through `premium.js`. The service worker normalizes older static route shells to the current stylesheet version. Existing Supabase authentication, member records, protected lessons, course catalogue and payment-verification flow are not modified by visual changes.
+The shared system is implemented in `platform.css` and rendered through `premium.js`. The application normalizes legacy page shells to the current stylesheet asset key; the service worker refreshes that shared asset and advances its cache version when visual changes are released.
 
+Existing Supabase authentication, member records, protected lessons, course catalogue, assessment grading, entitlements and payment-verification workflow are preserved by this visual release.
 
-## Shared visual and live-background update — 15 December 2026
+## V3.0 redesign release
 
-A single final shared stylesheet layer now standardizes the masthead, page heroes, cards, controls, image frames and spacing across the shared renderer. The background uses slow CSS-only cloud gradients and a low-contrast moving network mesh; it is a visual treatment inspired by cloud infrastructure, not a Cloudflare service integration. Reduced-motion preferences disable the animation.
-
-Photography must be a real, source-attributed photograph with a visible credit and a checked reuse licence. The added Academy image is a Wikimedia Commons photograph by Kiruthikapalani, licensed CC BY-SA 4.0. AI-generated imagery is not used.
+- Dark institutional appearance is the default for visitors without a saved theme choice.
+- Shared headers, navigation, hero areas, editorial sections, cards, forms, search, account and cookie surfaces use a unified navy/steel visual language.
+- Homepage atmosphere is deliberately subtle and CSS-driven.
+- Existing real, credited photography and licensing notices are retained.
+- Service-worker cache and shared stylesheet version are advanced together.
+- Quality-check expectations are updated to match the new stylesheet/cache version.
