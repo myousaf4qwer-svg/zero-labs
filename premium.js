@@ -1687,7 +1687,7 @@ function initTheme(){
  const toggle=$('#zl-theme-toggle');
  const meta=document.querySelector('meta[name="theme-color"]');
  const media=typeof window.matchMedia==='function'?window.matchMedia('(prefers-color-scheme: dark)'):null;
- let mode=store.get('zl-theme-preference','system');
+ let mode=store.get('zl-theme-preference','dark');
  if(!['system','light','dark'].includes(mode))mode='system';
  const activeTheme=()=>mode==='system'?(media&&media.matches?'dark':'light'):mode;
  function apply(){
@@ -1715,7 +1715,7 @@ function initTheme(){
  }
  window.ZL_RESTORE_THEME_PREFERENCE=()=>{
   if(!hasZLCookieConsent('preferences'))return;
-  const saved=store.get('zl-theme-preference','system');
+  const saved=store.get('zl-theme-preference','dark');
   if(['system','light','dark'].includes(saved))mode=saved;
   apply();
  };
