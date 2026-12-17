@@ -820,9 +820,9 @@ jobs:
               'theme preference persistence': "zl-theme-preference" in js and "store.set('zl-theme-preference',mode)" in js,
               'runtime browser theme-color': "meta.content=dark?'#0b1220':'#172b49'" in js,
               'decorative loops quieted': 'body[data-page="home"] .hero-visual .orbital-ring' in css and 'animation:none!important' in css,
-              'cache versions advanced': "zero-labs-shell-v66" in sw and sw.count('platform.css?v=55') == 3,
-              'homepage stylesheet version': any(version in home for version in ('platform.css?v=54', 'platform.css?v=55')),
-              'academy stylesheet version': any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')),
+              'cache versions advanced': "zero-labs-shell-v67" in sw and sw.count('platform.css?v=56') == 3,
+              'homepage stylesheet version': any(version in home for version in ('platform.css?v=54', 'platform.css?v=56')),
+              'academy stylesheet version': any(version in academy for version in ('platform.css?v=54', 'platform.css?v=56')),
           }
           failed = [name for name, passed in checks.items() if not passed]
           if failed:
@@ -840,7 +840,7 @@ jobs:
           required = ['learn.html','paths.html','projects.html','resources.html','pricing.html']
           for path in required:
               html = Path(path).read_text(encoding='utf-8')
-              if 'premium.js' not in html or not any(version in html for version in ('platform.css?v=54', 'platform.css?v=55')):
+              if 'premium.js' not in html or not any(version in html for version in ('platform.css?v=54', 'platform.css?v=56')):
                   raise SystemExit(f'{path} is missing the shared application assets.')
           js = Path('premium.js').read_text(encoding='utf-8')
           platform = Path('learning-platform.js').read_text(encoding='utf-8')
@@ -854,7 +854,7 @@ jobs:
           for path in required:
               if f'./{path}' not in sw or f'/{path}</loc>' not in sitemap:
                   raise SystemExit(f'{path} is not present in the service-worker cache and sitemap.')
-          if "zero-labs-shell-v66" not in sw or "./learning-platform.js?v=2" not in sw or sw.count('platform.css?v=55') != 3:
+          if "zero-labs-shell-v67" not in sw or "./learning-platform.js?v=2" not in sw or sw.count('platform.css?v=56') != 3:
               raise SystemExit('Service-worker cache and application asset versions are not aligned.')
           print('Validated five learning routes, learner module, sitemap and service-worker cache.')
           PY
@@ -869,7 +869,7 @@ jobs:
           new_courses = ["course-react-ui-engineering.html","course-data-visualization-storytelling.html","course-data-engineering-pipelines.html","course-math-statistics-for-computing.html","course-software-testing-qa-automation.html","course-algorithms-interview-foundations.html","course-node-backend-api-engineering.html","course-developer-tooling-open-source.html","course-it-operations-troubleshooting.html","course-creative-coding-game-design.html"]
           for path in route_pages + new_courses:
               html = Path(path).read_text(encoding='utf-8')
-              if 'premium.js' not in html or not any(version in html for version in ('platform.css?v=54', 'platform.css?v=55')):
+              if 'premium.js' not in html or not any(version in html for version in ('platform.css?v=54', 'platform.css?v=56')):
                   raise SystemExit(path + ' is missing the current shared assets.')
               if path in new_courses and 'data-page="course"' not in html:
                   raise SystemExit(path + ' is not a protected course route shell.')
@@ -891,7 +891,7 @@ jobs:
           for path in route_pages + new_courses:
               if f'./{path}' not in sw or f'/{path}</loc>' not in sitemap:
                   raise SystemExit(path + ' is missing from service worker or sitemap.')
-          if 'zero-labs-shell-v66' not in sw or './learning-platform.js?v=2' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v67' not in sw or './learning-platform.js?v=2' not in sw or sw.count('platform.css?v=56') != 3:
               raise SystemExit('Service-worker cache and asset versions are inconsistent.')
           for rule in ['.academy-learning-formats','.zl-challenge-grid','.zl-reference-grid','.zl-readiness-panel']:
               if rule not in css:
@@ -920,11 +920,11 @@ jobs:
           js = Path('premium.js').read_text(encoding='utf-8')
           sw = Path('service-worker.js').read_text(encoding='utf-8')
           match = re.search(r"const CURRENT_PLATFORM_CSS_VERSION = '([0-9]+)'", js)
-          if not match or match.group(1) != '55':
+          if not match or match.group(1) != '56':
               raise SystemExit('Mobile header CSS version must be 53.')
-          if sw.count('platform.css?v=55') != 3 or 'zero-labs-shell-v66' not in sw:
+          if sw.count('platform.css?v=56') != 3 or 'zero-labs-shell-v67' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 55/66.')
+          print('Validated compact 320px header controls and CSS/cache version 56/67.')
           PY
 
 
@@ -983,7 +983,7 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Institutional design tokens or responsive rules are missing: ' + ', '.join(missing))
-          if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=55')) or not any(version in about for version in ('platform.css?v=54', 'platform.css?v=55')):
+          if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=56')) or not any(version in about for version in ('platform.css?v=54', 'platform.css?v=56')):
               raise SystemExit('Homepage and About page must use canonical stylesheet version 55.')
           if 'About ZERO LABS — Independent Security Office' not in about:
               raise SystemExit('About page title metadata was not updated.')
@@ -1072,9 +1072,9 @@ jobs:
           missing = [item for item in required_css if item not in css]
           if missing:
               raise SystemExit('Premium typography, contrast or responsive rules are missing: ' + ', '.join(missing))
-          if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')):
+          if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=56')):
               raise SystemExit('Academy must request the current premium stylesheet.')
-          if "zero-labs-shell-v66" not in sw or sw.count('platform.css?v=55') != 3:
+          if "zero-labs-shell-v67" not in sw or sw.count('platform.css?v=56') != 3:
               raise SystemExit('Service-worker premium stylesheet/cache references are not aligned.')
           print('Validated premium collection structure, readable type scale, responsive layout and existing access/filter hooks.')
           PY
@@ -1117,11 +1117,11 @@ jobs:
                       raise SystemExit(f'Contrast failure: #{foreground} on #{background} = {ratio:.2f}:1')
           js_match = re.search(r"CURRENT_PLATFORM_CSS_VERSION = '(\d+)'", js)
           sw_match = re.search(r"new URL\('./platform\.css\?v=(\d+)'", sw)
-          if not js_match or not sw_match or js_match.group(1) != '55' or sw_match.group(1) != '55':
+          if not js_match or not sw_match or js_match.group(1) != '56' or sw_match.group(1) != '56':
               raise SystemExit('Application and service-worker CSS versions must both be 53.')
-          if 'zero-labs-shell-v66' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v67' not in sw or sw.count('platform.css?v=56') != 3:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
-          if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')):
+          if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=56')):
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
           print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 55 is aligned.')
           PY
@@ -1161,9 +1161,9 @@ jobs:
                         '@media(prefers-reduced-motion:reduce)'):
               if token not in css:
                   raise SystemExit('International type or accessible motion rule is missing: ' + token)
-          if "zero-labs-shell-v66" not in sw or sw.count('platform.css?v=55') != 3:
-              raise SystemExit('Service worker does not reference CSS v55 and shell v65.')
-          if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=55')) or not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=55')):
+          if "zero-labs-shell-v67" not in sw or sw.count('platform.css?v=56') != 3:
+              raise SystemExit('Service worker does not reference CSS v56 and shell v65.')
+          if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=56')) or not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=56')):
               raise SystemExit('Primary pages do not reference a supported shared stylesheet version.')
           if '205' not in js or '205 structured learning tracks across nine academic departments' not in academy:
               raise SystemExit('Current 205-course site metadata is missing.')
@@ -1194,7 +1194,7 @@ jobs:
                         'technical research', 'defensive engineering'):
               if token not in home.lower():
                   raise SystemExit('Homepage metadata is missing: ' + token)
-          if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=55')) or not any(version in about for version in ('platform.css?v=54', 'platform.css?v=55')):
+          if not any(version in home for version in ('platform.css?v=54', 'platform.css?v=56')) or not any(version in about for version in ('platform.css?v=54', 'platform.css?v=56')):
               raise SystemExit('Primary pages must request stylesheet v53.')
           if 'SPECIALIST' not in services and 'security capability' not in services.lower():
               raise SystemExit('Services metadata is not aligned to specialist capability areas.')
@@ -1208,11 +1208,11 @@ jobs:
                         '.card:before,.tool:before{display:none!important'):
               if token not in css:
                   raise SystemExit('Professional layout or decorative-effect removal is missing: ' + token)
-          if 'zero-labs-shell-v66' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v67' not in sw or sw.count('platform.css?v=56') != 3:
               raise SystemExit('Service-worker shell/cache must be v63 with stylesheet v53.')
-          if "CURRENT_PLATFORM_CSS_VERSION = '55'" not in js:
+          if "CURRENT_PLATFORM_CSS_VERSION = '56'" not in js:
               raise SystemExit('Application must normalize route shells to stylesheet v55.')
-          print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 55/66.')
+          print('Validated specialist content, scope boundaries, removal of decorative effects and asset versions 56/67.')
           PY
 
       - name: Validate live cloud atmosphere and pointer response
@@ -1244,7 +1244,7 @@ jobs:
           missing = [item for item in required_js if item not in js]
           if missing:
               raise SystemExit('Pointer response is missing: ' + ', '.join(missing))
-          if 'zero-labs-shell-v66' not in sw or sw.count('platform.css?v=55') != 3:
+          if 'zero-labs-shell-v67' not in sw or sw.count('platform.css?v=56') != 3:
               raise SystemExit('Live atmosphere assets are not covered by the current service-worker cache.')
           print('Validated cloud-network motion, mouse/pen-only cursor light, reduced-motion fallback and current cache.')
           PY
