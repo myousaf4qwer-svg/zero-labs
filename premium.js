@@ -315,7 +315,7 @@ const allPages = [
  ['Contact','contact.html','Contact and project enquiries'],
 ];
 
-const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['RESEARCH','research.html','research'],['SERVICES','services.html','services'],['SECURITY','security.html','security'],['ABOUT','about.html','about'],['TRUST','trust.html','trust']];
+const nav = [['HOME','index.html','home'],['ACADEMY','academy.html','academy'],['RESEARCH','research.html','research'],['SERVICES','services.html','services'],['SECURITY','security.html','security'],['ZERO BROWSER','zero-browser/','zero-browser'],['ABOUT','about.html','about'],['TRUST','trust.html','trust']];
 let academyProgressCache={};
 let academyUnlockedCourses=[];
 let academyIsAdmin=false;
