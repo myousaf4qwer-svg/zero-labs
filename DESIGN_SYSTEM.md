@@ -1,8 +1,10 @@
-# ZERO LABS — Institutional Design System V5
+# ZERO LABS — Institutional Design System V6
 
 **Project identity:** ZERO LABS / Independent Security Office  
 **Founder:** M. Yousaf Zia  
-**Positioning:** Independent cybersecurity education, responsible technical research and defensive engineering.
+**Positioning:** Independent cybersecurity education, responsible technical research and defensive engineering.  
+**Core line:** THINK IN SYSTEMS. DEFEND WITH INTENTION.  
+**Institutional model:** Academy / Research / Security.
 
 ## Design objective
 
@@ -21,6 +23,7 @@ The default presentation is a deep-navy institutional interface with steel-blue 
 - Primary text: `#EEF4FB`
 - Supporting text: `#A7B8CC`
 - Institutional blue: `#8DBDEB`
+- Signature highlight: `#D8ED65` (reserved for concise emphasis and key states, not long-form text)
 - Dividers: translucent steel-blue
 - Focus state: visible, high-contrast blue outline
 
@@ -78,3 +81,16 @@ Existing Supabase authentication, member records, protected lessons, course cata
 - Existing real, credited photography and licensing notices are retained.
 - Service-worker cache and shared stylesheet version are advanced together.
 - Quality-check expectations are updated to match the new stylesheet/cache version.
+
+
+## V4 brand architecture and homepage
+
+The homepage leads with the established ZERO LABS line: **Think in Systems. Defend with Intention.** It introduces three connected pillars before the specialist discipline and Academy catalogue detail:
+
+1. **Academy** — structured cybersecurity, software, cloud, AI and digital-systems learning.
+2. **Research Desk** — source-led technical notes with visible scope and limitations.
+3. **Security** — defensive guidance and practical resources grounded in authorization, privacy and remediation.
+
+The three-pillar model is an information architecture for the initiative, not a claim that ZERO LABS is a licensed or accredited institution. The nine academic departments remain within the Academy. Existing course routes, protected lesson data, account authentication, learner progress, assessment grading, premium entitlements and founder controls remain unchanged.
+
+The signature lime is used sparingly as a brand highlight. Navy, off-white, white and muted steel remain the primary surfaces and text system. The original ZERO LABS mark and wordmark are retained.

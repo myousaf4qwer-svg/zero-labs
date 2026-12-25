@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '56';
+const CURRENT_PLATFORM_CSS_VERSION = '57';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -477,14 +477,15 @@ function homePage(){
   <div class="zl-container zl-home-hero__layout">
    <div class="zl-home-hero__copy">
     <span class="zl-editorial-kicker">ZERO LABS / INDEPENDENT SECURITY OFFICE</span>
-    <h1 id="zl-home-title">SPECIALIST SECURITY.<br><em>BUILT ON EVIDENCE.</em></h1>
-    <p class="zl-home-hero__lead">Independent cybersecurity education and technical research for people who build, assess and defend digital systems. The programme covers application security, cloud and infrastructure, identity, detection, incident response and secure engineering.</p>
+    <h1 id="zl-home-title">THINK IN SYSTEMS.<br><em>DEFEND WITH INTENTION.</em></h1>
+    <p class="zl-home-hero__lead">ZERO LABS is an independent initiative advancing cybersecurity education, source-led technical research and defensive engineering. We help people understand how digital systems work, assess risk responsibly and build stronger controls—with clear scope, verifiable evidence and practical outcomes.</p>
     <div class="zl-home-hero__actions">
-     <a class="zl-action zl-action--primary" href="academy.html">EXPLORE SPECIALIST PROGRAMMES <span aria-hidden="true">↗</span></a>
-     <a class="zl-action zl-action--secondary" href="services.html">VIEW CAPABILITY AREAS <span aria-hidden="true">↗</span></a>
+     <a class="zl-action zl-action--primary" href="academy.html">EXPLORE THE ACADEMY <span aria-hidden="true">↗</span></a>
+     <a class="zl-action zl-action--secondary" href="research.html">READ THE RESEARCH DESK <span aria-hidden="true">↗</span></a>
+     <a class="zl-editorial-link" href="security.html">SECURITY PRINCIPLES ↗</a>
     </div>
-    <div class="zl-home-hero__topics" aria-label="Specialist disciplines">
-     <span>APPLICATION SECURITY</span><span>CLOUD &amp; IDENTITY</span><span>DETECTION &amp; RESPONSE</span><span>SECURE ENGINEERING</span>
+    <div class="zl-home-hero__topics" aria-label="ZERO LABS areas of work">
+     <span>CYBERSECURITY EDUCATION</span><span>TECHNICAL RESEARCH</span><span>DEFENSIVE ENGINEERING</span><span>RESPONSIBLE PRACTICE</span>
     </div>
    </div>
    <aside class="zl-home-hero__visual" aria-label="TECHNICAL CAPABILITY REGISTER — cybersecurity operations and technology imagery">
@@ -509,7 +510,35 @@ function homePage(){
     </ul>
    </aside>
   </div>
-  <div class="zl-home-hero__baseline"><div class="zl-container"><span>205 LEARNING TRACKS</span><span>09 ACADEMIC DEPARTMENTS</span><span>01 RESPONSIBLE PRACTICE STANDARD</span></div></div>
+  <div class="zl-home-hero__baseline"><div class="zl-container"><span>205 LEARNING TRACKS</span><span>09 ACADEMIC DEPARTMENTS</span><span>03 CONNECTED PILLARS</span></div></div>
+ </section>
+ <section class="zl-home-section zl-home-pillars" id="institutional-model" aria-labelledby="zl-home-pillars-title">
+  <div class="zl-container">
+   <div class="zl-section-head">
+    <div><span class="zl-editorial-kicker">THE ZERO LABS MODEL</span><h2 id="zl-home-pillars-title">THREE CONNECTED PILLARS.<br>ONE EVIDENCE STANDARD.</h2></div>
+    <p>Education, research and defensive security are connected parts of one independent initiative. Each has a distinct purpose, clear boundaries and a practical route for visitors.</p>
+   </div>
+   <div class="zl-home-pillar-grid" aria-label="The three ZERO LABS pillars">
+    <a href="academy.html">
+     <span>01 / ACADEMY</span>
+     <h3>Build technical capability.</h3>
+     <p>Structured courses and guided learning across cybersecurity, software, cloud, AI and digital systems—with account-controlled lessons and progress.</p>
+     <b>EXPLORE THE ACADEMY ↗</b>
+    </a>
+    <a href="research.html">
+     <span>02 / RESEARCH DESK</span>
+     <h3>Understand the evidence.</h3>
+     <p>Source-led technical notes that explain security concepts, methods and limitations without presenting educational briefs as peer-reviewed publications.</p>
+     <b>READ THE RESEARCH ↗</b>
+    </a>
+    <a href="security.html">
+     <span>03 / SECURITY</span>
+     <h3>Improve defensive practice.</h3>
+     <p>Defensive guidance, security resources and practical tools built around authorization, privacy, controlled validation and responsible remediation.</p>
+     <b>EXPLORE SECURITY ↗</b>
+    </a>
+   </div>
+  </div>
  </section>
  <section class="zl-home-section zl-home-purpose" id="mission">
   <div class="zl-container">
