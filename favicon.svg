@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
 <title id="title">ZERO LABS</title>
 <rect width="512" height="512" rx="72" fill="#081321"/>
-<path d="M35 35H477V477H35Z" fill="none" stroke="#5C7895" stroke-opacity=".58" stroke-width="5"/>
-<path d="M94 98H418V173L206 337H418V414H94V339L306 175H94Z" fill="#F4F3EE"/>
-<path d="M306 257H418V337H306Z" fill="#D8ED65"/>
+<path d="M35 35H477V477H35Z" fill="none" stroke="#2649D8" stroke-opacity=".58" stroke-width="5"/>
+<path d="M94 98H418V173L206 337H418V414H94V339L306 175H94Z" fill="#F4F2EC"/>
+<path d="M306 257H418V337H306Z" fill="#D7F16A"/>
 <path d="M94 448H418" stroke="#6E91B1" stroke-width="8" stroke-linecap="round"/>
 <circle cx="418" cy="448" r="11" fill="#D8ED65"/>
 </svg>
