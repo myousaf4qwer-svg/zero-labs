@@ -40,7 +40,7 @@ jobs:
           social = Path('social-preview.svg').read_text(encoding='utf-8')
           manifest = Path('manifest.webmanifest').read_text(encoding='utf-8')
 
-          start = js.find('const courses=[')
+          start = js.find('const courses = [')
           end = js.find('\n];', start)
           if start < 0 or end < 0:
               raise SystemExit('Could not identify the canonical course catalogue.')
@@ -95,7 +95,7 @@ jobs:
               raise SystemExit('Pricing route metadata is missing.')
           for token in ('zl-pricing-search', 'zl-pricing-band', 'zl-pricing-sort',
                         'zl-pricing-course-list', 'initPricingCatalogue',
-                        'request is not a payment'):
+                        'it is not a payment'):
               if token.lower() not in platform.lower():
                   raise SystemExit(f'Pricing experience is missing: {token}')
           for token in ('.zl-pricing-model-grid', '.zl-pricing-course-row',
