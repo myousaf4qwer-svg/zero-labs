@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64"><rect width="64" height="64" rx="5" fill="#2649d8"/><path d="M12 12h40v11H25v18h27v11H12z" fill="#f4f2ec"/><path d="M36 29h16v11H36z" fill="#d7f16a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">ZERO LABS</title>
+<rect width="512" height="512" rx="72" fill="#081321"/>
+<path d="M35 35H477V477H35Z" fill="none" stroke="#2649D8" stroke-opacity=".58" stroke-width="5"/>
+<path d="M94 98H418V173L206 337H418V414H94V339L306 175H94Z" fill="#F4F2EC"/>
+<path d="M306 257H418V337H306Z" fill="#D7F16A"/>
+<path d="M94 448H418" stroke="#6E91B1" stroke-width="8" stroke-linecap="round"/>
+<circle cx="418" cy="448" r="11" fill="#D8ED65"/>
+</svg>

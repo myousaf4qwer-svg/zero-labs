@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 /* Normalize legacy route shells to the current shared stylesheet cache key. */
-const CURRENT_PLATFORM_CSS_VERSION = '57';
+const CURRENT_PLATFORM_CSS_VERSION = '58';
 const sharedStylesheet = document.querySelector('link[rel="stylesheet"][href*="platform.css"]');
 if (sharedStylesheet) {
   try {
@@ -2727,7 +2727,7 @@ initZeroLabsAccounts();
 
 
 window.ZL_PLATFORM_COURSES=courses.map(course=>({
- id:course.id,name:course.name,level:course.level,desc:course.desc,url:course.url,
+ id:course.id,name:course.name,level:course.level,desc:course.desc,url:course.url,time:course.time,
  lessonCount:course.lessonCount,isPremium:!!course.isPremium,priceUsd:course.priceUsd||0,
  department:academyDepartmentFor(course),departmentLabel:academyDepartmentLabel(academyDepartmentFor(course)),
  category:academyCategoryFor(course),categoryLabel:academyCategoryLabel(academyCategoryFor(course))
