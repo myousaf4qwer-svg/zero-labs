@@ -87,3 +87,10 @@ Third-party photographs, fonts, libraries, trademarks and quotations remain subj
 The production site is hosted at [myousaf4qwer-svg.github.io/zero-labs](https://myousaf4qwer-svg.github.io/zero-labs/). The repository publishes from the `main` branch through GitHub Pages. A push to `main` triggers the configured Pages publishing workflow.
 
 For local review, open `index.html` in a browser. For secure-context features such as Web Crypto and service workers, test through GitHub Pages or a local HTTPS-capable development server.
+
+
+## V5 institutional redesign
+
+The V5 redesign refreshes the shared visual system, navigation surfaces, public pages, Academy, member workspace and responsive controls while preserving the original application and Supabase access model. The pricing page lists all 127 individually priced premium masterclasses, supports search/filter/sort, and explains the manual enrolment verification process. Existing catalogue prices are retained and the Supabase pricing seed is aligned with all 127 premium course IDs.
+
+The refreshed favicon, social preview and installable-app theme use the current ZERO LABS visual identity. See [REDESIGN_V5_AUDIT.md](REDESIGN_V5_AUDIT.md) for implementation scope, price notes and backend deployment limitations.
