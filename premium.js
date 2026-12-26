@@ -2727,7 +2727,7 @@ initZeroLabsAccounts();
 
 
 window.ZL_PLATFORM_COURSES=courses.map(course=>({
- id:course.id,name:course.name,level:course.level,desc:course.desc,url:course.url,
+ id:course.id,name:course.name,level:course.level,desc:course.desc,url:course.url,time:course.time,
  lessonCount:course.lessonCount,isPremium:!!course.isPremium,priceUsd:course.priceUsd||0,
  department:academyDepartmentFor(course),departmentLabel:academyDepartmentLabel(academyDepartmentFor(course)),
  category:academyCategoryFor(course),categoryLabel:academyCategoryLabel(academyCategoryFor(course))
