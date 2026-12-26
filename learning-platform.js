@@ -271,9 +271,65 @@ function initChallengesPage(){
  cards.forEach(card=>{const button=$('[data-challenge-done]',card),id=button?.dataset.challengeDone;if(!button)return;if(doneSet.has(id)){button.textContent='PRACTISED ✓';button.classList.add('is-done');}button.addEventListener('click',()=>{if(doneSet.has(id))doneSet.delete(id);else doneSet.add(id);set('zl-practised-challenges',[...doneSet]);button.textContent=doneSet.has(id)?'PRACTISED ✓':'MARK PRACTISED';button.classList.toggle('is-done',doneSet.has(id));});});
 }
 function pricingPage(){
- const premium=courses.filter(c=>c.isPremium),standard=courses.length-premium.length,prices=premium.map(c=>Number(c.priceUsd)||0).filter(v=>v>0);
- const low=prices.length?Math.min.apply(null,prices):0,high=prices.length?Math.max.apply(null,prices):0;
- return hero('ZERO LABS / ACCESS & ENROLMENT','CLEAR ACCESS.<br>NO SURPRISES.','Understand how the standard curriculum, protected specialist masterclasses and member access work before choosing a course.','STANDARD CURRICULUM<br>INDIVIDUAL PREMIUM FEES<br>MANUAL PAYMENT VERIFICATION')+'<section class="section pricing-layout"><article class="access-plan-card access-plan-free"><span class="plan-label">STANDARD CURRICULUM</span><h2>OPEN<br>LEARNING.</h2><div class="plan-price">$0 <small>/ STANDARD TRACKS</small></div><p>Access the standard course catalogue after creating or signing into a member account.</p><ul><li>'+standard+' standard courses</li><li>Structured lessons and graded knowledge checks</li><li>Member progress records</li><li>Learning paths and project briefs</li></ul><a class="button" href="academy.html">EXPLORE STANDARD COURSES ↗</a></article><article class="access-plan-card access-plan-premium" id="premium"><span class="plan-label">SPECIALIST MASTERCLASSES</span><h2>ADVANCED<br>STUDY.</h2><div class="plan-price">$'+low+'–$'+high+' <small>/ INDIVIDUAL COURSE</small></div><p>Premium programmes are priced individually. The exact fee is shown on each course card and enrolment page.</p><ul><li>'+premium.length+' protected masterclasses</li><li>Eight lessons per masterclass</li><li>Ten graded assessment questions</li><li>Access only after entitlement verification</li></ul><a class="button button-light" href="academy.html#premium-collection">VIEW MASTERCLASSES ↗</a></article></section><section class="section pricing-disclosure"><div class="eyebrow">PAYMENT & ACCESS CONTROL</div><h2>REQUEST FIRST.<br>VERIFY BEFORE ACCESS.</h2><p>ZERO LABS does not currently process card payments or recurring subscriptions on this website. An enrolment request is reviewed separately; payment instructions and settlement details are confirmed directly. An administrator verifies the payment reference before granting access. A request is not a payment and does not unlock lessons.</p><div class="pricing-actions">'+link('contact.html','ASK AN ENROLMENT QUESTION ↗','button-outline')+link('trust.html','READ ACCESS & PRIVACY TERMS ↗','button-outline')+'</div></section>';
+ const premium=courses.filter(c=>c.isPremium).map(c=>({...c,price:Number(c.priceUsd)||0})).filter(c=>c.price>0).sort((a,b)=>a.price-b.price||a.name.localeCompare(b.name));
+ const standard=courses.length-premium.length,prices=premium.map(c=>c.price);
+ const low=prices.length?Math.min(...prices):0,high=prices.length?Math.max(...prices):0;
+ const bands=[
+  {label:'COURSE FEE / 01',name:'Entry specialisms',min:0,max:39},
+  {label:'COURSE FEE / 02',name:'Specialist practice',min:40,max:54},
+  {label:'COURSE FEE / 03',name:'Advanced assurance',min:55,max:65},
+  {label:'COURSE FEE / 04',name:'Extended masterclasses',min:66,max:999}
+ ];
+ const bandCards=bands.map(b=>{
+  const items=premium.filter(c=>c.price>=b.min&&c.price<=b.max);
+  if(!items.length)return '';
+  const a=Math.min(...items.map(c=>c.price)),z=Math.max(...items.map(c=>c.price));
+  return '<article class="zl-price-band"><span>'+b.label+'</span><h3>'+b.name+'</h3><strong>$'+a+'–$'+z+'</strong><small>USD · '+items.length+' COURSES</small></article>';
+ }).join('');
+ const rows=premium.map(c=>{
+  const search=(c.name+' '+c.desc+' '+c.level+' '+(c.departmentLabel||'')+' '+(c.categoryLabel||'')).toLowerCase();
+  return '<a class="zl-price-course-row" data-zl-price-row data-price="'+c.price+'" data-title="'+esc(c.name.toLowerCase())+'" data-search="'+esc(search)+'" href="'+esc(c.url)+'">'+
+   '<div class="zl-price-course-main"><span class="zl-price-course-meta">'+esc(c.level)+' / '+esc(c.time||'SPECIALIST STUDY')+' / '+esc(c.departmentLabel||'ZERO LABS ACADEMY')+'</span>'+
+   '<h3>'+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p></div>'+
+   '<div class="zl-price-course-fee"><strong>$'+c.price+'</strong><span>USD / COURSE</span></div>'+
+   '<span class="zl-price-course-open">VIEW PROGRAMME ↗</span></a>';
+ }).join('');
+ return hero('ZERO LABS / ACCESS & ENROLMENT','INVEST IN<br>REAL CAPABILITY.','A transparent course-by-course access model. Start with 78 standard learning tracks at no course fee, or choose a protected specialist masterclass with a clearly displayed individual price.','205 ORIGINAL COURSES<br>78 STANDARD TRACKS<br>127 PREMIUM MASTERCLASSES')+
+ '<section class="zl-pricing-facts"><div><strong>'+standard+'</strong><span>STANDARD TRACKS</span></div><div><strong>'+premium.length+'</strong><span>PREMIUM MASTERCLASSES</span></div><div><strong>08</strong><span>PROTECTED LESSONS</span></div><div><strong>10</strong><span>GRADED QUESTIONS</span></div></section>'+
+ '<section class="section zl-pricing-models"><div class="section-head"><div><div class="eyebrow">01 / COURSE ACCESS</div><h2>CHOOSE YOUR<br>LEARNING MODEL.</h2></div><p>Course fees are individual, not a recurring subscription. Your course page shows the exact fee before you submit an enrolment request.</p></div>'+
+ '<div class="zl-pricing-model-grid"><article class="zl-pricing-model-card zl-pricing-model-standard"><div class="zl-pricing-model-index">01 / STANDARD</div><div class="zl-pricing-model-price">$0 <small>COURSE FEE</small></div><h3>Build your foundations.</h3><p>Structured learning paths for members starting a new subject or strengthening core skills.</p><ul><li>'+standard+' standard courses</li><li>Lessons and graded knowledge checks</li><li>Account-based learning progress</li><li>Guided paths and practice projects</li></ul><a class="zl-pricing-link" href="academy.html">EXPLORE STANDARD COURSES ↗</a></article>'+
+ '<article class="zl-pricing-model-card zl-pricing-model-premium"><div class="zl-pricing-model-index">02 / SPECIALIST</div><div class="zl-pricing-model-price">$'+low+'–$'+high+' <small>USD / COURSE</small></div><h3>Go deeper with a specialist track.</h3><p>Protected masterclasses with defined outcomes, applied lab briefs and an assessed capstone direction.</p><ul><li>'+premium.length+' individually priced programmes</li><li>Eight protected lessons per masterclass</li><li>Eight applied lab briefs</li><li>Ten graded assessment questions</li></ul><a class="zl-pricing-link zl-pricing-link--light" href="#premium">COMPARE MASTERCLASSES ↓</a></article></div></section>'+
+ '<section class="section zl-pricing-ladder"><div class="section-head"><div><div class="eyebrow">02 / PRICE STRUCTURE</div><h2>INDIVIDUAL FEES.<br>VISIBLE BEFORE REQUEST.</h2></div><p>Fees scale across the existing specialist curriculum. The band is a guide to the current catalogue only; the individual course listing is the final source for each price.</p></div><div class="zl-price-band-grid">'+bandCards+'</div><p class="zl-pricing-method-note">Pricing is set per course according to the current programme scope, specialist subject, estimated study time and applied work. A higher fee is not a promise of employment, accreditation or a professional certification.</p></section>'+
+ '<section class="section zl-pricing-catalogue" id="premium"><div class="section-head"><div><div class="eyebrow">03 / SPECIALIST PRICE REGISTER</div><h2>COMPARE THE<br>MASTERCLASSES.</h2></div><p>Search all current premium programmes, compare their study time and open a course to review its detailed scope before requesting enrolment.</p></div>'+
+ '<div class="zl-pricing-controls"><label><span>SEARCH BY COURSE OR SUBJECT</span><input id="zl-pricing-search" type="search" placeholder="Try web security, cloud, identity, forensics…" autocomplete="off"></label><label><span>PRICE BAND</span><select id="zl-pricing-band"><option value="all">All prices</option><option value="under40">Under $40</option><option value="40to54">$40–$54</option><option value="55to65">$55–$65</option><option value="66plus">$66 and above</option></select></label><label><span>SORT BY</span><select id="zl-pricing-sort"><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Course name</option></select></label></div>'+
+ '<div class="zl-pricing-result-bar"><span id="zl-pricing-count" aria-live="polite">SHOWING '+premium.length+' MASTERCLASSES</span><span>USD · ONE-TIME COURSE FEE</span></div><div class="zl-pricing-course-list" id="zl-pricing-course-list">'+rows+'</div><p class="zl-pricing-empty" id="zl-pricing-empty" hidden>No masterclasses match those filters. Try another search or price band.</p></section>'+
+ '<section class="section zl-pricing-process"><div class="section-head"><div><div class="eyebrow">04 / ENROLMENT PROCESS</div><h2>REQUEST.<br>VERIFY. BEGIN.</h2></div><p>The website currently uses a manual payment-verification process. It does not collect card details or automatically unlock a paid course.</p></div><div class="zl-pricing-steps"><article><span>01</span><h3>Review the course</h3><p>Read the outcomes, estimated study time, applied work and exact fee on the course page.</p></article><article><span>02</span><h3>Submit a request</h3><p>Sign in and request enrolment details. This records an interest/request only; it is not a payment.</p></article><article><span>03</span><h3>Confirm payment</h3><p>The enrolment team confirms payment instructions and the settlement amount and currency separately.</p></article><article><span>04</span><h3>Access is verified</h3><p>A founder administrator checks the payment reference and grants the matching course entitlement.</p></article></div><div class="zl-pricing-disclaimer"><strong>IMPORTANT</strong><p>Submitting a request does not charge you and does not unlock lessons. Never email card numbers, passwords or verification codes. Course completion is educational progress, not formal accreditation or a job guarantee.</p></div><div class="zl-pricing-actions"><a class="button" href="contact.html">ASK AN ENROLMENT QUESTION ↗</a><a class="button-outline" href="trust.html">READ ACCESS & PRIVACY TERMS ↗</a></div></section>';
+}
+function initPricingCatalogue(){
+ const search=$('#zl-pricing-search'),band=$('#zl-pricing-band'),sort=$('#zl-pricing-sort');
+ const list=$('#zl-pricing-course-list'),count=$('#zl-pricing-count'),empty=$('#zl-pricing-empty');
+ if(!search||!band||!sort||!list||!count)return;
+ const rows=$$('[data-zl-price-row]',list);
+ function apply(){
+  const query=search.value.trim().toLowerCase(),tier=band.value;
+  const ordered=[...rows].sort((a,b)=>{
+   if(sort.value==='name')return a.dataset.title.localeCompare(b.dataset.title);
+   const diff=Number(a.dataset.price)-Number(b.dataset.price);
+   return sort.value==='price-high'?-diff:diff;
+  });
+  ordered.forEach(row=>list.appendChild(row));
+  let visible=0;
+  rows.forEach(row=>{
+   const price=Number(row.dataset.price);
+   const tierMatch=tier==='all'||(tier==='under40'&&price<40)||(tier==='40to54'&&price>=40&&price<=54)||(tier==='55to65'&&price>=55&&price<=65)||(tier==='66plus'&&price>=66);
+   const match=tierMatch&&(!query||row.dataset.search.includes(query));
+   row.hidden=!match;
+   if(match)visible++;
+  });
+  count.textContent='SHOWING '+visible+' / '+rows.length+' MASTERCLASSES';
+  if(empty)empty.hidden=visible!==0;
+ }
+ search.addEventListener('input',apply);band.addEventListener('change',apply);sort.addEventListener('change',apply);apply();
 }
 function renderLearnerOverview(){
  const target=$('#learn-dashboard-content');if(!target)return;
@@ -477,7 +533,7 @@ function renderPlatformPage(){
  }else if(page==='resources'){
   main.innerHTML=resourcesPage();
  }else if(page==='pricing'){
-  main.innerHTML=pricingPage();
+  main.innerHTML=pricingPage();initPricingCatalogue();
  }else if(page==='career-center'){
   main.innerHTML=careerCenterPage();initCareerCenterPage();
  }else if(page==='certifications'){
