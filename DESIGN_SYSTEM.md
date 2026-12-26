@@ -94,3 +94,16 @@ The homepage leads with the established ZERO LABS line: **Think in Systems. Defe
 The three-pillar model is an information architecture for the initiative, not a claim that ZERO LABS is a licensed or accredited institution. The nine academic departments remain within the Academy. Existing course routes, protected lesson data, account authentication, learner progress, assessment grading, premium entitlements and founder controls remain unchanged.
 
 The signature lime is used sparingly as a brand highlight. Navy, off-white, white and muted steel remain the primary surfaces and text system. The original ZERO LABS mark and wordmark are retained.
+
+
+## V5 implementation layer — December 2026
+
+V5 adds a consistent presentation layer without replacing the current page modules or rewriting the product architecture. The shared stylesheet now aligns the masthead, drop-down navigation, page heroes, section headings, catalogue cards, course filters, forms, learner workspace, research/resources pages, footer and responsive spacing.
+
+The default dark presentation uses deep navy `#081321`, institutional navy `#172B49`, steel-blue separators and the signature lime `#D8ED65` as a limited accent. The existing warm light appearance remains available. Cards and controls use a clearer surface hierarchy, visible keyboard focus and restrained borders rather than glow-heavy effects.
+
+The V5 pricing register uses the existing catalogue values. It exposes all 127 course-specific premium fees with search, price-band filtering and sorting. It does not claim that displayed USD values are converted live or that requesting enrolment completes payment.
+
+The PWA icon and social preview use a consistent geometric ZERO LABS mark and the current brand line. The installable app theme is aligned with the deep-navy shell.
+
+The V5 asset versions are `platform.css?v=58` and service-worker cache `zero-labs-shell-v69`. Existing authentication, protected learning, database-backed progress, administrator controls, consent, privacy and localization behavior remain separate from this presentation layer.
