@@ -98,7 +98,7 @@ jobs:
                         'it is not a payment'):
               if token.lower() not in platform.lower():
                   raise SystemExit(f'Pricing experience is missing: {token}')
-          for token in ('.zl-pricing-model-grid', '.zl-pricing-course-row',
+          for token in ('.zl-pricing-model-grid', '.zl-price-course-row',
                         '.zl-pricing-controls', '.site-header--institutional',
                         '@media(prefers-reduced-motion:reduce)'):
               if token not in css:
