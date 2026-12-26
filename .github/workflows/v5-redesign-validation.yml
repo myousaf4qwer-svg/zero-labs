@@ -1,0 +1,116 @@
+name: ZERO LABS V5 redesign validation
+
+on:
+  push:
+    branches:
+      - main
+      - redesign-v5-complete-institutional
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-v5:
+    name: Validate V5 design, pricing and asset integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate course, price and design alignment
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          js = Path('premium.js').read_text(encoding='utf-8')
+          platform = Path('learning-platform.js').read_text(encoding='utf-8')
+          css = Path('platform.css').read_text(encoding='utf-8')
+          sw = Path('service-worker.js').read_text(encoding='utf-8')
+          seed = Path('supabase/premium_academy_access.sql').read_text(encoding='utf-8')
+          pricing = Path('pricing.html').read_text(encoding='utf-8')
+          home = Path('index.html').read_text(encoding='utf-8')
+          academy = Path('academy.html').read_text(encoding='utf-8')
+          favicon = Path('favicon.svg').read_text(encoding='utf-8')
+          social = Path('social-preview.svg').read_text(encoding='utf-8')
+          manifest = Path('manifest.webmanifest').read_text(encoding='utf-8')
+
+          start = js.find('const courses=[')
+          end = js.find('\n];', start)
+          if start < 0 or end < 0:
+              raise SystemExit('Could not identify the canonical course catalogue.')
+          course_text = js[start:end]
+          objects = re.findall(r"\{id:'([^']+)'([^\n}]*)\}", course_text)
+          if len(objects) != 205:
+              raise SystemExit(f'Expected 205 canonical courses, found {len(objects)}.')
+
+          ids = [course_id for course_id, _ in objects]
+          if len(ids) != len(set(ids)):
+              raise SystemExit('Course IDs must be unique.')
+
+          premium = []
+          standard = []
+          for course_id, fields in objects:
+              if 'isPremium:true' in fields:
+                  usd = re.search(r'priceUsd:(\d+)', fields)
+                  pkr = re.search(r'pricePkr:(\d+)', fields)
+                  if not usd or not pkr:
+                      raise SystemExit(f'Premium course missing a catalogue price: {course_id}')
+                  premium.append((course_id, int(usd.group(1)), int(pkr.group(1))))
+              else:
+                  standard.append(course_id)
+
+          if len(standard) != 78 or len(premium) != 127:
+              raise SystemExit(f'Expected 78 standard and 127 premium courses; found {len(standard)} and {len(premium)}.')
+          if min(x[1] for x in premium) != 27 or max(x[1] for x in premium) != 72:
+              raise SystemExit('The existing USD premium price bounds have changed unexpectedly.')
+          if min(x[2] for x in premium) != 7500 or max(x[2] for x in premium) != 19900:
+              raise SystemExit('The existing PKR premium price bounds have changed unexpectedly.')
+
+          values_start = seed.find('values', seed.find('insert into public.academy_courses'))
+          values_end = seed.find('\non conflict(course_id)', values_start)
+          if values_start < 0 or values_end < 0:
+              raise SystemExit('Could not identify the Academy pricing seed VALUES block.')
+          seeded_ids = re.findall(r"\('([a-z0-9-]+)'", seed[values_start:values_end])
+          if len(seeded_ids) != 127 or set(seeded_ids) != {x[0] for x in premium}:
+              missing = sorted({x[0] for x in premium} - set(seeded_ids))
+              extra = sorted(set(seeded_ids) - {x[0] for x in premium})
+              raise SystemExit(f'Supabase seed does not match all premium courses. Missing: {missing}; extra: {extra}')
+
+          if "CURRENT_PLATFORM_CSS_VERSION = '58'" not in js:
+              raise SystemExit('The application stylesheet version is not v58.')
+          if "const CACHE_NAME = 'zero-labs-shell-v69'" not in sw:
+              raise SystemExit('The service-worker cache version is not v69.')
+          if sw.count('platform.css?v=58') != 3:
+              raise SystemExit('Service-worker stylesheet precache references are not synchronized.')
+          for page, source in [('homepage', home), ('academy', academy), ('pricing', pricing)]:
+              if 'platform.css?v=58' not in source:
+                  raise SystemExit(f'{page} does not request the v58 stylesheet.')
+          if 'data-page="pricing"' not in pricing:
+              raise SystemExit('Pricing route metadata is missing.')
+          for token in ('zl-pricing-search', 'zl-pricing-band', 'zl-pricing-sort',
+                        'zl-pricing-course-list', 'initPricingCatalogue',
+                        'request is not a payment'):
+              if token.lower() not in platform.lower():
+                  raise SystemExit(f'Pricing experience is missing: {token}')
+          for token in ('.zl-pricing-model-grid', '.zl-pricing-course-row',
+                        '.zl-pricing-controls', '.site-header--institutional',
+                        '@media(prefers-reduced-motion:reduce)'):
+              if token not in css:
+                  raise SystemExit(f'V5 shared visual/accessibility rule missing: {token}')
+          if '#081321' not in favicon or '#D8ED65' not in favicon:
+              raise SystemExit('Favicon is not using the current ZERO LABS palette.')
+          if 'ZERO LABS / V5' not in social or 'DEFEND WITH INTENTION.' not in social:
+              raise SystemExit('Social preview artwork is not the V5 brand card.')
+          if '"background_color": "#081321"' not in manifest:
+              raise SystemExit('Installable app background metadata is not aligned.')
+
+          print('Validated 205 courses, 78 standard, 127 premium and 127 exact PKR seed rows.')
+          print('Validated USD $27–$72 and PKR 7,500–19,900 catalogue bounds.')
+          print('Validated pricing search/filter/sort, V5 shared styling and CSS v58 / SW v69 assets.')
+          PY
