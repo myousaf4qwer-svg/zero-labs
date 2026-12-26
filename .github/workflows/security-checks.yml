@@ -924,7 +924,7 @@ jobs:
               raise SystemExit('Mobile header CSS version must match canonical version 58.')
           if sw.count('platform.css?v=58') != 3 or 'zero-labs-shell-v69' not in sw:
               raise SystemExit('Service-worker cache references are not aligned to the mobile correction.')
-          print('Validated compact 320px header controls and CSS/cache version 57/68.')
+          print('Validated compact 320px header controls and CSS/cache version 58/69.')
           PY
 
 
@@ -1126,7 +1126,7 @@ jobs:
               raise SystemExit('Service-worker shell cache and stylesheet precache are not aligned.')
           if not any(version in academy for version in ('platform.css?v=54', 'platform.css?v=56', 'platform.css?v=58')):
               raise SystemExit('Academy HTML must request the latest shared stylesheet.')
-          print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 57/68 is aligned.')
+          print('Dark Academy contrast pairs meet WCAG AA 4.5:1; CSS/cache version 58/69 is aligned.')
           PY
 
 
